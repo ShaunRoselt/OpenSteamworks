@@ -18,6 +18,11 @@ jobs:
       - name: Check generated SDK, ticket and Web API names
         run: python tests/test_contract.py
         if: runner.os == 'Windows'
+      - name: Install Linux curl headers
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev
       - name: Configure with system curl
         if: runner.os != 'Windows'
         run: cmake -S . -B build -DOSW_NATIVE=OFF -DCMAKE_BUILD_TYPE=Release
@@ -25,7 +30,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          vcpkg install 'curl[core,schannel]:x64-windows'
+          vcpkg install 'curl[core,ssl]:x64-windows'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake -S . -B build -DOSW_NATIVE=OFF "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -A x64
       - run: cmake --build build --config Release
