@@ -4,6 +4,7 @@ import json
 import re
 from textwrap import indent
 
+import more_examples
 from lessons import GAMES
 from tutorials import LANGUAGES, ROOT
 
@@ -498,6 +499,8 @@ class Writer:
 # Reuse the launch / teardown shown in lesson 03. Only the code inside the
 # session changes, keeping game examples independent of the tutorial runner.
 def program(folder, lesson):
+    if folder in more_examples.FOLDERS:
+        return more_examples.Example(folder, FUNCTIONS).program(RECIPES[lesson.command], bool(lesson.writes))
     w = Writer(folder)
     body = w.block(RECIPES[lesson.command])
     source = LANGUAGES[folder].main.format(name="PlayerName")
@@ -644,6 +647,19 @@ end.""".replace("PROP", prop).replace("BODY", indent(body, "          "))
     return {dest / (lesson.name + ".dpr"): dpr, dest / ("Main." + ext): layout, dest / "Main.pas": unit}
 
 
+def introductory_files():
+    for folder in sorted(more_examples.FOLDERS):
+        root = ROOT / folder / "examples"
+        filename = LANGUAGES[folder].main
+        yield root / "01-version" / filename, more_examples.VERSION[folder]
+        yield root / "02-server-time" / filename, more_examples.CLOCK[folder]
+        player = [show("Player", "ISteamFriends_GetPersonaName")]
+        yield (
+            root / "03-player-name" / filename,
+            more_examples.Example(folder, FUNCTIONS).program(player, False),
+        )
+
+
 def files():
     for lesson in GAMES:
         for folder, info in LANGUAGES.items():
@@ -660,6 +676,6 @@ def files():
 
 
 if __name__ == "__main__":
-    for path, code in files():
+    for path, code in (*introductory_files(), *files()):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(code.rstrip() + "\n", encoding="utf-8")

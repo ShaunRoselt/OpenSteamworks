@@ -33,6 +33,8 @@ class Tutorials(unittest.TestCase):
 
     def test_game_examples(self):
         self.assertEqual(set(game_examples.RECIPES), {item.command for item in GAMES})
+        for path, expected in game_examples.introductory_files():
+            self.assertEqual(path.read_text(encoding="utf-8"), expected.rstrip() + "\n", str(path))
         for path, expected in game_examples.files():
             with self.subTest(path=path.relative_to(ROOT)):
                 actual = path.read_text(encoding="utf-8")

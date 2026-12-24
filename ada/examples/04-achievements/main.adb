@@ -1,0 +1,35 @@
+with Ada.Environment_Variables;
+with Ada.Text_IO; use Ada.Text_IO;
+with Interfaces.C; use Interfaces.C;
+with Interfaces.C.Strings;
+with OpenSteamworks; use OpenSteamworks;
+procedure Main is
+   state : int;
+   unlocked : unsigned_char;
+   submitted : unsigned_char;
+begin
+   if Init /= 0 then
+      raise Program_Error with Strings.Value (Error);
+   end if;
+   begin
+      Put_Line ("Achievements: " & ISteamUserStats_GetNumAchievements'Image);
+      state := AchievementState (To_C ("ACH_FIRST_WIN"));
+      Put_Line ("State of ACH_FIRST_WIN: " & state'Image);
+      if Ada.Environment_Variables.Value ("OPENSTEAMWORKS_EXAMPLE_APPLY", "") = "1" then
+        if state = 0 then
+          unlocked := ISteamUserStats_SetAchievement (To_C ("ACH_FIRST_WIN"));
+          Put_Line ("Unlock accepted: " & unlocked'Image);
+          if unlocked /= 0 then
+            submitted := ISteamUserStats_StoreStats;
+            Put_Line ("Store requested: " & submitted'Image);
+            if submitted /= 0 then
+              Put_Line ("Store confirmed: " & WaitForStatsStored (10000)'Image);
+            end if;
+          end if;
+        end if;
+      end if;
+   exception
+      when others => Shutdown; raise;
+   end;
+   Shutdown;
+end Main;

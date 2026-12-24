@@ -1,8 +1,8 @@
 # OpenSteamworks
 
-Use the Steamworks SDK and Steam Web API from 31 language folders. Each tutorial has 13 examples. Start with the SDK version, Steam’s clock and the player’s name. Then try achievements, leaderboards, Steam Cloud, Rich Presence, Workshop subscriptions, friends, DLC, language, battery and current players.
+Use the Steamworks SDK and Steam Web API from 38 language folders. Each tutorial has 13 examples. Start with the SDK version, Steam’s clock and the player’s name. Then try achievements, leaderboards, Steam Cloud, Rich Presence, Workshop subscriptions, friends, DLC, language, battery and current players.
 
-[Game examples](docs/game-examples.md) · [Language versions before and after](docs/versions.md) · [Desktop setup](docs/start.md) · [All tutorials and example files](docs/languages.md) · [SDK methods](docs/sdk.md) · [Web API routes](docs/web.md) · [Using Steam events](docs/guide.md)
+[Game examples](docs/game-examples.md) · [Testing with Steam](docs/live-testing.md) · [Language versions before and after](docs/versions.md) · [Desktop setup](docs/start.md) · [All tutorials and example files](docs/languages.md) · [SDK methods](docs/sdk.md) · [Web API routes](docs/web.md) · [Using Steam events](docs/guide.md)
 
 ## Try it in a browser
 
@@ -17,13 +17,16 @@ A browser can call your game's backend. Client features such as the signed-in us
 ## Choose a language
 
 **Desktop and systems**
-[C](c/README.md) · [C++](cpp/README.md) · [Delphi](delphi/README.md) · [Free Pascal](pascal/README.md) · [Rust](rust/README.md) · [Go](go/README.md) · [Zig](zig/README.md) · [Odin](odin/README.md) · [Nim](nim/README.md) · [D](d/README.md) · [Crystal](crystal/README.md)
+[Ada](ada/README.md) · [Fortran](fortran/README.md) · [C](c/README.md) · [C++](cpp/README.md) · [Delphi](delphi/README.md) · [Free Pascal](pascal/README.md) · [Rust](rust/README.md) · [Go](go/README.md) · [Zig](zig/README.md) · [Odin](odin/README.md) · [Nim](nim/README.md) · [D](d/README.md) · [Crystal](crystal/README.md)
 
 **Web and scripting**
-[JavaScript](javascript/README.md) · [TypeScript](typescript/README.md) · [Python](python/README.md) · [Ruby](ruby/README.md) · [PHP](php/README.md) · [Lua](lua/README.md) · [Julia](julia/README.md) · [Dart](dart/README.md)
+[JavaScript](javascript/README.md) · [TypeScript](typescript/README.md) · [Python](python/README.md) · [Ruby](ruby/README.md) · [PHP](php/README.md) · [LuaJIT](lua/README.md) · [Lua 5.5](lua55/README.md) · [Perl](perl/README.md) · [Julia](julia/README.md) · [Dart](dart/README.md)
 
 **Game engines and managed apps**
 [GDScript](gdscript/README.md) · [Haxe](haxe/README.md) · [C#](csharp/README.md) · [F#](fsharp/README.md) · [Visual Basic](visualbasic/README.md) · [Java](java/README.md) · [Kotlin](kotlin/README.md) · [Scala](scala/README.md) · [Groovy](groovy/README.md) · [Clojure](clojure/README.md)
+
+**Functional programming**
+[Common Lisp](common-lisp/README.md) · [OCaml](ocaml/README.md) · [Haskell](haskell/README.md)
 
 **Apple development**
 [Swift](swift/README.md) · [Objective-C](objective-c/README.md)
@@ -50,13 +53,13 @@ OpenSteamworks is independent of Valve. The bindings share a generated API model
 
 | Target | SDK bridge and server ticket libraries | Tests performed |
 | --- | --- | --- |
-| Linux x64 | Built and linked | 30 language tutorials, installed libraries, symbol checks and public Web reads |
+| Linux x64 | Built and linked | 37 language tutorials, installed libraries, symbol checks and public Web reads |
 | Linux x86 | Cross-linked | Native C smoke test on a multilib Linux host |
 | Linux ARM64 | Cross-linked | Native C smoke test through QEMU |
 | Windows x86 and x64 | Cross-linked | Native C smoke tests through Wine |
 | macOS Intel and Apple silicon | Cross-linked | Runtime checks still needed |
 
-The native C smoke test exercises a 64-bit Steam ID, record layout, an uninitialized call and a matchmaking callback without a signed-in client. The [game tests](docs/development.md#offline-game-tests-on-linux) use simulated Steam data for the 300 new desktop programs and their 120 optional writes. The clock examples use real public Web reads. The Pascal check uses Free Pascal. The 39 Delphi projects have structural checks only. Native Windows, macOS, ARM64 hardware, Embarcadero Delphi and account-specific operations need further testing. [Continuous integration](.github/workflows/portable.yml) checks the Web library and generated API names on Linux, Windows and macOS without Valve’s SDK.
+The native C smoke test exercises a 64-bit Steam ID, record layout, an uninitialized call and a matchmaking callback without a signed-in client. The [game tests](docs/development.md#offline-game-tests-on-linux) use simulated Steam data for 370 game programs and their 148 optional writes. The clock examples use real public Web reads. The Pascal check uses Free Pascal. The 39 Delphi projects have structural checks only. Native Windows, macOS, ARM64 hardware, Embarcadero Delphi and account-specific operations need further testing. [Continuous integration](.github/workflows/portable.yml) checks the Web library and generated API names on Linux, Windows and macOS without Valve’s SDK.
 
 ## License
 

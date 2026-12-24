@@ -2,6 +2,7 @@
 
 import json
 
+import additional
 import extra
 from model import (
     accessors,
@@ -351,3 +352,4 @@ extra.generate(events, paths)
 extra.game_engines(events, paths)
 extra.odin_julia(events, paths)
 extra.crystal(events, paths)
+additional.generate(events, paths)

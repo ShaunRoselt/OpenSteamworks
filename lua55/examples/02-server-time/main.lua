@@ -1,0 +1,7 @@
+local steam = require("opensteamworks")
+local request = assert(steam.WebCreate(0, ""))
+local status = steam.WebSend(request, steam.ISteamWebAPIUtil_GetServerInfo_v1)
+local reply = status == 200 and steam.WebData(request) or steam.WebError(request)
+steam.WebFree(request)
+assert(status == 200, reply)
+print(reply)

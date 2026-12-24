@@ -1,0 +1,16 @@
+(load (merge-pathnames "../../opensteamworks.lisp" *load-truename*))
+(in-package :opensteamworks)
+
+(with-steam
+  (format t "Achievements: ~A~%" (|ISteamUserStats_GetNumAchievements|))
+  (let ((state (|AchievementState| "ACH_FIRST_WIN")))
+    (format t "State of ACH_FIRST_WIN: ~A~%" state)
+    (when (equal (sb-ext:posix-getenv "OPENSTEAMWORKS_EXAMPLE_APPLY") "1")
+      (when (= state 0)
+        (let ((unlocked (|ISteamUserStats_SetAchievement| "ACH_FIRST_WIN")))
+          (format t "Unlock accepted: ~A~%" unlocked)
+          (when (/= unlocked 0)
+            (let ((submitted (|ISteamUserStats_StoreStats|)))
+              (format t "Store requested: ~A~%" submitted)
+              (when (/= submitted 0)
+                (format t "Store confirmed: ~A~%" (|WaitForStatsStored| 10000))))))))))

@@ -1,33 +1,40 @@
 # Language versions before and after
 
-This is a snapshot of the [31 tutorials](languages.md) on 24 December 2026. **First recorded** is the earliest version, minimum or language standard in Git for that binding. **Current target** is what a project file or tutorial requests today. **Tested on Linux x64** is the actual toolchain used for the game examples. A plus sign means “or newer”. An unrecorded version cannot be recovered from Git.
+This is a snapshot of the [38 tutorials](languages.md) on 24 December 2026. **First recorded** is the earliest version, minimum or language standard in Git for that binding. **Current target** is what a project file or tutorial requests today. **Tested on Linux x64** is the actual toolchain used for the game examples. A plus sign means “or newer”. An unrecorded version cannot be recovered from Git.
 
-The first commit was an empty starting point. The first bindings appeared in [003e63e](https://github.com/ShaunRoselt/OpenSteamworks/tree/003e63e90cbbd2dc747666f573c7bbcc4f339886c9db01a7a3a3a2af6fae89b2). The [next group](https://github.com/ShaunRoselt/OpenSteamworks/tree/d85bcad99e41c6c331cf189ec4a2f6cad7daf9f7e704d22d9e023f914810369e) expanded the project to 28 folders. [30890b9](https://github.com/ShaunRoselt/OpenSteamworks/tree/30890b919e691394d5d85645eaf258a7c5f1677805185b3639a3cae677b2a804) added Crystal, separated TypeScript and Free Pascal, and updated the targets. The comparison follows each binding back through shared folders.
+The first commit was an empty starting point. The first bindings appeared in [003e63e](https://github.com/ShaunRoselt/OpenSteamworks/tree/003e63e90cbbd2dc747666f573c7bbcc4f339886c9db01a7a3a3a2af6fae89b2). The [next group](https://github.com/ShaunRoselt/OpenSteamworks/tree/d85bcad99e41c6c331cf189ec4a2f6cad7daf9f7e704d22d9e023f914810369e) expanded the project to 28 folders. [30890b9](https://github.com/ShaunRoselt/OpenSteamworks/tree/30890b919e691394d5d85645eaf258a7c5f1677805185b3639a3cae677b2a804) added Crystal, separated TypeScript and Free Pascal, and updated the targets. The comparison follows each binding back through shared folders. The seven newer entries record the compilers or runtimes used when those bindings were added. Standard Lua is separate from LuaJIT.
 
 | Language | First recorded | Current target | Tested on Linux x64 |
 | --- | --- | --- | --- |
+| Ada | GNAT 16.2.0 | Ada 2022 | GNAT 16.2.0 |
 | C | C11 for the Web component | C17 | Clang 19.1.7 |
 | C++ | C++17 | C++23 | Clang 19.1.7 |
 | C# | .NET Standard 2.1, .NET 8 tests | .NET 10 | .NET SDK 10.0.405 |
 | Clojure | Compiler unrecorded, JDK 17+ | Current CLI, JDK 25+ | 1.12.0 |
+| Common Lisp | SBCL 2.6.4 | Current SBCL | SBCL 2.6.4 |
 | Crystal | 1.20+ | 1.20+ | 1.22.3 |
 | D | LDC 1.40 | Current LDC | LDC 1.40.1, DMD 2.110.0 |
 | Dart | 3.3 to <4 | 3.11 to <4 | 3.14.5 |
 | Delphi | Compiler unrecorded | Modern Delphi with inline variables | Project checks only |
 | F# | .NET Standard 2.1, .NET 8 examples | .NET 10 | F# 10, .NET SDK 10.0.405 |
+| Fortran | GNU Fortran 16.2.0 | Fortran 2023 | GNU Fortran 16.2.0 |
 | Free Pascal | 3.2.2 in Delphi mode | Current Free Pascal in ObjFPC mode | 3.2.2 |
 | GDScript | Godot 4.4.1 with .NET 8 | Godot 4.8 with .NET 10 | Godot 4.8 stable, .NET SDK 10.0.405 |
 | Go | 1.21+ | 1.26+ | 1.26.0 inside the module |
 | Groovy | Compiler unrecorded, JDK 17+ | 5, JDK 25+ | 5.0.8 |
 | Haxe | Compiler unrecorded, Node.js 20+ | Current JS target, Node.js 26 | 4.2.5, Node.js 26.5.0 |
+| Haskell | GHC 9.10.3 | Current GHC | GHC 9.10.3 |
 | Java | JDK 17+ | JDK 25+ | 25.0.5.1 |
 | JavaScript | Node.js 20+ | Node.js 24+ in package, 26 in tutorial | Node.js 26.5.0 |
 | Julia | 1.10+ | 1.10+ in package, current release recommended | 1.10.14 |
 | Kotlin | Compiler unrecorded, JDK 17+ | Current JVM compiler, JDK 25+ | 2.1.21 |
-| Lua | LuaJIT 2.1 | Current LuaJIT | 2.1.1792588164 |
+| Lua 5.5 | 5.5.1 | Lua 5.5 with 64-bit integers | 5.5.1 |
+| LuaJIT | LuaJIT 2.1 | Current LuaJIT | 2.1.1792588164 |
 | Nim | 2.4 | Current Nim | 2.4.4 |
 | Objective-C | Compiler unrecorded | Current Apple tools or Clang | Clang 19.1.7 |
+| OCaml | 5.5.2 | OCaml 5 native | 5.5.2 |
 | Odin | dev-2026-12 | Current Odin | dev-2026-12 nightly `0cb00f8` |
+| Perl | 5.44.0 | 5.40+ with 64-bit integers | 5.44.0 |
 | PHP | 8 | Current PHP CLI with FFI | 8.2.32 |
 | Python | 3.10+ | 3.14+ | 3.14.8 |
 | Ruby | Version unrecorded | Current Ruby | 3.1.2p20 |

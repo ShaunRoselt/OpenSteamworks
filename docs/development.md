@@ -54,9 +54,33 @@ For builds with Web disabled, add `--native-only`. Use `--tickets` to require th
 4. Rebuild and run `python3 tools/verify.py build`. This reads the official header, checks all generated names, loads the built libraries and resolves every expected binding symbol. Linux toolchains should record the ticket runtime by basename. Check the NEEDED entries with readelf when relocating a server build.
 5. Run the tests below. Inspect the Git diff before publishing. Never add the downloaded SDK, API keys, local development App IDs or runtime binaries.
 
+## Loading the additional bindings
+
+The [example runner](../tools/example.py) chooses the compile command for your language. [tools/additional.py](../tools/additional.py) generates Ada, Common Lisp, Fortran, Haskell, Lua 5.5, OCaml and Perl declarations from the same function list. See each language's tutorial for its compiler requirements.
+
+Build the reusable Lua 5.5 or Perl extension with the interpreter and native libraries that will ship with your application. Run these commands from the project root after building the desktop files.
+
+```sh
+python3 tools/build_extension.py lua55
+python3 tools/build_extension.py perl
+```
+
+The output folders in `build/modules` contain the compiled module and its companion source. Have the OS loader search the directory with the Steam and OpenSteamworks runtime files when running your app. For a different build directory, add `--lib-dir` with its path. For Lua on macOS you can specify `LUA_CFLAGS` for your interpreter's headers and `LUA_LIBS` for any additional link flags.
+
+For server deployments only, use the optional `opensteamtickets` component. Each language keeps these entry points separate from client startup.
+
+| Binding | Server integration |
+| --- | --- |
+| Ada and Fortran | Link `opensteamtickets` if the program references ticket operations. |
+| Common Lisp | Call `(opensteamworks:load-tickets)` after loading the binding. |
+| Haskell | Import `SteamTickets` and link `opensteamtickets`. |
+| Lua 5.5 | Run `python3 tools/build_extension.py lua55 --tickets`, then load `opensteamworks_tickets`. |
+| OCaml | Compile `steamTickets.ml` and `steamTickets_stubs.c` and link `opensteamtickets`. |
+| Perl | Run `python3 tools/build_extension.py perl --tickets`, then load `OpenSteamworksTickets`. |
+
 ## Maintaining tutorials
 
-The first three examples in each language supply the introductory tutorial snippets. [tools/lessons.py](../tools/lessons.py) defines the game lesson titles, commands and explanations. [tools/game_examples.py](../tools/game_examples.py) renders lessons 4–13 using each language's player session and the API signatures. Edit those sources first. Regenerate the lessons before updating the tutorials.
+The first three examples in each language supply the introductory tutorial snippets. [tools/lessons.py](../tools/lessons.py) defines the game lesson titles, commands and explanations. [tools/game_examples.py](../tools/game_examples.py) renders lessons 4–13 using each language's player session and the API signatures. The [additional lesson renderer](../tools/more_examples.py) also supplies the initial three programs for the seven bindings listed above. Edit those sources first. Regenerate the lessons before updating the tutorials.
 
 ```sh
 python3 tools/game_examples.py

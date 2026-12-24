@@ -34,6 +34,13 @@ class Contract(unittest.TestCase):
         # Managed language adapters use their runtime's generated bindings.
         expected = set(API["functions"]) | set(API["tickets"]) | set(API["routes"])
         for pattern in [
+            "ada/*.ads",
+            "common-lisp/*.lisp",
+            "fortran/*.f90",
+            "haskell/*.hs",
+            "lua55/*.c",
+            "ocaml/*.ml",
+            "perl/OpenSteamworks*.*",
             "cpp/*.h",
             "rust/src/bindings.rs",
             "go/*/bindings.go",
@@ -62,6 +69,16 @@ class Contract(unittest.TestCase):
                 symbols = {
                     x.removeprefix("osw_").removeprefix("WEB_") for x in re.findall(r"\b[a-zA-Z_]\w*", text)
                 }
+                if pattern == "haskell/*.hs":
+                    symbols = {name.removeprefix("c_") for name in symbols}
+                if pattern == "fortran/*.f90":
+                    # Fortran has a 63-character identifier limit. Check the long
+                    # route by its short constant name and full request literal.
+                    for route, call in API["routes"].items():
+                        if len(route) > 63:
+                            self.assertIn(route.replace("IAuthenticationService_", "IAuthService_"), symbols)
+                            self.assertIn('"' + call + '"', text)
+                            symbols.add(route)
                 if pattern in ("javascript/api.d.ts", "haxe/OpenSteamworks.hx"):
                     ids = set(API["callbacks"])
                     results = text.split("Results {", 1)[-1].split("}", 1)[0]
@@ -72,6 +89,37 @@ class Contract(unittest.TestCase):
                     }
                 missing = (expected | ids) - symbols
                 self.assertFalse(missing, (pattern, sorted(missing)[:5]))
+
+    def test_additional_exports_and_routes(self):
+        header = (ROOT / "cpp/web.h").read_text(encoding="utf-8")
+        exports = set(API["functions"]) | set(API["tickets"]) | set(re.findall(r"\bosw_(\w+)\(", header))
+        for pattern in (
+            "ada/*.ads",
+            "fortran/*.f90",
+            "common-lisp/*.lisp",
+            "haskell/*.hs",
+            "lua55/*.c",
+            "ocaml/*_stubs.c",
+            "perl/*.c",
+        ):
+            sources = "\n".join(p.read_text(encoding="utf-8") for p in ROOT.glob(pattern))
+            with self.subTest(pattern=pattern):
+                self.assertEqual(set(re.findall(r"\bosw_(\w+)", sources)), exports)
+        for pattern in (
+            "ada/*.ads",
+            "fortran/*.f90",
+            "common-lisp/web.lisp",
+            "haskell/SteamWeb.hs",
+            "lua55/opensteamworks.c",
+            "ocaml/steamRaw.ml",
+            "perl/OpenSteamworks.pm",
+        ):
+            sources = "\n".join(p.read_text(encoding="utf-8") for p in ROOT.glob(pattern))
+            with self.subTest(pattern=pattern):
+                self.assertEqual(
+                    set(re.findall(r"(?:GET|POST) [A-Za-z0-9_]+/[A-Za-z0-9_]+/v[0-9]+", sources)),
+                    set(API["routes"].values()),
+                )
 
     def test_abi_names(self):
         header = (ROOT / "cpp/opensteamworks.h").read_text()

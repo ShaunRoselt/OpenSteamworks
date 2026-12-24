@@ -181,6 +181,12 @@ python3 tools/example.py javascript players --app-id 123456
 
 Install from this checkout with `npm install /path/to/OpenSteamworks/javascript` in your app and import from `'opensteamworks'`. In Electron use the main process, keep the native files together outside the app archive and expose only specific actions to the window. See the [callback example](live.cjs).
 
+### How the desktop and Web calls work
+
+In Node.js or the Electron main process, `init()` loads the OpenSteamworks native file through a foreign function interface (FFI). The FFI translates JavaScript values to the types in the generated function signatures. Calling `session.raw.ISteamFriends_GetPersonaName()` invokes the C export `osw_ISteamFriends_GetPersonaName`. The bridge calls the Steamworks SDK on this computer. The process, bridge and Steam runtime need matching CPU architectures.
+
+The `web()` function uses `fetch` over HTTPS. You can run the public clock example with Steam closed. For Electron, keep SDK access in the main process and expose individual actions to the window. For a browser, use your backend for protected calls.
+
 For a live game, create the session once when your game starts. An automatic timer checks for events every 16 ms. If your game already has an update loop, choose `init({ interval: 0 })` and call `session.poll()` each frame. Use `session.request` for an asynchronous Steam call. Keep 64-bit IDs as `bigint` values.
 
 ## Running in a browser

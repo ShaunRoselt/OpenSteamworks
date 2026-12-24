@@ -1,4 +1,4 @@
-# OpenSteamworks for Lua
+# OpenSteamworks for LuaJIT
 
 Start with three small programs. The first checks your installation. The second reads the time over the internet. The last asks the Steam app who is signed in.
 

@@ -7,8 +7,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+import additional_runner
 from lessons import DIRECTORIES as LESSONS
 from lessons import GAMES, WRITABLE
+from more_examples import FOLDERS
 
 ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = sorted(p.name for p in ROOT.iterdir() if (p / "examples/01-version").is_dir())
@@ -43,7 +45,9 @@ def example(language, lesson, lib):
     no_build = lesson == "time" and language in {"javascript", "typescript", "python", "haxe", "julia"}
     if not no_build and not (lib / binary).exists():
         raise SystemExit(f"Missing {lib / binary}. Follow the build step in {language}/README.md.")
-    if language == "python":
+    if language in FOLDERS:
+        additional_runner.example(run, language, folder, src, lib, flags, out, exe)
+    elif language == "python":
         prepend("PYTHONPATH", folder)
         run(sys.executable, src / "main.py")
     elif language in {"javascript", "typescript"}:

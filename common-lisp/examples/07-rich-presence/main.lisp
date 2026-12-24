@@ -1,0 +1,15 @@
+(load (merge-pathnames "../../opensteamworks.lisp" *load-truename*))
+(in-package :opensteamworks)
+
+(with-steam
+  (let ((player (|ISteamUser_GetSteamID|)))
+    (let ((keys (|ISteamFriends_GetFriendRichPresenceKeyCount| player)))
+      (format t "Active keys: ~A~%" keys)
+      (format t "Status: ~A~%" (|ISteamFriends_GetFriendRichPresence| player "status"))
+      (when (equal (sb-ext:posix-getenv "OPENSTEAMWORKS_EXAMPLE_APPLY") "1")
+        (when (= keys 0)
+          (let ((published (|ISteamFriends_SetRichPresence| "status" "Exploring level 1")))
+            (format t "Published: ~A~%" published)
+            (when (/= published 0)
+              (|PumpFor| 5000)
+              (format t "Cleared: ~A~%" (|ISteamFriends_SetRichPresence| "status" "")))))))))

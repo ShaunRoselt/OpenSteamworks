@@ -21,6 +21,76 @@ class Language:
 
 
 LANGUAGES = {
+    "lua55": Language(
+        "Lua 5.5",
+        "main.lua",
+        "lua",
+        "Use standard Lua 5.5 with 64-bit integers. Install its matching C headers and a C compiler. The runner uses `lua5.5`. Set `LUA` for another executable and `LUA_CFLAGS` for a custom include path. On Windows use a compatible GCC toolchain and set `LUA_LIBS` to the link flags for Lua.",
+        "`require` loads the module built for this interpreter. `Version` reads a number from the local desktop files.",
+        "`WebCreate` opens a request. Copy the reply before `WebFree` releases it. The status is 200 for a successful request.",
+        "`<close>` tells Lua to close this session when the current block ends, even on errors. Use a dot when calling Steam functions.",
+        "Run `python3 tools/build_extension.py lua55` to create `build/modules/lua55`. Copy `steam.lua` and the compiled `opensteamworks` module into your module search paths. Keep 64-bit IDs as integers. The separate `lua` folder targets LuaJIT.",
+    ),
+    "perl": Language(
+        "Perl",
+        "main.pl",
+        "perl",
+        "Use a current 64-bit Perl with matching development headers, its C compiler and the tools shipped with Perl for building extensions. The examples use Perl 5.40 syntax or newer.",
+        "`use OpenSteamworks` loads the Perl module and the compiled functions. `say` prints the returned SDK number.",
+        "An HTTP status of 200 means success. The program copies the reply before freeing the request.",
+        "The local session object starts Steam. Its destructor closes Steam when the last reference goes away.",
+        "Run `python3 tools/build_extension.py perl`. Add `build/modules/perl` to your Perl search path. It contains `OpenSteamworks.pm` and the native file under `auto/OpenSteamworks`. Keep IDs as 64-bit integers.",
+    ),
+    "common-lisp": Language(
+        "Common Lisp",
+        "main.lisp",
+        "lisp",
+        "Use current SBCL. The runner uses `sbcl --script`. This binding uses SBCL’s native function interface.",
+        "The loader finds the compiled Steam components in the build folder. Vertical bars preserve the exact spelling of the function name.",
+        "`unwind-protect` releases the request even if Steam reports an error. The vertical bars also preserve the route name.",
+        "`with-steam` opens a session and shuts it down after the body finishes, including on errors.",
+        "Load `opensteamworks.lisp` with its sibling files present. Set `OPENSTEAMWORKS_LIB_DIR` to the native build directory. Keep one `with-steam` around your main loop.",
+    ),
+    "fortran": Language(
+        "Fortran",
+        "main.f90",
+        "fortran",
+        "Use current GNU Fortran with Fortran 2023 support. Set `FC` to select a different executable. The runner compiles the module before each example.",
+        "`use opensteamworks` makes the functions visible. `i0` prints an integer without padding.",
+        "`c_null_char` marks the end of text passed to C. `steam_text` copies a returned string before the request is released.",
+        "Check the return code from `Init` before reading Steam data. Call `Shutdown` once you finish.",
+        "Compile `opensteamworks.f90` before your own sources. Keep Steam IDs in `integer(c_int64_t)` to preserve their bits. Fortran uses signed storage for unsigned fields. For long names, look up the C name in the module’s `bind` declaration.",
+    ),
+    "ada": Language(
+        "Ada",
+        "main.adb",
+        "ada",
+        "Install a current GNAT compiler with Ada 2022 support. Check that `gnatmake` is on your command search path.",
+        "`Version` returns an unsigned integer. The Image attribute turns it into text.",
+        "`To_C` adds a terminator to the request strings. `Strings.Value` copies a reply into an Ada string. The exception handler frees the request if a step fails.",
+        "Check `Init` before calling the SDK. The exception handler also closes the session if a call raises an exception.",
+        "Put `opensteamworks.ads` on the Ada source path. The imported declarations refer to the same desktop files as the examples. Use `Constant_Value` for the SDK constant lookup because Ada reserves the word constant.",
+    ),
+    "ocaml": Language(
+        "OCaml",
+        "main.ml",
+        "ocaml",
+        "Install a current OCaml 5 native compiler and its C toolchain. Check that `ocamlopt` is available.",
+        "`Steam` exposes the compiled functions. The argument `()` calls a function with no inputs. The format `%ld` prints a 32-bit integer.",
+        "`Fun.protect` runs the cleanup even if an exception occurs. The small letter l in `200l` means a 32-bit integer.",
+        "`with_steam` starts Steam, runs the function you supply and closes Steam. Returned text is copied into an OCaml string.",
+        "Compile `steamRaw.ml` with `steamRaw_stubs.c` and `steam.ml`. Use `Int64` for 64-bit IDs. The same bit pattern is passed to Steam.",
+    ),
+    "haskell": Language(
+        "Haskell",
+        "Main.hs",
+        "haskell",
+        "Install a current GHC and its native linker. The runner builds and runs `Main.hs` for each example.",
+        "`c_Version` reads the SDK version. The `>>=` operator passes the result to `print`.",
+        "`withCString` keeps the text alive for the call. `bracket` releases the request even if the program encounters an error.",
+        "`withSteam` starts Steam for this action. `text` copies the player name before Steam shuts down.",
+        "Include `Steam.hs`, `SteamNative.hs` and `SteamWeb.hs` on the compiler search path. Keep handles as `Word64`. Use `SteamTickets.hs` only on a trusted server.",
+    ),
     "c": Language(
         "C",
         "main.c",
@@ -222,7 +292,7 @@ LANGUAGES = {
         "Include `clojure/src` and the compiled OpenSteamworks Java classes on the classpath. Use `steam/pump` with the session and a function to receive events.",
     ),
     "lua": Language(
-        "Lua",
+        "LuaJIT",
         "main.lua",
         "lua",
         "Use a current LuaJIT build with native calls enabled. The runner starts the script from `lua` so `require` can find the modules. A game that disables native modules needs a desktop host.",
@@ -499,6 +569,16 @@ def render(folder, lang):
             lines.extend([f"**With `--apply`**  {lesson.writes}", ""])
     lines.extend(["## Use it in your game", "", lang.integrate, ""])
     if folder in ("javascript", "typescript"):
+        lines.extend(
+            [
+                "### How the desktop and Web calls work",
+                "",
+                "In Node.js or the Electron main process, `init()` loads the OpenSteamworks native file through a foreign function interface (FFI). The FFI translates JavaScript values to the types in the generated function signatures. Calling `session.raw.ISteamFriends_GetPersonaName()` invokes the C export `osw_ISteamFriends_GetPersonaName`. The bridge calls the Steamworks SDK on this computer. The process, bridge and Steam runtime need matching CPU architectures.",
+                "",
+                "The `web()` function uses `fetch` over HTTPS. You can run the public clock example with Steam closed. For Electron, keep SDK access in the main process and expose individual actions to the window. For a browser, use your backend for protected calls.",
+                "",
+            ]
+        )
         lines.extend(
             [
                 "For a live game, create the session once when your game starts. An automatic timer checks for events every 16 ms. If your game already has an update loop, choose `init({ interval: 0 })` and call `session.poll()` each frame. Use `session.request` for an asynchronous Steam call. Keep 64-bit IDs as `bigint` values.",

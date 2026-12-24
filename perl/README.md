@@ -1,0 +1,203 @@
+# OpenSteamworks for Perl
+
+Start with three small programs. The first checks your installation. The second reads the time over the internet. The last asks the Steam app who is signed in.
+
+The **SDK** connects a game to Steam on the same computer. The **Web API** sends requests over the internet. You can try these examples without publishing a game or getting a Web API key.
+
+## Get ready
+
+Use a current 64-bit Perl with matching development headers, its C compiler and the tools shipped with Perl for building extensions. The examples use Perl 5.40 syntax or newer.
+
+See the [language version history and tested toolchains](../docs/versions.md).
+
+Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and open a terminal in the folder containing `CMakeLists.txt`. The small example runner uses Python 3.14 or newer. Use `py` in place of `python3` on Windows if that is the name of your Python command.
+
+For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
+
+## 1. Check your SDK version
+
+This program can run offline with Steam closed. It checks the version built into OpenSteamworks.
+
+```sh
+python3 tools/example.py perl version
+```
+
+[Open the example](examples/01-version/main.pl)
+
+```perl
+use v5.40;
+use open qw(:std :encoding(UTF-8));
+use OpenSteamworks;
+say OpenSteamworks::Version();
+```
+
+`use OpenSteamworks` loads the Perl module and the compiled functions. `say` prints the returned SDK number.
+
+**Expected output** is `165`, which represents Steamworks SDK 1.65. This is the SDK version used for this build.
+
+## 2. Read Steam’s clock
+
+Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. Here we use `GetServerInfo`.
+
+```sh
+python3 tools/example.py perl time
+```
+
+[Open the example](examples/02-server-time/main.pl)
+
+```perl
+use v5.40;
+use open qw(:std :encoding(UTF-8));
+use OpenSteamworks;
+my $request = OpenSteamworks::WebCreate(0, "") or die "Request failed";
+my $status = OpenSteamworks::WebSend($request, OpenSteamworks::ISteamWebAPIUtil_GetServerInfo_v1);
+my $reply = $status == 200 ? OpenSteamworks::WebData($request) : OpenSteamworks::WebError($request);
+OpenSteamworks::WebFree($request);
+die "HTTP $status $reply" if $status != 200;
+say $reply;
+```
+
+An HTTP status of 200 means success. The program copies the reply before freeing the request.
+
+**Expected output** is a short JSON reply. Look for `servertime`, a count of seconds since 1 January 1970 UTC, and `servertimestring`, a readable date.
+
+## 3. Show your Steam display name
+
+Start Steam on this computer and sign in. An **App ID** is the number Steam gives your game. Use an app your account can run. Replace `123456` in the command with your own development App ID. If Steam already supplied the ID, leave out `--app-id 123456`.
+
+Running the example can show game activity on your profile. The example only reads your display name.
+
+```sh
+python3 tools/example.py perl player --app-id 123456
+```
+
+[Open the example](examples/03-player-name/main.pl)
+
+```perl
+use v5.40;
+use open qw(:std :encoding(UTF-8));
+use OpenSteamworks;
+
+my $session = OpenSteamworks::session();
+say "Player: ", OpenSteamworks::ISteamFriends_GetPersonaName();
+```
+
+The local session object starts Steam. Its destructor closes Steam when the last reference goes away.
+
+**Expected output** is the display name from your Steam profile. The name can change. Use a Steam ID if your game needs a lasting player identifier.
+
+## Game features
+
+Run the player example first. Keep Steam open and replace `123456` with your development App ID. Rebuild the desktop files if you used an earlier checkout. Click a lesson title to see the full source.
+
+The commands below only read game data. To try a change, read [what each write does](../docs/game-examples.md) first. Only achievements, leaderboards, Cloud and Rich Presence accept `--apply`. Add it to the end of the command with an explicit `--app-id` and a test account.
+
+These short desktop programs can wait for Steam. In a game, process [events](../docs/guide.md) each frame so the screen keeps updating.
+
+### 4. [Achievements](examples/04-achievements/main.pl)
+
+Print how many achievements are configured, then check `ACH_FIRST_WIN`. Replace this API name with your own. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
+
+```sh
+python3 tools/example.py perl achievements --app-id 123456
+```
+
+**With `--apply`**  Unlock the named achievement if it is locked, submit it with StoreStats and check Steam’s confirmation. Use a test account. This changes achievement progress.
+
+### 5. [Leaderboards](examples/05-leaderboards/main.pl)
+
+Replace `HighScores` with an existing leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
+
+```sh
+python3 tools/example.py perl leaderboards --app-id 123456
+```
+
+**With `--apply`**  Submit 1,200 points with the keep-best rule and print the resulting global rank. A better existing score stays in place. A rank of −1 means the operation failed.
+
+### 6. [Steam Cloud](examples/06-steam-cloud/main.pl)
+
+Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
+
+```sh
+python3 tools/example.py perl cloud --app-id 123456
+```
+
+**With `--apply`**  Create a small text save if this example file is absent. The example leaves the file for the next run. An accepted local write does not guarantee that another device has synced yet.
+
+### 7. [Rich Presence](examples/07-rich-presence/main.pl)
+
+Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
+
+```sh
+python3 tools/example.py perl presence --app-id 123456
+```
+
+**With `--apply`**  Publish a temporary status for five seconds, then clear that key. The example skips publishing if any presence keys are already set. This can be visible to friends.
+
+### 8. [Workshop subscriptions](examples/08-workshop/main.pl)
+
+Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
+
+```sh
+python3 tools/example.py perl workshop --app-id 123456
+```
+
+### 9. [Friends](examples/09-friends/main.pl)
+
+Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
+
+```sh
+python3 tools/example.py perl friends --app-id 123456
+```
+
+### 10. [Downloadable content](examples/10-dlc/main.pl)
+
+Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
+
+```sh
+python3 tools/example.py perl dlc --app-id 123456
+```
+
+### 11. [Game language](examples/11-language/main.pl)
+
+Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
+
+```sh
+python3 tools/example.py perl language --app-id 123456
+```
+
+### 12. [Battery and Big Picture](examples/12-battery/main.pl)
+
+Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
+
+```sh
+python3 tools/example.py perl battery --app-id 123456
+```
+
+### 13. [Current players](examples/13-player-count/main.pl)
+
+Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
+
+```sh
+python3 tools/example.py perl players --app-id 123456
+```
+
+## Use it in your game
+
+Run `python3 tools/build_extension.py perl`. Add `build/modules/perl` to your Perl search path. It contains `OpenSteamworks.pm` and the native file under `auto/OpenSteamworks`. Keep IDs as 64-bit integers.
+
+## Running in a browser
+
+A web page can ask your server to read Steam’s clock. It cannot load the desktop SDK or read the visitor’s local Steam profile. Keep keys on your server. To try the [browser example](../javascript/examples/02-server-time/browser/), run the following with current Node.js, then open [the local page](http://127.0.0.1:8787) and choose **Get Steam time**.
+
+```sh
+node javascript/examples/02-server-time/browser/server.mjs
+```
+
+## If something goes wrong
+
+- **File not found** — check that your terminal is in the project root and that the native files match your program’s operating system and CPU.
+- **Clock request failed** — check your internet connection and try the public clock lesson again.
+- **Steam could not start** — check that Steam is running under the same desktop account and that the App ID belongs to an app you can run.
+
+Next, explore [the SDK methods](../docs/sdk.md), [Web API calls and fields](../docs/web.md) and [how to handle Steam events](../docs/guide.md#lifecycle).
