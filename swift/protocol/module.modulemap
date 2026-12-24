@@ -1,0 +1,4 @@
+module CSteamProtocol {
+    header "../../protocol/native/protocol.h"
+    export *
+}

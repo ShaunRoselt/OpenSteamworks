@@ -1,6 +1,6 @@
 # OpenSteamworks tutorials
 
-Choose a language for a step-by-step guide. Each language has 13 lessons. Start with these three, then try the [game features](game-examples.md) below. The version example works offline after setup. The clock uses the public Web API. The player example needs Steam running and an App ID.
+Choose a language for a step-by-step guide. Each language has 13 core lessons and an [optional client protocol example](client-protocol.md). Start with these three, then try the [game features](game-examples.md) below. The version example works offline after setup. The clock uses the public Web API. The player example needs Steam running and an App ID.
 
 [Desktop setup](start.md) · [Framework examples](frameworks.md) · [Browser example](../javascript/examples/02-server-time/browser/) · [Managing sessions](guide.md)
 

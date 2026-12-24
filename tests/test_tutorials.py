@@ -34,6 +34,17 @@ class Tutorials(unittest.TestCase):
                 self.assertIn(f"tools/example.py {folder} player --app-id 480", actual)
                 self.assertIn(f"({folder}/README.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
 
+    def test_optional_protocol(self):
+        for folder in example.LANGUAGES:
+            with self.subTest(folder=folder):
+                path = ROOT / folder / "examples/14-client-protocol"
+                tutorial = (ROOT / folder / "README.md").read_text(encoding="utf-8")
+                self.assertIn(f"tools/protocol.py {folder} --live", tutorial)
+                if folder == "delphi":
+                    path = path / "Console"
+                sources = [f.read_text(encoding="utf-8") for f in path.iterdir() if f.is_file()]
+                self.assertTrue(any("OPENSTEAMWORKS_PROTOCOL_LIVE" in s and "480" in s for s in sources))
+
     def test_game_examples(self):
         self.assertEqual(set(game_examples.RECIPES), {item.command for item in GAMES})
         for path, expected in game_examples.introductory_files():
@@ -160,7 +171,7 @@ class Tutorials(unittest.TestCase):
                 self.assertTrue((file.parent / link.split("#")[0]).exists(), (file, link))
 
     def test_delphi_projects(self):
-        for _, directory in example.LESSONS.items():
+        for directory in [*example.LESSONS.values(), "14-client-protocol"]:
             root = ROOT / "delphi/examples" / directory
             for target in ("Console", "VCL", "FMX"):
                 folder = root / target

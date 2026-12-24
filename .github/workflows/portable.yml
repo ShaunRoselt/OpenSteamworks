@@ -47,3 +47,28 @@ jobs:
       - name: Verify Web exports
         if: runner.os == 'Windows'
         run: python tools/verify.py build/Release --web-only
+  protocol:
+    name: Optional client protocol (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - run: npm ci --prefix protocol --ignore-scripts
+      - run: npm test --prefix protocol
+      - run: node javascript/examples/14-client-protocol/main.mjs
+      - run: node typescript/examples/14-client-protocol/main.ts
+      - run: cmake -S . -B build/protocol -DOSW_NATIVE=OFF -DOSW_WEB=OFF -DOSW_PROTOCOL=ON -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build/protocol --config Release
+      - run: ctest --test-dir build/protocol -C Release --output-on-failure
+      - name: Run the Python binding
+        if: runner.os != 'Windows'
+        run: python3 tools/protocol.py python
+      - name: Run the Python binding
+        if: runner.os == 'Windows'
+        run: python tools/protocol.py python

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:"
+  />
+  <title>OpenSteamworks</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #101923;
+      color: #e7f0f9;
+      font: 16px/1.5 system-ui;
+    }
+    main {
+      margin: 2rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.5rem;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      border-radius: 0.5rem;
+      border: 0;
+      background: #72d5ff;
+      color: #081625;
+      cursor: pointer;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 0.5rem;
+    }
+  </style>
+  <main>
+    <h1>Connect to Steam</h1>
+    <p role="status">
+      Approve a sign-in on your phone to see your Steam display name. Close this window to disconnect.
+    </p>
+    <button>Show my sign-in code</button>
+    <img hidden alt="Scan this sign-in code using Steam Guard" width="320" />
+  </main>
+  <script src="./page.js"></script>
+</html>

@@ -14,6 +14,16 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
+## Optional Steam Client Protocol
+
+To look up Spacewar with the Steam desktop client closed, follow the [optional setup](../docs/client-protocol.md#try-the-anonymous-example). The [example](examples/14-client-protocol/) uses an independent connection. It needs no personal login.
+
+```sh
+python3 tools/protocol.py csharp --live
+```
+
+Look for `Spacewar` in the reply. Leave off `--live` to list the supported commands offline.
+
 ## Framework examples
 
 After [setting up your framework](../docs/frameworks.md), try the version check below. Replace `version` with any of the other 12 [lesson names](../docs/frameworks.md#pick-a-lesson). These examples only read data. For a project that runs in an editor, choose the lesson there.

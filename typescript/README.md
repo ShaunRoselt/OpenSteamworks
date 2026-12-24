@@ -6,7 +6,7 @@ The **SDK** connects a game to Steam on the same computer. The **Web API** sends
 
 ## Get ready
 
-Use a current TypeScript compiler and Node.js 26. Node can run the erasable TypeScript in these examples directly. Run `npm ci --prefix javascript` once for the desktop examples. To check all 13 programs, run `npm ci --prefix typescript` followed by `npm run --prefix typescript check`.
+Use a current TypeScript compiler and Node.js 26. Node can run the erasable TypeScript in these examples directly. Run `npm ci --prefix javascript` once for the desktop examples. To check the examples, run `npm ci --prefix typescript` followed by `npm run --prefix typescript check`.
 
 See the [language version history and tested toolchains](../docs/versions.md).
 
@@ -15,6 +15,16 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 **Want to try something immediately?** Run the [clock example](#2-read-steams-clock) first. It works without the desktop SDK build or a Steam login.
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
+
+## Optional Steam Client Protocol
+
+To look up Spacewar with the Steam desktop client closed, follow the [optional setup](../docs/client-protocol.md#try-the-anonymous-example). The [example](examples/14-client-protocol/) uses an independent connection. It needs no personal login.
+
+```sh
+python3 tools/protocol.py typescript --live
+```
+
+Look for `Spacewar` in the reply. Leave off `--live` to list the supported commands offline.
 
 ## Framework examples
 

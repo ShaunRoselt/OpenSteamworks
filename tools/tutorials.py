@@ -166,7 +166,7 @@ LANGUAGES = {
         "TypeScript",
         "main.ts",
         "ts",
-        "Use a current TypeScript compiler and Node.js 26. Node can run the erasable TypeScript in these examples directly. Run `npm ci --prefix javascript` once for the desktop examples. To check all 13 programs, run `npm ci --prefix typescript` followed by `npm run --prefix typescript check`.",
+        "Use a current TypeScript compiler and Node.js 26. Node can run the erasable TypeScript in these examples directly. Run `npm ci --prefix javascript` once for the desktop examples. To check the examples, run `npm ci --prefix typescript` followed by `npm run --prefix typescript check`.",
         "`index.ts` exposes the OpenSteamworks runtime with its generated types. The `: number` annotation lets your editor check the return type.",
         "The route tells TypeScript which reply to expect. After `await` you can access `info.servertimestring` directly. A misspelled property is a type error.",
         "The SDK can return a missing name. The `??` expression supplies a fallback. `using` closes the session automatically when the code leaves this scope.",
@@ -442,6 +442,20 @@ def render(folder, lang):
             "",
         ]
     )
+    lines.extend(
+        [
+            "## Optional Steam Client Protocol",
+            "",
+            "To look up Spacewar with the Steam desktop client closed, follow the [optional setup](../docs/client-protocol.md#try-the-anonymous-example). The [example](examples/14-client-protocol/) uses an independent connection. It needs no personal login.",
+            "",
+            "```sh",
+            f"python3 tools/protocol.py {folder} --live",
+            "```",
+            "",
+            "Look for `Spacewar` in the reply. Leave off `--live` to list the supported commands offline.",
+            "",
+        ]
+    )
     hosts = list(frameworks.entries(folder))
     if hosts and folder != "delphi":
         lines.extend(
@@ -669,7 +683,7 @@ def index():
     lines = [
         "# OpenSteamworks tutorials",
         "",
-        "Choose a language for a step-by-step guide. Each language has 13 lessons. Start with these three, then try the [game features](game-examples.md) below. The version example works offline after setup. The clock uses the public Web API. The player example needs Steam running and an App ID.",
+        "Choose a language for a step-by-step guide. Each language has 13 core lessons and an [optional client protocol example](client-protocol.md). Start with these three, then try the [game features](game-examples.md) below. The version example works offline after setup. The clock uses the public Web API. The player example needs Steam running and an App ID.",
         "",
         "[Desktop setup](start.md) · [Framework examples](frameworks.md) · [Browser example](../javascript/examples/02-server-time/browser/) · [Managing sessions](guide.md)",
         "",

@@ -1,0 +1,37 @@
+# OpenSteamworks client protocol
+
+Use an independent Steam connection in a desktop app or a trusted backend. You can look up a game without installing the desktop Steam client, starting a game or signing into a personal account. Personal features require approval in Steam Guard. This is an optional, unofficial implementation of selected client operations.
+
+## Try Spacewar
+
+From an OpenSteamworks checkout with current Node.js, run the following commands.
+
+```sh
+npm ci --prefix protocol --ignore-scripts
+npm test --prefix protocol
+npm run --prefix protocol live
+```
+
+The tests work offline after installation. The last command connects anonymously and should print Spacewar and its supported operating systems. It does not launch the game.
+
+## Use the module in your application
+
+Run `npm install /path/to/OpenSteamworks/protocol` in your Node.js project. The package includes TypeScript declarations. Keep this code in a trusted process such as the Electron main process.
+
+```js
+import { createProtocol } from '@opensteamworks/client-protocol'
+
+using steam = createProtocol()
+const connection = await steam.request({ method: 'connect', mode: 'anonymous' })
+if (!connection.ok) throw Error(connection.error.message)
+
+const app = await steam.request({ method: 'app', appId: 480 })
+if (!app.ok) throw Error(app.error.message)
+console.log(app.result.name)
+```
+
+`using` closes the client at the end of the block. In a long-running app, keep the client alive and call `close()` on exit. Each instance belongs to one trusted owner. A local account label lets that owner switch between connections.
+
+The [client protocol guide](https://github.com/ShaunRoselt/OpenSteamworks/blob/main/docs/client-protocol.md) covers every supported operation, the shared message format, QR approval, browser integration and examples for all 38 languages. `info` returns the methods supported by your installed version.
+
+The SDK, desktop integration and Web API continue to work independently. This module has its own dependencies and release cycle. It does not expose arbitrary Steam packets, account credentials or login tokens.

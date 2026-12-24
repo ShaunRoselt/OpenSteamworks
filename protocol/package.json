@@ -1,0 +1,37 @@
+{
+  "name": "@opensteamworks/client-protocol",
+  "version": "0.1.0",
+  "description": "Optional, independent Steam client connection for OpenSteamworks",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.mts",
+      "default": "./index.mjs"
+    },
+    "./worker": "./worker.mjs",
+    "./browser": "./browser/client.mjs"
+  },
+  "files": [
+    "*.mjs",
+    "index.d.mts",
+    "browser",
+    "native",
+    "test",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "live": "node test/live.mjs",
+    "browser": "node browser/server.mjs"
+  },
+  "dependencies": {
+    "binarykvparser": "2.3.0",
+    "qrcode": "1.5.4",
+    "steam-session": "1.9.4",
+    "steam-user": "5.3.0"
+  }
+}
