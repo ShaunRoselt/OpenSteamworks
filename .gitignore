@@ -19,3 +19,12 @@ __pycache__/
 *.tgz
 .env
 steam_appid.txt
+
+.godot/
+*.uid
+
+.dart_tool/
+.build/
+.swiftpm/
+.dub/
+dart/pubspec.lock

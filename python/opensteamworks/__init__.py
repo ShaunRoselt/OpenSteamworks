@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 _api = json.loads(Path(__file__).with_name("api.json").read_text())
 routes = _api["routes"]
 callbacks = _api["callbacks"]
+results = _api["results"]
 _types = dict(
     void=None,
     ptr=c.c_void_p,

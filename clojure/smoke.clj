@@ -1,0 +1,7 @@
+(require '[opensteamworks.core :as steam])
+(import '[org.opensteamworks Web])
+(assert (= 165 (.Version (steam/native))))
+(assert (= 136 (.SizeOf (steam/native) "SteamNetworkingIdentity")))
+(when (some #{"--web"} *command-line-args*)
+  (assert (.contains (steam/request Web/ISteamWebAPIUtil_GetServerInfo_v1) "servertime")))
+(println "Clojure OK")

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <OptionStrict>On</OptionStrict>
+    <RootNamespace>OpenSteamworks.VisualBasic</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../csharp/OpenSteamworks.csproj" /></ItemGroup>
+</Project>

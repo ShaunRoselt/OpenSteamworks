@@ -1,0 +1,39 @@
+name: Portable bindings
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web-and-contract:
+    name: Web and API contract (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Check generated SDK, ticket and Web API names
+        run: python3 tests/test_contract.py
+        if: runner.os != 'Windows'
+      - name: Check generated SDK, ticket and Web API names
+        run: python tests/test_contract.py
+        if: runner.os == 'Windows'
+      - name: Configure with system curl
+        if: runner.os != 'Windows'
+        run: cmake -S . -B build -DOSW_NATIVE=OFF -DCMAKE_BUILD_TYPE=Release
+      - name: Configure with vcpkg curl
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          vcpkg install 'curl[core,schannel]:x64-windows'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S . -B build -DOSW_NATIVE=OFF "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -A x64
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build --build-config Release --output-on-failure
+      - run: cmake --install build --config Release --prefix stage
+      - name: Verify Web exports
+        if: runner.os != 'Windows'
+        run: python3 tools/verify.py build --web-only
+      - name: Verify Web exports
+        if: runner.os == 'Windows'
+        run: python tools/verify.py build/Release --web-only

@@ -1,0 +1,8 @@
+{
+  "name": "opensteamworks",
+  "description": "Steamworks SDK and Web API C bindings",
+  "license": "MIT",
+  "targetType": "sourceLibrary",
+  "sourcePaths": ["source"],
+  "importPaths": ["source"]
+}

@@ -186,4 +186,5 @@ exports.tickets = tickets
 exports.init = init
 exports.routes = routes
 exports.callbacks = callbacks
+exports.results = Object.freeze(api.results)
 exports.web = web

@@ -10,7 +10,10 @@ Set STEAMWORKS_SDK to a private, extracted SDK 1.65 folder outside the repositor
 export STEAMWORKS_SDK="/absolute/path/to/sdk"
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+cmake --install build --config Release --prefix build/stage
 python3 tools/verify.py build
+python3 tests/test_contract.py
 ```
 
 For multi-configuration builds use the output folder such as build/Release for verification. On Windows use an appropriate Visual Studio Developer shell and set the SDK directory through CMake or the environment. On macOS install CMake and the command-line tools. Keep matching runtime libraries together. Use a suitable native compiler and libcurl development package for your target.
@@ -21,12 +24,27 @@ For multi-configuration builds use the output folder such as build/Release for v
 | OSW_WEB | ON | libcurl with HTTPS support |
 | OSW_TICKETS | OFF | SDK server ticket library |
 
-The web-only target can be built without a Steam installation or SDK. JavaScript and Python Web requests need no native build at all.
+The web-only target can be built without a Steam installation or SDK. JavaScript, Haxe, Julia and Python Web helpers need no native build.
 
 ```sh
 cmake -S . -B build/web -DOSW_NATIVE=OFF
 cmake --build build/web --config Release
 ```
+
+## Platform builds and installation
+
+CMake uses the target CPU, OS and pointer size. Build separate trees for each architecture. On Windows use the appropriate Visual Studio architecture, such as `-A x64` or `-A Win32`. Provide a matching libcurl package if building the Web client. Linux supports the SDK's linux32, linux64 and linuxarm64 runtimes. For a macOS universal build use `-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"` and universal dependencies. For cross builds supply a CMake toolchain file with the target system, processor and compilers. Run the resulting tests on a compatible system or emulator.
+
+Installation places headers below `include/opensteamworks`. Shared libraries and the required Steam runtime go into the library directory on Unix or `bin` on Windows. Supply libcurl and its dependencies separately when dynamically linked. Stage files locally for your target and review Valve’s applicable distribution terms. Avoid publishing private SDK files. Build ticket libraries only for server deployments.
+
+The default CTest checks run without a key or Steam account. Run `build/osw_smoke --web` for a live public read. To check a relocated install, run the verifier against its library directory with Python of matching bitness. A typical SDK build resolves 1,058 bridge exports, including the 1,021 flat SDK declarations and 37 helpers. The Web and ticket libraries add 7 and 12 exports respectively.
+
+```sh
+python3 tools/verify.py build/stage/lib
+python3 tools/verify.py build/web --web-only
+```
+
+For builds with Web disabled, add `--native-only`. Use `--tickets` to require the optional ticket library. The Web-only verifier and the [API contract test](../tests/test_contract.py) work without access to the Valve SDK. The [portable workflow](../.github/workflows/portable.yml) runs these checks and the offline C Web test on Windows, Linux and macOS. See the [platform table](../README.md#platform-checks) for native validation.
 
 ## Update the bindings
 
@@ -38,7 +56,7 @@ cmake --build build/web --config Release
 
 ## Linux checks
 
-Run from the checkout root. The smoke tests need the matching language toolchains. The commands below use the normal default output directory and a JNA 5.17 jar supplied via JNA_JAR.
+Run from the checkout root. The [language guide](languages.md) includes toolchains and additional smoke tests for the other bindings. The commands below use the normal default output directory and a JNA 5.17 jar supplied via JNA_JAR.
 
 ```sh
 export LD_LIBRARY_PATH="$PWD/build${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"

@@ -1,0 +1,4 @@
+module COpenSteamworks [system] {
+    header "../../../c/opensteamworks.h"
+    export *
+}

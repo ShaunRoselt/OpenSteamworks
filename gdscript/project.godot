@@ -1,0 +1,8 @@
+config_version=5
+
+[application]
+config/name="OpenSteamworksGodot"
+config/features=PackedStringArray("4.4", "C#")
+
+[dotnet]
+project/assembly_name="OpenSteamworksGodot"

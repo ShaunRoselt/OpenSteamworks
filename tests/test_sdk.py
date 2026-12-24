@@ -1,7 +1,6 @@
 """Offline contract, generated bindings and native ABI tests."""
 
 import ctypes as c
-import json
 import os
 import sys
 import unittest
@@ -32,6 +31,10 @@ class SDK(unittest.TestCase):
 
     def test_values(self):
         self.assertEqual(self.raw.Version(), 165)
+        self.assertEqual(
+            sdk.results["ISteamUserStats_GetNumberOfCurrentPlayers"],
+            sdk.callbacks["NumberOfCurrentPlayers_t"],
+        )
         self.assertEqual(self.raw.Constant("k_UGCQueryHandleInvalid"), 2**64 - 1)
         self.assertEqual(self.raw.ISteamUser_GetSteamID(), 0)
         self.assertIn("not initialized", self.raw.Error())
@@ -51,33 +54,6 @@ class SDK(unittest.TestCase):
             sdk.web("GET I/Test/v1", {"key": "x"})
         if os.getenv("LIVE_WEB"):
             self.assertIn("servertime", sdk.web(sdk.routes["ISteamWebAPIUtil_GetServerInfo_v1"]))
-
-    def test_parity(self):
-        api = sdk._api
-        self.assertEqual(api, json.loads((ROOT / "javascript/api.json").read_text()))
-        self.assertEqual(len(api["results"]), 81)
-        self.assertEqual(len(api["callbacks"]), 196)
-        paths = json.loads((ROOT / "web/routes.json").read_text())
-        self.assertEqual(api["routes"], {k.replace("/", "_"): v[0] + " " + k for k, v in paths.items()})
-        for folder, ext in [
-            ("cpp", "h"),
-            ("go", "go"),
-            ("rust", "rs"),
-            ("delphi", "pas"),
-            ("csharp", "cs"),
-            ("java", "java"),
-            ("lua", "lua"),
-        ]:
-            base = ROOT / folder
-            if folder == "rust":
-                base = base / "src"
-            text = "\n".join(p.read_text() for p in base.rglob("*." + ext) if "obj" not in p.parts)
-            missing = [
-                k
-                for k in list(api["functions"]) + list(api["tickets"]) + list(api["routes"])
-                if k not in text
-            ]
-            self.assertFalse(missing, (folder, missing[:5]))
 
 
 if __name__ == "__main__":

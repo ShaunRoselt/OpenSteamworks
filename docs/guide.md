@@ -2,12 +2,12 @@
 
 ## Choose a binding
 
-[JavaScript](../javascript/README.md), [Python](../python/README.md) and [Delphi](../delphi/README.md) have detailed examples. For the other bindings use the same shared libraries built in [the root project](../README.md).
+[JavaScript](../javascript/README.md), [Python](../python/README.md) and [Delphi](../delphi/README.md) have detailed examples. The [language guide](languages.md) covers build commands and runtime adapters for each language. Native calls use the same libraries built in [the root project](../README.md).
 
 | Language | Setup | Read a display name after Init | Public Web API request |
 | --- | --- | --- | --- |
 | C++ | Include `cpp/opensteamworks.hpp` and link opensteamworks and opensteamweb | `osw_ISteamFriends_GetPersonaName()` | `opensteamworks::request(WEB_ISteamWebAPIUtil_GetServerInfo_v1)` |
-| C | Include `cpp/opensteamworks.h` and `cpp/web.h` | `osw_ISteamFriends_GetPersonaName()` | Use `osw_WebCreate`, `osw_WebSend` and `osw_WebFree` |
+| C | Include `c/opensteamworks.h` | `osw_ISteamFriends_GetPersonaName()` | Use `osw_WebCreate`, `osw_WebSend` and `osw_WebFree` |
 | C# | Reference the .csproj or use the source files in a .NET Standard 2.1 project | `Marshal.PtrToStringUTF8(Native.ISteamFriends_GetPersonaName())` | `Web.Request(Web.ISteamWebAPIUtil_GetServerInfo_v1)` |
 | Java | Build the Maven module, import org.opensteamworks and supply JNA | `Steam.API.ISteamFriends_GetPersonaName()` | `Client.request(Web.ISteamWebAPIUtil_GetServerInfo_v1, Map.of(), "", false)` |
 | Rust | Add the rust directory as a path dependency and set OPENSTEAMWORKS_LIB_DIR | `unsafe { opensteamworks::ISteamFriends_GetPersonaName() }` returns a borrowed C string pointer | `opensteamworks::request(opensteamworks::ISteamWebAPIUtil_GetServerInfo_v1, &[], "", false)` |

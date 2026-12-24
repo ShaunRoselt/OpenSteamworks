@@ -1,7 +1,8 @@
-import type { Native, Routes, Tickets } from './api'
-export type { Native, Routes, Tickets, NativePointer } from './api'
+import type { Callbacks, Native, Results, Routes, Tickets } from './api'
+export type { Callbacks, Native, Results, Routes, Tickets, NativePointer } from './api'
 export const routes: Readonly<Routes>
-export const callbacks: Readonly<Record<string, number>>
+export const callbacks: Readonly<Callbacks & Record<string, number>>
+export const results: Readonly<Results>
 export type Event = { id: number; call: bigint; failed: boolean; data: Uint8Array }
 export function load(library?: string): Native
 export function init(options?: {

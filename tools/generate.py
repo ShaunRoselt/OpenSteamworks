@@ -2,9 +2,9 @@
 
 import json
 
+import extra
 from model import (
     accessors,
-    records,
     code,
     declaration,
     doc,
@@ -125,6 +125,10 @@ for f in functions:
         r = "string | null"
     jslines.append(f"  {f.name}({a}): {r}")
 jslines += ["}", "export interface Routes {"] + [f'  {k}: "{v}"' for k, v in paths.items()] + ["}"]
+for name, ids in [("Callbacks", callbacks), ("Results", calls)]:
+    jslines.append("export interface " + name + " {")
+    jslines.extend(f"  {key}: {value}" for key, value in ids.items())
+    jslines.append("}")
 jslines += ["export interface Tickets {"]
 for f in ticket_functions:
     r, a = render(f, js, "{n}: {t}")
@@ -360,3 +364,8 @@ for route, (verb, host, params) in routes.items():
         "| `" + route_name(route) + "` | " + verb + " | " + host + " | " + fields.replace("|", "\\|") + " |"
     )
 save("docs/web.md", index)
+
+# Additional language adapters consume the same checked method and route lists.
+extra.generate(events, paths)
+extra.game_engines(events, paths)
+extra.odin_julia(events, paths)
