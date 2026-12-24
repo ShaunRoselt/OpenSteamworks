@@ -139,7 +139,11 @@ for (const s of services) {
 }
 // The main npm package is usable on its own, including its declarations.
 // Flatten the optional types into its package so type checking needs no peer.
-const definitions = readFileSync(join(repo, 'protocol/index.d.mts'), 'utf8')
+// Git may check the input and generated files out with Windows line endings.
+function readText(path) {
+  return readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
+}
+const definitions = readText(join(repo, 'protocol/index.d.mts'))
   .split('\n')
   .filter((line) => !line.includes("from './operations.mjs'"))
   .join('\n')
@@ -151,7 +155,7 @@ for (const [file, body] of [
   const path = join(repo, file)
   const output = body.join('\n')
   if (process.argv.includes('--check')) {
-    if (readFileSync(path, 'utf8') !== output)
+    if (readText(path) !== output)
       throw Error('Run node tools/protocol-reference.mjs to update ' + file)
   } else writeFileSync(path, output)
 }
