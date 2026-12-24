@@ -12,13 +12,13 @@ begin
     var Session := TSteamSession.Create;
     try
       WriteLn('Achievements: ', ISteamUserStats_GetNumAchievements());
-      var state := AchievementState(PAnsiChar(UTF8String('ACH_FIRST_WIN')));
-      WriteLn('State of ACH_FIRST_WIN: ', state);
+      var state := AchievementState(PAnsiChar(UTF8String('ACH_WIN_ONE_GAME')));
+      WriteLn('State of ACH_WIN_ONE_GAME: ', state);
       if GetEnvironmentVariable('OPENSTEAMWORKS_EXAMPLE_APPLY') = '1' then
       begin
         if state = 0 then
         begin
-          var unlocked := ISteamUserStats_SetAchievement(PAnsiChar(UTF8String('ACH_FIRST_WIN')));
+          var unlocked := ISteamUserStats_SetAchievement(PAnsiChar(UTF8String('ACH_WIN_ONE_GAME')));
           WriteLn('Unlock accepted: ', unlocked);
           if unlocked <> 0 then
           begin

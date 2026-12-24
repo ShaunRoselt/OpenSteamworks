@@ -4,7 +4,7 @@ import oswNative
 proc main() =
   if Init() != 0: raise newException(IOError, $Error())
   defer: Shutdown()
-  let lookup = ISteamUserStats_FindLeaderboard("HighScores")
+  let lookup = ISteamUserStats_FindLeaderboard("Quickest Win")
   let board = WaitForLeaderboard(lookup, 10000)
   if board == 0:
     echo "Lookup failed: ", oswNative.Error()

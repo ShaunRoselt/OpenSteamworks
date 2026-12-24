@@ -2,7 +2,7 @@ import os
 import opensteamworks as steam
 
 with steam.Session() as session:
-    lookup = session.raw.ISteamUserStats_FindLeaderboard("HighScores")
+    lookup = session.raw.ISteamUserStats_FindLeaderboard("Quickest Win")
     board = session.raw.WaitForLeaderboard(lookup, 10000)
     if board == 0:
         print("Lookup failed:", session.raw.Error())

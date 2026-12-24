@@ -75,7 +75,11 @@ function bind(library, functions) {
   return Object.freeze(raw)
 }
 
-function init({ library, appId, server, interval = 16 } = {}) {
+function init(options = {}) {
+  const { library, appId, server, interval = 16 } = typeof options === 'number' ? { appId: options } : options
+  if (!Number.isFinite(interval) || interval < 0 || interval > 0x7fffffff)
+    throw RangeError('Invalid polling interval')
+  const previousId = process.env.SteamAppId
   const ffi = require('koffi')
   const raw = load(library)
   if (appId !== undefined) {
@@ -84,10 +88,25 @@ function init({ library, appId, server, interval = 16 } = {}) {
       throw new Error('SteamAppId mismatch')
     process.env.SteamAppId = String(appId)
   }
-  const status = server
-    ? raw.InitServer(server.ip, server.gamePort, server.queryPort, server.mode, server.version)
-    : raw.Init()
-  if (status !== 0) throw new Error(raw.Error() || 'Steam initialization failed: ' + status)
+  function restoreAppId() {
+    if (appId === undefined || process.env.SteamAppId !== String(appId)) return
+    if (previousId === undefined) delete process.env.SteamAppId
+    else process.env.SteamAppId = previousId
+  }
+  try {
+    const status = server
+      ? raw.InitServer(server.ip, server.gamePort, server.queryPort, server.mode, server.version)
+      : raw.Init()
+    if (status !== 0) throw new Error(raw.Error() || 'Steam initialization failed: ' + status)
+    if (!server && appId !== undefined && raw.ISteamUtils_GetAppID() !== appId) {
+      raw.Shutdown()
+      throw Error('Steam initialized a different App ID. Check steam_appid.txt.')
+    }
+  } catch (error) {
+    restoreAppId()
+    throw error
+  }
+  const cleanup = []
   const pending = new Map(),
     listeners = new Set()
   let timer,
@@ -144,19 +163,43 @@ function init({ library, appId, server, interval = 16 } = {}) {
     }
     pending.clear()
     listeners.clear()
-    raw.Shutdown()
+    try {
+      for (const dispose of cleanup) dispose()
+    } finally {
+      raw.Shutdown()
+      restoreAppId()
+    }
   }
   if (interval > 0) timer = setInterval(poll, interval).unref()
-  return {
+  const session = {
     raw,
     request,
     poll,
     close,
     [Symbol.dispose]: close,
     onEvent(fn) {
+      if (closed) throw Error('Steam session closed')
       listeners.add(fn)
       return () => listeners.delete(fn)
     },
+  }
+  if (server) return session
+  try {
+    const groups = require('./client.cjs')(session, (fn) => cleanup.push(fn))
+    // A closed client must never act on a later SDK session in the same process.
+    for (const group of Object.values(groups)) {
+      for (const [name, method] of Object.entries(group)) {
+        if (typeof method !== 'function') continue
+        group[name] = (...args) => {
+          if (closed) throw Error('Steam session closed')
+          return method(...args)
+        }
+      }
+    }
+    return Object.assign(session, groups)
+  } catch (error) {
+    close()
+    throw error
   }
 }
 
@@ -175,6 +218,7 @@ async function web(route, fields = {}, options = {}) {
   const res = await fetch(url, {
     method,
     redirect: 'error',
+    cache: 'no-store',
     signal: options.signal || AbortSignal.timeout(30000),
     headers: options.key ? { 'x-webapi-key': options.key } : {},
     body: method === 'POST' ? params : undefined,
@@ -189,3 +233,34 @@ exports.routes = routes
 exports.callbacks = callbacks
 exports.results = Object.freeze(api.results)
 exports.web = web
+
+// Server-side only. The app and identity come from the server's own configuration.
+exports.verifyAuthTicket = async function verifyAuthTicket(ticket, { appId, identity, key, signal }) {
+  const { integer, string, id } = require('./records.cjs')
+  if (!(ticket instanceof Uint8Array) || !ticket.length || ticket.length > 2560)
+    throw TypeError('Expected binary ticket data')
+  if (!key) throw Error('A server-side Steam API key is required')
+  const reply = await web(
+    routes.ISteamUserAuth_AuthenticateUserTicket_v1,
+    {
+      appid: integer(appId, 1),
+      identity: string(identity, 255),
+      ticket: Buffer.from(ticket).toString('hex'),
+    },
+    { key, signal, partner: true },
+  )
+  const result = reply?.response?.params
+  if (
+    reply?.response?.error ||
+    result?.result !== 'OK' ||
+    typeof result.steamid !== 'string' ||
+    !/^\d{17}$/.test(result.steamid)
+  )
+    throw Error('Steam rejected the ticket')
+  return {
+    steamId64: id(BigInt(result.steamid)),
+    ownerSteamId64: result.ownersteamid ? id(BigInt(result.ownersteamid)) : null,
+    vacBanned: !!result.vacbanned,
+    publisherBanned: !!result.publisherbanned,
+  }
+}

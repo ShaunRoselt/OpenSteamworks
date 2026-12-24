@@ -3,7 +3,7 @@ require_relative '../../opensteamworks'
 steam = OpenSteamworks.native
 raise steam.Error unless steam.Init.zero?
 begin
-  lookup = steam.ISteamUserStats_FindLeaderboard("HighScores")
+  lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win")
   board = steam.WaitForLeaderboard(lookup, 10000)
   if board == 0
     puts "Lookup failed: #{steam.Error()}"

@@ -1,7 +1,7 @@
 import OpenSteamworks as Steam
 
 Steam.withsteam() do
-    lookup = Steam.ISteamUserStats_FindLeaderboard("HighScores")
+    lookup = Steam.ISteamUserStats_FindLeaderboard("Quickest Win")
     board = Steam.WaitForLeaderboard(lookup, 10000)
     if board == 0
         println("Lookup failed: ", unsafe_string(Steam.Error()))

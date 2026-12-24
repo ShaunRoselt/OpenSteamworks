@@ -10,7 +10,7 @@ int main(void) {
         puts(osw_Error());
         return 1;
     }
-    uint64_t lookup = osw_ISteamUserStats_FindLeaderboard("HighScores");
+    uint64_t lookup = osw_ISteamUserStats_FindLeaderboard("Quickest Win");
     uint64_t board = osw_WaitForLeaderboard(lookup, 10000);
     if (board == 0) {
         printf("Lookup failed: %s\n", safeText(osw_Error()));

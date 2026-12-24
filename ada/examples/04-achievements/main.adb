@@ -13,11 +13,11 @@ begin
    end if;
    begin
       Put_Line ("Achievements: " & ISteamUserStats_GetNumAchievements'Image);
-      state := AchievementState (To_C ("ACH_FIRST_WIN"));
-      Put_Line ("State of ACH_FIRST_WIN: " & state'Image);
+      state := AchievementState (To_C ("ACH_WIN_ONE_GAME"));
+      Put_Line ("State of ACH_WIN_ONE_GAME: " & state'Image);
       if Ada.Environment_Variables.Value ("OPENSTEAMWORKS_EXAMPLE_APPLY", "") = "1" then
         if state = 0 then
-          unlocked := ISteamUserStats_SetAchievement (To_C ("ACH_FIRST_WIN"));
+          unlocked := ISteamUserStats_SetAchievement (To_C ("ACH_WIN_ONE_GAME"));
           Put_Line ("Unlock accepted: " & unlocked'Image);
           if unlocked /= 0 then
             submitted := ISteamUserStats_StoreStats;

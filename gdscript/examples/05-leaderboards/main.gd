@@ -8,7 +8,7 @@ func _initialize():
         push_error(steam.Error())
         quit(1)
         return
-    var lookup = steam.ISteamUserStats_FindLeaderboard("HighScores")
+    var lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win")
     var board = steam.WaitForLeaderboard(lookup, 10000)
     if board == 0:
         print("Lookup failed:", steam.Error())

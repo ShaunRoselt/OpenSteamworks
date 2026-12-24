@@ -5,11 +5,11 @@ Module Program
     Sub Main()
         Using session As New Session()
             Console.WriteLine("Achievements: " & Native.ISteamUserStats_GetNumAchievements())
-            Dim state = Native.AchievementState("ACH_FIRST_WIN")
-            Console.WriteLine("State of ACH_FIRST_WIN: " & state)
+            Dim state = Native.AchievementState("ACH_WIN_ONE_GAME")
+            Console.WriteLine("State of ACH_WIN_ONE_GAME: " & state)
             If Environment.GetEnvironmentVariable("OPENSTEAMWORKS_EXAMPLE_APPLY") = "1" Then
                 If state = 0 Then
-                    Dim unlocked = Native.ISteamUserStats_SetAchievement("ACH_FIRST_WIN")
+                    Dim unlocked = Native.ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME")
                     Console.WriteLine("Unlock accepted: " & unlocked)
                     If unlocked <> 0 Then
                         Dim submitted = Native.ISteamUserStats_StoreStats()

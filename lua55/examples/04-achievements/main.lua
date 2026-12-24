@@ -1,10 +1,10 @@
 local steam <close> = require("steam").start()
 print("Achievements:", steam.ISteamUserStats_GetNumAchievements())
-local state = steam.AchievementState("ACH_FIRST_WIN")
-print("State of ACH_FIRST_WIN:", state)
+local state = steam.AchievementState("ACH_WIN_ONE_GAME")
+print("State of ACH_WIN_ONE_GAME:", state)
 if os.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1" then
   if state == 0 then
-    local unlocked = steam.ISteamUserStats_SetAchievement("ACH_FIRST_WIN")
+    local unlocked = steam.ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME")
     print("Unlock accepted:", unlocked)
     if unlocked ~= 0 then
       local submitted = steam.ISteamUserStats_StoreStats()

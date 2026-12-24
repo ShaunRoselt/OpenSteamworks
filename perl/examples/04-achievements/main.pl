@@ -4,11 +4,11 @@ use OpenSteamworks;
 
 my $session = OpenSteamworks::session();
 say "Achievements: ", OpenSteamworks::ISteamUserStats_GetNumAchievements();
-my $state = OpenSteamworks::AchievementState("ACH_FIRST_WIN");
-say "State of ACH_FIRST_WIN: ", $state;
+my $state = OpenSteamworks::AchievementState("ACH_WIN_ONE_GAME");
+say "State of ACH_WIN_ONE_GAME: ", $state;
 if (($ENV{OPENSTEAMWORKS_EXAMPLE_APPLY} // "") eq "1") {
   if ($state == 0) {
-    my $unlocked = OpenSteamworks::ISteamUserStats_SetAchievement("ACH_FIRST_WIN");
+    my $unlocked = OpenSteamworks::ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME");
     say "Unlock accepted: ", $unlocked;
     if ($unlocked != 0) {
       my $submitted = OpenSteamworks::ISteamUserStats_StoreStats();

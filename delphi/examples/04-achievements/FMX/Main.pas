@@ -39,13 +39,13 @@ begin
         var Session := TSteamSession.Create;
         try
           Report := Report + 'Achievements: ' + (ISteamUserStats_GetNumAchievements()).ToString + sLineBreak;
-          var state := AchievementState(PAnsiChar(UTF8String('ACH_FIRST_WIN')));
-          Report := Report + 'State of ACH_FIRST_WIN: ' + (state).ToString + sLineBreak;
+          var state := AchievementState(PAnsiChar(UTF8String('ACH_WIN_ONE_GAME')));
+          Report := Report + 'State of ACH_WIN_ONE_GAME: ' + (state).ToString + sLineBreak;
           if GetEnvironmentVariable('OPENSTEAMWORKS_EXAMPLE_APPLY') = '1' then
           begin
             if state = 0 then
             begin
-              var unlocked := ISteamUserStats_SetAchievement(PAnsiChar(UTF8String('ACH_FIRST_WIN')));
+              var unlocked := ISteamUserStats_SetAchievement(PAnsiChar(UTF8String('ACH_WIN_ONE_GAME')));
               Report := Report + 'Unlock accepted: ' + (unlocked).ToString + sLineBreak;
               if unlocked <> 0 then
               begin

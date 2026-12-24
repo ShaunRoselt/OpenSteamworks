@@ -30,13 +30,13 @@ def when(test, *lines):
     return "when", test, lines
 
 
-ACH = '"ACH_FIRST_WIN"'
+ACH = '"ACH_WIN_ONE_GAME"'
 FILE = '"opensteamworks-lesson.txt"'
 RECIPES = {
     "achievements": [
         show("Achievements", "ISteamUserStats_GetNumAchievements"),
         let("state", "AchievementState", ACH),
-        show("State of ACH_FIRST_WIN", "state"),
+        show("State of ACH_WIN_ONE_GAME", "state"),
         when(
             "apply",
             when(
@@ -53,7 +53,7 @@ RECIPES = {
         ),
     ],
     "leaderboards": [
-        let("lookup", "ISteamUserStats_FindLeaderboard", '"HighScores"'),
+        let("lookup", "ISteamUserStats_FindLeaderboard", '"Quickest Win"'),
         let("board", "WaitForLeaderboard", "lookup", 10000),
         when("board == 0", show("Lookup failed", "Error")),
         when(

@@ -5,11 +5,11 @@ proc main() =
   if Init() != 0: raise newException(IOError, $Error())
   defer: Shutdown()
   echo "Achievements: ", ISteamUserStats_GetNumAchievements()
-  let state = AchievementState("ACH_FIRST_WIN")
-  echo "State of ACH_FIRST_WIN: ", state
+  let state = AchievementState("ACH_WIN_ONE_GAME")
+  echo "State of ACH_WIN_ONE_GAME: ", state
   if getEnv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1":
     if state == 0:
-      let unlocked = ISteamUserStats_SetAchievement("ACH_FIRST_WIN")
+      let unlocked = ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME")
       echo "Unlock accepted: ", unlocked
       if unlocked != 0:
         let submitted = ISteamUserStats_StoreStats()

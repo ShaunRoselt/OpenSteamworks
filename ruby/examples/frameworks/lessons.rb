@@ -12,10 +12,10 @@ def steam_lesson(name = ENV.fetch('OPENSTEAMWORKS_LESSON', 'version'))
       lines << "Player: #{steam.ISteamFriends_GetPersonaName()}"
     when "achievements"
       lines << "Achievements: #{steam.ISteamUserStats_GetNumAchievements()}"
-      state = steam.AchievementState("ACH_FIRST_WIN")
-      lines << "State of ACH_FIRST_WIN: #{state}"
+      state = steam.AchievementState("ACH_WIN_ONE_GAME")
+      lines << "State of ACH_WIN_ONE_GAME: #{state}"
     when "leaderboards"
-      lookup = steam.ISteamUserStats_FindLeaderboard("HighScores")
+      lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win")
       board = steam.WaitForLeaderboard(lookup, 10000)
       if board == 0
         lines << "Lookup failed: #{steam.Error()}"

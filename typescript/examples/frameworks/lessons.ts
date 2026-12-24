@@ -13,12 +13,12 @@ export async function run(lesson = 'version') {
       }
       case "achievements": {
         lines.push("Achievements: " + String(session.raw.ISteamUserStats_GetNumAchievements()))
-        const state = session.raw.AchievementState("ACH_FIRST_WIN")
-        lines.push("State of ACH_FIRST_WIN: " + String(state))
+        const state = session.raw.AchievementState("ACH_WIN_ONE_GAME")
+        lines.push("State of ACH_WIN_ONE_GAME: " + String(state))
         break;
       }
       case "leaderboards": {
-        const lookup = session.raw.ISteamUserStats_FindLeaderboard("HighScores")
+        const lookup = session.raw.ISteamUserStats_FindLeaderboard("Quickest Win")
         const board = session.raw.WaitForLeaderboard(lookup, 10000)
         if (board === 0n) {
           lines.push("Lookup failed: " + String(session.raw.Error()))

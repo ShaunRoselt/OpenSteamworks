@@ -47,10 +47,10 @@ static void steam_lesson(const char *name, char *out, size_t capacity) {
         lesson_line(out, capacity, "Player: %s\n", display_text(osw_ISteamFriends_GetPersonaName()));
     } else if (!strcmp(name,"achievements")) {
         lesson_line(out, capacity, "Achievements: %llu\n", (unsigned long long)osw_ISteamUserStats_GetNumAchievements());
-        int32_t state = osw_AchievementState("ACH_FIRST_WIN");
-        lesson_line(out, capacity, "State of ACH_FIRST_WIN: %d\n", (int)state);
+        int32_t state = osw_AchievementState("ACH_WIN_ONE_GAME");
+        lesson_line(out, capacity, "State of ACH_WIN_ONE_GAME: %d\n", (int)state);
     } else if (!strcmp(name,"leaderboards")) {
-        uint64_t lookup = osw_ISteamUserStats_FindLeaderboard("HighScores");
+        uint64_t lookup = osw_ISteamUserStats_FindLeaderboard("Quickest Win");
         uint64_t board = osw_WaitForLeaderboard(lookup, 10000);
         if (board == 0) {
             lesson_line(out, capacity, "Lookup failed: %s\n", display_text(osw_Error()));

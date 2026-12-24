@@ -57,8 +57,8 @@ Rows marked **Open in a host project** contain code to add to an existing projec
 | `time` | Steam’s clock over the internet, without a login or API key |
 | `player` | The current player’s display name |
 | `friends` | Friend count and the first friend, if available |
-| `achievements` | Achievement count and the state of `ACH_FIRST_WIN` |
-| `leaderboards` | The number of entries on `HighScores` |
+| `achievements` | Achievement count and the state of `ACH_WIN_ONE_GAME` |
+| `leaderboards` | The number of entries on `Quickest Win` |
 | `cloud` | Cloud availability, file count and example save contents if present |
 | `presence` | The player’s current Rich Presence status |
 | `workshop` | Subscription count and the first item’s state if available |
@@ -67,10 +67,10 @@ Rows marked **Open in a host project** contain code to add to an existing projec
 | `battery` | Remaining battery or external power |
 | `players` | The current player count for the app |
 
-For everything after `time`, run Steam, sign in with access to the app and use its development App ID. Replace `123456` with your own ID. For achievements and leaderboards, replace the example names in the shared lesson source with names configured for the app.
+For everything after `time`, run Steam and sign in. Use `480` for [Spacewar](https://partner.steamgames.com/doc/sdk/api/example) or your own App ID for your game. For achievements and leaderboards, replace the example names in the shared lesson source with names configured for the app.
 
 ```sh
-python3 tools/example.py python player --framework tkinter --app-id 123456
+python3 tools/example.py python player --framework tkinter --app-id 480
 ```
 
 The framework demos only read data. They reject `--apply`. See the [game lessons](game-examples.md) for optional writes and the [live testing guide](live-testing.md) for prerequisites. The short examples wait for one result and close their session. In a running game, use [one session and process events each frame](guide.md). Avoid starting a second Steam session from a plug-in.

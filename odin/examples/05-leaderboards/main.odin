@@ -10,7 +10,7 @@ main :: proc() {
         return
     }
     defer steam.Shutdown()
-    lookup := steam.ISteamUserStats_FindLeaderboard("HighScores")
+    lookup := steam.ISteamUserStats_FindLeaderboard("Quickest Win")
     board := steam.WaitForLeaderboard(lookup, 10000)
     if board == 0 {
         fmt.println("Lookup failed:", steam.Error())

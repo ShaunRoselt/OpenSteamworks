@@ -1,7 +1,7 @@
 import { init } from '../../index.cjs'
 
 using session = init({ interval: 0 })
-const lookup = session.raw.ISteamUserStats_FindLeaderboard("HighScores")
+const lookup = session.raw.ISteamUserStats_FindLeaderboard("Quickest Win")
 const board = session.raw.WaitForLeaderboard(lookup, 10000)
 if (board === 0n) {
   console.log("Lookup failed:", session.raw.Error())

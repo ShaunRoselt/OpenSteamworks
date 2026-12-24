@@ -5,22 +5,22 @@ Pick a language in the [example index](languages.md). Each tutorial gives you th
 ## First run
 
 1. Follow [desktop setup](start.md). If you have an older build, rebuild the native files from this checkout. The new examples use additional functions.
-2. Open Steam and sign in with a development account that can run your app. Use your own App ID in place of `123456`. Starting a session can show game activity on your profile.
+2. Sign in to Steam. The examples use [Spacewar](https://partner.steamgames.com/doc/sdk/api/example), App ID `480`. For your game, use its own App ID and an account with access. Starting a session can show game activity on your profile.
 3. From the repository root, run the player lesson. Then read your achievements. Replace `python` after `example.py` with your language folder name, for example `javascript`, `delphi` or `cpp`.
 
 ```sh
-python3 tools/example.py python player --app-id 123456
-python3 tools/example.py python achievements --app-id 123456
+python3 tools/example.py python player --app-id 480
+python3 tools/example.py python achievements --app-id 480
 ```
 
-Find the **API name** in your game's Steamworks settings. For example, a badge shown to players as “First win” could have the API name `ACH_FIRST_WIN`. Change all occurrences of the example name in the lesson source. Use an existing achievement or board configured for your app. A missing achievement returns −1 and a missing leaderboard reports a failed lookup. Neither lesson creates definitions.
+Find the **API name** in your game's Steamworks settings. Spacewar’s “Winner” achievement uses `ACH_WIN_ONE_GAME`. Change all occurrences of the example name in the lesson source. Use an existing achievement or board configured for your app. A missing achievement returns −1 and a missing leaderboard reports a failed lookup. Neither lesson creates definitions.
 
 ## Pick a feature
 
 | Command | What to look for | Try next |
 | --- | --- | --- |
 | `achievements` | Total and locked (0) or unlocked (1) state | Change the API name, then run again to check the state |
-| `leaderboards` | Entry count for `HighScores` | Choose a board that accepts client uploads and higher scores |
+| `leaderboards` | Entry count for `Quickest Win` | For uploads, choose a test board in your own app and check its sort order |
 | `cloud` | Account and game settings, file count and saved text | Configure Cloud quotas, then read the example file on a second device after sync |
 | `presence` | Active keys and current status | Configure localized `steam_display` tokens for your game |
 | `workshop` | Subscription count, first published file ID and state flags | Compare the flags before and after installing a subscribed item |
@@ -41,11 +41,11 @@ The runner starts in read-only mode. Four lessons accept `--apply` with an expli
 - **Steam Cloud** writes `level=3` only if `opensteamworks-lesson.txt` is absent and Cloud is enabled for the account and app. Run the read command again to see the saved text. The check and write are separate calls. Avoid simultaneous writers. Local success does not confirm remote sync.
 - **Rich Presence** sets `status` to “Exploring level 1” for five seconds and clears the key. This can be visible to friends. If presence keys already exist, the example leaves them alone.
 
-For example, after checking your Cloud settings and App ID, create the sample file once and read it back.
+Replace `YOUR_APP_ID` with your numeric development App ID. For example, after checking your Cloud settings and App ID, create the sample file once and read it back.
 
 ```sh
-python3 tools/example.py python cloud --app-id 123456 --apply
-python3 tools/example.py python cloud --app-id 123456
+python3 tools/example.py python cloud --app-id YOUR_APP_ID --apply
+python3 tools/example.py python cloud --app-id YOUR_APP_ID
 ```
 
 The runner passes the opt-in to the child program through `OPENSTEAMWORKS_EXAMPLE_APPLY`. Leave that environment variable unset outside the runner. Launching a program directly with it set to `1` enables writes. Delphi's VCL and FMX buttons read data by default. Use the Console project through the runner to try a write.

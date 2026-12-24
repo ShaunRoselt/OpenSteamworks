@@ -2,7 +2,7 @@ import Foundation
 import OpenSteamworks
 
 try withSteam {
-    let lookup = osw_ISteamUserStats_FindLeaderboard("HighScores")
+    let lookup = osw_ISteamUserStats_FindLeaderboard("Quickest Win")
     let board = osw_WaitForLeaderboard(lookup, 10000)
     if board == 0 {
         print("Lookup failed:", osw_Error().map { String(cString: $0) } ?? "")

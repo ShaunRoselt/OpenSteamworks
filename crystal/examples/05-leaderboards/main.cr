@@ -1,7 +1,7 @@
 require "../../src/opensteamworks"
 
 OpenSteamworks.with_steam do
-  lookup = OpenSteamworks::Native.i_steam_user_stats_find_leaderboard("HighScores")
+  lookup = OpenSteamworks::Native.i_steam_user_stats_find_leaderboard("Quickest Win")
   board = OpenSteamworks::Native.wait_for_leaderboard(lookup, 10000)
   if board == 0
     puts "Lookup failed: #{String.new(OpenSteamworks::Native.error())}"

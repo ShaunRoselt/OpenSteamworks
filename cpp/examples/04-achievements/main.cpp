@@ -7,11 +7,11 @@
 int main() try {
     opensteamworks::Session session;
     printf("Achievements: %llu\n", (unsigned long long)osw_ISteamUserStats_GetNumAchievements());
-    const auto state = osw_AchievementState("ACH_FIRST_WIN");
-    printf("State of ACH_FIRST_WIN: %d\n", (int)state);
+    const auto state = osw_AchievementState("ACH_WIN_ONE_GAME");
+    printf("State of ACH_WIN_ONE_GAME: %d\n", (int)state);
     if (std::getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") && std::string_view(std::getenv("OPENSTEAMWORKS_EXAMPLE_APPLY")) == "1") {
         if (state == 0) {
-            const auto unlocked = osw_ISteamUserStats_SetAchievement("ACH_FIRST_WIN");
+            const auto unlocked = osw_ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME");
             printf("Unlock accepted: %llu\n", (unsigned long long)unlocked);
             if (unlocked != 0) {
                 const auto submitted = osw_ISteamUserStats_StoreStats();

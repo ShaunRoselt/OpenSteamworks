@@ -13,10 +13,10 @@ func runLesson(_ name: String) throws -> String {
             lines.append("Player: " + String(describing: (osw_ISteamFriends_GetPersonaName().map { String(cString: $0) } ?? "")))
         case "achievements":
             lines.append("Achievements: " + String(describing: osw_ISteamUserStats_GetNumAchievements()))
-            let state = osw_AchievementState("ACH_FIRST_WIN")
-            lines.append("State of ACH_FIRST_WIN: " + String(describing: state))
+            let state = osw_AchievementState("ACH_WIN_ONE_GAME")
+            lines.append("State of ACH_WIN_ONE_GAME: " + String(describing: state))
         case "leaderboards":
-            let lookup = osw_ISteamUserStats_FindLeaderboard("HighScores")
+            let lookup = osw_ISteamUserStats_FindLeaderboard("Quickest Win")
             let board = osw_WaitForLeaderboard(lookup, 10000)
             if board == 0 {
                 lines.append("Lookup failed: " + String(describing: (osw_Error().map { String(cString: $0) } ?? "")))

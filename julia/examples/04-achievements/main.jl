@@ -2,11 +2,11 @@ import OpenSteamworks as Steam
 
 Steam.withsteam() do
     println("Achievements: ", Steam.ISteamUserStats_GetNumAchievements())
-    state = Steam.AchievementState("ACH_FIRST_WIN")
-    println("State of ACH_FIRST_WIN: ", state)
+    state = Steam.AchievementState("ACH_WIN_ONE_GAME")
+    println("State of ACH_WIN_ONE_GAME: ", state)
     if get(ENV, "OPENSTEAMWORKS_EXAMPLE_APPLY", "") == "1"
         if state == 0
-            unlocked = Steam.ISteamUserStats_SetAchievement("ACH_FIRST_WIN")
+            unlocked = Steam.ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME")
             println("Unlock accepted: ", unlocked)
             if unlocked != 0
                 submitted = Steam.ISteamUserStats_StoreStats()

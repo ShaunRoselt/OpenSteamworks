@@ -74,12 +74,12 @@ Steam.request Web.ISteamWebAPIUtil_GetServerInfo_v1 [] "" false |> printfn "%s"
 
 ## 3. Show your Steam display name
 
-Start Steam on this computer and sign in. An **App ID** is the number Steam gives your game. Use an app your account can run. Replace `123456` in the command with your own development App ID. If Steam already supplied the ID, leave out `--app-id 123456`.
+Start Steam on this computer and sign in. An **App ID** is the number Steam gives your game. The [Spacewar sample](https://partner.steamgames.com/doc/sdk/api/example) uses `480`. The runner uses it for read-only lessons when Steam has not supplied an ID. For your game, change `480` to your own App ID.
 
 Running the example can show game activity on your profile. The example only reads your display name.
 
 ```sh
-python3 tools/example.py fsharp player --app-id 123456
+python3 tools/example.py fsharp player --app-id 480
 ```
 
 [Open the example](examples/03-player-name/main.fsx)
@@ -100,28 +100,28 @@ Steam.withSteam (fun session -> printfn "%s" session.PersonaName)
 
 ## Game features
 
-Run the player example first. Keep Steam open and replace `123456` with your development App ID. Rebuild the desktop files if you used an earlier checkout. Click a lesson title to see the full source.
+Run the player example first. Keep Steam open. The commands use Spacewar. Use your own App ID for your Workshop, Cloud files and game settings. Rebuild the desktop files if you used an earlier checkout. Click a lesson title to see the full source.
 
-The commands below only read game data. To try a change, read [what each write does](../docs/game-examples.md) first. Only achievements, leaderboards, Cloud and Rich Presence accept `--apply`. Add it to the end of the command with an explicit `--app-id` and a test account.
+The commands below only read game data. To try a change, read [what each write does](../docs/game-examples.md) first. Only achievements, leaderboards, Cloud and Rich Presence accept `--apply`. For those changes use a test account and pass your own App ID explicitly.
 
 These short desktop programs can wait for Steam. In a game, process [events](../docs/guide.md) each frame so the screen keeps updating.
 
 ### 4. [Achievements](examples/04-achievements/main.fsx)
 
-Print how many achievements are configured, then check `ACH_FIRST_WIN`. Replace this API name with your own. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
+Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
 
 ```sh
-python3 tools/example.py fsharp achievements --app-id 123456
+python3 tools/example.py fsharp achievements --app-id 480
 ```
 
 **With `--apply`**  Unlock the named achievement if it is locked, submit it with StoreStats and check Steam’s confirmation. Use a test account. This changes achievement progress.
 
 ### 5. [Leaderboards](examples/05-leaderboards/main.fsx)
 
-Replace `HighScores` with an existing leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
+Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
 
 ```sh
-python3 tools/example.py fsharp leaderboards --app-id 123456
+python3 tools/example.py fsharp leaderboards --app-id 480
 ```
 
 **With `--apply`**  Submit 1,200 points with the keep-best rule and print the resulting global rank. A better existing score stays in place. A rank of −1 means the operation failed.
@@ -131,7 +131,7 @@ python3 tools/example.py fsharp leaderboards --app-id 123456
 Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
 
 ```sh
-python3 tools/example.py fsharp cloud --app-id 123456
+python3 tools/example.py fsharp cloud --app-id 480
 ```
 
 **With `--apply`**  Create a small text save if this example file is absent. The example leaves the file for the next run. An accepted local write does not guarantee that another device has synced yet.
@@ -141,7 +141,7 @@ python3 tools/example.py fsharp cloud --app-id 123456
 Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
 
 ```sh
-python3 tools/example.py fsharp presence --app-id 123456
+python3 tools/example.py fsharp presence --app-id 480
 ```
 
 **With `--apply`**  Publish a temporary status for five seconds, then clear that key. The example skips publishing if any presence keys are already set. This can be visible to friends.
@@ -151,7 +151,7 @@ python3 tools/example.py fsharp presence --app-id 123456
 Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
 
 ```sh
-python3 tools/example.py fsharp workshop --app-id 123456
+python3 tools/example.py fsharp workshop --app-id 480
 ```
 
 ### 9. [Friends](examples/09-friends/main.fsx)
@@ -159,7 +159,7 @@ python3 tools/example.py fsharp workshop --app-id 123456
 Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
 
 ```sh
-python3 tools/example.py fsharp friends --app-id 123456
+python3 tools/example.py fsharp friends --app-id 480
 ```
 
 ### 10. [Downloadable content](examples/10-dlc/main.fsx)
@@ -167,7 +167,7 @@ python3 tools/example.py fsharp friends --app-id 123456
 Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
 
 ```sh
-python3 tools/example.py fsharp dlc --app-id 123456
+python3 tools/example.py fsharp dlc --app-id 480
 ```
 
 ### 11. [Game language](examples/11-language/main.fsx)
@@ -175,7 +175,7 @@ python3 tools/example.py fsharp dlc --app-id 123456
 Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
 
 ```sh
-python3 tools/example.py fsharp language --app-id 123456
+python3 tools/example.py fsharp language --app-id 480
 ```
 
 ### 12. [Battery and Big Picture](examples/12-battery/main.fsx)
@@ -183,7 +183,7 @@ python3 tools/example.py fsharp language --app-id 123456
 Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
 
 ```sh
-python3 tools/example.py fsharp battery --app-id 123456
+python3 tools/example.py fsharp battery --app-id 480
 ```
 
 ### 13. [Current players](examples/13-player-count/main.fsx)
@@ -191,7 +191,7 @@ python3 tools/example.py fsharp battery --app-id 123456
 Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
 
 ```sh
-python3 tools/example.py fsharp players --app-id 123456
+python3 tools/example.py fsharp players --app-id 480
 ```
 
 ## Use it in your game

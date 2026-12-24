@@ -3,11 +3,11 @@
 
 (with-steam
   (format t "Achievements: ~A~%" (|ISteamUserStats_GetNumAchievements|))
-  (let ((state (|AchievementState| "ACH_FIRST_WIN")))
-    (format t "State of ACH_FIRST_WIN: ~A~%" state)
+  (let ((state (|AchievementState| "ACH_WIN_ONE_GAME")))
+    (format t "State of ACH_WIN_ONE_GAME: ~A~%" state)
     (when (equal (sb-ext:posix-getenv "OPENSTEAMWORKS_EXAMPLE_APPLY") "1")
       (when (= state 0)
-        (let ((unlocked (|ISteamUserStats_SetAchievement| "ACH_FIRST_WIN")))
+        (let ((unlocked (|ISteamUserStats_SetAchievement| "ACH_WIN_ONE_GAME")))
           (format t "Unlock accepted: ~A~%" unlocked)
           (when (/= unlocked 0)
             (let ((submitted (|ISteamUserStats_StoreStats|)))

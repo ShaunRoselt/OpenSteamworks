@@ -11,7 +11,7 @@ var
 begin
   Session := TSteamSession.Create;
   try
-    lookup := ISteamUserStats_FindLeaderboard('HighScores');
+    lookup := ISteamUserStats_FindLeaderboard('Quickest Win');
     board := WaitForLeaderboard(lookup, 10000);
     if board = 0 then
     begin

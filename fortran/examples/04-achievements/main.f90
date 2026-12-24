@@ -13,12 +13,12 @@ program main
   call get_environment_variable("OPENSTEAMWORKS_EXAMPLE_APPLY", apply)
   print '(a,i0)', "Achievements: ", &
     ISteamUserStats_GetNumAchievements()
-  state = AchievementState("ACH_FIRST_WIN" // c_null_char)
-  print '(a,i0)', "State of ACH_FIRST_WIN: ", &
+  state = AchievementState("ACH_WIN_ONE_GAME" // c_null_char)
+  print '(a,i0)', "State of ACH_WIN_ONE_GAME: ", &
     state
   if (apply == "1") then
     if (state == 0) then
-      unlocked = ISteamUserStats_SetAchievement("ACH_FIRST_WIN" // c_null_char)
+      unlocked = ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME" // c_null_char)
       print '(a,i0)', "Unlock accepted: ", &
         unlocked
       if (unlocked /= 0) then

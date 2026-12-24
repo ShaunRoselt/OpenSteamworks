@@ -5,7 +5,7 @@ const std = @import("std");
 pub fn main() !void {
     if (steam.Init() != 0) return error.SteamUnavailable;
     defer steam.Shutdown();
-    const lookup = steam.ISteamUserStats_FindLeaderboard("HighScores");
+    const lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win");
     const board = steam.WaitForLeaderboard(lookup, 10000);
     if (board == 0) {
         std.debug.print("Lookup failed: {s}\n", .{(steam.Error() orelse "")});

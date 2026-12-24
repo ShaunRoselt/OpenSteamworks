@@ -7,7 +7,7 @@ import std.string : fromStringz;
 void main() {
     enforce(Init() == 0, fromStringz(opensteamworks.native.Error()).idup);
     scope(exit) Shutdown();
-    auto lookup = opensteamworks.native.ISteamUserStats_FindLeaderboard("HighScores");
+    auto lookup = opensteamworks.native.ISteamUserStats_FindLeaderboard("Quickest Win");
     auto board = opensteamworks.native.WaitForLeaderboard(lookup, 10000);
     if (board == 0) {
         writeln("Lookup failed: ", fromStringz(opensteamworks.native.Error()));

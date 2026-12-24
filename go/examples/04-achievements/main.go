@@ -16,11 +16,11 @@ func main() {
 	}
 	defer native.Shutdown()
 	fmt.Println("Achievements:", native.ISteamUserStats_GetNumAchievements())
-	state := native.AchievementState("ACH_FIRST_WIN")
-	fmt.Println("State of ACH_FIRST_WIN:", state)
+	state := native.AchievementState("ACH_WIN_ONE_GAME")
+	fmt.Println("State of ACH_WIN_ONE_GAME:", state)
 	if os.Getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1" {
 		if state == 0 {
-			unlocked := native.ISteamUserStats_SetAchievement("ACH_FIRST_WIN")
+			unlocked := native.ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME")
 			fmt.Println("Unlock accepted:", unlocked)
 			if unlocked != 0 {
 				submitted := native.ISteamUserStats_StoreStats()

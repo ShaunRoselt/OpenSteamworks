@@ -462,6 +462,31 @@ def render(folder, lang):
             )
             lines.append(f"| [{title}](../{path}) | {action} | {setup} |")
         lines.append("")
+    if folder in ("javascript", "typescript"):
+        source = "./index.cjs" if folder == "javascript" else "./index.ts"
+        lines.extend(
+            [
+                "## Desktop client",
+                "",
+                "After desktop setup, create a file next to this README. Start Steam and run the file with the Node.js version from this tutorial. This example reads a Spacewar achievement and leaderboard. The session closes at the end of the file.",
+                "",
+                "```" + ("js" if folder == "javascript" else "ts"),
+                "import { init } from '" + source + "'",
+                "",
+                "using steam = init(480)",
+                "console.log(steam.localplayer.getName())",
+                "console.log(steam.achievement.get('ACH_WIN_ONE_GAME')?.unlocked)",
+                "console.log((await steam.leaderboards.find('Quickest Win'))?.entries)",
+                "```",
+                "",
+                "Save this as `desktop.mjs` and run `node javascript/desktop.mjs` from the repository root."
+                if folder == "javascript"
+                else "Save this as `desktop.ts` and run `node typescript/desktop.ts` from the repository root.",
+                "",
+                "The [desktop client guide](../docs/desktop-client.md) covers Cloud files, Workshop items, account sign-in, callbacks and Electron. Use `init()` in a game launched by Steam. The client reads the current App ID.",
+                "",
+            ]
+        )
     if folder == "delphi":
         lines.extend(
             [
@@ -521,7 +546,7 @@ def render(folder, lang):
         else:
             lines.extend(
                 [
-                    "Start Steam on this computer and sign in. An **App ID** is the number Steam gives your game. Use an app your account can run. Replace `123456` in the command with your own development App ID. If Steam already supplied the ID, leave out `--app-id 123456`.",
+                    "Start Steam on this computer and sign in. An **App ID** is the number Steam gives your game. The [Spacewar sample](https://partner.steamgames.com/doc/sdk/api/example) uses `480`. The runner uses it for read-only lessons when Steam has not supplied an ID. For your game, change `480` to your own App ID.",
                     "",
                     "Running the example can show game activity on your profile. The example only reads your display name.",
                     "",
@@ -530,7 +555,7 @@ def render(folder, lang):
         lines.extend(
             [
                 "```sh",
-                f"python3 tools/example.py {folder} {command}" + (" --app-id 123456" if i == 2 else ""),
+                f"python3 tools/example.py {folder} {command}" + (" --app-id 480" if i == 2 else ""),
                 "```",
                 "",
                 f"[Open the example]({src})",
@@ -576,9 +601,9 @@ def render(folder, lang):
         [
             "## Game features",
             "",
-            "Run the player example first. Keep Steam open and replace `123456` with your development App ID. Rebuild the desktop files if you used an earlier checkout. Click a lesson title to see the full source.",
+            "Run the player example first. Keep Steam open. The commands use Spacewar. Use your own App ID for your Workshop, Cloud files and game settings. Rebuild the desktop files if you used an earlier checkout. Click a lesson title to see the full source.",
             "",
-            "The commands below only read game data. To try a change, read [what each write does](../docs/game-examples.md) first. Only achievements, leaderboards, Cloud and Rich Presence accept `--apply`. Add it to the end of the command with an explicit `--app-id` and a test account.",
+            "The commands below only read game data. To try a change, read [what each write does](../docs/game-examples.md) first. Only achievements, leaderboards, Cloud and Rich Presence accept `--apply`. For those changes use a test account and pass your own App ID explicitly.",
             "",
             "These short desktop programs can wait for Steam. In a game, process [events](../docs/guide.md) each frame so the screen keeps updating.",
             "",
@@ -593,7 +618,7 @@ def render(folder, lang):
                 lesson.guide,
                 "",
                 "```sh",
-                f"python3 tools/example.py {folder} {lesson.command} --app-id 123456",
+                f"python3 tools/example.py {folder} {lesson.command} --app-id 480",
                 "```",
                 "",
             ]

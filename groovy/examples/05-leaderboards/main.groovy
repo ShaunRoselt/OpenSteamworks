@@ -1,7 +1,7 @@
 import org.opensteamworks.groovy.OpenSteamworks as Steam
 
 Steam.withSteam {
-    def lookup = Steam.nativeApi.ISteamUserStats_FindLeaderboard("HighScores")
+    def lookup = Steam.nativeApi.ISteamUserStats_FindLeaderboard("Quickest Win")
     def board = Steam.nativeApi.WaitForLeaderboard(lookup, 10000)
     if (board == 0) {
         println("Lookup failed: " + Steam.nativeApi.Error())

@@ -19,7 +19,7 @@ GAMES = [
         "achievements",
         "Achievements",
         "Achievements",
-        "Print how many achievements are configured, then check `ACH_FIRST_WIN`. Replace this API name with your own. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.",
+        "Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.",
         "Unlock the named achievement if it is locked, submit it with StoreStats and check Steam’s confirmation. Use a test account. This changes achievement progress.",
     ),
     Lesson(
@@ -27,7 +27,7 @@ GAMES = [
         "leaderboards",
         "Leaderboards",
         "Leaderboards",
-        "Replace `HighScores` with an existing leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.",
+        "Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.",
         "Submit 1,200 points with the keep-best rule and print the resulting global rank. A better existing score stays in place. A rank of −1 means the operation failed.",
     ),
     Lesson(

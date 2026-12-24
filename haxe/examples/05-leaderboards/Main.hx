@@ -2,7 +2,7 @@ class Main {
     static function main() {
         final steam = OpenSteamworks.init();
         try {
-            final lookup = steam.raw.ISteamUserStats_FindLeaderboard("HighScores");
+            final lookup = steam.raw.ISteamUserStats_FindLeaderboard("Quickest Win");
             final board = steam.raw.WaitForLeaderboard(lookup, 10000);
             if (board == 0) {
                 trace("Lookup failed: " + steam.raw.Error());

@@ -18,8 +18,8 @@ var
 begin
   Result := '';
   Result := Result + 'Achievements: ' + IntToStr(ISteamUserStats_GetNumAchievements()) + LineEnding;
-  state := AchievementState('ACH_FIRST_WIN');
-  Result := Result + 'State of ACH_FIRST_WIN: ' + IntToStr(state) + LineEnding;
+  state := AchievementState('ACH_WIN_ONE_GAME');
+  Result := Result + 'State of ACH_WIN_ONE_GAME: ' + IntToStr(state) + LineEnding;
 end;
 
 function read_leaderboards: UTF8String;
@@ -28,7 +28,7 @@ var
   board: UInt64;
 begin
   Result := '';
-  lookup := ISteamUserStats_FindLeaderboard('HighScores');
+  lookup := ISteamUserStats_FindLeaderboard('Quickest Win');
   board := WaitForLeaderboard(lookup, 10000);
   if board = 0 then
   begin

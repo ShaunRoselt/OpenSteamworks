@@ -31,6 +31,7 @@ class Tutorials(unittest.TestCase):
                     self.assertIn(f"tools/example.py {folder} {lesson}", actual)
                     self.assertIn("examples/" + directory + "/", actual)
                 self.assertIn("ISteamWebAPIUtil_GetServerInfo_v1", actual)
+                self.assertIn(f"tools/example.py {folder} player --app-id 480", actual)
                 self.assertIn(f"({folder}/README.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
 
     def test_game_examples(self):
@@ -93,6 +94,30 @@ class Tutorials(unittest.TestCase):
                         self.assertTrue(launch.called)
                         self.assertEqual(os.environ["OPENSTEAMWORKS_LESSON"], "version")
 
+    def test_example_app_id(self):
+        for lesson, inherited, expected in [
+            ("player", None, "480"),
+            ("achievements", "42", "42"),
+            ("time", None, None),
+            ("version", None, None),
+        ]:
+            with (
+                self.subTest(lesson=lesson),
+                patch.object(sys, "argv", ["example.py", "javascript", lesson]),
+                patch.dict(os.environ, {"SteamAppId": inherited} if inherited else {}, clear=True),
+                patch.object(example, "example") as launch,
+            ):
+                example.main()
+                launch.assert_called_once()
+                self.assertEqual(os.environ.get("SteamAppId"), expected)
+        with (
+            patch.object(sys, "argv", ["example.py", "javascript", "player", "--app-id", "480"]),
+            patch.dict(os.environ, {"SteamAppId": "42"}, clear=True),
+            contextlib.redirect_stderr(io.StringIO()),
+            self.assertRaises(SystemExit),
+        ):
+            example.main()
+
     def test_write_opt_in(self):
         def run(*args):
             with (
@@ -106,8 +131,8 @@ class Tutorials(unittest.TestCase):
                 return os.environ.get("OPENSTEAMWORKS_EXAMPLE_APPLY")
 
         for command in WRITABLE:
-            self.assertIsNone(run(command, "--app-id", "123456"))
-            self.assertEqual(run(command, "--apply", "--app-id", "123456"), "1")
+            self.assertIsNone(run(command, "--app-id", "42"))
+            self.assertEqual(run(command, "--apply", "--app-id", "42"), "1")
             with self.assertRaises(SystemExit):
                 run(command, "--apply")
         for args in [

@@ -6,7 +6,7 @@
   "types": "index.d.ts",
   "license": "MIT",
   "engines": {"node": ">=24"},
-  "scripts": {"test":"node --test test.cjs"},
-  "files": ["index.cjs","api.json","api.d.ts","index.d.ts","index.d.cts"],
+  "scripts": {"test":"node --test test.cjs client.test.cjs"},
+  "files": ["index.cjs","app-info.cjs","records.cjs","cloud.cjs","workshop.cjs","stats.cjs","client.cjs","client.d.ts","api.json","api.d.ts","index.d.ts","index.d.cts"],
   "dependencies": {"koffi":"^3.5.1"}
 }

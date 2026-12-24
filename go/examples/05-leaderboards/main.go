@@ -15,7 +15,7 @@ func main() {
 		log.Fatal(native.Error())
 	}
 	defer native.Shutdown()
-	lookup := native.ISteamUserStats_FindLeaderboard("HighScores")
+	lookup := native.ISteamUserStats_FindLeaderboard("Quickest Win")
 	board := native.WaitForLeaderboard(lookup, 10000)
 	if board == 0 {
 		fmt.Println("Lookup failed:", native.Error())

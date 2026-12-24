@@ -17,10 +17,10 @@ static func run(lesson: String) -> String:
             lines.append("Player: " + str(steam.ISteamFriends_GetPersonaName()))
         "achievements":
             lines.append("Achievements: " + str(steam.ISteamUserStats_GetNumAchievements()))
-            var state = steam.AchievementState("ACH_FIRST_WIN")
-            lines.append("State of ACH_FIRST_WIN: " + str(state))
+            var state = steam.AchievementState("ACH_WIN_ONE_GAME")
+            lines.append("State of ACH_WIN_ONE_GAME: " + str(state))
         "leaderboards":
-            var lookup = steam.ISteamUserStats_FindLeaderboard("HighScores")
+            var lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win")
             var board = steam.WaitForLeaderboard(lookup, 10000)
             if board == 0:
                 lines.append("Lookup failed: " + str(steam.Error()))

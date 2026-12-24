@@ -19,12 +19,12 @@ public final class Lessons {
                 }
                 case "achievements": {
                   lines.add("Achievements: " + Steam.API.ISteamUserStats_GetNumAchievements());
-                  var state = Steam.API.AchievementState("ACH_FIRST_WIN");
-                  lines.add("State of ACH_FIRST_WIN: " + state);
+                  var state = Steam.API.AchievementState("ACH_WIN_ONE_GAME");
+                  lines.add("State of ACH_WIN_ONE_GAME: " + state);
                   break;
                 }
                 case "leaderboards": {
-                  var lookup = Steam.API.ISteamUserStats_FindLeaderboard("HighScores");
+                  var lookup = Steam.API.ISteamUserStats_FindLeaderboard("Quickest Win");
                   var board = Steam.API.WaitForLeaderboard(lookup, 10000);
                   if (board == 0) {
                       lines.add("Lookup failed: " + Steam.API.Error());

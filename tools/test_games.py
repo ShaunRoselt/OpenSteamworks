@@ -71,7 +71,7 @@ def check(dll):
 
 
 EXPECTED = {
-    "achievements": ["Achievements:8", "StateofACH_FIRST_WIN:0"],
+    "achievements": ["Achievements:8", "StateofACH_WIN_ONE_GAME:0"],
     "leaderboards": ["Entries:37"],
     "cloud": ["Files:0"],
     "presence": ["Activekeys:0"],

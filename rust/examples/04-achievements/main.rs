@@ -3,11 +3,11 @@ fn main() -> Result<(), String> {
     // The SDK is initialized and all borrowed strings are copied before shutdown.
     unsafe {
         println!("Achievements: {}", opensteamworks::ISteamUserStats_GetNumAchievements());
-        let state = opensteamworks::AchievementState(c"ACH_FIRST_WIN".as_ptr());
-        println!("State of ACH_FIRST_WIN: {}", state);
+        let state = opensteamworks::AchievementState(c"ACH_WIN_ONE_GAME".as_ptr());
+        println!("State of ACH_WIN_ONE_GAME: {}", state);
         if std::env::var("OPENSTEAMWORKS_EXAMPLE_APPLY").as_deref() == Ok("1") {
             if state == 0 {
-                let unlocked = opensteamworks::ISteamUserStats_SetAchievement(c"ACH_FIRST_WIN".as_ptr());
+                let unlocked = opensteamworks::ISteamUserStats_SetAchievement(c"ACH_WIN_ONE_GAME".as_ptr());
                 println!("Unlock accepted: {}", unlocked);
                 if unlocked != 0 {
                     let submitted = opensteamworks::ISteamUserStats_StoreStats();

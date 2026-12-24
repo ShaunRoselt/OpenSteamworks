@@ -1,5 +1,5 @@
 local steam <close> = require("steam").start()
-local lookup = steam.ISteamUserStats_FindLeaderboard("HighScores")
+local lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win")
 local board = steam.WaitForLeaderboard(lookup, 10000)
 if board == 0 then
   print("Lookup failed:", steam.Error())

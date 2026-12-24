@@ -5,7 +5,7 @@ open OpenSteamworks
 open OpenSteamworks.FSharp
 
 Steam.withSteam (fun _ ->
-    let lookup = Native.ISteamUserStats_FindLeaderboard("HighScores")
+    let lookup = Native.ISteamUserStats_FindLeaderboard("Quickest Win")
     let board = Native.WaitForLeaderboard(lookup, 10000u)
     if board = 0UL then
         printfn "Lookup failed: %O" (System.Runtime.InteropServices.Marshal.PtrToStringUTF8(Native.Error()))

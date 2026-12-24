@@ -10,10 +10,10 @@ return function(lesson)
             lines[#lines+1] = "Player: " .. tostring(steam.text(api.ISteamFriends_GetPersonaName()))
         elseif lesson == "achievements" then
             lines[#lines+1] = "Achievements: " .. tostring(api.ISteamUserStats_GetNumAchievements())
-            local state = api.AchievementState("ACH_FIRST_WIN")
-            lines[#lines+1] = "State of ACH_FIRST_WIN: " .. tostring(state)
+            local state = api.AchievementState("ACH_WIN_ONE_GAME")
+            lines[#lines+1] = "State of ACH_WIN_ONE_GAME: " .. tostring(state)
         elseif lesson == "leaderboards" then
-            local lookup = api.ISteamUserStats_FindLeaderboard("HighScores")
+            local lookup = api.ISteamUserStats_FindLeaderboard("Quickest Win")
             local board = api.WaitForLeaderboard(lookup, 10000)
             if board == 0 then
                 lines[#lines+1] = "Lookup failed: " .. tostring(steam.text(api.Error()))

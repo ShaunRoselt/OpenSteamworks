@@ -8,7 +8,7 @@ static const char* safeText(const char* text) { return text ? text : ""; }
 
 int main() try {
     opensteamworks::Session session;
-    const auto lookup = osw_ISteamUserStats_FindLeaderboard("HighScores");
+    const auto lookup = osw_ISteamUserStats_FindLeaderboard("Quickest Win");
     const auto board = osw_WaitForLeaderboard(lookup, 10000);
     if (board == 0) {
         printf("Lookup failed: %s\n", safeText(osw_Error()));

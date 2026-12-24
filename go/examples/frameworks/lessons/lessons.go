@@ -34,10 +34,10 @@ func Selected() string {
 		fmt.Fprintln(&lines, "Player:", native.ISteamFriends_GetPersonaName())
 	case "achievements":
 		fmt.Fprintln(&lines, "Achievements:", native.ISteamUserStats_GetNumAchievements())
-		state := native.AchievementState("ACH_FIRST_WIN")
-		fmt.Fprintln(&lines, "State of ACH_FIRST_WIN:", state)
+		state := native.AchievementState("ACH_WIN_ONE_GAME")
+		fmt.Fprintln(&lines, "State of ACH_WIN_ONE_GAME:", state)
 	case "leaderboards":
-		lookup := native.ISteamUserStats_FindLeaderboard("HighScores")
+		lookup := native.ISteamUserStats_FindLeaderboard("Quickest Win")
 		board := native.WaitForLeaderboard(lookup, 10000)
 		if board == 0 {
 			fmt.Fprintln(&lines, "Lookup failed:", native.Error())

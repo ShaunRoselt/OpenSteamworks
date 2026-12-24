@@ -2,7 +2,7 @@
 (in-package :opensteamworks)
 
 (with-steam
-  (let ((lookup (|ISteamUserStats_FindLeaderboard| "HighScores")))
+  (let ((lookup (|ISteamUserStats_FindLeaderboard| "Quickest Win")))
     (let ((board (|WaitForLeaderboard| lookup 10000)))
       (when (= board 0)
         (format t "Lookup failed: ~A~%" (|Error|)))

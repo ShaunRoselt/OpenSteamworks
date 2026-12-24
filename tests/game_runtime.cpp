@@ -45,10 +45,10 @@ uint32_t osw_ISteamUtils_GetAppID() { return 480; }
 uint32_t osw_ISteamUserStats_GetNumAchievements() { return 8; }
 uint8_t osw_ISteamUserStats_GetAchievement(const char* name, void* value) {
     *static_cast<bool*>(value) = unlocked;
-    return !strcmp(name, "ACH_FIRST_WIN");
+    return !strcmp(name, "ACH_WIN_ONE_GAME");
 }
 uint8_t osw_ISteamUserStats_SetAchievement(const char* name) {
-    unlocked = !strcmp(name, "ACH_FIRST_WIN");
+    unlocked = !strcmp(name, "ACH_WIN_ONE_GAME");
     return unlocked;
 }
 uint8_t osw_ISteamUserStats_StoreStats() {
@@ -60,7 +60,7 @@ uint8_t osw_ISteamUserStats_StoreStats() {
 }
 uint64_t osw_ISteamUserStats_FindLeaderboard(const char* name) {
     static LeaderboardFindResult_t found{};
-    found.m_bLeaderboardFound = !strcmp(name, "HighScores");
+    found.m_bLeaderboardFound = !strcmp(name, "Quickest Win");
     found.m_hSteamLeaderboard = id;
     return queue(found, id + 2);
 }

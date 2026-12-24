@@ -18,12 +18,12 @@ public static class Lessons
             }
             case "achievements": {
               lines.Add("Achievements: " + Native.ISteamUserStats_GetNumAchievements());
-              var state = Native.AchievementState("ACH_FIRST_WIN");
-              lines.Add("State of ACH_FIRST_WIN: " + state);
+              var state = Native.AchievementState("ACH_WIN_ONE_GAME");
+              lines.Add("State of ACH_WIN_ONE_GAME: " + state);
               break;
             }
             case "leaderboards": {
-              var lookup = Native.ISteamUserStats_FindLeaderboard("HighScores");
+              var lookup = Native.ISteamUserStats_FindLeaderboard("Quickest Win");
               var board = Native.WaitForLeaderboard(lookup, 10000);
               if (board == 0) {
                   lines.Add("Lookup failed: " + System.Runtime.InteropServices.Marshal.PtrToStringUTF8(Native.Error()));

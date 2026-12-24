@@ -2,7 +2,7 @@
 
 Use the Steamworks SDK and Steam Web API from 38 language folders. Each tutorial has 13 examples. Start with the SDK version, Steam’s clock and the player’s name. Then try achievements, leaderboards, Steam Cloud, Rich Presence, Workshop subscriptions, friends, DLC, language, battery and current players.
 
-[Framework examples](docs/frameworks.md) · [Game examples](docs/game-examples.md) · [Testing with Steam](docs/live-testing.md) · [Language versions before and after](docs/versions.md) · [Desktop setup](docs/start.md) · [All tutorials and example files](docs/languages.md) · [SDK methods](docs/sdk.md) · [Web API routes](docs/web.md) · [Using Steam events](docs/guide.md)
+[Desktop client for JavaScript and TypeScript](docs/desktop-client.md) · [Framework examples](docs/frameworks.md) · [Game examples](docs/game-examples.md) · [Testing with Steam](docs/live-testing.md) · [Language versions before and after](docs/versions.md) · [Desktop setup](docs/start.md) · [All tutorials and example files](docs/languages.md) · [SDK methods](docs/sdk.md) · [Web API routes](docs/web.md) · [Using Steam events](docs/guide.md)
 
 ## Try it in a browser
 
@@ -13,6 +13,17 @@ node javascript/examples/02-server-time/browser/server.mjs
 ```
 
 A browser can call your game's backend. Client features such as the signed-in user's display name need a native desktop process.
+
+## Try it with Steam
+
+After [desktop setup](docs/start.md), sign in to Steam and run a read-only example with [Valve’s Spacewar sample](https://partner.steamgames.com/doc/sdk/api/example). App ID `480` belongs to Spacewar. Your friends may see it running.
+
+```sh
+python3 tools/example.py javascript achievements --app-id 480
+python3 tools/example.py javascript leaderboards --app-id 480
+```
+
+Use your own App ID to test your app’s Workshop, Cloud and configuration. The library itself has no default App ID. [Read the live testing guide](docs/live-testing.md).
 
 ## Choose a language
 

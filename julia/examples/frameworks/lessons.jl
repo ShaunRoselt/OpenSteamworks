@@ -12,10 +12,10 @@ function steam_lesson(name = get(ENV, "OPENSTEAMWORKS_LESSON", "version"))
                 push!(lines, string("Player: ", copy_text(Steam.ISteamFriends_GetPersonaName())))
             elseif name == "achievements"
                 push!(lines, string("Achievements: ", Steam.ISteamUserStats_GetNumAchievements()))
-                state = Steam.AchievementState("ACH_FIRST_WIN")
-                push!(lines, string("State of ACH_FIRST_WIN: ", state))
+                state = Steam.AchievementState("ACH_WIN_ONE_GAME")
+                push!(lines, string("State of ACH_WIN_ONE_GAME: ", state))
             elseif name == "leaderboards"
-                lookup = Steam.ISteamUserStats_FindLeaderboard("HighScores")
+                lookup = Steam.ISteamUserStats_FindLeaderboard("Quickest Win")
                 board = Steam.WaitForLeaderboard(lookup, 10000)
                 if board == 0
                     push!(lines, string("Lookup failed: ", copy_text(Steam.Error())))

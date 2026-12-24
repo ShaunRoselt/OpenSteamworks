@@ -12,7 +12,7 @@ begin
       raise Program_Error with Strings.Value (Error);
    end if;
    begin
-      lookup := ISteamUserStats_FindLeaderboard (To_C ("HighScores"));
+      lookup := ISteamUserStats_FindLeaderboard (To_C ("Quickest Win"));
       board := WaitForLeaderboard (lookup, 10000);
       if board = 0 then
         Put_Line ("Lookup failed: " & Strings.Value (Error));

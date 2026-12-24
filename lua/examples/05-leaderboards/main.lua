@@ -1,6 +1,6 @@
 local steam = require("opensteamworks")
 steam.withSession(function(api)
-    local lookup = api.ISteamUserStats_FindLeaderboard("HighScores")
+    local lookup = api.ISteamUserStats_FindLeaderboard("Quickest Win")
     local board = api.WaitForLeaderboard(lookup, 10000)
     if board == 0 then
         print("Lookup failed:", steam.text(api.Error()))

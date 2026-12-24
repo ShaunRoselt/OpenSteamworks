@@ -13,10 +13,10 @@ def run(lesson="version"):
                 lines.append("Player: " + str(session.raw.ISteamFriends_GetPersonaName()))
             case "achievements":
                 lines.append("Achievements: " + str(session.raw.ISteamUserStats_GetNumAchievements()))
-                state = session.raw.AchievementState("ACH_FIRST_WIN")
-                lines.append("State of ACH_FIRST_WIN: " + str(state))
+                state = session.raw.AchievementState("ACH_WIN_ONE_GAME")
+                lines.append("State of ACH_WIN_ONE_GAME: " + str(state))
             case "leaderboards":
-                lookup = session.raw.ISteamUserStats_FindLeaderboard("HighScores")
+                lookup = session.raw.ISteamUserStats_FindLeaderboard("Quickest Win")
                 board = session.raw.WaitForLeaderboard(lookup, 10000)
                 if board == 0:
                     lines.append("Lookup failed: " + str(session.raw.Error()))

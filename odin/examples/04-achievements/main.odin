@@ -11,11 +11,11 @@ main :: proc() {
     }
     defer steam.Shutdown()
     fmt.println("Achievements:", steam.ISteamUserStats_GetNumAchievements())
-    state := steam.AchievementState("ACH_FIRST_WIN")
-    fmt.println("State of ACH_FIRST_WIN:", state)
+    state := steam.AchievementState("ACH_WIN_ONE_GAME")
+    fmt.println("State of ACH_WIN_ONE_GAME:", state)
     if os.get_env("OPENSTEAMWORKS_EXAMPLE_APPLY", context.temp_allocator) == "1" {
         if state == 0 {
-            unlocked := steam.ISteamUserStats_SetAchievement("ACH_FIRST_WIN")
+            unlocked := steam.ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME")
             fmt.println("Unlock accepted:", unlocked)
             if unlocked != 0 {
                 submitted := steam.ISteamUserStats_StoreStats()

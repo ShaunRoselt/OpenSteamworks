@@ -213,7 +213,11 @@ def main():
         "--framework", help="Open a framework example. See docs/frameworks.md for the available hosts."
     )
     parser.add_argument("--lib-dir", type=Path, help="Override the directory containing the built libraries")
-    parser.add_argument("--app-id", type=int, help="Development App ID for a Steam session")
+    parser.add_argument(
+        "--app-id",
+        type=int,
+        help="App ID for a Steam session. Reads default to Steam’s supplied ID or Spacewar (480).",
+    )
     parser.add_argument(
         "--apply",
         action="store_true",
@@ -233,6 +237,8 @@ def main():
         if os.getenv("SteamAppId", str(args.app_id)) != str(args.app_id):
             parser.error("Steam has already configured another App ID")
         os.environ["SteamAppId"] = str(args.app_id)
+    elif args.lesson not in ("time", "version"):
+        os.environ.setdefault("SteamAppId", "480")
     output = ROOT / "build"
     default = output / "Release" if (output / "Release").is_dir() else output
     lib = args.lib_dir or Path(os.environ.get("OPENSTEAMWORKS_LIB_DIR", default))

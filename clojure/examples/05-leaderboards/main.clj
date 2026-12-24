@@ -1,7 +1,7 @@
 (require '[opensteamworks.core :as steam])
 
 (steam/with-steam [session]
-  (let [lookup (.ISteamUserStats_FindLeaderboard (steam/native) "HighScores")]
+  (let [lookup (.ISteamUserStats_FindLeaderboard (steam/native) "Quickest Win")]
     (let [board (.WaitForLeaderboard (steam/native) lookup 10000)]
       (when (= board 0)
         (println "Lookup failed:" (.Error (steam/native))))

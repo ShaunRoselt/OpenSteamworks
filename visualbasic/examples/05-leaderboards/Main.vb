@@ -4,7 +4,7 @@ Imports OpenSteamworks.VisualBasic
 Module Program
     Sub Main()
         Using session As New Session()
-            Dim lookup = Native.ISteamUserStats_FindLeaderboard("HighScores")
+            Dim lookup = Native.ISteamUserStats_FindLeaderboard("Quickest Win")
             Dim board = Native.WaitForLeaderboard(lookup, 10000)
             If board = 0 Then
                 Console.WriteLine("Lookup failed: " & System.Runtime.InteropServices.Marshal.PtrToStringUTF8(Native.Error()))

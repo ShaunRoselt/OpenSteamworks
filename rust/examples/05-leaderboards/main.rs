@@ -7,7 +7,7 @@ fn main() -> Result<(), String> {
     let _session = opensteamworks::Session::new()?;
     // The SDK is initialized and all borrowed strings are copied before shutdown.
     unsafe {
-        let lookup = opensteamworks::ISteamUserStats_FindLeaderboard(c"HighScores".as_ptr());
+        let lookup = opensteamworks::ISteamUserStats_FindLeaderboard(c"Quickest Win".as_ptr());
         let board = opensteamworks::WaitForLeaderboard(lookup, 10000);
         if board == 0 {
             println!("Lookup failed: {}", copy_text(opensteamworks::Error()));

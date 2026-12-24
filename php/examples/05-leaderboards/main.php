@@ -5,7 +5,7 @@ use OpenSteamworks\Library;
 $steam = Library::native();
 if ($steam->Init() !== 0) throw new RuntimeException($steam->Error());
 try {
-    $lookup = $steam->ISteamUserStats_FindLeaderboard("HighScores");
+    $lookup = $steam->ISteamUserStats_FindLeaderboard("Quickest Win");
     $board = $steam->WaitForLeaderboard($lookup, 10000);
     if ($board == 0) {
         echo "Lookup failed: ", $steam->Error(), PHP_EOL;

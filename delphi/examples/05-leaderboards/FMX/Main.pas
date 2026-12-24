@@ -38,7 +38,7 @@ begin
       try
         var Session := TSteamSession.Create;
         try
-          var lookup := ISteamUserStats_FindLeaderboard(PAnsiChar(UTF8String('HighScores')));
+          var lookup := ISteamUserStats_FindLeaderboard(PAnsiChar(UTF8String('Quickest Win')));
           var board := WaitForLeaderboard(lookup, 10000);
           if board = 0 then
           begin

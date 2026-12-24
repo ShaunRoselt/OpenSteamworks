@@ -26,11 +26,11 @@ pub fn run(name: &str) -> Result<String, String> {
             }
             "achievements" => {
                 lines.push(format!("Achievements: {}", opensteamworks::ISteamUserStats_GetNumAchievements()));
-                let state = opensteamworks::AchievementState(c"ACH_FIRST_WIN".as_ptr());
-                lines.push(format!("State of ACH_FIRST_WIN: {}", state));
+                let state = opensteamworks::AchievementState(c"ACH_WIN_ONE_GAME".as_ptr());
+                lines.push(format!("State of ACH_WIN_ONE_GAME: {}", state));
             }
             "leaderboards" => {
-                let lookup = opensteamworks::ISteamUserStats_FindLeaderboard(c"HighScores".as_ptr());
+                let lookup = opensteamworks::ISteamUserStats_FindLeaderboard(c"Quickest Win".as_ptr());
                 let board = opensteamworks::WaitForLeaderboard(lookup, 10000);
                 if board == 0 {
                     lines.push(format!("Lookup failed: {}", copy_text(opensteamworks::Error())));

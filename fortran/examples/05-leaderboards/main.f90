@@ -11,7 +11,7 @@ program main
     error stop
   end if
   call get_environment_variable("OPENSTEAMWORKS_EXAMPLE_APPLY", apply)
-  lookup = ISteamUserStats_FindLeaderboard("HighScores" // c_null_char)
+  lookup = ISteamUserStats_FindLeaderboard("Quickest Win" // c_null_char)
   board = WaitForLeaderboard(lookup, 10000_c_int32_t)
   if (board == 0) then
     print '(a,a)', "Lookup failed: ", &

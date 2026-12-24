@@ -2,11 +2,11 @@
 
 (steam/with-steam [session]
   (println "Achievements:" (.ISteamUserStats_GetNumAchievements (steam/native)))
-  (let [state (.AchievementState (steam/native) "ACH_FIRST_WIN")]
-    (println "State of ACH_FIRST_WIN:" state)
+  (let [state (.AchievementState (steam/native) "ACH_WIN_ONE_GAME")]
+    (println "State of ACH_WIN_ONE_GAME:" state)
     (when (= (System/getenv "OPENSTEAMWORKS_EXAMPLE_APPLY") "1")
       (when (= state 0)
-        (let [unlocked (.ISteamUserStats_SetAchievement (steam/native) "ACH_FIRST_WIN")]
+        (let [unlocked (.ISteamUserStats_SetAchievement (steam/native) "ACH_WIN_ONE_GAME")]
           (println "Unlock accepted:" unlocked)
           (when (not= unlocked 0)
             (let [submitted (.ISteamUserStats_StoreStats (steam/native))]

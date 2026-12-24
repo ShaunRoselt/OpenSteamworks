@@ -2,7 +2,7 @@ import org.opensteamworks.*;
 
 void main() {
     try (var session = new Client()) {
-        var lookup = Steam.API.ISteamUserStats_FindLeaderboard("HighScores");
+        var lookup = Steam.API.ISteamUserStats_FindLeaderboard("Quickest Win");
         var board = Steam.API.WaitForLeaderboard(lookup, 10000);
         if (board == 0) {
             IO.println("Lookup failed: " + Steam.API.Error());

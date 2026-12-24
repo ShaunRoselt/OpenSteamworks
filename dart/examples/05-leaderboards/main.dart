@@ -5,7 +5,7 @@ import 'package:ffi/ffi.dart';
 void main() {
   withSteam((steam) {
     using((arena) {
-      final lookup = steam.ISteamUserStats_FindLeaderboard("HighScores".toNativeUtf8(allocator: arena));
+      final lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win".toNativeUtf8(allocator: arena));
       final board = steam.WaitForLeaderboard(lookup, 10000);
       if (board == 0) {
         print("Lookup failed: ${steam.Error().toDartString()}");

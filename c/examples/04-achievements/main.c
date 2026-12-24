@@ -9,11 +9,11 @@ int main(void) {
         return 1;
     }
     printf("Achievements: %llu\n", (unsigned long long)osw_ISteamUserStats_GetNumAchievements());
-    int32_t state = osw_AchievementState("ACH_FIRST_WIN");
-    printf("State of ACH_FIRST_WIN: %d\n", (int)state);
+    int32_t state = osw_AchievementState("ACH_WIN_ONE_GAME");
+    printf("State of ACH_WIN_ONE_GAME: %d\n", (int)state);
     if (getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") && strcmp(getenv("OPENSTEAMWORKS_EXAMPLE_APPLY"), "1") == 0) {
         if (state == 0) {
-            uint8_t unlocked = osw_ISteamUserStats_SetAchievement("ACH_FIRST_WIN");
+            uint8_t unlocked = osw_ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME");
             printf("Unlock accepted: %llu\n", (unsigned long long)unlocked);
             if (unlocked != 0) {
                 uint8_t submitted = osw_ISteamUserStats_StoreStats();

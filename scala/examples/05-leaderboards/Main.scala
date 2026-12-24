@@ -3,7 +3,7 @@ import org.opensteamworks.scalaapi.OpenSteamworks._
 object Main {
   def main(args: Array[String]): Unit = {
     withSteam { _ =>
-      val lookup = native.ISteamUserStats_FindLeaderboard("HighScores")
+      val lookup = native.ISteamUserStats_FindLeaderboard("Quickest Win")
       val board = native.WaitForLeaderboard(lookup, 10000)
       if (board == 0) {
         println("Lookup failed: " + native.Error())

@@ -15,12 +15,12 @@ String runLesson(String name) {
         }
         case "achievements": {
           lines.add("Achievements: ${steam.ISteamUserStats_GetNumAchievements()}");
-          final state = steam.AchievementState("ACH_FIRST_WIN".toNativeUtf8(allocator: arena));
-          lines.add("State of ACH_FIRST_WIN: ${state}");
+          final state = steam.AchievementState("ACH_WIN_ONE_GAME".toNativeUtf8(allocator: arena));
+          lines.add("State of ACH_WIN_ONE_GAME: ${state}");
           break;
         }
         case "leaderboards": {
-          final lookup = steam.ISteamUserStats_FindLeaderboard("HighScores".toNativeUtf8(allocator: arena));
+          final lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win".toNativeUtf8(allocator: arena));
           final board = steam.WaitForLeaderboard(lookup, 10000);
           if (board == 0) {
             lines.add("Lookup failed: ${steam.Error().toDartString()}");
