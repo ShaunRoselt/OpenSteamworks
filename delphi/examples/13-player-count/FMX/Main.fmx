@@ -1,0 +1,22 @@
+object MainForm: TMainForm
+  Caption = 'Current players'
+  ClientWidth = 500
+  ClientHeight = 310
+  OnCloseQuery = FormCloseQuery
+  object ReadButton: TButton
+    Position.X = 20.000000000000000000
+    Position.Y = 20.000000000000000000
+    Width = 260.000000000000000000
+    Height = 36.000000000000000000
+    Text = 'Run example'
+    OnClick = ReadButtonClick
+  end
+  object Output: TLabel
+    TextSettings.WordWrap = True
+    Position.X = 20.000000000000000000
+    Position.Y = 74.000000000000000000
+    Width = 460.000000000000000000
+    Height = 215.000000000000000000
+    Text = 'Press the button to start.'
+  end
+end

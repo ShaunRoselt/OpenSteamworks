@@ -284,6 +284,28 @@ pub const Result_ISteamGameServerStats_StoreUserStats: i32 = 1801;
 unsafe extern "C" {
     #[link_name = "osw_Version"]
     pub fn Version() -> u32;
+    #[link_name = "osw_AchievementState"]
+    pub fn AchievementState(a_name: CStrPtr) -> i32;
+    #[link_name = "osw_WaitForStatsStored"]
+    pub fn WaitForStatsStored(a_timeout: u32) -> u8;
+    #[link_name = "osw_WaitForLeaderboard"]
+    pub fn WaitForLeaderboard(a_handle: u64, a_timeout: u32) -> u64;
+    #[link_name = "osw_UploadBestScore"]
+    pub fn UploadBestScore(a_board: u64, a_score: i32) -> u64;
+    #[link_name = "osw_WaitForLeaderboardRank"]
+    pub fn WaitForLeaderboardRank(a_handle: u64, a_timeout: u32) -> i32;
+    #[link_name = "osw_WaitForPlayerCount"]
+    pub fn WaitForPlayerCount(a_handle: u64, a_timeout: u32) -> i32;
+    #[link_name = "osw_CloudWriteNewText"]
+    pub fn CloudWriteNewText(a_file: CStrPtr, a_text: CStrPtr) -> u8;
+    #[link_name = "osw_CloudReadText"]
+    pub fn CloudReadText(a_file: CStrPtr) -> CStrPtr;
+    #[link_name = "osw_FirstSubscribedItem"]
+    pub fn FirstSubscribedItem() -> u64;
+    #[link_name = "osw_DlcAppIdAt"]
+    pub fn DlcAppIdAt(a_index: i32) -> u32;
+    #[link_name = "osw_PumpFor"]
+    pub fn PumpFor(a_duration: u32) -> ();
     #[link_name = "osw_Init"]
     pub fn Init() -> i32;
     #[link_name = "osw_InitServer"]

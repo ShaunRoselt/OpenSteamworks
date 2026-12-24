@@ -2,6 +2,17 @@
 
 const lib_Native = Sys.iswindows() ? "opensteamworks" : "libopensteamworks"
 Version() = ccall((:osw_Version, lib_Native), UInt32, ())
+AchievementState(p_name) = ccall((:osw_AchievementState, lib_Native), Int32, (Cstring,), p_name)
+WaitForStatsStored(p_timeout) = ccall((:osw_WaitForStatsStored, lib_Native), UInt8, (UInt32,), p_timeout)
+WaitForLeaderboard(p_handle, p_timeout) = ccall((:osw_WaitForLeaderboard, lib_Native), UInt64, (UInt64, UInt32), p_handle, p_timeout)
+UploadBestScore(p_board, p_score) = ccall((:osw_UploadBestScore, lib_Native), UInt64, (UInt64, Int32), p_board, p_score)
+WaitForLeaderboardRank(p_handle, p_timeout) = ccall((:osw_WaitForLeaderboardRank, lib_Native), Int32, (UInt64, UInt32), p_handle, p_timeout)
+WaitForPlayerCount(p_handle, p_timeout) = ccall((:osw_WaitForPlayerCount, lib_Native), Int32, (UInt64, UInt32), p_handle, p_timeout)
+CloudWriteNewText(p_file, p_text) = ccall((:osw_CloudWriteNewText, lib_Native), UInt8, (Cstring, Cstring), p_file, p_text)
+CloudReadText(p_file) = ccall((:osw_CloudReadText, lib_Native), Cstring, (Cstring,), p_file)
+FirstSubscribedItem() = ccall((:osw_FirstSubscribedItem, lib_Native), UInt64, ())
+DlcAppIdAt(p_index) = ccall((:osw_DlcAppIdAt, lib_Native), UInt32, (Int32,), p_index)
+PumpFor(p_duration) = ccall((:osw_PumpFor, lib_Native), Cvoid, (UInt32,), p_duration)
 Init() = ccall((:osw_Init, lib_Native), Int32, ())
 InitServer(p_ip, p_gamePort, p_queryPort, p_mode, p_version) = ccall((:osw_InitServer, lib_Native), Int32, (UInt32, UInt16, UInt16, Int32, Cstring), p_ip, p_gamePort, p_queryPort, p_mode, p_version)
 Shutdown() = ccall((:osw_Shutdown, lib_Native), Cvoid, ())

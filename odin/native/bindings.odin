@@ -5,6 +5,17 @@ foreign import library "system:opensteamworks"
 @(default_calling_convention="c", link_prefix="osw_")
 foreign library {
     Version :: proc() -> u32 ---
+    AchievementState :: proc(p_name: cstring) -> i32 ---
+    WaitForStatsStored :: proc(p_timeout: u32) -> u8 ---
+    WaitForLeaderboard :: proc(p_handle: u64, p_timeout: u32) -> u64 ---
+    UploadBestScore :: proc(p_board: u64, p_score: i32) -> u64 ---
+    WaitForLeaderboardRank :: proc(p_handle: u64, p_timeout: u32) -> i32 ---
+    WaitForPlayerCount :: proc(p_handle: u64, p_timeout: u32) -> i32 ---
+    CloudWriteNewText :: proc(p_file: cstring, p_text: cstring) -> u8 ---
+    CloudReadText :: proc(p_file: cstring) -> cstring ---
+    FirstSubscribedItem :: proc() -> u64 ---
+    DlcAppIdAt :: proc(p_index: i32) -> u32 ---
+    PumpFor :: proc(p_duration: u32) ---
     Init :: proc() -> i32 ---
     InitServer :: proc(p_ip: u32, p_gamePort: u16, p_queryPort: u16, p_mode: i32, p_version: cstring) -> i32 ---
     Shutdown :: proc() ---

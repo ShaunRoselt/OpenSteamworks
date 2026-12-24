@@ -63,6 +63,14 @@ python3 tools/example.py python player --app-id 123456
 
 The runner supplies the ID only to the child process. A game launched from Steam normally receives its own ID. This test can show your game as running to your friends.
 
+## 5. Try a game feature
+
+Open the [game examples guide](game-examples.md) to choose a task. The following Python command counts your Workshop subscriptions and prints the first item's state. Use your development App ID.
+
+```sh
+python3 tools/example.py python workshop --app-id 123456
+```
+
 ## Moving the example into a game
 
 Keep the OpenSteamworks build and matching Steam runtime together. Use the same CPU architecture for every file and your game process. A 64-bit game needs 64-bit files. The Windows files end in `.dll`, macOS uses `.dylib` and Linux uses `.so`. When running from an IDE, place them beside the program or set the loader search path in the IDE's run configuration.

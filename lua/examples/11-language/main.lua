@@ -1,0 +1,5 @@
+local steam = require("opensteamworks")
+steam.withSession(function(api)
+    print("Game language:", steam.text(api.ISteamApps_GetCurrentGameLanguage()))
+    print("Steam language:", steam.text(api.ISteamUtils_GetSteamUILanguage()))
+end)

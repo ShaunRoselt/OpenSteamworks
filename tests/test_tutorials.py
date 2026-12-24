@@ -1,14 +1,20 @@
 """Check the runnable lessons and all links without a Steam account or SDK."""
 
+import contextlib
+import io
+import os
 import re
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import example
+import game_examples
 import tutorials
+from lessons import GAMES, WRITABLE
 
 
 class Tutorials(unittest.TestCase):
@@ -24,6 +30,51 @@ class Tutorials(unittest.TestCase):
                     self.assertIn("examples/" + directory + "/", actual)
                 self.assertIn("ISteamWebAPIUtil_GetServerInfo_v1", actual)
                 self.assertIn(f"({folder}/README.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
+
+    def test_game_examples(self):
+        self.assertEqual(set(game_examples.RECIPES), {item.command for item in GAMES})
+        for path, expected in game_examples.files():
+            with self.subTest(path=path.relative_to(ROOT)):
+                actual = path.read_text(encoding="utf-8")
+                self.assertEqual(actual, expected.rstrip() + "\n", "Run python tools/game_examples.py")
+                if (
+                    path.suffix in {".dfm", ".fmx", ".vbproj"}
+                    or path.suffix == ".dpr"
+                    and path.parent.name != "Console"
+                ):
+                    continue
+                command = next(item.command for item in GAMES if item.folder in path.parts)
+                self.assertEqual(game_examples.ENV in actual, command in WRITABLE)
+
+    def test_write_opt_in(self):
+        def run(*args):
+            with (
+                patch.object(sys, "argv", ["example.py", "python", *args]),
+                patch.dict(os.environ, {"OPENSTEAMWORKS_EXAMPLE_APPLY": "1"}, clear=True),
+                patch.object(example, "example") as launch,
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                example.main()
+                launch.assert_called_once()
+                return os.environ.get("OPENSTEAMWORKS_EXAMPLE_APPLY")
+
+        for command in WRITABLE:
+            self.assertIsNone(run(command, "--app-id", "123456"))
+            self.assertEqual(run(command, "--apply", "--app-id", "123456"), "1")
+            with self.assertRaises(SystemExit):
+                run(command, "--apply")
+        for args in [
+            ("workshop", "--apply", "--app-id", "42"),
+            ("cloud", "--apply", "--app-id", "0"),
+            ("version", "--app-id", "42"),
+        ]:
+            with self.assertRaises(SystemExit):
+                run(*args)
+
+    def test_version_table(self):
+        text = (ROOT / "docs/versions.md").read_text(encoding="utf-8")
+        names = re.findall(r"^\| ([^|]+?) \|", text, re.M)[2:]
+        self.assertCountEqual(names, [lang.name for lang in tutorials.LANGUAGES.values()])
 
     def test_links(self):
         for file in [ROOT / "README.md", *ROOT.glob("*/README.md"), *ROOT.glob("docs/*.md")]:

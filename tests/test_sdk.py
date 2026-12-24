@@ -15,6 +15,14 @@ class SDK(unittest.TestCase):
     def setUp(self):
         self.raw = sdk.load()
 
+    def test_game_helpers_before_startup(self):
+        self.assertEqual(self.raw.WaitForPlayerCount(1, 0), -1)
+        self.assertEqual(self.raw.WaitForLeaderboard(0, 0), 0)
+        self.assertEqual(self.raw.WaitForStatsStored(0), 0)
+        self.assertEqual(self.raw.AchievementState(""), -1)
+        self.assertEqual(self.raw.FirstSubscribedItem(), 0)
+        self.assertEqual(self.raw.CloudWriteNewText("", "data"), 0)
+
     def test_records(self):
         for record, fields in sdk._api["records"].items():
             size = self.raw.SizeOf(record)

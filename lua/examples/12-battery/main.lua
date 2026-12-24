@@ -1,0 +1,5 @@
+local steam = require("opensteamworks")
+steam.withSession(function(api)
+    print("Battery:", api.ISteamUtils_GetCurrentBatteryPower())
+    print("Big Picture:", api.ISteamUtils_IsSteamInBigPictureMode())
+end)

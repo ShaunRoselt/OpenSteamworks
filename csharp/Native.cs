@@ -283,6 +283,39 @@ public static partial class Native {
     [LibraryImport("opensteamworks", EntryPoint="osw_Version", StringMarshalling=StringMarshalling.Utf8)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     public static partial uint Version();
+    [LibraryImport("opensteamworks", EntryPoint="osw_AchievementState", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int AchievementState(string a_name);
+    [LibraryImport("opensteamworks", EntryPoint="osw_WaitForStatsStored", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte WaitForStatsStored(uint a_timeout);
+    [LibraryImport("opensteamworks", EntryPoint="osw_WaitForLeaderboard", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong WaitForLeaderboard(ulong a_handle, uint a_timeout);
+    [LibraryImport("opensteamworks", EntryPoint="osw_UploadBestScore", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong UploadBestScore(ulong a_board, int a_score);
+    [LibraryImport("opensteamworks", EntryPoint="osw_WaitForLeaderboardRank", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int WaitForLeaderboardRank(ulong a_handle, uint a_timeout);
+    [LibraryImport("opensteamworks", EntryPoint="osw_WaitForPlayerCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int WaitForPlayerCount(ulong a_handle, uint a_timeout);
+    [LibraryImport("opensteamworks", EntryPoint="osw_CloudWriteNewText", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte CloudWriteNewText(string a_file, string a_text);
+    [LibraryImport("opensteamworks", EntryPoint="osw_CloudReadText", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr CloudReadText(string a_file);
+    [LibraryImport("opensteamworks", EntryPoint="osw_FirstSubscribedItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong FirstSubscribedItem();
+    [LibraryImport("opensteamworks", EntryPoint="osw_DlcAppIdAt", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint DlcAppIdAt(int a_index);
+    [LibraryImport("opensteamworks", EntryPoint="osw_PumpFor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void PumpFor(uint a_duration);
     [LibraryImport("opensteamworks", EntryPoint="osw_Init", StringMarshalling=StringMarshalling.Utf8)]
     [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
     public static partial int Init();

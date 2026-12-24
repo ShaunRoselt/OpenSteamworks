@@ -1,4 +1,4 @@
-"""Run one small tutorial from a checkout. Only the player lesson initializes Steam."""
+"""Run one small tutorial from a checkout. Steam lessons are read-only unless you explicitly request a change."""
 
 import argparse
 import os
@@ -7,8 +7,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+from lessons import DIRECTORIES as LESSONS
+from lessons import GAMES, WRITABLE
+
 ROOT = Path(__file__).resolve().parents[1]
-LESSONS = {"version": "01-version", "time": "02-server-time", "player": "03-player-name"}
 LANGUAGES = sorted(p.name for p in ROOT.iterdir() if (p / "examples/01-version").is_dir())
 WINDOWS = sys.platform == "win32"
 MAC = sys.platform == "darwin"
@@ -92,7 +94,12 @@ def example(language, lesson, lib):
         os.environ["CGO_LDFLAGS"] = os.environ.get("CGO_LDFLAGS", '"-L' + lib.as_posix() + '"')
         run("go", "run", "./examples/" + LESSONS[lesson], cwd=folder)
     elif language == "swift":
-        name = {"version": "Version", "time": "Time", "player": "Player"}[lesson]
+        name = {
+            "version": "Version",
+            "time": "Time",
+            "player": "Player",
+            **{item.command: item.name for item in GAMES},
+        }[lesson]
         run("swift", "run", "-Xlinker", f"-L{lib}", name + "Example")
     elif language == "nim":
         run("nim", "c", "--hints:off", f"--path:{folder}", f"--out:{exe}", src / "main.nim")
@@ -192,11 +199,21 @@ def main():
     parser.add_argument("language", choices=LANGUAGES)
     parser.add_argument("lesson", choices=LESSONS)
     parser.add_argument("--lib-dir", type=Path, help="Override the directory containing the built libraries")
-    parser.add_argument("--app-id", type=int, help="Development App ID for the player example only")
+    parser.add_argument("--app-id", type=int, help="Development App ID for a Steam session")
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help="Allow changes for achievements, leaderboards, cloud or presence. Requires --app-id.",
+    )
     args = parser.parse_args()
+    os.environ.pop("OPENSTEAMWORKS_EXAMPLE_APPLY", None)
+    if args.apply:
+        if args.lesson not in WRITABLE or args.app_id is None:
+            parser.error("--apply requires --app-id and a writable lesson")
+        os.environ["OPENSTEAMWORKS_EXAMPLE_APPLY"] = "1"
     if args.app_id is not None:
-        if args.lesson != "player" or not 0 < args.app_id < 2**32:
-            parser.error("Use --app-id with player and a valid positive App ID")
+        if args.lesson in ("time", "version") or not 0 < args.app_id < 2**32:
+            parser.error("Use --app-id with a Steam session and a valid positive App ID")
         if os.getenv("SteamAppId", str(args.app_id)) != str(args.app_id):
             parser.error("Steam has already configured another App ID")
         os.environ["SteamAppId"] = str(args.app_id)

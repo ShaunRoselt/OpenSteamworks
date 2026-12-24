@@ -18,6 +18,17 @@ extern class Session {
 }
 extern class Native {
   function Version():Float;
+  function AchievementState(p_name:String):Int;
+  function WaitForStatsStored(p_timeout:Float):Int;
+  function WaitForLeaderboard(p_handle:Dynamic, p_timeout:Float):Dynamic;
+  function UploadBestScore(p_board:Dynamic, p_score:Int):Dynamic;
+  function WaitForLeaderboardRank(p_handle:Dynamic, p_timeout:Float):Int;
+  function WaitForPlayerCount(p_handle:Dynamic, p_timeout:Float):Int;
+  function CloudWriteNewText(p_file:String, p_text:String):Int;
+  function CloudReadText(p_file:String):String;
+  function FirstSubscribedItem():Dynamic;
+  function DlcAppIdAt(p_index:Int):Float;
+  function PumpFor(p_duration:Float):Void;
   function Init():Int;
   function InitServer(p_ip:Float, p_gamePort:Int, p_queryPort:Int, p_mode:Int, p_version:String):Int;
   function Shutdown():Void;

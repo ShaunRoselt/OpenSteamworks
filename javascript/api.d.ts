@@ -2,6 +2,17 @@
 export type NativePointer = ArrayBufferView | bigint | null
 export interface Native {
   Version(): number
+  AchievementState(a_name: string | null): number
+  WaitForStatsStored(a_timeout: number): number
+  WaitForLeaderboard(a_handle: bigint, a_timeout: number): bigint
+  UploadBestScore(a_board: bigint, a_score: number): bigint
+  WaitForLeaderboardRank(a_handle: bigint, a_timeout: number): number
+  WaitForPlayerCount(a_handle: bigint, a_timeout: number): number
+  CloudWriteNewText(a_file: string | null, a_text: string | null): number
+  CloudReadText(a_file: string | null): string | null
+  FirstSubscribedItem(): bigint
+  DlcAppIdAt(a_index: number): number
+  PumpFor(a_duration: number): void
   Init(): number
   InitServer(a_ip: number, a_gamePort: number, a_queryPort: number, a_mode: number, a_version: string | null): number
   Shutdown(): void

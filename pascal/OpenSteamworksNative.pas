@@ -289,6 +289,17 @@ const
   Result_ISteamGameServerStats_RequestUserStats = 1800;
   Result_ISteamGameServerStats_StoreUserStats = 1801;
 function Version(): Cardinal; cdecl; external LibraryName name 'osw_Version';
+function AchievementState(a_name: PAnsiChar): LongInt; cdecl; external LibraryName name 'osw_AchievementState';
+function WaitForStatsStored(a_timeout: Cardinal): Byte; cdecl; external LibraryName name 'osw_WaitForStatsStored';
+function WaitForLeaderboard(a_handle: UInt64; a_timeout: Cardinal): UInt64; cdecl; external LibraryName name 'osw_WaitForLeaderboard';
+function UploadBestScore(a_board: UInt64; a_score: LongInt): UInt64; cdecl; external LibraryName name 'osw_UploadBestScore';
+function WaitForLeaderboardRank(a_handle: UInt64; a_timeout: Cardinal): LongInt; cdecl; external LibraryName name 'osw_WaitForLeaderboardRank';
+function WaitForPlayerCount(a_handle: UInt64; a_timeout: Cardinal): LongInt; cdecl; external LibraryName name 'osw_WaitForPlayerCount';
+function CloudWriteNewText(a_file: PAnsiChar; a_text: PAnsiChar): Byte; cdecl; external LibraryName name 'osw_CloudWriteNewText';
+function CloudReadText(a_file: PAnsiChar): PAnsiChar; cdecl; external LibraryName name 'osw_CloudReadText';
+function FirstSubscribedItem(): UInt64; cdecl; external LibraryName name 'osw_FirstSubscribedItem';
+function DlcAppIdAt(a_index: LongInt): Cardinal; cdecl; external LibraryName name 'osw_DlcAppIdAt';
+procedure PumpFor(a_duration: Cardinal); cdecl; external LibraryName name 'osw_PumpFor';
 function Init(): LongInt; cdecl; external LibraryName name 'osw_Init';
 function InitServer(a_ip: Cardinal; a_gamePort: Word; a_queryPort: Word; a_mode: LongInt; a_version: PAnsiChar): LongInt; cdecl; external LibraryName name 'osw_InitServer';
 procedure Shutdown(); cdecl; external LibraryName name 'osw_Shutdown';

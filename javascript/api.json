@@ -207,6 +207,120 @@
    "u32",
    []
   ],
+  "AchievementState": [
+   "i32",
+   [
+    [
+     "name",
+     "str"
+    ]
+   ]
+  ],
+  "WaitForStatsStored": [
+   "u8",
+   [
+    [
+     "timeout",
+     "u32"
+    ]
+   ]
+  ],
+  "WaitForLeaderboard": [
+   "u64",
+   [
+    [
+     "handle",
+     "u64"
+    ],
+    [
+     "timeout",
+     "u32"
+    ]
+   ]
+  ],
+  "UploadBestScore": [
+   "u64",
+   [
+    [
+     "board",
+     "u64"
+    ],
+    [
+     "score",
+     "i32"
+    ]
+   ]
+  ],
+  "WaitForLeaderboardRank": [
+   "i32",
+   [
+    [
+     "handle",
+     "u64"
+    ],
+    [
+     "timeout",
+     "u32"
+    ]
+   ]
+  ],
+  "WaitForPlayerCount": [
+   "i32",
+   [
+    [
+     "handle",
+     "u64"
+    ],
+    [
+     "timeout",
+     "u32"
+    ]
+   ]
+  ],
+  "CloudWriteNewText": [
+   "u8",
+   [
+    [
+     "file",
+     "str"
+    ],
+    [
+     "text",
+     "str"
+    ]
+   ]
+  ],
+  "CloudReadText": [
+   "str",
+   [
+    [
+     "file",
+     "str"
+    ]
+   ]
+  ],
+  "FirstSubscribedItem": [
+   "u64",
+   []
+  ],
+  "DlcAppIdAt": [
+   "u32",
+   [
+    [
+     "index",
+     "i32"
+    ]
+   ]
+  ],
+  "PumpFor": [
+   "void",
+   [
+    [
+     "duration",
+     "u32"
+    ]
+   ]
+  ],
   "Init": [
    "i32",
    []

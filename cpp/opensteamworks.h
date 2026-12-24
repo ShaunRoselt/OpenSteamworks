@@ -10,6 +10,17 @@
 extern "C" {
 #endif
 OSW uint32_t osw_Version(void);
+OSW int32_t osw_AchievementState(const char* a_name);
+OSW uint8_t osw_WaitForStatsStored(uint32_t a_timeout);
+OSW uint64_t osw_WaitForLeaderboard(uint64_t a_handle, uint32_t a_timeout);
+OSW uint64_t osw_UploadBestScore(uint64_t a_board, int32_t a_score);
+OSW int32_t osw_WaitForLeaderboardRank(uint64_t a_handle, uint32_t a_timeout);
+OSW int32_t osw_WaitForPlayerCount(uint64_t a_handle, uint32_t a_timeout);
+OSW uint8_t osw_CloudWriteNewText(const char* a_file, const char* a_text);
+OSW const char* osw_CloudReadText(const char* a_file);
+OSW uint64_t osw_FirstSubscribedItem(void);
+OSW uint32_t osw_DlcAppIdAt(int32_t a_index);
+OSW void osw_PumpFor(uint32_t a_duration);
 OSW int32_t osw_Init(void);
 OSW int32_t osw_InitServer(uint32_t a_ip, uint16_t a_gamePort, uint16_t a_queryPort, int32_t a_mode, const char* a_version);
 OSW void osw_Shutdown(void);

@@ -2,6 +2,17 @@
 module OpenSteamworks
   NativeABI = {
     Version: [:u32, []],
+    AchievementState: [:i32, [:str]],
+    WaitForStatsStored: [:u8, [:u32]],
+    WaitForLeaderboard: [:u64, [:u64, :u32]],
+    UploadBestScore: [:u64, [:u64, :i32]],
+    WaitForLeaderboardRank: [:i32, [:u64, :u32]],
+    WaitForPlayerCount: [:i32, [:u64, :u32]],
+    CloudWriteNewText: [:u8, [:str, :str]],
+    CloudReadText: [:str, [:str]],
+    FirstSubscribedItem: [:u64, []],
+    DlcAppIdAt: [:u32, [:i32]],
+    PumpFor: [:void, [:u32]],
     Init: [:i32, []],
     InitServer: [:i32, [:u32, :u16, :u16, :i32, :str]],
     Shutdown: [:void, []],

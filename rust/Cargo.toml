@@ -23,3 +23,43 @@ required-features = ["web"]
 [[example]]
 name = "03-player-name"
 required-features = ["native"]
+
+[[example]]
+name = "04-achievements"
+required-features = ["native"]
+
+[[example]]
+name = "05-leaderboards"
+required-features = ["native"]
+
+[[example]]
+name = "06-steam-cloud"
+required-features = ["native"]
+
+[[example]]
+name = "07-rich-presence"
+required-features = ["native"]
+
+[[example]]
+name = "08-workshop"
+required-features = ["native"]
+
+[[example]]
+name = "09-friends"
+required-features = ["native"]
+
+[[example]]
+name = "10-dlc"
+required-features = ["native"]
+
+[[example]]
+name = "11-language"
+required-features = ["native"]
+
+[[example]]
+name = "12-battery"
+required-features = ["native"]
+
+[[example]]
+name = "13-player-count"
+required-features = ["native"]

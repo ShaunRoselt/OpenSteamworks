@@ -1,0 +1,5 @@
+local steam = require("opensteamworks")
+steam.withSession(function(api)
+    local requestId = api.ISteamUserStats_GetNumberOfCurrentPlayers()
+    print("Current players:", api.WaitForPlayerCount(requestId, 10000))
+end)

@@ -4,6 +4,17 @@ using System.Runtime.InteropServices;
 using OSW = OpenSteamworks;
 public partial class SteamBridge : Godot.RefCounted {
     public long Version() => OSW.Native.Version();
+    public long AchievementState(string p_name) => OSW.Native.AchievementState(p_name);
+    public long WaitForStatsStored(long p_timeout) => OSW.Native.WaitForStatsStored(unchecked((uint)p_timeout));
+    public long WaitForLeaderboard(long p_handle, long p_timeout) => unchecked((long)OSW.Native.WaitForLeaderboard(unchecked((ulong)p_handle), unchecked((uint)p_timeout)));
+    public long UploadBestScore(long p_board, long p_score) => unchecked((long)OSW.Native.UploadBestScore(unchecked((ulong)p_board), unchecked((int)p_score)));
+    public long WaitForLeaderboardRank(long p_handle, long p_timeout) => OSW.Native.WaitForLeaderboardRank(unchecked((ulong)p_handle), unchecked((uint)p_timeout));
+    public long WaitForPlayerCount(long p_handle, long p_timeout) => OSW.Native.WaitForPlayerCount(unchecked((ulong)p_handle), unchecked((uint)p_timeout));
+    public long CloudWriteNewText(string p_file, string p_text) => OSW.Native.CloudWriteNewText(p_file, p_text);
+    public string CloudReadText(string p_file) => Marshal.PtrToStringUTF8(OSW.Native.CloudReadText(p_file)) ?? string.Empty;
+    public long FirstSubscribedItem() => unchecked((long)OSW.Native.FirstSubscribedItem());
+    public long DlcAppIdAt(long p_index) => OSW.Native.DlcAppIdAt(unchecked((int)p_index));
+    public void PumpFor(long p_duration) => OSW.Native.PumpFor(unchecked((uint)p_duration));
     public long Init() => OSW.Native.Init();
     public long InitServer(long p_ip, long p_gamePort, long p_queryPort, long p_mode, string p_version) => OSW.Native.InitServer(unchecked((uint)p_ip), unchecked((ushort)p_gamePort), unchecked((ushort)p_queryPort), unchecked((int)p_mode), p_version);
     public void Shutdown() => OSW.Native.Shutdown();

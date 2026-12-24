@@ -70,6 +70,17 @@ def func(name, result="void", /, **params):
 # The ABI uses fixed widths. Records returned by value use caller-owned storage.
 core = [
     func("Version", "u32"),
+    func("AchievementState", "i32", name="str"),
+    func("WaitForStatsStored", "u8", timeout="u32"),
+    func("WaitForLeaderboard", "u64", handle="u64", timeout="u32"),
+    func("UploadBestScore", "u64", board="u64", score="i32"),
+    func("WaitForLeaderboardRank", "i32", handle="u64", timeout="u32"),
+    func("WaitForPlayerCount", "i32", handle="u64", timeout="u32"),
+    func("CloudWriteNewText", "u8", file="str", text="str"),
+    func("CloudReadText", "str", file="str"),
+    func("FirstSubscribedItem", "u64"),
+    func("DlcAppIdAt", "u32", index="i32"),
+    func("PumpFor", duration="u32"),
     func("Init", "i32"),
     func("InitServer", "i32", ip="u32", gamePort="u16", queryPort="u16", mode="i32", version="str"),
     func("Shutdown"),

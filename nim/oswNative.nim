@@ -6,6 +6,17 @@ elif defined(macosx):
 else:
   const libraryName = "libopensteamworks.so"
 proc Version*(): uint32 {.cdecl, importc: "osw_Version", dynlib: libraryName.}
+proc AchievementState*(p_name: cstring): int32 {.cdecl, importc: "osw_AchievementState", dynlib: libraryName.}
+proc WaitForStatsStored*(p_timeout: uint32): uint8 {.cdecl, importc: "osw_WaitForStatsStored", dynlib: libraryName.}
+proc WaitForLeaderboard*(p_handle: uint64, p_timeout: uint32): uint64 {.cdecl, importc: "osw_WaitForLeaderboard", dynlib: libraryName.}
+proc UploadBestScore*(p_board: uint64, p_score: int32): uint64 {.cdecl, importc: "osw_UploadBestScore", dynlib: libraryName.}
+proc WaitForLeaderboardRank*(p_handle: uint64, p_timeout: uint32): int32 {.cdecl, importc: "osw_WaitForLeaderboardRank", dynlib: libraryName.}
+proc WaitForPlayerCount*(p_handle: uint64, p_timeout: uint32): int32 {.cdecl, importc: "osw_WaitForPlayerCount", dynlib: libraryName.}
+proc CloudWriteNewText*(p_file: cstring, p_text: cstring): uint8 {.cdecl, importc: "osw_CloudWriteNewText", dynlib: libraryName.}
+proc CloudReadText*(p_file: cstring): cstring {.cdecl, importc: "osw_CloudReadText", dynlib: libraryName.}
+proc FirstSubscribedItem*(): uint64 {.cdecl, importc: "osw_FirstSubscribedItem", dynlib: libraryName.}
+proc DlcAppIdAt*(p_index: int32): uint32 {.cdecl, importc: "osw_DlcAppIdAt", dynlib: libraryName.}
+proc PumpFor*(p_duration: uint32): void {.cdecl, importc: "osw_PumpFor", dynlib: libraryName.}
 proc Init*(): int32 {.cdecl, importc: "osw_Init", dynlib: libraryName.}
 proc InitServer*(p_ip: uint32, p_gamePort: uint16, p_queryPort: uint16, p_mode: int32, p_version: cstring): int32 {.cdecl, importc: "osw_InitServer", dynlib: libraryName.}
 proc Shutdown*(): void {.cdecl, importc: "osw_Shutdown", dynlib: libraryName.}

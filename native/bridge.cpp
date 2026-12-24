@@ -135,3 +135,5 @@ void osw_SetMiniDumpComment(const char* comment) { if(comment) SteamAPI_SetMiniD
 void osw_WriteMiniDump(uint32_t exception,void* info,uint32_t build) { SteamAPI_WriteMiniDump(exception,info,build); }
 uint8_t osw_GameServer_BSecure() { return active && dedicated && SteamGameServer_BSecure(); }
 uint64_t osw_GameServer_GetSteamID() { return active && dedicated ? SteamGameServer_GetSteamID() : 0; }
+
+#include "game_helpers.inc"

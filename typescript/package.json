@@ -2,5 +2,14 @@
   "name": "opensteamworks-typescript",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=24" }
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "scripts": {
+    "check": "tsc"
+  }
 }

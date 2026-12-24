@@ -3,6 +3,17 @@ module OpenSteamworks
   @[Link("opensteamworks")]
   lib Native
     fun version = osw_Version() : UInt32
+    fun achievement_state = osw_AchievementState(p_name : UInt8*) : Int32
+    fun wait_for_stats_stored = osw_WaitForStatsStored(p_timeout : UInt32) : UInt8
+    fun wait_for_leaderboard = osw_WaitForLeaderboard(p_handle : UInt64, p_timeout : UInt32) : UInt64
+    fun upload_best_score = osw_UploadBestScore(p_board : UInt64, p_score : Int32) : UInt64
+    fun wait_for_leaderboard_rank = osw_WaitForLeaderboardRank(p_handle : UInt64, p_timeout : UInt32) : Int32
+    fun wait_for_player_count = osw_WaitForPlayerCount(p_handle : UInt64, p_timeout : UInt32) : Int32
+    fun cloud_write_new_text = osw_CloudWriteNewText(p_file : UInt8*, p_text : UInt8*) : UInt8
+    fun cloud_read_text = osw_CloudReadText(p_file : UInt8*) : UInt8*
+    fun first_subscribed_item = osw_FirstSubscribedItem() : UInt64
+    fun dlc_app_id_at = osw_DlcAppIdAt(p_index : Int32) : UInt32
+    fun pump_for = osw_PumpFor(p_duration : UInt32) : Void
     fun init = osw_Init() : Int32
     fun init_server = osw_InitServer(p_ip : UInt32, p_gamePort : UInt16, p_queryPort : UInt16, p_mode : Int32, p_version : UInt8*) : Int32
     fun shutdown = osw_Shutdown() : Void

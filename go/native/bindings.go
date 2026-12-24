@@ -6,6 +6,17 @@ package native
 #include <stdlib.h>
 #include <stdint.h>
 uint32_t osw_Version(void);
+int32_t osw_AchievementState(const char* a_name);
+uint8_t osw_WaitForStatsStored(uint32_t a_timeout);
+uint64_t osw_WaitForLeaderboard(uint64_t a_handle, uint32_t a_timeout);
+uint64_t osw_UploadBestScore(uint64_t a_board, int32_t a_score);
+int32_t osw_WaitForLeaderboardRank(uint64_t a_handle, uint32_t a_timeout);
+int32_t osw_WaitForPlayerCount(uint64_t a_handle, uint32_t a_timeout);
+uint8_t osw_CloudWriteNewText(const char* a_file, const char* a_text);
+const char* osw_CloudReadText(const char* a_file);
+uint64_t osw_FirstSubscribedItem(void);
+uint32_t osw_DlcAppIdAt(int32_t a_index);
+void osw_PumpFor(uint32_t a_duration);
 int32_t osw_Init(void);
 int32_t osw_InitServer(uint32_t a_ip, uint16_t a_gamePort, uint16_t a_queryPort, int32_t a_mode, const char* a_version);
 void osw_Shutdown(void);
@@ -1347,6 +1358,47 @@ const (
 )
 func Version() uint32 {
     return uint32(C.osw_Version())
+}
+func AchievementState(a_name string) int32 {
+    s_name := C.CString(a_name)
+    defer C.free(unsafe.Pointer(s_name))
+    return int32(C.osw_AchievementState(s_name))
+}
+func WaitForStatsStored(a_timeout uint32) uint8 {
+    return uint8(C.osw_WaitForStatsStored(C.uint32_t(a_timeout)))
+}
+func WaitForLeaderboard(a_handle uint64, a_timeout uint32) uint64 {
+    return uint64(C.osw_WaitForLeaderboard(C.uint64_t(a_handle), C.uint32_t(a_timeout)))
+}
+func UploadBestScore(a_board uint64, a_score int32) uint64 {
+    return uint64(C.osw_UploadBestScore(C.uint64_t(a_board), C.int32_t(a_score)))
+}
+func WaitForLeaderboardRank(a_handle uint64, a_timeout uint32) int32 {
+    return int32(C.osw_WaitForLeaderboardRank(C.uint64_t(a_handle), C.uint32_t(a_timeout)))
+}
+func WaitForPlayerCount(a_handle uint64, a_timeout uint32) int32 {
+    return int32(C.osw_WaitForPlayerCount(C.uint64_t(a_handle), C.uint32_t(a_timeout)))
+}
+func CloudWriteNewText(a_file string, a_text string) uint8 {
+    s_file := C.CString(a_file)
+    defer C.free(unsafe.Pointer(s_file))
+    s_text := C.CString(a_text)
+    defer C.free(unsafe.Pointer(s_text))
+    return uint8(C.osw_CloudWriteNewText(s_file, s_text))
+}
+func CloudReadText(a_file string) string {
+    s_file := C.CString(a_file)
+    defer C.free(unsafe.Pointer(s_file))
+    return C.GoString(C.osw_CloudReadText(s_file))
+}
+func FirstSubscribedItem() uint64 {
+    return uint64(C.osw_FirstSubscribedItem())
+}
+func DlcAppIdAt(a_index int32) uint32 {
+    return uint32(C.osw_DlcAppIdAt(C.int32_t(a_index)))
+}
+func PumpFor(a_duration uint32)  {
+    C.osw_PumpFor(C.uint32_t(a_duration))
 }
 func Init() int32 {
     return int32(C.osw_Init())

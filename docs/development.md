@@ -37,7 +37,7 @@ CMake uses the target CPU, OS and pointer size. Build separate trees for each ar
 
 Installation places headers below `include/opensteamworks`. Shared libraries and the required Steam runtime go into the library directory on Unix or `bin` on Windows. Include the Web component’s runtime dependencies when linking dynamically. Stage files locally for your target and review Valve’s applicable distribution terms. Avoid publishing private SDK files. Build ticket libraries only for server deployments.
 
-The default CTest checks run without a key or Steam account. Run `build/osw_smoke --web` for a live public read. To check a relocated install, run the verifier against its library directory with Python of matching bitness. A typical SDK build resolves 1,058 bridge exports, including the 1,021 flat SDK declarations and 37 helpers. The Web and ticket libraries add 7 and 12 exports respectively.
+The default CTest checks run without a key or Steam account. Run `build/osw_smoke --web` for a live public read. To check a relocated install, run the verifier against its library directory with Python of matching bitness. A typical SDK build resolves 1,069 bridge exports, including the 1,021 flat SDK declarations and 48 helpers. The Web and ticket libraries add 7 and 12 exports respectively.
 
 ```sh
 python3 tools/verify.py build/stage/lib
@@ -56,7 +56,27 @@ For builds with Web disabled, add `--native-only`. Use `--tickets` to require th
 
 ## Maintaining tutorials
 
-The programs under each language's `examples` folder are the source for its tutorial. Change the example or its explanation in `tools/tutorials.py`, then run `python3 tools/tutorials.py` and `python3 tests/test_tutorials.py`. This refreshes the code snippets and checks each linked file. The `player` lesson can start Steam. Use the version or time lessons for sign-in-free tests.
+The first three examples in each language supply the introductory tutorial snippets. [tools/lessons.py](../tools/lessons.py) defines the game lesson titles, commands and explanations. [tools/game_examples.py](../tools/game_examples.py) renders lessons 4–13 using each language's player session and the API signatures. Edit those sources first. Regenerate the lessons before updating the tutorials.
+
+```sh
+python3 tools/game_examples.py
+python3 tools/tutorials.py
+python3 tests/test_tutorials.py
+```
+
+These checks verify the checked-in programs, links, Delphi form handlers, language version table and the write opt-in rules without Steam. Use the [game examples guide](game-examples.md) for manual tests with a Steam client.
+
+### Offline game tests on Linux
+
+With `STEAMWORKS_SDK` pointing to your local SDK, run `python3 tools/test_games.py`. It compiles an isolated fixture in `build/mock` using SDK record types and the actual game helpers. It checks failed lookups, timeouts, mismatched calls and Cloud overwrite protection. The fixture keeps all game data in memory and has no Steam runtime dependency. Keep this folder separate from packaged files.
+
+To test the programs, supply one or more language folder names after setting up those compilers. Build the Web component first. Use `--lib-dir` if its output directory differs from `build`.
+
+```sh
+python3 tools/test_games.py python javascript
+```
+
+This repeats each writable lesson with simulated writes only after its read pass produced the expected fixture response. It checks 64-bit IDs, Unicode, an external power reading of 255 and the result of each operation.
 
 ## Linux checks
 

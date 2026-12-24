@@ -289,6 +289,17 @@ public final class Steam {
 
     private static final class Handles0 {
         static final MethodHandle Version = LIB.bind("osw_Version", JAVA_INT);
+        static final MethodHandle AchievementState = LIB.bind("osw_AchievementState", JAVA_INT, ADDRESS);
+        static final MethodHandle WaitForStatsStored = LIB.bind("osw_WaitForStatsStored", JAVA_BYTE, JAVA_INT);
+        static final MethodHandle WaitForLeaderboard = LIB.bind("osw_WaitForLeaderboard", JAVA_LONG, JAVA_LONG, JAVA_INT);
+        static final MethodHandle UploadBestScore = LIB.bind("osw_UploadBestScore", JAVA_LONG, JAVA_LONG, JAVA_INT);
+        static final MethodHandle WaitForLeaderboardRank = LIB.bind("osw_WaitForLeaderboardRank", JAVA_INT, JAVA_LONG, JAVA_INT);
+        static final MethodHandle WaitForPlayerCount = LIB.bind("osw_WaitForPlayerCount", JAVA_INT, JAVA_LONG, JAVA_INT);
+        static final MethodHandle CloudWriteNewText = LIB.bind("osw_CloudWriteNewText", JAVA_BYTE, ADDRESS, ADDRESS);
+        static final MethodHandle CloudReadText = LIB.bind("osw_CloudReadText", ADDRESS, ADDRESS);
+        static final MethodHandle FirstSubscribedItem = LIB.bind("osw_FirstSubscribedItem", JAVA_LONG);
+        static final MethodHandle DlcAppIdAt = LIB.bind("osw_DlcAppIdAt", JAVA_INT, JAVA_INT);
+        static final MethodHandle PumpFor = LIB.bind("osw_PumpFor", null, JAVA_INT);
         static final MethodHandle Init = LIB.bind("osw_Init", JAVA_INT);
         static final MethodHandle InitServer = LIB.bind("osw_InitServer", JAVA_INT, JAVA_INT, JAVA_SHORT, JAVA_SHORT, JAVA_INT, ADDRESS);
         static final MethodHandle Shutdown = LIB.bind("osw_Shutdown", null);
@@ -341,22 +352,99 @@ public final class Steam {
         static final MethodHandle SteamMusic_v001 = LIB.bind("osw_SteamMusic_v001", ADDRESS);
         static final MethodHandle SteamHTTP_v003 = LIB.bind("osw_SteamHTTP_v003", ADDRESS);
         static final MethodHandle SteamGameServerHTTP_v003 = LIB.bind("osw_SteamGameServerHTTP_v003", ADDRESS);
-        static final MethodHandle SteamInput_v007 = LIB.bind("osw_SteamInput_v007", ADDRESS);
-        static final MethodHandle SteamController_v008 = LIB.bind("osw_SteamController_v008", ADDRESS);
-        static final MethodHandle SteamUGC_v021 = LIB.bind("osw_SteamUGC_v021", ADDRESS);
-        static final MethodHandle SteamGameServerUGC_v021 = LIB.bind("osw_SteamGameServerUGC_v021", ADDRESS);
-        static final MethodHandle SteamHTMLSurface_v005 = LIB.bind("osw_SteamHTMLSurface_v005", ADDRESS);
-        static final MethodHandle SteamInventory_v003 = LIB.bind("osw_SteamInventory_v003", ADDRESS);
-        static final MethodHandle SteamGameServerInventory_v003 = LIB.bind("osw_SteamGameServerInventory_v003", ADDRESS);
-        static final MethodHandle SteamTimeline_v004 = LIB.bind("osw_SteamTimeline_v004", ADDRESS);
-        static final MethodHandle SteamVideo_v007 = LIB.bind("osw_SteamVideo_v007", ADDRESS);
-        static final MethodHandle SteamParentalSettings_v001 = LIB.bind("osw_SteamParentalSettings_v001", ADDRESS);
-        static final MethodHandle SteamRemotePlay_v004 = LIB.bind("osw_SteamRemotePlay_v004", ADDRESS);
     }
 
     public int Version() {
         try {
             return (int) Handles0.Version.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int AchievementState(String a_name) {
+        try (var scope = Arena.ofConfined()) {
+            return (int) Handles0.AchievementState.invokeExact(Bridge.utf8(scope, a_name));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte WaitForStatsStored(int a_timeout) {
+        try {
+            return (byte) Handles0.WaitForStatsStored.invokeExact(a_timeout);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long WaitForLeaderboard(long a_handle, int a_timeout) {
+        try {
+            return (long) Handles0.WaitForLeaderboard.invokeExact(a_handle, a_timeout);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long UploadBestScore(long a_board, int a_score) {
+        try {
+            return (long) Handles0.UploadBestScore.invokeExact(a_board, a_score);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int WaitForLeaderboardRank(long a_handle, int a_timeout) {
+        try {
+            return (int) Handles0.WaitForLeaderboardRank.invokeExact(a_handle, a_timeout);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int WaitForPlayerCount(long a_handle, int a_timeout) {
+        try {
+            return (int) Handles0.WaitForPlayerCount.invokeExact(a_handle, a_timeout);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte CloudWriteNewText(String a_file, String a_text) {
+        try (var scope = Arena.ofConfined()) {
+            return (byte) Handles0.CloudWriteNewText.invokeExact(Bridge.utf8(scope, a_file), Bridge.utf8(scope, a_text));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public String CloudReadText(String a_file) {
+        try (var scope = Arena.ofConfined()) {
+            return Bridge.copyString((MemorySegment) Handles0.CloudReadText.invokeExact(Bridge.utf8(scope, a_file)));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long FirstSubscribedItem() {
+        try {
+            return (long) Handles0.FirstSubscribedItem.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int DlcAppIdAt(int a_index) {
+        try {
+            return (int) Handles0.DlcAppIdAt.invokeExact(a_index);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void PumpFor(int a_duration) {
+        try {
+            Handles0.PumpFor.invokeExact(a_duration);
         } catch (Throwable error) {
             throw Bridge.failure(error);
         }
@@ -778,95 +866,18 @@ public final class Steam {
         }
     }
 
-    public MemorySegment SteamInput_v007() {
-        try {
-            return (MemorySegment) Handles0.SteamInput_v007.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamController_v008() {
-        try {
-            return (MemorySegment) Handles0.SteamController_v008.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamUGC_v021() {
-        try {
-            return (MemorySegment) Handles0.SteamUGC_v021.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamGameServerUGC_v021() {
-        try {
-            return (MemorySegment) Handles0.SteamGameServerUGC_v021.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamHTMLSurface_v005() {
-        try {
-            return (MemorySegment) Handles0.SteamHTMLSurface_v005.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamInventory_v003() {
-        try {
-            return (MemorySegment) Handles0.SteamInventory_v003.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamGameServerInventory_v003() {
-        try {
-            return (MemorySegment) Handles0.SteamGameServerInventory_v003.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamTimeline_v004() {
-        try {
-            return (MemorySegment) Handles0.SteamTimeline_v004.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamVideo_v007() {
-        try {
-            return (MemorySegment) Handles0.SteamVideo_v007.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamParentalSettings_v001() {
-        try {
-            return (MemorySegment) Handles0.SteamParentalSettings_v001.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment SteamRemotePlay_v004() {
-        try {
-            return (MemorySegment) Handles0.SteamRemotePlay_v004.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles1 {
+        static final MethodHandle SteamInput_v007 = LIB.bind("osw_SteamInput_v007", ADDRESS);
+        static final MethodHandle SteamController_v008 = LIB.bind("osw_SteamController_v008", ADDRESS);
+        static final MethodHandle SteamUGC_v021 = LIB.bind("osw_SteamUGC_v021", ADDRESS);
+        static final MethodHandle SteamGameServerUGC_v021 = LIB.bind("osw_SteamGameServerUGC_v021", ADDRESS);
+        static final MethodHandle SteamHTMLSurface_v005 = LIB.bind("osw_SteamHTMLSurface_v005", ADDRESS);
+        static final MethodHandle SteamInventory_v003 = LIB.bind("osw_SteamInventory_v003", ADDRESS);
+        static final MethodHandle SteamGameServerInventory_v003 = LIB.bind("osw_SteamGameServerInventory_v003", ADDRESS);
+        static final MethodHandle SteamTimeline_v004 = LIB.bind("osw_SteamTimeline_v004", ADDRESS);
+        static final MethodHandle SteamVideo_v007 = LIB.bind("osw_SteamVideo_v007", ADDRESS);
+        static final MethodHandle SteamParentalSettings_v001 = LIB.bind("osw_SteamParentalSettings_v001", ADDRESS);
+        static final MethodHandle SteamRemotePlay_v004 = LIB.bind("osw_SteamRemotePlay_v004", ADDRESS);
         static final MethodHandle SteamNetworkingMessages_SteamAPI_v002 = LIB.bind("osw_SteamNetworkingMessages_SteamAPI_v002", ADDRESS);
         static final MethodHandle SteamGameServerNetworkingMessages_SteamAPI_v002 = LIB.bind("osw_SteamGameServerNetworkingMessages_SteamAPI_v002", ADDRESS);
         static final MethodHandle SteamNetworkingSockets_SteamAPI_v013 = LIB.bind("osw_SteamNetworkingSockets_SteamAPI_v013", ADDRESS);
@@ -920,17 +931,94 @@ public final class Steam {
         static final MethodHandle ISteamUser_GetVoice = LIB.bind("osw_ISteamUser_GetVoice", JAVA_INT, JAVA_BYTE, ADDRESS, JAVA_INT, ADDRESS, JAVA_BYTE, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT);
         static final MethodHandle ISteamUser_DecompressVoice = LIB.bind("osw_ISteamUser_DecompressVoice", JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT);
         static final MethodHandle ISteamUser_GetVoiceOptimalSampleRate = LIB.bind("osw_ISteamUser_GetVoiceOptimalSampleRate", JAVA_INT);
-        static final MethodHandle ISteamUser_GetAuthSessionTicket = LIB.bind("osw_ISteamUser_GetAuthSessionTicket", JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamUser_GetAuthTicketForWebApi = LIB.bind("osw_ISteamUser_GetAuthTicketForWebApi", JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamUser_BeginAuthSession = LIB.bind("osw_ISteamUser_BeginAuthSession", JAVA_INT, ADDRESS, JAVA_INT, JAVA_LONG);
-        static final MethodHandle ISteamUser_EndAuthSession = LIB.bind("osw_ISteamUser_EndAuthSession", null, JAVA_LONG);
-        static final MethodHandle ISteamUser_CancelAuthTicket = LIB.bind("osw_ISteamUser_CancelAuthTicket", null, JAVA_INT);
-        static final MethodHandle ISteamUser_UserHasLicenseForApp = LIB.bind("osw_ISteamUser_UserHasLicenseForApp", JAVA_INT, JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamUser_BIsBehindNAT = LIB.bind("osw_ISteamUser_BIsBehindNAT", JAVA_BYTE);
-        static final MethodHandle ISteamUser_AdvertiseGame = LIB.bind("osw_ISteamUser_AdvertiseGame", null, JAVA_LONG, JAVA_INT, JAVA_SHORT);
-        static final MethodHandle ISteamUser_RequestEncryptedAppTicket = LIB.bind("osw_ISteamUser_RequestEncryptedAppTicket", JAVA_LONG, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUser_GetEncryptedAppTicket = LIB.bind("osw_ISteamUser_GetEncryptedAppTicket", JAVA_BYTE, ADDRESS, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamUser_GetGameBadgeLevel = LIB.bind("osw_ISteamUser_GetGameBadgeLevel", JAVA_INT, JAVA_INT, JAVA_BYTE);
+    }
+
+    public MemorySegment SteamInput_v007() {
+        try {
+            return (MemorySegment) Handles1.SteamInput_v007.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamController_v008() {
+        try {
+            return (MemorySegment) Handles1.SteamController_v008.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamUGC_v021() {
+        try {
+            return (MemorySegment) Handles1.SteamUGC_v021.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamGameServerUGC_v021() {
+        try {
+            return (MemorySegment) Handles1.SteamGameServerUGC_v021.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamHTMLSurface_v005() {
+        try {
+            return (MemorySegment) Handles1.SteamHTMLSurface_v005.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamInventory_v003() {
+        try {
+            return (MemorySegment) Handles1.SteamInventory_v003.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamGameServerInventory_v003() {
+        try {
+            return (MemorySegment) Handles1.SteamGameServerInventory_v003.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamTimeline_v004() {
+        try {
+            return (MemorySegment) Handles1.SteamTimeline_v004.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamVideo_v007() {
+        try {
+            return (MemorySegment) Handles1.SteamVideo_v007.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamParentalSettings_v001() {
+        try {
+            return (MemorySegment) Handles1.SteamParentalSettings_v001.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment SteamRemotePlay_v004() {
+        try {
+            return (MemorySegment) Handles1.SteamRemotePlay_v004.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public MemorySegment SteamNetworkingMessages_SteamAPI_v002() {
@@ -1357,95 +1445,18 @@ public final class Steam {
         }
     }
 
-    public int ISteamUser_GetAuthSessionTicket(MemorySegment a_pTicket, int a_cbMaxTicket, MemorySegment a_pcbTicket, MemorySegment a_pSteamNetworkingIdentity) {
-        try {
-            return (int) Handles1.ISteamUser_GetAuthSessionTicket.invokeExact(Bridge.address(a_pTicket), a_cbMaxTicket, Bridge.address(a_pcbTicket), Bridge.address(a_pSteamNetworkingIdentity));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUser_GetAuthTicketForWebApi(String a_pchIdentity) {
-        try (var scope = Arena.ofConfined()) {
-            return (int) Handles1.ISteamUser_GetAuthTicketForWebApi.invokeExact(Bridge.utf8(scope, a_pchIdentity));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUser_BeginAuthSession(MemorySegment a_pAuthTicket, int a_cbAuthTicket, long a_steamID) {
-        try {
-            return (int) Handles1.ISteamUser_BeginAuthSession.invokeExact(Bridge.address(a_pAuthTicket), a_cbAuthTicket, a_steamID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamUser_EndAuthSession(long a_steamID) {
-        try {
-            Handles1.ISteamUser_EndAuthSession.invokeExact(a_steamID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamUser_CancelAuthTicket(int a_hAuthTicket) {
-        try {
-            Handles1.ISteamUser_CancelAuthTicket.invokeExact(a_hAuthTicket);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUser_UserHasLicenseForApp(long a_steamID, int a_appID) {
-        try {
-            return (int) Handles1.ISteamUser_UserHasLicenseForApp.invokeExact(a_steamID, a_appID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUser_BIsBehindNAT() {
-        try {
-            return (byte) Handles1.ISteamUser_BIsBehindNAT.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamUser_AdvertiseGame(long a_steamIDGameServer, int a_unIPServer, short a_usPortServer) {
-        try {
-            Handles1.ISteamUser_AdvertiseGame.invokeExact(a_steamIDGameServer, a_unIPServer, a_usPortServer);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamUser_RequestEncryptedAppTicket(MemorySegment a_pDataToInclude, int a_cbDataToInclude) {
-        try {
-            return (long) Handles1.ISteamUser_RequestEncryptedAppTicket.invokeExact(Bridge.address(a_pDataToInclude), a_cbDataToInclude);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUser_GetEncryptedAppTicket(MemorySegment a_pTicket, int a_cbMaxTicket, MemorySegment a_pcbTicket) {
-        try {
-            return (byte) Handles1.ISteamUser_GetEncryptedAppTicket.invokeExact(Bridge.address(a_pTicket), a_cbMaxTicket, Bridge.address(a_pcbTicket));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUser_GetGameBadgeLevel(int a_nSeries, byte a_bFoil) {
-        try {
-            return (int) Handles1.ISteamUser_GetGameBadgeLevel.invokeExact(a_nSeries, a_bFoil);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles2 {
+        static final MethodHandle ISteamUser_GetAuthSessionTicket = LIB.bind("osw_ISteamUser_GetAuthSessionTicket", JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamUser_GetAuthTicketForWebApi = LIB.bind("osw_ISteamUser_GetAuthTicketForWebApi", JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamUser_BeginAuthSession = LIB.bind("osw_ISteamUser_BeginAuthSession", JAVA_INT, ADDRESS, JAVA_INT, JAVA_LONG);
+        static final MethodHandle ISteamUser_EndAuthSession = LIB.bind("osw_ISteamUser_EndAuthSession", null, JAVA_LONG);
+        static final MethodHandle ISteamUser_CancelAuthTicket = LIB.bind("osw_ISteamUser_CancelAuthTicket", null, JAVA_INT);
+        static final MethodHandle ISteamUser_UserHasLicenseForApp = LIB.bind("osw_ISteamUser_UserHasLicenseForApp", JAVA_INT, JAVA_LONG, JAVA_INT);
+        static final MethodHandle ISteamUser_BIsBehindNAT = LIB.bind("osw_ISteamUser_BIsBehindNAT", JAVA_BYTE);
+        static final MethodHandle ISteamUser_AdvertiseGame = LIB.bind("osw_ISteamUser_AdvertiseGame", null, JAVA_LONG, JAVA_INT, JAVA_SHORT);
+        static final MethodHandle ISteamUser_RequestEncryptedAppTicket = LIB.bind("osw_ISteamUser_RequestEncryptedAppTicket", JAVA_LONG, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamUser_GetEncryptedAppTicket = LIB.bind("osw_ISteamUser_GetEncryptedAppTicket", JAVA_BYTE, ADDRESS, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamUser_GetGameBadgeLevel = LIB.bind("osw_ISteamUser_GetGameBadgeLevel", JAVA_INT, JAVA_INT, JAVA_BYTE);
         static final MethodHandle ISteamUser_GetPlayerSteamLevel = LIB.bind("osw_ISteamUser_GetPlayerSteamLevel", JAVA_INT);
         static final MethodHandle ISteamUser_RequestStoreAuthURL = LIB.bind("osw_ISteamUser_RequestStoreAuthURL", JAVA_LONG, ADDRESS);
         static final MethodHandle ISteamUser_BIsPhoneVerified = LIB.bind("osw_ISteamUser_BIsPhoneVerified", JAVA_BYTE);
@@ -1499,17 +1510,94 @@ public final class Steam {
         static final MethodHandle ISteamFriends_SetRichPresence = LIB.bind("osw_ISteamFriends_SetRichPresence", JAVA_BYTE, ADDRESS, ADDRESS);
         static final MethodHandle ISteamFriends_ClearRichPresence = LIB.bind("osw_ISteamFriends_ClearRichPresence", null);
         static final MethodHandle ISteamFriends_GetFriendRichPresence = LIB.bind("osw_ISteamFriends_GetFriendRichPresence", ADDRESS, JAVA_LONG, ADDRESS);
-        static final MethodHandle ISteamFriends_GetFriendRichPresenceKeyCount = LIB.bind("osw_ISteamFriends_GetFriendRichPresenceKeyCount", JAVA_INT, JAVA_LONG);
-        static final MethodHandle ISteamFriends_GetFriendRichPresenceKeyByIndex = LIB.bind("osw_ISteamFriends_GetFriendRichPresenceKeyByIndex", ADDRESS, JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamFriends_RequestFriendRichPresence = LIB.bind("osw_ISteamFriends_RequestFriendRichPresence", null, JAVA_LONG);
-        static final MethodHandle ISteamFriends_InviteUserToGame = LIB.bind("osw_ISteamFriends_InviteUserToGame", JAVA_BYTE, JAVA_LONG, ADDRESS);
-        static final MethodHandle ISteamFriends_GetCoplayFriendCount = LIB.bind("osw_ISteamFriends_GetCoplayFriendCount", JAVA_INT);
-        static final MethodHandle ISteamFriends_GetCoplayFriend = LIB.bind("osw_ISteamFriends_GetCoplayFriend", JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamFriends_GetFriendCoplayTime = LIB.bind("osw_ISteamFriends_GetFriendCoplayTime", JAVA_INT, JAVA_LONG);
-        static final MethodHandle ISteamFriends_GetFriendCoplayGame = LIB.bind("osw_ISteamFriends_GetFriendCoplayGame", JAVA_INT, JAVA_LONG);
-        static final MethodHandle ISteamFriends_JoinClanChatRoom = LIB.bind("osw_ISteamFriends_JoinClanChatRoom", JAVA_LONG, JAVA_LONG);
-        static final MethodHandle ISteamFriends_LeaveClanChatRoom = LIB.bind("osw_ISteamFriends_LeaveClanChatRoom", JAVA_BYTE, JAVA_LONG);
-        static final MethodHandle ISteamFriends_GetClanChatMemberCount = LIB.bind("osw_ISteamFriends_GetClanChatMemberCount", JAVA_INT, JAVA_LONG);
+    }
+
+    public int ISteamUser_GetAuthSessionTicket(MemorySegment a_pTicket, int a_cbMaxTicket, MemorySegment a_pcbTicket, MemorySegment a_pSteamNetworkingIdentity) {
+        try {
+            return (int) Handles2.ISteamUser_GetAuthSessionTicket.invokeExact(Bridge.address(a_pTicket), a_cbMaxTicket, Bridge.address(a_pcbTicket), Bridge.address(a_pSteamNetworkingIdentity));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUser_GetAuthTicketForWebApi(String a_pchIdentity) {
+        try (var scope = Arena.ofConfined()) {
+            return (int) Handles2.ISteamUser_GetAuthTicketForWebApi.invokeExact(Bridge.utf8(scope, a_pchIdentity));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUser_BeginAuthSession(MemorySegment a_pAuthTicket, int a_cbAuthTicket, long a_steamID) {
+        try {
+            return (int) Handles2.ISteamUser_BeginAuthSession.invokeExact(Bridge.address(a_pAuthTicket), a_cbAuthTicket, a_steamID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamUser_EndAuthSession(long a_steamID) {
+        try {
+            Handles2.ISteamUser_EndAuthSession.invokeExact(a_steamID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamUser_CancelAuthTicket(int a_hAuthTicket) {
+        try {
+            Handles2.ISteamUser_CancelAuthTicket.invokeExact(a_hAuthTicket);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUser_UserHasLicenseForApp(long a_steamID, int a_appID) {
+        try {
+            return (int) Handles2.ISteamUser_UserHasLicenseForApp.invokeExact(a_steamID, a_appID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUser_BIsBehindNAT() {
+        try {
+            return (byte) Handles2.ISteamUser_BIsBehindNAT.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamUser_AdvertiseGame(long a_steamIDGameServer, int a_unIPServer, short a_usPortServer) {
+        try {
+            Handles2.ISteamUser_AdvertiseGame.invokeExact(a_steamIDGameServer, a_unIPServer, a_usPortServer);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamUser_RequestEncryptedAppTicket(MemorySegment a_pDataToInclude, int a_cbDataToInclude) {
+        try {
+            return (long) Handles2.ISteamUser_RequestEncryptedAppTicket.invokeExact(Bridge.address(a_pDataToInclude), a_cbDataToInclude);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUser_GetEncryptedAppTicket(MemorySegment a_pTicket, int a_cbMaxTicket, MemorySegment a_pcbTicket) {
+        try {
+            return (byte) Handles2.ISteamUser_GetEncryptedAppTicket.invokeExact(Bridge.address(a_pTicket), a_cbMaxTicket, Bridge.address(a_pcbTicket));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUser_GetGameBadgeLevel(int a_nSeries, byte a_bFoil) {
+        try {
+            return (int) Handles2.ISteamUser_GetGameBadgeLevel.invokeExact(a_nSeries, a_bFoil);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public int ISteamUser_GetPlayerSteamLevel() {
@@ -1936,95 +2024,18 @@ public final class Steam {
         }
     }
 
-    public int ISteamFriends_GetFriendRichPresenceKeyCount(long a_steamIDFriend) {
-        try {
-            return (int) Handles2.ISteamFriends_GetFriendRichPresenceKeyCount.invokeExact(a_steamIDFriend);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public String ISteamFriends_GetFriendRichPresenceKeyByIndex(long a_steamIDFriend, int a_iKey) {
-        try {
-            return Bridge.copyString((MemorySegment) Handles2.ISteamFriends_GetFriendRichPresenceKeyByIndex.invokeExact(a_steamIDFriend, a_iKey));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamFriends_RequestFriendRichPresence(long a_steamIDFriend) {
-        try {
-            Handles2.ISteamFriends_RequestFriendRichPresence.invokeExact(a_steamIDFriend);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamFriends_InviteUserToGame(long a_steamIDFriend, String a_pchConnectString) {
-        try (var scope = Arena.ofConfined()) {
-            return (byte) Handles2.ISteamFriends_InviteUserToGame.invokeExact(a_steamIDFriend, Bridge.utf8(scope, a_pchConnectString));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamFriends_GetCoplayFriendCount() {
-        try {
-            return (int) Handles2.ISteamFriends_GetCoplayFriendCount.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamFriends_GetCoplayFriend(int a_iCoplayFriend) {
-        try {
-            return (long) Handles2.ISteamFriends_GetCoplayFriend.invokeExact(a_iCoplayFriend);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamFriends_GetFriendCoplayTime(long a_steamIDFriend) {
-        try {
-            return (int) Handles2.ISteamFriends_GetFriendCoplayTime.invokeExact(a_steamIDFriend);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamFriends_GetFriendCoplayGame(long a_steamIDFriend) {
-        try {
-            return (int) Handles2.ISteamFriends_GetFriendCoplayGame.invokeExact(a_steamIDFriend);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamFriends_JoinClanChatRoom(long a_steamIDClan) {
-        try {
-            return (long) Handles2.ISteamFriends_JoinClanChatRoom.invokeExact(a_steamIDClan);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamFriends_LeaveClanChatRoom(long a_steamIDClan) {
-        try {
-            return (byte) Handles2.ISteamFriends_LeaveClanChatRoom.invokeExact(a_steamIDClan);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamFriends_GetClanChatMemberCount(long a_steamIDClan) {
-        try {
-            return (int) Handles2.ISteamFriends_GetClanChatMemberCount.invokeExact(a_steamIDClan);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles3 {
+        static final MethodHandle ISteamFriends_GetFriendRichPresenceKeyCount = LIB.bind("osw_ISteamFriends_GetFriendRichPresenceKeyCount", JAVA_INT, JAVA_LONG);
+        static final MethodHandle ISteamFriends_GetFriendRichPresenceKeyByIndex = LIB.bind("osw_ISteamFriends_GetFriendRichPresenceKeyByIndex", ADDRESS, JAVA_LONG, JAVA_INT);
+        static final MethodHandle ISteamFriends_RequestFriendRichPresence = LIB.bind("osw_ISteamFriends_RequestFriendRichPresence", null, JAVA_LONG);
+        static final MethodHandle ISteamFriends_InviteUserToGame = LIB.bind("osw_ISteamFriends_InviteUserToGame", JAVA_BYTE, JAVA_LONG, ADDRESS);
+        static final MethodHandle ISteamFriends_GetCoplayFriendCount = LIB.bind("osw_ISteamFriends_GetCoplayFriendCount", JAVA_INT);
+        static final MethodHandle ISteamFriends_GetCoplayFriend = LIB.bind("osw_ISteamFriends_GetCoplayFriend", JAVA_LONG, JAVA_INT);
+        static final MethodHandle ISteamFriends_GetFriendCoplayTime = LIB.bind("osw_ISteamFriends_GetFriendCoplayTime", JAVA_INT, JAVA_LONG);
+        static final MethodHandle ISteamFriends_GetFriendCoplayGame = LIB.bind("osw_ISteamFriends_GetFriendCoplayGame", JAVA_INT, JAVA_LONG);
+        static final MethodHandle ISteamFriends_JoinClanChatRoom = LIB.bind("osw_ISteamFriends_JoinClanChatRoom", JAVA_LONG, JAVA_LONG);
+        static final MethodHandle ISteamFriends_LeaveClanChatRoom = LIB.bind("osw_ISteamFriends_LeaveClanChatRoom", JAVA_BYTE, JAVA_LONG);
+        static final MethodHandle ISteamFriends_GetClanChatMemberCount = LIB.bind("osw_ISteamFriends_GetClanChatMemberCount", JAVA_INT, JAVA_LONG);
         static final MethodHandle ISteamFriends_GetChatMemberByIndex = LIB.bind("osw_ISteamFriends_GetChatMemberByIndex", JAVA_LONG, JAVA_LONG, JAVA_INT);
         static final MethodHandle ISteamFriends_SendClanChatMessage = LIB.bind("osw_ISteamFriends_SendClanChatMessage", JAVA_BYTE, JAVA_LONG, ADDRESS);
         static final MethodHandle ISteamFriends_GetClanChatMessage = LIB.bind("osw_ISteamFriends_GetClanChatMessage", JAVA_INT, JAVA_LONG, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
@@ -2078,17 +2089,94 @@ public final class Steam {
         static final MethodHandle ISteamUtils_SetVRHeadsetStreamingEnabled = LIB.bind("osw_ISteamUtils_SetVRHeadsetStreamingEnabled", null, JAVA_BYTE);
         static final MethodHandle ISteamUtils_IsSteamChinaLauncher = LIB.bind("osw_ISteamUtils_IsSteamChinaLauncher", JAVA_BYTE);
         static final MethodHandle ISteamUtils_InitFilterText = LIB.bind("osw_ISteamUtils_InitFilterText", JAVA_BYTE, JAVA_INT);
-        static final MethodHandle ISteamUtils_FilterText = LIB.bind("osw_ISteamUtils_FilterText", JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUtils_GetIPv6ConnectivityState = LIB.bind("osw_ISteamUtils_GetIPv6ConnectivityState", JAVA_INT, JAVA_INT);
-        static final MethodHandle ISteamUtils_ShowFloatingGamepadTextInput = LIB.bind("osw_ISteamUtils_ShowFloatingGamepadTextInput", JAVA_BYTE, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT);
-        static final MethodHandle ISteamUtils_SetGameLauncherMode = LIB.bind("osw_ISteamUtils_SetGameLauncherMode", null, JAVA_BYTE);
-        static final MethodHandle ISteamUtils_DismissFloatingGamepadTextInput = LIB.bind("osw_ISteamUtils_DismissFloatingGamepadTextInput", JAVA_BYTE);
-        static final MethodHandle ISteamUtils_DismissGamepadTextInput = LIB.bind("osw_ISteamUtils_DismissGamepadTextInput", JAVA_BYTE);
-        static final MethodHandle ISteamUtils_IsRunningOnSteamHardware = LIB.bind("osw_ISteamUtils_IsRunningOnSteamHardware", JAVA_INT);
-        static final MethodHandle ISteamUtils_GetSteamHardwareDefaultConfig = LIB.bind("osw_ISteamUtils_GetSteamHardwareDefaultConfig", JAVA_INT);
-        static final MethodHandle ISteamUtils_IsRunningUnderProton = LIB.bind("osw_ISteamUtils_IsRunningUnderProton", JAVA_BYTE);
-        static final MethodHandle ISteamMatchmaking_GetFavoriteGameCount = LIB.bind("osw_ISteamMatchmaking_GetFavoriteGameCount", JAVA_INT);
-        static final MethodHandle ISteamMatchmaking_GetFavoriteGame = LIB.bind("osw_ISteamMatchmaking_GetFavoriteGame", JAVA_BYTE, JAVA_INT, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS);
+    }
+
+    public int ISteamFriends_GetFriendRichPresenceKeyCount(long a_steamIDFriend) {
+        try {
+            return (int) Handles3.ISteamFriends_GetFriendRichPresenceKeyCount.invokeExact(a_steamIDFriend);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public String ISteamFriends_GetFriendRichPresenceKeyByIndex(long a_steamIDFriend, int a_iKey) {
+        try {
+            return Bridge.copyString((MemorySegment) Handles3.ISteamFriends_GetFriendRichPresenceKeyByIndex.invokeExact(a_steamIDFriend, a_iKey));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamFriends_RequestFriendRichPresence(long a_steamIDFriend) {
+        try {
+            Handles3.ISteamFriends_RequestFriendRichPresence.invokeExact(a_steamIDFriend);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamFriends_InviteUserToGame(long a_steamIDFriend, String a_pchConnectString) {
+        try (var scope = Arena.ofConfined()) {
+            return (byte) Handles3.ISteamFriends_InviteUserToGame.invokeExact(a_steamIDFriend, Bridge.utf8(scope, a_pchConnectString));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamFriends_GetCoplayFriendCount() {
+        try {
+            return (int) Handles3.ISteamFriends_GetCoplayFriendCount.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamFriends_GetCoplayFriend(int a_iCoplayFriend) {
+        try {
+            return (long) Handles3.ISteamFriends_GetCoplayFriend.invokeExact(a_iCoplayFriend);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamFriends_GetFriendCoplayTime(long a_steamIDFriend) {
+        try {
+            return (int) Handles3.ISteamFriends_GetFriendCoplayTime.invokeExact(a_steamIDFriend);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamFriends_GetFriendCoplayGame(long a_steamIDFriend) {
+        try {
+            return (int) Handles3.ISteamFriends_GetFriendCoplayGame.invokeExact(a_steamIDFriend);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamFriends_JoinClanChatRoom(long a_steamIDClan) {
+        try {
+            return (long) Handles3.ISteamFriends_JoinClanChatRoom.invokeExact(a_steamIDClan);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamFriends_LeaveClanChatRoom(long a_steamIDClan) {
+        try {
+            return (byte) Handles3.ISteamFriends_LeaveClanChatRoom.invokeExact(a_steamIDClan);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamFriends_GetClanChatMemberCount(long a_steamIDClan) {
+        try {
+            return (int) Handles3.ISteamFriends_GetClanChatMemberCount.invokeExact(a_steamIDClan);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public long ISteamFriends_GetChatMemberByIndex(long a_steamIDClan, int a_iUser) {
@@ -2515,95 +2603,18 @@ public final class Steam {
         }
     }
 
-    public int ISteamUtils_FilterText(int a_eContext, long a_sourceSteamID, String a_pchInputMessage, MemorySegment a_pchOutFilteredText, int a_nByteSizeOutFilteredText) {
-        try (var scope = Arena.ofConfined()) {
-            return (int) Handles3.ISteamUtils_FilterText.invokeExact(a_eContext, a_sourceSteamID, Bridge.utf8(scope, a_pchInputMessage), Bridge.address(a_pchOutFilteredText), a_nByteSizeOutFilteredText);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUtils_GetIPv6ConnectivityState(int a_eProtocol) {
-        try {
-            return (int) Handles3.ISteamUtils_GetIPv6ConnectivityState.invokeExact(a_eProtocol);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUtils_ShowFloatingGamepadTextInput(int a_eKeyboardMode, int a_nTextFieldXPosition, int a_nTextFieldYPosition, int a_nTextFieldWidth, int a_nTextFieldHeight) {
-        try {
-            return (byte) Handles3.ISteamUtils_ShowFloatingGamepadTextInput.invokeExact(a_eKeyboardMode, a_nTextFieldXPosition, a_nTextFieldYPosition, a_nTextFieldWidth, a_nTextFieldHeight);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamUtils_SetGameLauncherMode(byte a_bLauncherMode) {
-        try {
-            Handles3.ISteamUtils_SetGameLauncherMode.invokeExact(a_bLauncherMode);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUtils_DismissFloatingGamepadTextInput() {
-        try {
-            return (byte) Handles3.ISteamUtils_DismissFloatingGamepadTextInput.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUtils_DismissGamepadTextInput() {
-        try {
-            return (byte) Handles3.ISteamUtils_DismissGamepadTextInput.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUtils_IsRunningOnSteamHardware() {
-        try {
-            return (int) Handles3.ISteamUtils_IsRunningOnSteamHardware.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUtils_GetSteamHardwareDefaultConfig() {
-        try {
-            return (int) Handles3.ISteamUtils_GetSteamHardwareDefaultConfig.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUtils_IsRunningUnderProton() {
-        try {
-            return (byte) Handles3.ISteamUtils_IsRunningUnderProton.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamMatchmaking_GetFavoriteGameCount() {
-        try {
-            return (int) Handles3.ISteamMatchmaking_GetFavoriteGameCount.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamMatchmaking_GetFavoriteGame(int a_iGame, MemorySegment a_pnAppID, MemorySegment a_pnIP, MemorySegment a_pnConnPort, MemorySegment a_pnQueryPort, MemorySegment a_punFlags, MemorySegment a_pRTime32LastPlayedOnServer) {
-        try {
-            return (byte) Handles3.ISteamMatchmaking_GetFavoriteGame.invokeExact(a_iGame, Bridge.address(a_pnAppID), Bridge.address(a_pnIP), Bridge.address(a_pnConnPort), Bridge.address(a_pnQueryPort), Bridge.address(a_punFlags), Bridge.address(a_pRTime32LastPlayedOnServer));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles4 {
+        static final MethodHandle ISteamUtils_FilterText = LIB.bind("osw_ISteamUtils_FilterText", JAVA_INT, JAVA_INT, JAVA_LONG, ADDRESS, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamUtils_GetIPv6ConnectivityState = LIB.bind("osw_ISteamUtils_GetIPv6ConnectivityState", JAVA_INT, JAVA_INT);
+        static final MethodHandle ISteamUtils_ShowFloatingGamepadTextInput = LIB.bind("osw_ISteamUtils_ShowFloatingGamepadTextInput", JAVA_BYTE, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT, JAVA_INT);
+        static final MethodHandle ISteamUtils_SetGameLauncherMode = LIB.bind("osw_ISteamUtils_SetGameLauncherMode", null, JAVA_BYTE);
+        static final MethodHandle ISteamUtils_DismissFloatingGamepadTextInput = LIB.bind("osw_ISteamUtils_DismissFloatingGamepadTextInput", JAVA_BYTE);
+        static final MethodHandle ISteamUtils_DismissGamepadTextInput = LIB.bind("osw_ISteamUtils_DismissGamepadTextInput", JAVA_BYTE);
+        static final MethodHandle ISteamUtils_IsRunningOnSteamHardware = LIB.bind("osw_ISteamUtils_IsRunningOnSteamHardware", JAVA_INT);
+        static final MethodHandle ISteamUtils_GetSteamHardwareDefaultConfig = LIB.bind("osw_ISteamUtils_GetSteamHardwareDefaultConfig", JAVA_INT);
+        static final MethodHandle ISteamUtils_IsRunningUnderProton = LIB.bind("osw_ISteamUtils_IsRunningUnderProton", JAVA_BYTE);
+        static final MethodHandle ISteamMatchmaking_GetFavoriteGameCount = LIB.bind("osw_ISteamMatchmaking_GetFavoriteGameCount", JAVA_INT);
+        static final MethodHandle ISteamMatchmaking_GetFavoriteGame = LIB.bind("osw_ISteamMatchmaking_GetFavoriteGame", JAVA_BYTE, JAVA_INT, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS);
         static final MethodHandle ISteamMatchmaking_AddFavoriteGame = LIB.bind("osw_ISteamMatchmaking_AddFavoriteGame", JAVA_INT, JAVA_INT, JAVA_INT, JAVA_SHORT, JAVA_SHORT, JAVA_INT, JAVA_INT);
         static final MethodHandle ISteamMatchmaking_RemoveFavoriteGame = LIB.bind("osw_ISteamMatchmaking_RemoveFavoriteGame", JAVA_BYTE, JAVA_INT, JAVA_INT, JAVA_SHORT, JAVA_SHORT, JAVA_INT);
         static final MethodHandle ISteamMatchmaking_RequestLobbyList = LIB.bind("osw_ISteamMatchmaking_RequestLobbyList", JAVA_LONG);
@@ -2657,17 +2668,94 @@ public final class Steam {
         static final MethodHandle ISteamMatchmakingServers_RequestInternetServerList = LIB.bind("osw_ISteamMatchmakingServers_RequestInternetServerList", ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
         static final MethodHandle ISteamMatchmakingServers_RequestLANServerList = LIB.bind("osw_ISteamMatchmakingServers_RequestLANServerList", ADDRESS, JAVA_INT, ADDRESS);
         static final MethodHandle ISteamMatchmakingServers_RequestFriendsServerList = LIB.bind("osw_ISteamMatchmakingServers_RequestFriendsServerList", ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamMatchmakingServers_RequestFavoritesServerList = LIB.bind("osw_ISteamMatchmakingServers_RequestFavoritesServerList", ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamMatchmakingServers_RequestHistoryServerList = LIB.bind("osw_ISteamMatchmakingServers_RequestHistoryServerList", ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamMatchmakingServers_RequestSpectatorServerList = LIB.bind("osw_ISteamMatchmakingServers_RequestSpectatorServerList", ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamMatchmakingServers_ReleaseRequest = LIB.bind("osw_ISteamMatchmakingServers_ReleaseRequest", null, ADDRESS);
-        static final MethodHandle ISteamMatchmakingServers_GetServerDetails = LIB.bind("osw_ISteamMatchmakingServers_GetServerDetails", ADDRESS, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamMatchmakingServers_CancelQuery = LIB.bind("osw_ISteamMatchmakingServers_CancelQuery", null, ADDRESS);
-        static final MethodHandle ISteamMatchmakingServers_RefreshQuery = LIB.bind("osw_ISteamMatchmakingServers_RefreshQuery", null, ADDRESS);
-        static final MethodHandle ISteamMatchmakingServers_IsRefreshing = LIB.bind("osw_ISteamMatchmakingServers_IsRefreshing", JAVA_BYTE, ADDRESS);
-        static final MethodHandle ISteamMatchmakingServers_GetServerCount = LIB.bind("osw_ISteamMatchmakingServers_GetServerCount", JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamMatchmakingServers_RefreshServer = LIB.bind("osw_ISteamMatchmakingServers_RefreshServer", null, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamMatchmakingServers_PingServer = LIB.bind("osw_ISteamMatchmakingServers_PingServer", JAVA_INT, JAVA_INT, JAVA_SHORT, ADDRESS);
+    }
+
+    public int ISteamUtils_FilterText(int a_eContext, long a_sourceSteamID, String a_pchInputMessage, MemorySegment a_pchOutFilteredText, int a_nByteSizeOutFilteredText) {
+        try (var scope = Arena.ofConfined()) {
+            return (int) Handles4.ISteamUtils_FilterText.invokeExact(a_eContext, a_sourceSteamID, Bridge.utf8(scope, a_pchInputMessage), Bridge.address(a_pchOutFilteredText), a_nByteSizeOutFilteredText);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUtils_GetIPv6ConnectivityState(int a_eProtocol) {
+        try {
+            return (int) Handles4.ISteamUtils_GetIPv6ConnectivityState.invokeExact(a_eProtocol);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUtils_ShowFloatingGamepadTextInput(int a_eKeyboardMode, int a_nTextFieldXPosition, int a_nTextFieldYPosition, int a_nTextFieldWidth, int a_nTextFieldHeight) {
+        try {
+            return (byte) Handles4.ISteamUtils_ShowFloatingGamepadTextInput.invokeExact(a_eKeyboardMode, a_nTextFieldXPosition, a_nTextFieldYPosition, a_nTextFieldWidth, a_nTextFieldHeight);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamUtils_SetGameLauncherMode(byte a_bLauncherMode) {
+        try {
+            Handles4.ISteamUtils_SetGameLauncherMode.invokeExact(a_bLauncherMode);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUtils_DismissFloatingGamepadTextInput() {
+        try {
+            return (byte) Handles4.ISteamUtils_DismissFloatingGamepadTextInput.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUtils_DismissGamepadTextInput() {
+        try {
+            return (byte) Handles4.ISteamUtils_DismissGamepadTextInput.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUtils_IsRunningOnSteamHardware() {
+        try {
+            return (int) Handles4.ISteamUtils_IsRunningOnSteamHardware.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUtils_GetSteamHardwareDefaultConfig() {
+        try {
+            return (int) Handles4.ISteamUtils_GetSteamHardwareDefaultConfig.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUtils_IsRunningUnderProton() {
+        try {
+            return (byte) Handles4.ISteamUtils_IsRunningUnderProton.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamMatchmaking_GetFavoriteGameCount() {
+        try {
+            return (int) Handles4.ISteamMatchmaking_GetFavoriteGameCount.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamMatchmaking_GetFavoriteGame(int a_iGame, MemorySegment a_pnAppID, MemorySegment a_pnIP, MemorySegment a_pnConnPort, MemorySegment a_pnQueryPort, MemorySegment a_punFlags, MemorySegment a_pRTime32LastPlayedOnServer) {
+        try {
+            return (byte) Handles4.ISteamMatchmaking_GetFavoriteGame.invokeExact(a_iGame, Bridge.address(a_pnAppID), Bridge.address(a_pnIP), Bridge.address(a_pnConnPort), Bridge.address(a_pnQueryPort), Bridge.address(a_punFlags), Bridge.address(a_pRTime32LastPlayedOnServer));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public int ISteamMatchmaking_AddFavoriteGame(int a_nAppID, int a_nIP, short a_nConnPort, short a_nQueryPort, int a_unFlags, int a_rTime32LastPlayedOnServer) {
@@ -3094,95 +3182,18 @@ public final class Steam {
         }
     }
 
-    public MemorySegment ISteamMatchmakingServers_RequestFavoritesServerList(int a_iApp, MemorySegment a_ppchFilters, int a_nFilters, MemorySegment a_pRequestServersResponse) {
-        try {
-            return (MemorySegment) Handles4.ISteamMatchmakingServers_RequestFavoritesServerList.invokeExact(a_iApp, Bridge.address(a_ppchFilters), a_nFilters, Bridge.address(a_pRequestServersResponse));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment ISteamMatchmakingServers_RequestHistoryServerList(int a_iApp, MemorySegment a_ppchFilters, int a_nFilters, MemorySegment a_pRequestServersResponse) {
-        try {
-            return (MemorySegment) Handles4.ISteamMatchmakingServers_RequestHistoryServerList.invokeExact(a_iApp, Bridge.address(a_ppchFilters), a_nFilters, Bridge.address(a_pRequestServersResponse));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment ISteamMatchmakingServers_RequestSpectatorServerList(int a_iApp, MemorySegment a_ppchFilters, int a_nFilters, MemorySegment a_pRequestServersResponse) {
-        try {
-            return (MemorySegment) Handles4.ISteamMatchmakingServers_RequestSpectatorServerList.invokeExact(a_iApp, Bridge.address(a_ppchFilters), a_nFilters, Bridge.address(a_pRequestServersResponse));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamMatchmakingServers_ReleaseRequest(MemorySegment a_hServerListRequest) {
-        try {
-            Handles4.ISteamMatchmakingServers_ReleaseRequest.invokeExact(Bridge.address(a_hServerListRequest));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment ISteamMatchmakingServers_GetServerDetails(MemorySegment a_hRequest, int a_iServer) {
-        try {
-            return (MemorySegment) Handles4.ISteamMatchmakingServers_GetServerDetails.invokeExact(Bridge.address(a_hRequest), a_iServer);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamMatchmakingServers_CancelQuery(MemorySegment a_hRequest) {
-        try {
-            Handles4.ISteamMatchmakingServers_CancelQuery.invokeExact(Bridge.address(a_hRequest));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamMatchmakingServers_RefreshQuery(MemorySegment a_hRequest) {
-        try {
-            Handles4.ISteamMatchmakingServers_RefreshQuery.invokeExact(Bridge.address(a_hRequest));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamMatchmakingServers_IsRefreshing(MemorySegment a_hRequest) {
-        try {
-            return (byte) Handles4.ISteamMatchmakingServers_IsRefreshing.invokeExact(Bridge.address(a_hRequest));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamMatchmakingServers_GetServerCount(MemorySegment a_hRequest) {
-        try {
-            return (int) Handles4.ISteamMatchmakingServers_GetServerCount.invokeExact(Bridge.address(a_hRequest));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamMatchmakingServers_RefreshServer(MemorySegment a_hRequest, int a_iServer) {
-        try {
-            Handles4.ISteamMatchmakingServers_RefreshServer.invokeExact(Bridge.address(a_hRequest), a_iServer);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamMatchmakingServers_PingServer(int a_unIP, short a_usPort, MemorySegment a_pRequestServersResponse) {
-        try {
-            return (int) Handles4.ISteamMatchmakingServers_PingServer.invokeExact(a_unIP, a_usPort, Bridge.address(a_pRequestServersResponse));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles5 {
+        static final MethodHandle ISteamMatchmakingServers_RequestFavoritesServerList = LIB.bind("osw_ISteamMatchmakingServers_RequestFavoritesServerList", ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamMatchmakingServers_RequestHistoryServerList = LIB.bind("osw_ISteamMatchmakingServers_RequestHistoryServerList", ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamMatchmakingServers_RequestSpectatorServerList = LIB.bind("osw_ISteamMatchmakingServers_RequestSpectatorServerList", ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamMatchmakingServers_ReleaseRequest = LIB.bind("osw_ISteamMatchmakingServers_ReleaseRequest", null, ADDRESS);
+        static final MethodHandle ISteamMatchmakingServers_GetServerDetails = LIB.bind("osw_ISteamMatchmakingServers_GetServerDetails", ADDRESS, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamMatchmakingServers_CancelQuery = LIB.bind("osw_ISteamMatchmakingServers_CancelQuery", null, ADDRESS);
+        static final MethodHandle ISteamMatchmakingServers_RefreshQuery = LIB.bind("osw_ISteamMatchmakingServers_RefreshQuery", null, ADDRESS);
+        static final MethodHandle ISteamMatchmakingServers_IsRefreshing = LIB.bind("osw_ISteamMatchmakingServers_IsRefreshing", JAVA_BYTE, ADDRESS);
+        static final MethodHandle ISteamMatchmakingServers_GetServerCount = LIB.bind("osw_ISteamMatchmakingServers_GetServerCount", JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamMatchmakingServers_RefreshServer = LIB.bind("osw_ISteamMatchmakingServers_RefreshServer", null, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamMatchmakingServers_PingServer = LIB.bind("osw_ISteamMatchmakingServers_PingServer", JAVA_INT, JAVA_INT, JAVA_SHORT, ADDRESS);
         static final MethodHandle ISteamMatchmakingServers_PlayerDetails = LIB.bind("osw_ISteamMatchmakingServers_PlayerDetails", JAVA_INT, JAVA_INT, JAVA_SHORT, ADDRESS);
         static final MethodHandle ISteamMatchmakingServers_ServerRules = LIB.bind("osw_ISteamMatchmakingServers_ServerRules", JAVA_INT, JAVA_INT, JAVA_SHORT, ADDRESS);
         static final MethodHandle ISteamMatchmakingServers_ServerFriends = LIB.bind("osw_ISteamMatchmakingServers_ServerFriends", JAVA_INT, JAVA_INT, JAVA_SHORT, ADDRESS);
@@ -3236,17 +3247,94 @@ public final class Steam {
         static final MethodHandle ISteamRemoteStorage_UpdatePublishedFileTitle = LIB.bind("osw_ISteamRemoteStorage_UpdatePublishedFileTitle", JAVA_BYTE, JAVA_LONG, ADDRESS);
         static final MethodHandle ISteamRemoteStorage_UpdatePublishedFileDescription = LIB.bind("osw_ISteamRemoteStorage_UpdatePublishedFileDescription", JAVA_BYTE, JAVA_LONG, ADDRESS);
         static final MethodHandle ISteamRemoteStorage_UpdatePublishedFileVisibility = LIB.bind("osw_ISteamRemoteStorage_UpdatePublishedFileVisibility", JAVA_BYTE, JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamRemoteStorage_UpdatePublishedFileTags = LIB.bind("osw_ISteamRemoteStorage_UpdatePublishedFileTags", JAVA_BYTE, JAVA_LONG, ADDRESS);
-        static final MethodHandle ISteamRemoteStorage_CommitPublishedFileUpdate = LIB.bind("osw_ISteamRemoteStorage_CommitPublishedFileUpdate", JAVA_LONG, JAVA_LONG);
-        static final MethodHandle ISteamRemoteStorage_GetPublishedFileDetails = LIB.bind("osw_ISteamRemoteStorage_GetPublishedFileDetails", JAVA_LONG, JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamRemoteStorage_DeletePublishedFile = LIB.bind("osw_ISteamRemoteStorage_DeletePublishedFile", JAVA_LONG, JAVA_LONG);
-        static final MethodHandle ISteamRemoteStorage_EnumerateUserPublishedFiles = LIB.bind("osw_ISteamRemoteStorage_EnumerateUserPublishedFiles", JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamRemoteStorage_SubscribePublishedFile = LIB.bind("osw_ISteamRemoteStorage_SubscribePublishedFile", JAVA_LONG, JAVA_LONG);
-        static final MethodHandle ISteamRemoteStorage_EnumerateUserSubscribedFiles = LIB.bind("osw_ISteamRemoteStorage_EnumerateUserSubscribedFiles", JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamRemoteStorage_UnsubscribePublishedFile = LIB.bind("osw_ISteamRemoteStorage_UnsubscribePublishedFile", JAVA_LONG, JAVA_LONG);
-        static final MethodHandle ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription = LIB.bind("osw_ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription", JAVA_BYTE, JAVA_LONG, ADDRESS);
-        static final MethodHandle ISteamRemoteStorage_GetPublishedItemVoteDetails = LIB.bind("osw_ISteamRemoteStorage_GetPublishedItemVoteDetails", JAVA_LONG, JAVA_LONG);
-        static final MethodHandle ISteamRemoteStorage_UpdateUserPublishedItemVote = LIB.bind("osw_ISteamRemoteStorage_UpdateUserPublishedItemVote", JAVA_LONG, JAVA_LONG, JAVA_BYTE);
+    }
+
+    public MemorySegment ISteamMatchmakingServers_RequestFavoritesServerList(int a_iApp, MemorySegment a_ppchFilters, int a_nFilters, MemorySegment a_pRequestServersResponse) {
+        try {
+            return (MemorySegment) Handles5.ISteamMatchmakingServers_RequestFavoritesServerList.invokeExact(a_iApp, Bridge.address(a_ppchFilters), a_nFilters, Bridge.address(a_pRequestServersResponse));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment ISteamMatchmakingServers_RequestHistoryServerList(int a_iApp, MemorySegment a_ppchFilters, int a_nFilters, MemorySegment a_pRequestServersResponse) {
+        try {
+            return (MemorySegment) Handles5.ISteamMatchmakingServers_RequestHistoryServerList.invokeExact(a_iApp, Bridge.address(a_ppchFilters), a_nFilters, Bridge.address(a_pRequestServersResponse));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment ISteamMatchmakingServers_RequestSpectatorServerList(int a_iApp, MemorySegment a_ppchFilters, int a_nFilters, MemorySegment a_pRequestServersResponse) {
+        try {
+            return (MemorySegment) Handles5.ISteamMatchmakingServers_RequestSpectatorServerList.invokeExact(a_iApp, Bridge.address(a_ppchFilters), a_nFilters, Bridge.address(a_pRequestServersResponse));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamMatchmakingServers_ReleaseRequest(MemorySegment a_hServerListRequest) {
+        try {
+            Handles5.ISteamMatchmakingServers_ReleaseRequest.invokeExact(Bridge.address(a_hServerListRequest));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment ISteamMatchmakingServers_GetServerDetails(MemorySegment a_hRequest, int a_iServer) {
+        try {
+            return (MemorySegment) Handles5.ISteamMatchmakingServers_GetServerDetails.invokeExact(Bridge.address(a_hRequest), a_iServer);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamMatchmakingServers_CancelQuery(MemorySegment a_hRequest) {
+        try {
+            Handles5.ISteamMatchmakingServers_CancelQuery.invokeExact(Bridge.address(a_hRequest));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamMatchmakingServers_RefreshQuery(MemorySegment a_hRequest) {
+        try {
+            Handles5.ISteamMatchmakingServers_RefreshQuery.invokeExact(Bridge.address(a_hRequest));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamMatchmakingServers_IsRefreshing(MemorySegment a_hRequest) {
+        try {
+            return (byte) Handles5.ISteamMatchmakingServers_IsRefreshing.invokeExact(Bridge.address(a_hRequest));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamMatchmakingServers_GetServerCount(MemorySegment a_hRequest) {
+        try {
+            return (int) Handles5.ISteamMatchmakingServers_GetServerCount.invokeExact(Bridge.address(a_hRequest));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamMatchmakingServers_RefreshServer(MemorySegment a_hRequest, int a_iServer) {
+        try {
+            Handles5.ISteamMatchmakingServers_RefreshServer.invokeExact(Bridge.address(a_hRequest), a_iServer);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamMatchmakingServers_PingServer(int a_unIP, short a_usPort, MemorySegment a_pRequestServersResponse) {
+        try {
+            return (int) Handles5.ISteamMatchmakingServers_PingServer.invokeExact(a_unIP, a_usPort, Bridge.address(a_pRequestServersResponse));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public int ISteamMatchmakingServers_PlayerDetails(int a_unIP, short a_usPort, MemorySegment a_pRequestServersResponse) {
@@ -3673,95 +3761,18 @@ public final class Steam {
         }
     }
 
-    public byte ISteamRemoteStorage_UpdatePublishedFileTags(long a_updateHandle, MemorySegment a_pTags) {
-        try {
-            return (byte) Handles5.ISteamRemoteStorage_UpdatePublishedFileTags.invokeExact(a_updateHandle, Bridge.address(a_pTags));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemoteStorage_CommitPublishedFileUpdate(long a_updateHandle) {
-        try {
-            return (long) Handles5.ISteamRemoteStorage_CommitPublishedFileUpdate.invokeExact(a_updateHandle);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemoteStorage_GetPublishedFileDetails(long a_unPublishedFileId, int a_unMaxSecondsOld) {
-        try {
-            return (long) Handles5.ISteamRemoteStorage_GetPublishedFileDetails.invokeExact(a_unPublishedFileId, a_unMaxSecondsOld);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemoteStorage_DeletePublishedFile(long a_unPublishedFileId) {
-        try {
-            return (long) Handles5.ISteamRemoteStorage_DeletePublishedFile.invokeExact(a_unPublishedFileId);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemoteStorage_EnumerateUserPublishedFiles(int a_unStartIndex) {
-        try {
-            return (long) Handles5.ISteamRemoteStorage_EnumerateUserPublishedFiles.invokeExact(a_unStartIndex);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemoteStorage_SubscribePublishedFile(long a_unPublishedFileId) {
-        try {
-            return (long) Handles5.ISteamRemoteStorage_SubscribePublishedFile.invokeExact(a_unPublishedFileId);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemoteStorage_EnumerateUserSubscribedFiles(int a_unStartIndex) {
-        try {
-            return (long) Handles5.ISteamRemoteStorage_EnumerateUserSubscribedFiles.invokeExact(a_unStartIndex);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemoteStorage_UnsubscribePublishedFile(long a_unPublishedFileId) {
-        try {
-            return (long) Handles5.ISteamRemoteStorage_UnsubscribePublishedFile.invokeExact(a_unPublishedFileId);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription(long a_updateHandle, String a_pchChangeDescription) {
-        try (var scope = Arena.ofConfined()) {
-            return (byte) Handles5.ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription.invokeExact(a_updateHandle, Bridge.utf8(scope, a_pchChangeDescription));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemoteStorage_GetPublishedItemVoteDetails(long a_unPublishedFileId) {
-        try {
-            return (long) Handles5.ISteamRemoteStorage_GetPublishedItemVoteDetails.invokeExact(a_unPublishedFileId);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemoteStorage_UpdateUserPublishedItemVote(long a_unPublishedFileId, byte a_bVoteUp) {
-        try {
-            return (long) Handles5.ISteamRemoteStorage_UpdateUserPublishedItemVote.invokeExact(a_unPublishedFileId, a_bVoteUp);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles6 {
+        static final MethodHandle ISteamRemoteStorage_UpdatePublishedFileTags = LIB.bind("osw_ISteamRemoteStorage_UpdatePublishedFileTags", JAVA_BYTE, JAVA_LONG, ADDRESS);
+        static final MethodHandle ISteamRemoteStorage_CommitPublishedFileUpdate = LIB.bind("osw_ISteamRemoteStorage_CommitPublishedFileUpdate", JAVA_LONG, JAVA_LONG);
+        static final MethodHandle ISteamRemoteStorage_GetPublishedFileDetails = LIB.bind("osw_ISteamRemoteStorage_GetPublishedFileDetails", JAVA_LONG, JAVA_LONG, JAVA_INT);
+        static final MethodHandle ISteamRemoteStorage_DeletePublishedFile = LIB.bind("osw_ISteamRemoteStorage_DeletePublishedFile", JAVA_LONG, JAVA_LONG);
+        static final MethodHandle ISteamRemoteStorage_EnumerateUserPublishedFiles = LIB.bind("osw_ISteamRemoteStorage_EnumerateUserPublishedFiles", JAVA_LONG, JAVA_INT);
+        static final MethodHandle ISteamRemoteStorage_SubscribePublishedFile = LIB.bind("osw_ISteamRemoteStorage_SubscribePublishedFile", JAVA_LONG, JAVA_LONG);
+        static final MethodHandle ISteamRemoteStorage_EnumerateUserSubscribedFiles = LIB.bind("osw_ISteamRemoteStorage_EnumerateUserSubscribedFiles", JAVA_LONG, JAVA_INT);
+        static final MethodHandle ISteamRemoteStorage_UnsubscribePublishedFile = LIB.bind("osw_ISteamRemoteStorage_UnsubscribePublishedFile", JAVA_LONG, JAVA_LONG);
+        static final MethodHandle ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription = LIB.bind("osw_ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription", JAVA_BYTE, JAVA_LONG, ADDRESS);
+        static final MethodHandle ISteamRemoteStorage_GetPublishedItemVoteDetails = LIB.bind("osw_ISteamRemoteStorage_GetPublishedItemVoteDetails", JAVA_LONG, JAVA_LONG);
+        static final MethodHandle ISteamRemoteStorage_UpdateUserPublishedItemVote = LIB.bind("osw_ISteamRemoteStorage_UpdateUserPublishedItemVote", JAVA_LONG, JAVA_LONG, JAVA_BYTE);
         static final MethodHandle ISteamRemoteStorage_GetUserPublishedItemVoteDetails = LIB.bind("osw_ISteamRemoteStorage_GetUserPublishedItemVoteDetails", JAVA_LONG, JAVA_LONG);
         static final MethodHandle ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles = LIB.bind("osw_ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles", JAVA_LONG, JAVA_LONG, JAVA_INT, ADDRESS, ADDRESS);
         static final MethodHandle ISteamRemoteStorage_PublishVideo = LIB.bind("osw_ISteamRemoteStorage_PublishVideo", JAVA_LONG, JAVA_INT, ADDRESS, ADDRESS, ADDRESS, JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, ADDRESS);
@@ -3815,17 +3826,94 @@ public final class Steam {
         static final MethodHandle ISteamUserStats_GetGlobalStatDouble = LIB.bind("osw_ISteamUserStats_GetGlobalStatDouble", JAVA_BYTE, ADDRESS, ADDRESS);
         static final MethodHandle ISteamUserStats_GetGlobalStatHistoryInt64 = LIB.bind("osw_ISteamUserStats_GetGlobalStatHistoryInt64", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
         static final MethodHandle ISteamUserStats_GetGlobalStatHistoryDouble = LIB.bind("osw_ISteamUserStats_GetGlobalStatHistoryDouble", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUserStats_GetAchievementProgressLimitsInt32 = LIB.bind("osw_ISteamUserStats_GetAchievementProgressLimitsInt32", JAVA_BYTE, ADDRESS, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamUserStats_GetAchievementProgressLimitsFloat = LIB.bind("osw_ISteamUserStats_GetAchievementProgressLimitsFloat", JAVA_BYTE, ADDRESS, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamApps_BIsSubscribed = LIB.bind("osw_ISteamApps_BIsSubscribed", JAVA_BYTE);
-        static final MethodHandle ISteamApps_BIsLowViolence = LIB.bind("osw_ISteamApps_BIsLowViolence", JAVA_BYTE);
-        static final MethodHandle ISteamApps_BIsCybercafe = LIB.bind("osw_ISteamApps_BIsCybercafe", JAVA_BYTE);
-        static final MethodHandle ISteamApps_BIsVACBanned = LIB.bind("osw_ISteamApps_BIsVACBanned", JAVA_BYTE);
-        static final MethodHandle ISteamApps_GetCurrentGameLanguage = LIB.bind("osw_ISteamApps_GetCurrentGameLanguage", ADDRESS);
-        static final MethodHandle ISteamApps_GetAvailableGameLanguages = LIB.bind("osw_ISteamApps_GetAvailableGameLanguages", ADDRESS);
-        static final MethodHandle ISteamApps_BIsSubscribedApp = LIB.bind("osw_ISteamApps_BIsSubscribedApp", JAVA_BYTE, JAVA_INT);
-        static final MethodHandle ISteamApps_BIsDlcInstalled = LIB.bind("osw_ISteamApps_BIsDlcInstalled", JAVA_BYTE, JAVA_INT);
-        static final MethodHandle ISteamApps_GetEarliestPurchaseUnixTime = LIB.bind("osw_ISteamApps_GetEarliestPurchaseUnixTime", JAVA_INT, JAVA_INT);
+    }
+
+    public byte ISteamRemoteStorage_UpdatePublishedFileTags(long a_updateHandle, MemorySegment a_pTags) {
+        try {
+            return (byte) Handles6.ISteamRemoteStorage_UpdatePublishedFileTags.invokeExact(a_updateHandle, Bridge.address(a_pTags));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemoteStorage_CommitPublishedFileUpdate(long a_updateHandle) {
+        try {
+            return (long) Handles6.ISteamRemoteStorage_CommitPublishedFileUpdate.invokeExact(a_updateHandle);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemoteStorage_GetPublishedFileDetails(long a_unPublishedFileId, int a_unMaxSecondsOld) {
+        try {
+            return (long) Handles6.ISteamRemoteStorage_GetPublishedFileDetails.invokeExact(a_unPublishedFileId, a_unMaxSecondsOld);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemoteStorage_DeletePublishedFile(long a_unPublishedFileId) {
+        try {
+            return (long) Handles6.ISteamRemoteStorage_DeletePublishedFile.invokeExact(a_unPublishedFileId);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemoteStorage_EnumerateUserPublishedFiles(int a_unStartIndex) {
+        try {
+            return (long) Handles6.ISteamRemoteStorage_EnumerateUserPublishedFiles.invokeExact(a_unStartIndex);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemoteStorage_SubscribePublishedFile(long a_unPublishedFileId) {
+        try {
+            return (long) Handles6.ISteamRemoteStorage_SubscribePublishedFile.invokeExact(a_unPublishedFileId);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemoteStorage_EnumerateUserSubscribedFiles(int a_unStartIndex) {
+        try {
+            return (long) Handles6.ISteamRemoteStorage_EnumerateUserSubscribedFiles.invokeExact(a_unStartIndex);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemoteStorage_UnsubscribePublishedFile(long a_unPublishedFileId) {
+        try {
+            return (long) Handles6.ISteamRemoteStorage_UnsubscribePublishedFile.invokeExact(a_unPublishedFileId);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription(long a_updateHandle, String a_pchChangeDescription) {
+        try (var scope = Arena.ofConfined()) {
+            return (byte) Handles6.ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription.invokeExact(a_updateHandle, Bridge.utf8(scope, a_pchChangeDescription));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemoteStorage_GetPublishedItemVoteDetails(long a_unPublishedFileId) {
+        try {
+            return (long) Handles6.ISteamRemoteStorage_GetPublishedItemVoteDetails.invokeExact(a_unPublishedFileId);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemoteStorage_UpdateUserPublishedItemVote(long a_unPublishedFileId, byte a_bVoteUp) {
+        try {
+            return (long) Handles6.ISteamRemoteStorage_UpdateUserPublishedItemVote.invokeExact(a_unPublishedFileId, a_bVoteUp);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public long ISteamRemoteStorage_GetUserPublishedItemVoteDetails(long a_unPublishedFileId) {
@@ -4252,95 +4340,18 @@ public final class Steam {
         }
     }
 
-    public byte ISteamUserStats_GetAchievementProgressLimitsInt32(String a_pchName, MemorySegment a_pnMinProgress, MemorySegment a_pnMaxProgress) {
-        try (var scope = Arena.ofConfined()) {
-            return (byte) Handles6.ISteamUserStats_GetAchievementProgressLimitsInt32.invokeExact(Bridge.utf8(scope, a_pchName), Bridge.address(a_pnMinProgress), Bridge.address(a_pnMaxProgress));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUserStats_GetAchievementProgressLimitsFloat(String a_pchName, MemorySegment a_pfMinProgress, MemorySegment a_pfMaxProgress) {
-        try (var scope = Arena.ofConfined()) {
-            return (byte) Handles6.ISteamUserStats_GetAchievementProgressLimitsFloat.invokeExact(Bridge.utf8(scope, a_pchName), Bridge.address(a_pfMinProgress), Bridge.address(a_pfMaxProgress));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamApps_BIsSubscribed() {
-        try {
-            return (byte) Handles6.ISteamApps_BIsSubscribed.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamApps_BIsLowViolence() {
-        try {
-            return (byte) Handles6.ISteamApps_BIsLowViolence.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamApps_BIsCybercafe() {
-        try {
-            return (byte) Handles6.ISteamApps_BIsCybercafe.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamApps_BIsVACBanned() {
-        try {
-            return (byte) Handles6.ISteamApps_BIsVACBanned.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public String ISteamApps_GetCurrentGameLanguage() {
-        try {
-            return Bridge.copyString((MemorySegment) Handles6.ISteamApps_GetCurrentGameLanguage.invokeExact());
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public String ISteamApps_GetAvailableGameLanguages() {
-        try {
-            return Bridge.copyString((MemorySegment) Handles6.ISteamApps_GetAvailableGameLanguages.invokeExact());
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamApps_BIsSubscribedApp(int a_appID) {
-        try {
-            return (byte) Handles6.ISteamApps_BIsSubscribedApp.invokeExact(a_appID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamApps_BIsDlcInstalled(int a_appID) {
-        try {
-            return (byte) Handles6.ISteamApps_BIsDlcInstalled.invokeExact(a_appID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamApps_GetEarliestPurchaseUnixTime(int a_nAppID) {
-        try {
-            return (int) Handles6.ISteamApps_GetEarliestPurchaseUnixTime.invokeExact(a_nAppID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles7 {
+        static final MethodHandle ISteamUserStats_GetAchievementProgressLimitsInt32 = LIB.bind("osw_ISteamUserStats_GetAchievementProgressLimitsInt32", JAVA_BYTE, ADDRESS, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamUserStats_GetAchievementProgressLimitsFloat = LIB.bind("osw_ISteamUserStats_GetAchievementProgressLimitsFloat", JAVA_BYTE, ADDRESS, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamApps_BIsSubscribed = LIB.bind("osw_ISteamApps_BIsSubscribed", JAVA_BYTE);
+        static final MethodHandle ISteamApps_BIsLowViolence = LIB.bind("osw_ISteamApps_BIsLowViolence", JAVA_BYTE);
+        static final MethodHandle ISteamApps_BIsCybercafe = LIB.bind("osw_ISteamApps_BIsCybercafe", JAVA_BYTE);
+        static final MethodHandle ISteamApps_BIsVACBanned = LIB.bind("osw_ISteamApps_BIsVACBanned", JAVA_BYTE);
+        static final MethodHandle ISteamApps_GetCurrentGameLanguage = LIB.bind("osw_ISteamApps_GetCurrentGameLanguage", ADDRESS);
+        static final MethodHandle ISteamApps_GetAvailableGameLanguages = LIB.bind("osw_ISteamApps_GetAvailableGameLanguages", ADDRESS);
+        static final MethodHandle ISteamApps_BIsSubscribedApp = LIB.bind("osw_ISteamApps_BIsSubscribedApp", JAVA_BYTE, JAVA_INT);
+        static final MethodHandle ISteamApps_BIsDlcInstalled = LIB.bind("osw_ISteamApps_BIsDlcInstalled", JAVA_BYTE, JAVA_INT);
+        static final MethodHandle ISteamApps_GetEarliestPurchaseUnixTime = LIB.bind("osw_ISteamApps_GetEarliestPurchaseUnixTime", JAVA_INT, JAVA_INT);
         static final MethodHandle ISteamApps_BIsSubscribedFromFreeWeekend = LIB.bind("osw_ISteamApps_BIsSubscribedFromFreeWeekend", JAVA_BYTE);
         static final MethodHandle ISteamApps_GetDLCCount = LIB.bind("osw_ISteamApps_GetDLCCount", JAVA_INT);
         static final MethodHandle ISteamApps_BGetDLCDataByIndex = LIB.bind("osw_ISteamApps_BGetDLCDataByIndex", JAVA_BYTE, JAVA_INT, ADDRESS, ADDRESS, ADDRESS, JAVA_INT);
@@ -4394,17 +4405,94 @@ public final class Steam {
         static final MethodHandle ISteamScreenshots_TriggerScreenshot = LIB.bind("osw_ISteamScreenshots_TriggerScreenshot", null);
         static final MethodHandle ISteamScreenshots_HookScreenshots = LIB.bind("osw_ISteamScreenshots_HookScreenshots", null, JAVA_BYTE);
         static final MethodHandle ISteamScreenshots_SetLocation = LIB.bind("osw_ISteamScreenshots_SetLocation", JAVA_BYTE, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamScreenshots_TagUser = LIB.bind("osw_ISteamScreenshots_TagUser", JAVA_BYTE, JAVA_INT, JAVA_LONG);
-        static final MethodHandle ISteamScreenshots_TagPublishedFile = LIB.bind("osw_ISteamScreenshots_TagPublishedFile", JAVA_BYTE, JAVA_INT, JAVA_LONG);
-        static final MethodHandle ISteamScreenshots_IsScreenshotsHooked = LIB.bind("osw_ISteamScreenshots_IsScreenshotsHooked", JAVA_BYTE);
-        static final MethodHandle ISteamScreenshots_AddVRScreenshotToLibrary = LIB.bind("osw_ISteamScreenshots_AddVRScreenshotToLibrary", JAVA_INT, JAVA_INT, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamMusic_BIsEnabled = LIB.bind("osw_ISteamMusic_BIsEnabled", JAVA_BYTE);
-        static final MethodHandle ISteamMusic_BIsPlaying = LIB.bind("osw_ISteamMusic_BIsPlaying", JAVA_BYTE);
-        static final MethodHandle ISteamMusic_GetPlaybackStatus = LIB.bind("osw_ISteamMusic_GetPlaybackStatus", JAVA_INT);
-        static final MethodHandle ISteamMusic_Play = LIB.bind("osw_ISteamMusic_Play", null);
-        static final MethodHandle ISteamMusic_Pause = LIB.bind("osw_ISteamMusic_Pause", null);
-        static final MethodHandle ISteamMusic_PlayPrevious = LIB.bind("osw_ISteamMusic_PlayPrevious", null);
-        static final MethodHandle ISteamMusic_PlayNext = LIB.bind("osw_ISteamMusic_PlayNext", null);
+    }
+
+    public byte ISteamUserStats_GetAchievementProgressLimitsInt32(String a_pchName, MemorySegment a_pnMinProgress, MemorySegment a_pnMaxProgress) {
+        try (var scope = Arena.ofConfined()) {
+            return (byte) Handles7.ISteamUserStats_GetAchievementProgressLimitsInt32.invokeExact(Bridge.utf8(scope, a_pchName), Bridge.address(a_pnMinProgress), Bridge.address(a_pnMaxProgress));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUserStats_GetAchievementProgressLimitsFloat(String a_pchName, MemorySegment a_pfMinProgress, MemorySegment a_pfMaxProgress) {
+        try (var scope = Arena.ofConfined()) {
+            return (byte) Handles7.ISteamUserStats_GetAchievementProgressLimitsFloat.invokeExact(Bridge.utf8(scope, a_pchName), Bridge.address(a_pfMinProgress), Bridge.address(a_pfMaxProgress));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamApps_BIsSubscribed() {
+        try {
+            return (byte) Handles7.ISteamApps_BIsSubscribed.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamApps_BIsLowViolence() {
+        try {
+            return (byte) Handles7.ISteamApps_BIsLowViolence.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamApps_BIsCybercafe() {
+        try {
+            return (byte) Handles7.ISteamApps_BIsCybercafe.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamApps_BIsVACBanned() {
+        try {
+            return (byte) Handles7.ISteamApps_BIsVACBanned.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public String ISteamApps_GetCurrentGameLanguage() {
+        try {
+            return Bridge.copyString((MemorySegment) Handles7.ISteamApps_GetCurrentGameLanguage.invokeExact());
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public String ISteamApps_GetAvailableGameLanguages() {
+        try {
+            return Bridge.copyString((MemorySegment) Handles7.ISteamApps_GetAvailableGameLanguages.invokeExact());
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamApps_BIsSubscribedApp(int a_appID) {
+        try {
+            return (byte) Handles7.ISteamApps_BIsSubscribedApp.invokeExact(a_appID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamApps_BIsDlcInstalled(int a_appID) {
+        try {
+            return (byte) Handles7.ISteamApps_BIsDlcInstalled.invokeExact(a_appID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamApps_GetEarliestPurchaseUnixTime(int a_nAppID) {
+        try {
+            return (int) Handles7.ISteamApps_GetEarliestPurchaseUnixTime.invokeExact(a_nAppID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public byte ISteamApps_BIsSubscribedFromFreeWeekend() {
@@ -4831,95 +4919,18 @@ public final class Steam {
         }
     }
 
-    public byte ISteamScreenshots_TagUser(int a_hScreenshot, long a_steamID) {
-        try {
-            return (byte) Handles7.ISteamScreenshots_TagUser.invokeExact(a_hScreenshot, a_steamID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamScreenshots_TagPublishedFile(int a_hScreenshot, long a_unPublishedFileID) {
-        try {
-            return (byte) Handles7.ISteamScreenshots_TagPublishedFile.invokeExact(a_hScreenshot, a_unPublishedFileID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamScreenshots_IsScreenshotsHooked() {
-        try {
-            return (byte) Handles7.ISteamScreenshots_IsScreenshotsHooked.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamScreenshots_AddVRScreenshotToLibrary(int a_eType, String a_pchFilename, String a_pchVRFilename) {
-        try (var scope = Arena.ofConfined()) {
-            return (int) Handles7.ISteamScreenshots_AddVRScreenshotToLibrary.invokeExact(a_eType, Bridge.utf8(scope, a_pchFilename), Bridge.utf8(scope, a_pchVRFilename));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamMusic_BIsEnabled() {
-        try {
-            return (byte) Handles7.ISteamMusic_BIsEnabled.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamMusic_BIsPlaying() {
-        try {
-            return (byte) Handles7.ISteamMusic_BIsPlaying.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamMusic_GetPlaybackStatus() {
-        try {
-            return (int) Handles7.ISteamMusic_GetPlaybackStatus.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamMusic_Play() {
-        try {
-            Handles7.ISteamMusic_Play.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamMusic_Pause() {
-        try {
-            Handles7.ISteamMusic_Pause.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamMusic_PlayPrevious() {
-        try {
-            Handles7.ISteamMusic_PlayPrevious.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamMusic_PlayNext() {
-        try {
-            Handles7.ISteamMusic_PlayNext.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles8 {
+        static final MethodHandle ISteamScreenshots_TagUser = LIB.bind("osw_ISteamScreenshots_TagUser", JAVA_BYTE, JAVA_INT, JAVA_LONG);
+        static final MethodHandle ISteamScreenshots_TagPublishedFile = LIB.bind("osw_ISteamScreenshots_TagPublishedFile", JAVA_BYTE, JAVA_INT, JAVA_LONG);
+        static final MethodHandle ISteamScreenshots_IsScreenshotsHooked = LIB.bind("osw_ISteamScreenshots_IsScreenshotsHooked", JAVA_BYTE);
+        static final MethodHandle ISteamScreenshots_AddVRScreenshotToLibrary = LIB.bind("osw_ISteamScreenshots_AddVRScreenshotToLibrary", JAVA_INT, JAVA_INT, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamMusic_BIsEnabled = LIB.bind("osw_ISteamMusic_BIsEnabled", JAVA_BYTE);
+        static final MethodHandle ISteamMusic_BIsPlaying = LIB.bind("osw_ISteamMusic_BIsPlaying", JAVA_BYTE);
+        static final MethodHandle ISteamMusic_GetPlaybackStatus = LIB.bind("osw_ISteamMusic_GetPlaybackStatus", JAVA_INT);
+        static final MethodHandle ISteamMusic_Play = LIB.bind("osw_ISteamMusic_Play", null);
+        static final MethodHandle ISteamMusic_Pause = LIB.bind("osw_ISteamMusic_Pause", null);
+        static final MethodHandle ISteamMusic_PlayPrevious = LIB.bind("osw_ISteamMusic_PlayPrevious", null);
+        static final MethodHandle ISteamMusic_PlayNext = LIB.bind("osw_ISteamMusic_PlayNext", null);
         static final MethodHandle ISteamMusic_SetVolume = LIB.bind("osw_ISteamMusic_SetVolume", null, JAVA_FLOAT);
         static final MethodHandle ISteamMusic_GetVolume = LIB.bind("osw_ISteamMusic_GetVolume", JAVA_FLOAT);
         static final MethodHandle ISteamHTTP_CreateHTTPRequest = LIB.bind("osw_ISteamHTTP_CreateHTTPRequest", JAVA_INT, JAVA_INT, ADDRESS);
@@ -4973,17 +4984,94 @@ public final class Steam {
         static final MethodHandle ISteamInput_GetGlyphPNGForActionOrigin = LIB.bind("osw_ISteamInput_GetGlyphPNGForActionOrigin", ADDRESS, JAVA_INT, JAVA_INT, JAVA_INT);
         static final MethodHandle ISteamInput_GetGlyphSVGForActionOrigin = LIB.bind("osw_ISteamInput_GetGlyphSVGForActionOrigin", ADDRESS, JAVA_INT, JAVA_INT);
         static final MethodHandle ISteamInput_GetGlyphForActionOrigin_Legacy = LIB.bind("osw_ISteamInput_GetGlyphForActionOrigin_Legacy", ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamInput_GetStringForActionOrigin = LIB.bind("osw_ISteamInput_GetStringForActionOrigin", ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamInput_GetStringForAnalogActionName = LIB.bind("osw_ISteamInput_GetStringForAnalogActionName", ADDRESS, JAVA_LONG);
-        static final MethodHandle ISteamInput_StopAnalogActionMomentum = LIB.bind("osw_ISteamInput_StopAnalogActionMomentum", null, JAVA_LONG, JAVA_LONG);
-        static final MethodHandle ISteamInput_GetMotionData = LIB.bind("osw_ISteamInput_GetMotionData", null, JAVA_LONG, ADDRESS);
-        static final MethodHandle ISteamInput_TriggerVibration = LIB.bind("osw_ISteamInput_TriggerVibration", null, JAVA_LONG, JAVA_SHORT, JAVA_SHORT);
-        static final MethodHandle ISteamInput_TriggerVibrationExtended = LIB.bind("osw_ISteamInput_TriggerVibrationExtended", null, JAVA_LONG, JAVA_SHORT, JAVA_SHORT, JAVA_SHORT, JAVA_SHORT);
-        static final MethodHandle ISteamInput_TriggerSimpleHapticEvent = LIB.bind("osw_ISteamInput_TriggerSimpleHapticEvent", null, JAVA_LONG, JAVA_INT, JAVA_BYTE, JAVA_BYTE, JAVA_BYTE, JAVA_BYTE);
-        static final MethodHandle ISteamInput_SetLEDColor = LIB.bind("osw_ISteamInput_SetLEDColor", null, JAVA_LONG, JAVA_BYTE, JAVA_BYTE, JAVA_BYTE, JAVA_INT);
-        static final MethodHandle ISteamInput_Legacy_TriggerHapticPulse = LIB.bind("osw_ISteamInput_Legacy_TriggerHapticPulse", null, JAVA_LONG, JAVA_INT, JAVA_SHORT);
-        static final MethodHandle ISteamInput_Legacy_TriggerRepeatedHapticPulse = LIB.bind("osw_ISteamInput_Legacy_TriggerRepeatedHapticPulse", null, JAVA_LONG, JAVA_INT, JAVA_SHORT, JAVA_SHORT, JAVA_SHORT, JAVA_INT);
-        static final MethodHandle ISteamInput_ShowBindingPanel = LIB.bind("osw_ISteamInput_ShowBindingPanel", JAVA_BYTE, JAVA_LONG);
+    }
+
+    public byte ISteamScreenshots_TagUser(int a_hScreenshot, long a_steamID) {
+        try {
+            return (byte) Handles8.ISteamScreenshots_TagUser.invokeExact(a_hScreenshot, a_steamID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamScreenshots_TagPublishedFile(int a_hScreenshot, long a_unPublishedFileID) {
+        try {
+            return (byte) Handles8.ISteamScreenshots_TagPublishedFile.invokeExact(a_hScreenshot, a_unPublishedFileID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamScreenshots_IsScreenshotsHooked() {
+        try {
+            return (byte) Handles8.ISteamScreenshots_IsScreenshotsHooked.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamScreenshots_AddVRScreenshotToLibrary(int a_eType, String a_pchFilename, String a_pchVRFilename) {
+        try (var scope = Arena.ofConfined()) {
+            return (int) Handles8.ISteamScreenshots_AddVRScreenshotToLibrary.invokeExact(a_eType, Bridge.utf8(scope, a_pchFilename), Bridge.utf8(scope, a_pchVRFilename));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamMusic_BIsEnabled() {
+        try {
+            return (byte) Handles8.ISteamMusic_BIsEnabled.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamMusic_BIsPlaying() {
+        try {
+            return (byte) Handles8.ISteamMusic_BIsPlaying.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamMusic_GetPlaybackStatus() {
+        try {
+            return (int) Handles8.ISteamMusic_GetPlaybackStatus.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamMusic_Play() {
+        try {
+            Handles8.ISteamMusic_Play.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamMusic_Pause() {
+        try {
+            Handles8.ISteamMusic_Pause.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamMusic_PlayPrevious() {
+        try {
+            Handles8.ISteamMusic_PlayPrevious.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamMusic_PlayNext() {
+        try {
+            Handles8.ISteamMusic_PlayNext.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public void ISteamMusic_SetVolume(float a_flVolume) {
@@ -5410,95 +5498,18 @@ public final class Steam {
         }
     }
 
-    public String ISteamInput_GetStringForActionOrigin(int a_eOrigin) {
-        try {
-            return Bridge.copyString((MemorySegment) Handles8.ISteamInput_GetStringForActionOrigin.invokeExact(a_eOrigin));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public String ISteamInput_GetStringForAnalogActionName(long a_eActionHandle) {
-        try {
-            return Bridge.copyString((MemorySegment) Handles8.ISteamInput_GetStringForAnalogActionName.invokeExact(a_eActionHandle));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamInput_StopAnalogActionMomentum(long a_inputHandle, long a_eAction) {
-        try {
-            Handles8.ISteamInput_StopAnalogActionMomentum.invokeExact(a_inputHandle, a_eAction);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamInput_GetMotionData(long a_inputHandle, MemorySegment a_outValue) {
-        try {
-            Handles8.ISteamInput_GetMotionData.invokeExact(a_inputHandle, Bridge.address(a_outValue));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamInput_TriggerVibration(long a_inputHandle, short a_usLeftSpeed, short a_usRightSpeed) {
-        try {
-            Handles8.ISteamInput_TriggerVibration.invokeExact(a_inputHandle, a_usLeftSpeed, a_usRightSpeed);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamInput_TriggerVibrationExtended(long a_inputHandle, short a_usLeftSpeed, short a_usRightSpeed, short a_usLeftTriggerSpeed, short a_usRightTriggerSpeed) {
-        try {
-            Handles8.ISteamInput_TriggerVibrationExtended.invokeExact(a_inputHandle, a_usLeftSpeed, a_usRightSpeed, a_usLeftTriggerSpeed, a_usRightTriggerSpeed);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamInput_TriggerSimpleHapticEvent(long a_inputHandle, int a_eHapticLocation, byte a_nIntensity, byte a_nGainDB, byte a_nOtherIntensity, byte a_nOtherGainDB) {
-        try {
-            Handles8.ISteamInput_TriggerSimpleHapticEvent.invokeExact(a_inputHandle, a_eHapticLocation, a_nIntensity, a_nGainDB, a_nOtherIntensity, a_nOtherGainDB);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamInput_SetLEDColor(long a_inputHandle, byte a_nColorR, byte a_nColorG, byte a_nColorB, int a_nFlags) {
-        try {
-            Handles8.ISteamInput_SetLEDColor.invokeExact(a_inputHandle, a_nColorR, a_nColorG, a_nColorB, a_nFlags);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamInput_Legacy_TriggerHapticPulse(long a_inputHandle, int a_eTargetPad, short a_usDurationMicroSec) {
-        try {
-            Handles8.ISteamInput_Legacy_TriggerHapticPulse.invokeExact(a_inputHandle, a_eTargetPad, a_usDurationMicroSec);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamInput_Legacy_TriggerRepeatedHapticPulse(long a_inputHandle, int a_eTargetPad, short a_usDurationMicroSec, short a_usOffMicroSec, short a_unRepeat, int a_nFlags) {
-        try {
-            Handles8.ISteamInput_Legacy_TriggerRepeatedHapticPulse.invokeExact(a_inputHandle, a_eTargetPad, a_usDurationMicroSec, a_usOffMicroSec, a_unRepeat, a_nFlags);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamInput_ShowBindingPanel(long a_inputHandle) {
-        try {
-            return (byte) Handles8.ISteamInput_ShowBindingPanel.invokeExact(a_inputHandle);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles9 {
+        static final MethodHandle ISteamInput_GetStringForActionOrigin = LIB.bind("osw_ISteamInput_GetStringForActionOrigin", ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamInput_GetStringForAnalogActionName = LIB.bind("osw_ISteamInput_GetStringForAnalogActionName", ADDRESS, JAVA_LONG);
+        static final MethodHandle ISteamInput_StopAnalogActionMomentum = LIB.bind("osw_ISteamInput_StopAnalogActionMomentum", null, JAVA_LONG, JAVA_LONG);
+        static final MethodHandle ISteamInput_GetMotionData = LIB.bind("osw_ISteamInput_GetMotionData", null, JAVA_LONG, ADDRESS);
+        static final MethodHandle ISteamInput_TriggerVibration = LIB.bind("osw_ISteamInput_TriggerVibration", null, JAVA_LONG, JAVA_SHORT, JAVA_SHORT);
+        static final MethodHandle ISteamInput_TriggerVibrationExtended = LIB.bind("osw_ISteamInput_TriggerVibrationExtended", null, JAVA_LONG, JAVA_SHORT, JAVA_SHORT, JAVA_SHORT, JAVA_SHORT);
+        static final MethodHandle ISteamInput_TriggerSimpleHapticEvent = LIB.bind("osw_ISteamInput_TriggerSimpleHapticEvent", null, JAVA_LONG, JAVA_INT, JAVA_BYTE, JAVA_BYTE, JAVA_BYTE, JAVA_BYTE);
+        static final MethodHandle ISteamInput_SetLEDColor = LIB.bind("osw_ISteamInput_SetLEDColor", null, JAVA_LONG, JAVA_BYTE, JAVA_BYTE, JAVA_BYTE, JAVA_INT);
+        static final MethodHandle ISteamInput_Legacy_TriggerHapticPulse = LIB.bind("osw_ISteamInput_Legacy_TriggerHapticPulse", null, JAVA_LONG, JAVA_INT, JAVA_SHORT);
+        static final MethodHandle ISteamInput_Legacy_TriggerRepeatedHapticPulse = LIB.bind("osw_ISteamInput_Legacy_TriggerRepeatedHapticPulse", null, JAVA_LONG, JAVA_INT, JAVA_SHORT, JAVA_SHORT, JAVA_SHORT, JAVA_INT);
+        static final MethodHandle ISteamInput_ShowBindingPanel = LIB.bind("osw_ISteamInput_ShowBindingPanel", JAVA_BYTE, JAVA_LONG);
         static final MethodHandle ISteamInput_GetInputTypeForHandle = LIB.bind("osw_ISteamInput_GetInputTypeForHandle", JAVA_INT, JAVA_LONG);
         static final MethodHandle ISteamInput_GetControllerForGamepadIndex = LIB.bind("osw_ISteamInput_GetControllerForGamepadIndex", JAVA_LONG, JAVA_INT);
         static final MethodHandle ISteamInput_GetGamepadIndexForController = LIB.bind("osw_ISteamInput_GetGamepadIndexForController", JAVA_INT, JAVA_LONG);
@@ -5552,17 +5563,94 @@ public final class Steam {
         static final MethodHandle ISteamUGC_GetQueryUGCResult = LIB.bind("osw_ISteamUGC_GetQueryUGCResult", JAVA_BYTE, JAVA_LONG, JAVA_INT, ADDRESS);
         static final MethodHandle ISteamUGC_GetQueryUGCNumTags = LIB.bind("osw_ISteamUGC_GetQueryUGCNumTags", JAVA_INT, JAVA_LONG, JAVA_INT);
         static final MethodHandle ISteamUGC_GetQueryUGCTag = LIB.bind("osw_ISteamUGC_GetQueryUGCTag", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUGC_GetQueryUGCTagDisplayName = LIB.bind("osw_ISteamUGC_GetQueryUGCTagDisplayName", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUGC_GetQueryUGCPreviewURL = LIB.bind("osw_ISteamUGC_GetQueryUGCPreviewURL", JAVA_BYTE, JAVA_LONG, JAVA_INT, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUGC_GetQueryUGCMetadata = LIB.bind("osw_ISteamUGC_GetQueryUGCMetadata", JAVA_BYTE, JAVA_LONG, JAVA_INT, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUGC_GetQueryUGCChildren = LIB.bind("osw_ISteamUGC_GetQueryUGCChildren", JAVA_BYTE, JAVA_LONG, JAVA_INT, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUGC_GetQueryUGCStatistic = LIB.bind("osw_ISteamUGC_GetQueryUGCStatistic", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamUGC_GetQueryUGCNumAdditionalPreviews = LIB.bind("osw_ISteamUGC_GetQueryUGCNumAdditionalPreviews", JAVA_INT, JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamUGC_GetQueryUGCAdditionalPreview = LIB.bind("osw_ISteamUGC_GetQueryUGCAdditionalPreview", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamUGC_GetQueryUGCNumKeyValueTags = LIB.bind("osw_ISteamUGC_GetQueryUGCNumKeyValueTags", JAVA_INT, JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamUGC_GetQueryUGCKeyValueTag = LIB.bind("osw_ISteamUGC_GetQueryUGCKeyValueTag", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUGC_GetQueryFirstUGCKeyValueTag = LIB.bind("osw_ISteamUGC_GetQueryFirstUGCKeyValueTag", JAVA_BYTE, JAVA_LONG, JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamUGC_GetNumSupportedGameVersions = LIB.bind("osw_ISteamUGC_GetNumSupportedGameVersions", JAVA_INT, JAVA_LONG, JAVA_INT);
+    }
+
+    public String ISteamInput_GetStringForActionOrigin(int a_eOrigin) {
+        try {
+            return Bridge.copyString((MemorySegment) Handles9.ISteamInput_GetStringForActionOrigin.invokeExact(a_eOrigin));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public String ISteamInput_GetStringForAnalogActionName(long a_eActionHandle) {
+        try {
+            return Bridge.copyString((MemorySegment) Handles9.ISteamInput_GetStringForAnalogActionName.invokeExact(a_eActionHandle));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamInput_StopAnalogActionMomentum(long a_inputHandle, long a_eAction) {
+        try {
+            Handles9.ISteamInput_StopAnalogActionMomentum.invokeExact(a_inputHandle, a_eAction);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamInput_GetMotionData(long a_inputHandle, MemorySegment a_outValue) {
+        try {
+            Handles9.ISteamInput_GetMotionData.invokeExact(a_inputHandle, Bridge.address(a_outValue));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamInput_TriggerVibration(long a_inputHandle, short a_usLeftSpeed, short a_usRightSpeed) {
+        try {
+            Handles9.ISteamInput_TriggerVibration.invokeExact(a_inputHandle, a_usLeftSpeed, a_usRightSpeed);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamInput_TriggerVibrationExtended(long a_inputHandle, short a_usLeftSpeed, short a_usRightSpeed, short a_usLeftTriggerSpeed, short a_usRightTriggerSpeed) {
+        try {
+            Handles9.ISteamInput_TriggerVibrationExtended.invokeExact(a_inputHandle, a_usLeftSpeed, a_usRightSpeed, a_usLeftTriggerSpeed, a_usRightTriggerSpeed);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamInput_TriggerSimpleHapticEvent(long a_inputHandle, int a_eHapticLocation, byte a_nIntensity, byte a_nGainDB, byte a_nOtherIntensity, byte a_nOtherGainDB) {
+        try {
+            Handles9.ISteamInput_TriggerSimpleHapticEvent.invokeExact(a_inputHandle, a_eHapticLocation, a_nIntensity, a_nGainDB, a_nOtherIntensity, a_nOtherGainDB);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamInput_SetLEDColor(long a_inputHandle, byte a_nColorR, byte a_nColorG, byte a_nColorB, int a_nFlags) {
+        try {
+            Handles9.ISteamInput_SetLEDColor.invokeExact(a_inputHandle, a_nColorR, a_nColorG, a_nColorB, a_nFlags);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamInput_Legacy_TriggerHapticPulse(long a_inputHandle, int a_eTargetPad, short a_usDurationMicroSec) {
+        try {
+            Handles9.ISteamInput_Legacy_TriggerHapticPulse.invokeExact(a_inputHandle, a_eTargetPad, a_usDurationMicroSec);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamInput_Legacy_TriggerRepeatedHapticPulse(long a_inputHandle, int a_eTargetPad, short a_usDurationMicroSec, short a_usOffMicroSec, short a_unRepeat, int a_nFlags) {
+        try {
+            Handles9.ISteamInput_Legacy_TriggerRepeatedHapticPulse.invokeExact(a_inputHandle, a_eTargetPad, a_usDurationMicroSec, a_usOffMicroSec, a_unRepeat, a_nFlags);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamInput_ShowBindingPanel(long a_inputHandle) {
+        try {
+            return (byte) Handles9.ISteamInput_ShowBindingPanel.invokeExact(a_inputHandle);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public int ISteamInput_GetInputTypeForHandle(long a_inputHandle) {
@@ -5989,95 +6077,18 @@ public final class Steam {
         }
     }
 
-    public byte ISteamUGC_GetQueryUGCTagDisplayName(long a_handle, int a_index, int a_indexTag, MemorySegment a_pchValue, int a_cchValueSize) {
-        try {
-            return (byte) Handles9.ISteamUGC_GetQueryUGCTagDisplayName.invokeExact(a_handle, a_index, a_indexTag, Bridge.address(a_pchValue), a_cchValueSize);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_GetQueryUGCPreviewURL(long a_handle, int a_index, MemorySegment a_pchURL, int a_cchURLSize) {
-        try {
-            return (byte) Handles9.ISteamUGC_GetQueryUGCPreviewURL.invokeExact(a_handle, a_index, Bridge.address(a_pchURL), a_cchURLSize);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_GetQueryUGCMetadata(long a_handle, int a_index, MemorySegment a_pchMetadata, int a_cchMetadatasize) {
-        try {
-            return (byte) Handles9.ISteamUGC_GetQueryUGCMetadata.invokeExact(a_handle, a_index, Bridge.address(a_pchMetadata), a_cchMetadatasize);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_GetQueryUGCChildren(long a_handle, int a_index, MemorySegment a_pvecPublishedFileID, int a_cMaxEntries) {
-        try {
-            return (byte) Handles9.ISteamUGC_GetQueryUGCChildren.invokeExact(a_handle, a_index, Bridge.address(a_pvecPublishedFileID), a_cMaxEntries);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_GetQueryUGCStatistic(long a_handle, int a_index, int a_eStatType, MemorySegment a_pStatValue) {
-        try {
-            return (byte) Handles9.ISteamUGC_GetQueryUGCStatistic.invokeExact(a_handle, a_index, a_eStatType, Bridge.address(a_pStatValue));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUGC_GetQueryUGCNumAdditionalPreviews(long a_handle, int a_index) {
-        try {
-            return (int) Handles9.ISteamUGC_GetQueryUGCNumAdditionalPreviews.invokeExact(a_handle, a_index);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_GetQueryUGCAdditionalPreview(long a_handle, int a_index, int a_previewIndex, MemorySegment a_pchURLOrVideoID, int a_cchURLSize, MemorySegment a_pchOriginalFileName, int a_cchOriginalFileNameSize, MemorySegment a_pPreviewType) {
-        try {
-            return (byte) Handles9.ISteamUGC_GetQueryUGCAdditionalPreview.invokeExact(a_handle, a_index, a_previewIndex, Bridge.address(a_pchURLOrVideoID), a_cchURLSize, Bridge.address(a_pchOriginalFileName), a_cchOriginalFileNameSize, Bridge.address(a_pPreviewType));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUGC_GetQueryUGCNumKeyValueTags(long a_handle, int a_index) {
-        try {
-            return (int) Handles9.ISteamUGC_GetQueryUGCNumKeyValueTags.invokeExact(a_handle, a_index);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_GetQueryUGCKeyValueTag(long a_handle, int a_index, int a_keyValueTagIndex, MemorySegment a_pchKey, int a_cchKeySize, MemorySegment a_pchValue, int a_cchValueSize) {
-        try {
-            return (byte) Handles9.ISteamUGC_GetQueryUGCKeyValueTag.invokeExact(a_handle, a_index, a_keyValueTagIndex, Bridge.address(a_pchKey), a_cchKeySize, Bridge.address(a_pchValue), a_cchValueSize);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_GetQueryFirstUGCKeyValueTag(long a_handle, int a_index, String a_pchKey, MemorySegment a_pchValue, int a_cchValueSize) {
-        try (var scope = Arena.ofConfined()) {
-            return (byte) Handles9.ISteamUGC_GetQueryFirstUGCKeyValueTag.invokeExact(a_handle, a_index, Bridge.utf8(scope, a_pchKey), Bridge.address(a_pchValue), a_cchValueSize);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUGC_GetNumSupportedGameVersions(long a_handle, int a_index) {
-        try {
-            return (int) Handles9.ISteamUGC_GetNumSupportedGameVersions.invokeExact(a_handle, a_index);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles10 {
+        static final MethodHandle ISteamUGC_GetQueryUGCTagDisplayName = LIB.bind("osw_ISteamUGC_GetQueryUGCTagDisplayName", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamUGC_GetQueryUGCPreviewURL = LIB.bind("osw_ISteamUGC_GetQueryUGCPreviewURL", JAVA_BYTE, JAVA_LONG, JAVA_INT, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamUGC_GetQueryUGCMetadata = LIB.bind("osw_ISteamUGC_GetQueryUGCMetadata", JAVA_BYTE, JAVA_LONG, JAVA_INT, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamUGC_GetQueryUGCChildren = LIB.bind("osw_ISteamUGC_GetQueryUGCChildren", JAVA_BYTE, JAVA_LONG, JAVA_INT, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamUGC_GetQueryUGCStatistic = LIB.bind("osw_ISteamUGC_GetQueryUGCStatistic", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamUGC_GetQueryUGCNumAdditionalPreviews = LIB.bind("osw_ISteamUGC_GetQueryUGCNumAdditionalPreviews", JAVA_INT, JAVA_LONG, JAVA_INT);
+        static final MethodHandle ISteamUGC_GetQueryUGCAdditionalPreview = LIB.bind("osw_ISteamUGC_GetQueryUGCAdditionalPreview", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamUGC_GetQueryUGCNumKeyValueTags = LIB.bind("osw_ISteamUGC_GetQueryUGCNumKeyValueTags", JAVA_INT, JAVA_LONG, JAVA_INT);
+        static final MethodHandle ISteamUGC_GetQueryUGCKeyValueTag = LIB.bind("osw_ISteamUGC_GetQueryUGCKeyValueTag", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamUGC_GetQueryFirstUGCKeyValueTag = LIB.bind("osw_ISteamUGC_GetQueryFirstUGCKeyValueTag", JAVA_BYTE, JAVA_LONG, JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamUGC_GetNumSupportedGameVersions = LIB.bind("osw_ISteamUGC_GetNumSupportedGameVersions", JAVA_INT, JAVA_LONG, JAVA_INT);
         static final MethodHandle ISteamUGC_GetSupportedGameVersionData = LIB.bind("osw_ISteamUGC_GetSupportedGameVersionData", JAVA_BYTE, JAVA_LONG, JAVA_INT, JAVA_INT, ADDRESS, ADDRESS, JAVA_INT);
         static final MethodHandle ISteamUGC_GetQueryUGCContentDescriptors = LIB.bind("osw_ISteamUGC_GetQueryUGCContentDescriptors", JAVA_INT, JAVA_LONG, JAVA_INT, ADDRESS, JAVA_INT);
         static final MethodHandle ISteamUGC_ReleaseQueryUGCRequest = LIB.bind("osw_ISteamUGC_ReleaseQueryUGCRequest", JAVA_BYTE, JAVA_LONG);
@@ -6131,17 +6142,94 @@ public final class Steam {
         static final MethodHandle ISteamUGC_GetUserItemVote = LIB.bind("osw_ISteamUGC_GetUserItemVote", JAVA_LONG, JAVA_LONG);
         static final MethodHandle ISteamUGC_AddItemToFavorites = LIB.bind("osw_ISteamUGC_AddItemToFavorites", JAVA_LONG, JAVA_INT, JAVA_LONG);
         static final MethodHandle ISteamUGC_RemoveItemFromFavorites = LIB.bind("osw_ISteamUGC_RemoveItemFromFavorites", JAVA_LONG, JAVA_INT, JAVA_LONG);
-        static final MethodHandle ISteamUGC_SubscribeItem = LIB.bind("osw_ISteamUGC_SubscribeItem", JAVA_LONG, JAVA_LONG);
-        static final MethodHandle ISteamUGC_UnsubscribeItem = LIB.bind("osw_ISteamUGC_UnsubscribeItem", JAVA_LONG, JAVA_LONG);
-        static final MethodHandle ISteamUGC_GetNumSubscribedItems = LIB.bind("osw_ISteamUGC_GetNumSubscribedItems", JAVA_INT, JAVA_BYTE);
-        static final MethodHandle ISteamUGC_GetSubscribedItems = LIB.bind("osw_ISteamUGC_GetSubscribedItems", JAVA_INT, ADDRESS, JAVA_INT, JAVA_BYTE);
-        static final MethodHandle ISteamUGC_GetItemState = LIB.bind("osw_ISteamUGC_GetItemState", JAVA_INT, JAVA_LONG);
-        static final MethodHandle ISteamUGC_GetItemInstallInfo = LIB.bind("osw_ISteamUGC_GetItemInstallInfo", JAVA_BYTE, JAVA_LONG, ADDRESS, ADDRESS, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamUGC_GetItemDownloadInfo = LIB.bind("osw_ISteamUGC_GetItemDownloadInfo", JAVA_BYTE, JAVA_LONG, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamUGC_DownloadItem = LIB.bind("osw_ISteamUGC_DownloadItem", JAVA_BYTE, JAVA_LONG, JAVA_BYTE);
-        static final MethodHandle ISteamUGC_BInitWorkshopForGameServer = LIB.bind("osw_ISteamUGC_BInitWorkshopForGameServer", JAVA_BYTE, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamUGC_SuspendDownloads = LIB.bind("osw_ISteamUGC_SuspendDownloads", null, JAVA_BYTE);
-        static final MethodHandle ISteamUGC_StartPlaytimeTracking = LIB.bind("osw_ISteamUGC_StartPlaytimeTracking", JAVA_LONG, ADDRESS, JAVA_INT);
+    }
+
+    public byte ISteamUGC_GetQueryUGCTagDisplayName(long a_handle, int a_index, int a_indexTag, MemorySegment a_pchValue, int a_cchValueSize) {
+        try {
+            return (byte) Handles10.ISteamUGC_GetQueryUGCTagDisplayName.invokeExact(a_handle, a_index, a_indexTag, Bridge.address(a_pchValue), a_cchValueSize);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_GetQueryUGCPreviewURL(long a_handle, int a_index, MemorySegment a_pchURL, int a_cchURLSize) {
+        try {
+            return (byte) Handles10.ISteamUGC_GetQueryUGCPreviewURL.invokeExact(a_handle, a_index, Bridge.address(a_pchURL), a_cchURLSize);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_GetQueryUGCMetadata(long a_handle, int a_index, MemorySegment a_pchMetadata, int a_cchMetadatasize) {
+        try {
+            return (byte) Handles10.ISteamUGC_GetQueryUGCMetadata.invokeExact(a_handle, a_index, Bridge.address(a_pchMetadata), a_cchMetadatasize);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_GetQueryUGCChildren(long a_handle, int a_index, MemorySegment a_pvecPublishedFileID, int a_cMaxEntries) {
+        try {
+            return (byte) Handles10.ISteamUGC_GetQueryUGCChildren.invokeExact(a_handle, a_index, Bridge.address(a_pvecPublishedFileID), a_cMaxEntries);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_GetQueryUGCStatistic(long a_handle, int a_index, int a_eStatType, MemorySegment a_pStatValue) {
+        try {
+            return (byte) Handles10.ISteamUGC_GetQueryUGCStatistic.invokeExact(a_handle, a_index, a_eStatType, Bridge.address(a_pStatValue));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUGC_GetQueryUGCNumAdditionalPreviews(long a_handle, int a_index) {
+        try {
+            return (int) Handles10.ISteamUGC_GetQueryUGCNumAdditionalPreviews.invokeExact(a_handle, a_index);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_GetQueryUGCAdditionalPreview(long a_handle, int a_index, int a_previewIndex, MemorySegment a_pchURLOrVideoID, int a_cchURLSize, MemorySegment a_pchOriginalFileName, int a_cchOriginalFileNameSize, MemorySegment a_pPreviewType) {
+        try {
+            return (byte) Handles10.ISteamUGC_GetQueryUGCAdditionalPreview.invokeExact(a_handle, a_index, a_previewIndex, Bridge.address(a_pchURLOrVideoID), a_cchURLSize, Bridge.address(a_pchOriginalFileName), a_cchOriginalFileNameSize, Bridge.address(a_pPreviewType));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUGC_GetQueryUGCNumKeyValueTags(long a_handle, int a_index) {
+        try {
+            return (int) Handles10.ISteamUGC_GetQueryUGCNumKeyValueTags.invokeExact(a_handle, a_index);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_GetQueryUGCKeyValueTag(long a_handle, int a_index, int a_keyValueTagIndex, MemorySegment a_pchKey, int a_cchKeySize, MemorySegment a_pchValue, int a_cchValueSize) {
+        try {
+            return (byte) Handles10.ISteamUGC_GetQueryUGCKeyValueTag.invokeExact(a_handle, a_index, a_keyValueTagIndex, Bridge.address(a_pchKey), a_cchKeySize, Bridge.address(a_pchValue), a_cchValueSize);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_GetQueryFirstUGCKeyValueTag(long a_handle, int a_index, String a_pchKey, MemorySegment a_pchValue, int a_cchValueSize) {
+        try (var scope = Arena.ofConfined()) {
+            return (byte) Handles10.ISteamUGC_GetQueryFirstUGCKeyValueTag.invokeExact(a_handle, a_index, Bridge.utf8(scope, a_pchKey), Bridge.address(a_pchValue), a_cchValueSize);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUGC_GetNumSupportedGameVersions(long a_handle, int a_index) {
+        try {
+            return (int) Handles10.ISteamUGC_GetNumSupportedGameVersions.invokeExact(a_handle, a_index);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public byte ISteamUGC_GetSupportedGameVersionData(long a_handle, int a_index, int a_versionIndex, MemorySegment a_pchGameBranchMin, MemorySegment a_pchGameBranchMax, int a_cchGameBranchSize) {
@@ -6568,95 +6656,18 @@ public final class Steam {
         }
     }
 
-    public long ISteamUGC_SubscribeItem(long a_nPublishedFileID) {
-        try {
-            return (long) Handles10.ISteamUGC_SubscribeItem.invokeExact(a_nPublishedFileID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamUGC_UnsubscribeItem(long a_nPublishedFileID) {
-        try {
-            return (long) Handles10.ISteamUGC_UnsubscribeItem.invokeExact(a_nPublishedFileID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUGC_GetNumSubscribedItems(byte a_bIncludeLocallyDisabled) {
-        try {
-            return (int) Handles10.ISteamUGC_GetNumSubscribedItems.invokeExact(a_bIncludeLocallyDisabled);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUGC_GetSubscribedItems(MemorySegment a_pvecPublishedFileID, int a_cMaxEntries, byte a_bIncludeLocallyDisabled) {
-        try {
-            return (int) Handles10.ISteamUGC_GetSubscribedItems.invokeExact(Bridge.address(a_pvecPublishedFileID), a_cMaxEntries, a_bIncludeLocallyDisabled);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamUGC_GetItemState(long a_nPublishedFileID) {
-        try {
-            return (int) Handles10.ISteamUGC_GetItemState.invokeExact(a_nPublishedFileID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_GetItemInstallInfo(long a_nPublishedFileID, MemorySegment a_punSizeOnDisk, MemorySegment a_pchFolder, int a_cchFolderSize, MemorySegment a_punTimeStamp) {
-        try {
-            return (byte) Handles10.ISteamUGC_GetItemInstallInfo.invokeExact(a_nPublishedFileID, Bridge.address(a_punSizeOnDisk), Bridge.address(a_pchFolder), a_cchFolderSize, Bridge.address(a_punTimeStamp));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_GetItemDownloadInfo(long a_nPublishedFileID, MemorySegment a_punBytesDownloaded, MemorySegment a_punBytesTotal) {
-        try {
-            return (byte) Handles10.ISteamUGC_GetItemDownloadInfo.invokeExact(a_nPublishedFileID, Bridge.address(a_punBytesDownloaded), Bridge.address(a_punBytesTotal));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_DownloadItem(long a_nPublishedFileID, byte a_bHighPriority) {
-        try {
-            return (byte) Handles10.ISteamUGC_DownloadItem.invokeExact(a_nPublishedFileID, a_bHighPriority);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamUGC_BInitWorkshopForGameServer(int a_unWorkshopDepotID, String a_pszFolder) {
-        try (var scope = Arena.ofConfined()) {
-            return (byte) Handles10.ISteamUGC_BInitWorkshopForGameServer.invokeExact(a_unWorkshopDepotID, Bridge.utf8(scope, a_pszFolder));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamUGC_SuspendDownloads(byte a_bSuspend) {
-        try {
-            Handles10.ISteamUGC_SuspendDownloads.invokeExact(a_bSuspend);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamUGC_StartPlaytimeTracking(MemorySegment a_pvecPublishedFileID, int a_unNumPublishedFileIDs) {
-        try {
-            return (long) Handles10.ISteamUGC_StartPlaytimeTracking.invokeExact(Bridge.address(a_pvecPublishedFileID), a_unNumPublishedFileIDs);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles11 {
+        static final MethodHandle ISteamUGC_SubscribeItem = LIB.bind("osw_ISteamUGC_SubscribeItem", JAVA_LONG, JAVA_LONG);
+        static final MethodHandle ISteamUGC_UnsubscribeItem = LIB.bind("osw_ISteamUGC_UnsubscribeItem", JAVA_LONG, JAVA_LONG);
+        static final MethodHandle ISteamUGC_GetNumSubscribedItems = LIB.bind("osw_ISteamUGC_GetNumSubscribedItems", JAVA_INT, JAVA_BYTE);
+        static final MethodHandle ISteamUGC_GetSubscribedItems = LIB.bind("osw_ISteamUGC_GetSubscribedItems", JAVA_INT, ADDRESS, JAVA_INT, JAVA_BYTE);
+        static final MethodHandle ISteamUGC_GetItemState = LIB.bind("osw_ISteamUGC_GetItemState", JAVA_INT, JAVA_LONG);
+        static final MethodHandle ISteamUGC_GetItemInstallInfo = LIB.bind("osw_ISteamUGC_GetItemInstallInfo", JAVA_BYTE, JAVA_LONG, ADDRESS, ADDRESS, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamUGC_GetItemDownloadInfo = LIB.bind("osw_ISteamUGC_GetItemDownloadInfo", JAVA_BYTE, JAVA_LONG, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamUGC_DownloadItem = LIB.bind("osw_ISteamUGC_DownloadItem", JAVA_BYTE, JAVA_LONG, JAVA_BYTE);
+        static final MethodHandle ISteamUGC_BInitWorkshopForGameServer = LIB.bind("osw_ISteamUGC_BInitWorkshopForGameServer", JAVA_BYTE, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamUGC_SuspendDownloads = LIB.bind("osw_ISteamUGC_SuspendDownloads", null, JAVA_BYTE);
+        static final MethodHandle ISteamUGC_StartPlaytimeTracking = LIB.bind("osw_ISteamUGC_StartPlaytimeTracking", JAVA_LONG, ADDRESS, JAVA_INT);
         static final MethodHandle ISteamUGC_StopPlaytimeTracking = LIB.bind("osw_ISteamUGC_StopPlaytimeTracking", JAVA_LONG, ADDRESS, JAVA_INT);
         static final MethodHandle ISteamUGC_StopPlaytimeTrackingForAllItems = LIB.bind("osw_ISteamUGC_StopPlaytimeTrackingForAllItems", JAVA_LONG);
         static final MethodHandle ISteamUGC_AddDependency = LIB.bind("osw_ISteamUGC_AddDependency", JAVA_LONG, JAVA_LONG, JAVA_LONG);
@@ -6710,17 +6721,94 @@ public final class Steam {
         static final MethodHandle ISteamHTMLSurface_AllowStartRequest = LIB.bind("osw_ISteamHTMLSurface_AllowStartRequest", null, JAVA_INT, JAVA_BYTE);
         static final MethodHandle ISteamHTMLSurface_JSDialogResponse = LIB.bind("osw_ISteamHTMLSurface_JSDialogResponse", null, JAVA_INT, JAVA_BYTE);
         static final MethodHandle ISteamHTMLSurface_FileLoadDialogResponse = LIB.bind("osw_ISteamHTMLSurface_FileLoadDialogResponse", null, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamInventory_GetResultStatus = LIB.bind("osw_ISteamInventory_GetResultStatus", JAVA_INT, JAVA_INT);
-        static final MethodHandle ISteamInventory_GetResultItems = LIB.bind("osw_ISteamInventory_GetResultItems", JAVA_BYTE, JAVA_INT, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamInventory_GetResultItemProperty = LIB.bind("osw_ISteamInventory_GetResultItemProperty", JAVA_BYTE, JAVA_INT, JAVA_INT, ADDRESS, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamInventory_GetResultTimestamp = LIB.bind("osw_ISteamInventory_GetResultTimestamp", JAVA_INT, JAVA_INT);
-        static final MethodHandle ISteamInventory_CheckResultSteamID = LIB.bind("osw_ISteamInventory_CheckResultSteamID", JAVA_BYTE, JAVA_INT, JAVA_LONG);
-        static final MethodHandle ISteamInventory_DestroyResult = LIB.bind("osw_ISteamInventory_DestroyResult", null, JAVA_INT);
-        static final MethodHandle ISteamInventory_GetAllItems = LIB.bind("osw_ISteamInventory_GetAllItems", JAVA_BYTE, ADDRESS);
-        static final MethodHandle ISteamInventory_GetItemsByID = LIB.bind("osw_ISteamInventory_GetItemsByID", JAVA_BYTE, ADDRESS, ADDRESS, JAVA_INT);
-        static final MethodHandle ISteamInventory_SerializeResult = LIB.bind("osw_ISteamInventory_SerializeResult", JAVA_BYTE, JAVA_INT, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamInventory_DeserializeResult = LIB.bind("osw_ISteamInventory_DeserializeResult", JAVA_BYTE, ADDRESS, ADDRESS, JAVA_INT, JAVA_BYTE);
-        static final MethodHandle ISteamInventory_GenerateItems = LIB.bind("osw_ISteamInventory_GenerateItems", JAVA_BYTE, ADDRESS, ADDRESS, ADDRESS, JAVA_INT);
+    }
+
+    public long ISteamUGC_SubscribeItem(long a_nPublishedFileID) {
+        try {
+            return (long) Handles11.ISteamUGC_SubscribeItem.invokeExact(a_nPublishedFileID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamUGC_UnsubscribeItem(long a_nPublishedFileID) {
+        try {
+            return (long) Handles11.ISteamUGC_UnsubscribeItem.invokeExact(a_nPublishedFileID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUGC_GetNumSubscribedItems(byte a_bIncludeLocallyDisabled) {
+        try {
+            return (int) Handles11.ISteamUGC_GetNumSubscribedItems.invokeExact(a_bIncludeLocallyDisabled);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUGC_GetSubscribedItems(MemorySegment a_pvecPublishedFileID, int a_cMaxEntries, byte a_bIncludeLocallyDisabled) {
+        try {
+            return (int) Handles11.ISteamUGC_GetSubscribedItems.invokeExact(Bridge.address(a_pvecPublishedFileID), a_cMaxEntries, a_bIncludeLocallyDisabled);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamUGC_GetItemState(long a_nPublishedFileID) {
+        try {
+            return (int) Handles11.ISteamUGC_GetItemState.invokeExact(a_nPublishedFileID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_GetItemInstallInfo(long a_nPublishedFileID, MemorySegment a_punSizeOnDisk, MemorySegment a_pchFolder, int a_cchFolderSize, MemorySegment a_punTimeStamp) {
+        try {
+            return (byte) Handles11.ISteamUGC_GetItemInstallInfo.invokeExact(a_nPublishedFileID, Bridge.address(a_punSizeOnDisk), Bridge.address(a_pchFolder), a_cchFolderSize, Bridge.address(a_punTimeStamp));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_GetItemDownloadInfo(long a_nPublishedFileID, MemorySegment a_punBytesDownloaded, MemorySegment a_punBytesTotal) {
+        try {
+            return (byte) Handles11.ISteamUGC_GetItemDownloadInfo.invokeExact(a_nPublishedFileID, Bridge.address(a_punBytesDownloaded), Bridge.address(a_punBytesTotal));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_DownloadItem(long a_nPublishedFileID, byte a_bHighPriority) {
+        try {
+            return (byte) Handles11.ISteamUGC_DownloadItem.invokeExact(a_nPublishedFileID, a_bHighPriority);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamUGC_BInitWorkshopForGameServer(int a_unWorkshopDepotID, String a_pszFolder) {
+        try (var scope = Arena.ofConfined()) {
+            return (byte) Handles11.ISteamUGC_BInitWorkshopForGameServer.invokeExact(a_unWorkshopDepotID, Bridge.utf8(scope, a_pszFolder));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamUGC_SuspendDownloads(byte a_bSuspend) {
+        try {
+            Handles11.ISteamUGC_SuspendDownloads.invokeExact(a_bSuspend);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamUGC_StartPlaytimeTracking(MemorySegment a_pvecPublishedFileID, int a_unNumPublishedFileIDs) {
+        try {
+            return (long) Handles11.ISteamUGC_StartPlaytimeTracking.invokeExact(Bridge.address(a_pvecPublishedFileID), a_unNumPublishedFileIDs);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public long ISteamUGC_StopPlaytimeTracking(MemorySegment a_pvecPublishedFileID, int a_unNumPublishedFileIDs) {
@@ -7147,95 +7235,18 @@ public final class Steam {
         }
     }
 
-    public int ISteamInventory_GetResultStatus(int a_resultHandle) {
-        try {
-            return (int) Handles11.ISteamInventory_GetResultStatus.invokeExact(a_resultHandle);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamInventory_GetResultItems(int a_resultHandle, MemorySegment a_pOutItemsArray, MemorySegment a_punOutItemsArraySize) {
-        try {
-            return (byte) Handles11.ISteamInventory_GetResultItems.invokeExact(a_resultHandle, Bridge.address(a_pOutItemsArray), Bridge.address(a_punOutItemsArraySize));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamInventory_GetResultItemProperty(int a_resultHandle, int a_unItemIndex, String a_pchPropertyName, MemorySegment a_pchValueBuffer, MemorySegment a_punValueBufferSizeOut) {
-        try (var scope = Arena.ofConfined()) {
-            return (byte) Handles11.ISteamInventory_GetResultItemProperty.invokeExact(a_resultHandle, a_unItemIndex, Bridge.utf8(scope, a_pchPropertyName), Bridge.address(a_pchValueBuffer), Bridge.address(a_punValueBufferSizeOut));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamInventory_GetResultTimestamp(int a_resultHandle) {
-        try {
-            return (int) Handles11.ISteamInventory_GetResultTimestamp.invokeExact(a_resultHandle);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamInventory_CheckResultSteamID(int a_resultHandle, long a_steamIDExpected) {
-        try {
-            return (byte) Handles11.ISteamInventory_CheckResultSteamID.invokeExact(a_resultHandle, a_steamIDExpected);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamInventory_DestroyResult(int a_resultHandle) {
-        try {
-            Handles11.ISteamInventory_DestroyResult.invokeExact(a_resultHandle);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamInventory_GetAllItems(MemorySegment a_pResultHandle) {
-        try {
-            return (byte) Handles11.ISteamInventory_GetAllItems.invokeExact(Bridge.address(a_pResultHandle));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamInventory_GetItemsByID(MemorySegment a_pResultHandle, MemorySegment a_pInstanceIDs, int a_unCountInstanceIDs) {
-        try {
-            return (byte) Handles11.ISteamInventory_GetItemsByID.invokeExact(Bridge.address(a_pResultHandle), Bridge.address(a_pInstanceIDs), a_unCountInstanceIDs);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamInventory_SerializeResult(int a_resultHandle, MemorySegment a_pOutBuffer, MemorySegment a_punOutBufferSize) {
-        try {
-            return (byte) Handles11.ISteamInventory_SerializeResult.invokeExact(a_resultHandle, Bridge.address(a_pOutBuffer), Bridge.address(a_punOutBufferSize));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamInventory_DeserializeResult(MemorySegment a_pOutResultHandle, MemorySegment a_pBuffer, int a_unBufferSize, byte a_bRESERVED_MUST_BE_FALSE) {
-        try {
-            return (byte) Handles11.ISteamInventory_DeserializeResult.invokeExact(Bridge.address(a_pOutResultHandle), Bridge.address(a_pBuffer), a_unBufferSize, a_bRESERVED_MUST_BE_FALSE);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamInventory_GenerateItems(MemorySegment a_pResultHandle, MemorySegment a_pArrayItemDefs, MemorySegment a_punArrayQuantity, int a_unArrayLength) {
-        try {
-            return (byte) Handles11.ISteamInventory_GenerateItems.invokeExact(Bridge.address(a_pResultHandle), Bridge.address(a_pArrayItemDefs), Bridge.address(a_punArrayQuantity), a_unArrayLength);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles12 {
+        static final MethodHandle ISteamInventory_GetResultStatus = LIB.bind("osw_ISteamInventory_GetResultStatus", JAVA_INT, JAVA_INT);
+        static final MethodHandle ISteamInventory_GetResultItems = LIB.bind("osw_ISteamInventory_GetResultItems", JAVA_BYTE, JAVA_INT, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamInventory_GetResultItemProperty = LIB.bind("osw_ISteamInventory_GetResultItemProperty", JAVA_BYTE, JAVA_INT, JAVA_INT, ADDRESS, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamInventory_GetResultTimestamp = LIB.bind("osw_ISteamInventory_GetResultTimestamp", JAVA_INT, JAVA_INT);
+        static final MethodHandle ISteamInventory_CheckResultSteamID = LIB.bind("osw_ISteamInventory_CheckResultSteamID", JAVA_BYTE, JAVA_INT, JAVA_LONG);
+        static final MethodHandle ISteamInventory_DestroyResult = LIB.bind("osw_ISteamInventory_DestroyResult", null, JAVA_INT);
+        static final MethodHandle ISteamInventory_GetAllItems = LIB.bind("osw_ISteamInventory_GetAllItems", JAVA_BYTE, ADDRESS);
+        static final MethodHandle ISteamInventory_GetItemsByID = LIB.bind("osw_ISteamInventory_GetItemsByID", JAVA_BYTE, ADDRESS, ADDRESS, JAVA_INT);
+        static final MethodHandle ISteamInventory_SerializeResult = LIB.bind("osw_ISteamInventory_SerializeResult", JAVA_BYTE, JAVA_INT, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamInventory_DeserializeResult = LIB.bind("osw_ISteamInventory_DeserializeResult", JAVA_BYTE, ADDRESS, ADDRESS, JAVA_INT, JAVA_BYTE);
+        static final MethodHandle ISteamInventory_GenerateItems = LIB.bind("osw_ISteamInventory_GenerateItems", JAVA_BYTE, ADDRESS, ADDRESS, ADDRESS, JAVA_INT);
         static final MethodHandle ISteamInventory_GrantPromoItems = LIB.bind("osw_ISteamInventory_GrantPromoItems", JAVA_BYTE, ADDRESS);
         static final MethodHandle ISteamInventory_AddPromoItem = LIB.bind("osw_ISteamInventory_AddPromoItem", JAVA_BYTE, ADDRESS, JAVA_INT);
         static final MethodHandle ISteamInventory_AddPromoItems = LIB.bind("osw_ISteamInventory_AddPromoItems", JAVA_BYTE, ADDRESS, ADDRESS, JAVA_INT);
@@ -7289,17 +7300,94 @@ public final class Steam {
         static final MethodHandle ISteamParentalSettings_BIsParentalLockLocked = LIB.bind("osw_ISteamParentalSettings_BIsParentalLockLocked", JAVA_BYTE);
         static final MethodHandle ISteamParentalSettings_BIsAppBlocked = LIB.bind("osw_ISteamParentalSettings_BIsAppBlocked", JAVA_BYTE, JAVA_INT);
         static final MethodHandle ISteamParentalSettings_BIsAppInBlockList = LIB.bind("osw_ISteamParentalSettings_BIsAppInBlockList", JAVA_BYTE, JAVA_INT);
-        static final MethodHandle ISteamParentalSettings_BIsFeatureBlocked = LIB.bind("osw_ISteamParentalSettings_BIsFeatureBlocked", JAVA_BYTE, JAVA_INT);
-        static final MethodHandle ISteamParentalSettings_BIsFeatureInBlockList = LIB.bind("osw_ISteamParentalSettings_BIsFeatureInBlockList", JAVA_BYTE, JAVA_INT);
-        static final MethodHandle ISteamRemotePlay_GetSessionCount = LIB.bind("osw_ISteamRemotePlay_GetSessionCount", JAVA_INT);
-        static final MethodHandle ISteamRemotePlay_GetSessionID = LIB.bind("osw_ISteamRemotePlay_GetSessionID", JAVA_INT, JAVA_INT);
-        static final MethodHandle ISteamRemotePlay_BSessionRemotePlayTogether = LIB.bind("osw_ISteamRemotePlay_BSessionRemotePlayTogether", JAVA_BYTE, JAVA_INT);
-        static final MethodHandle ISteamRemotePlay_GetSessionSteamID = LIB.bind("osw_ISteamRemotePlay_GetSessionSteamID", JAVA_LONG, JAVA_INT);
-        static final MethodHandle ISteamRemotePlay_GetSessionGuestID = LIB.bind("osw_ISteamRemotePlay_GetSessionGuestID", JAVA_INT, JAVA_INT);
-        static final MethodHandle ISteamRemotePlay_GetSmallSessionAvatar = LIB.bind("osw_ISteamRemotePlay_GetSmallSessionAvatar", JAVA_INT, JAVA_INT);
-        static final MethodHandle ISteamRemotePlay_GetMediumSessionAvatar = LIB.bind("osw_ISteamRemotePlay_GetMediumSessionAvatar", JAVA_INT, JAVA_INT);
-        static final MethodHandle ISteamRemotePlay_GetLargeSessionAvatar = LIB.bind("osw_ISteamRemotePlay_GetLargeSessionAvatar", JAVA_INT, JAVA_INT);
-        static final MethodHandle ISteamRemotePlay_GetSessionClientName = LIB.bind("osw_ISteamRemotePlay_GetSessionClientName", ADDRESS, JAVA_INT);
+    }
+
+    public int ISteamInventory_GetResultStatus(int a_resultHandle) {
+        try {
+            return (int) Handles12.ISteamInventory_GetResultStatus.invokeExact(a_resultHandle);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamInventory_GetResultItems(int a_resultHandle, MemorySegment a_pOutItemsArray, MemorySegment a_punOutItemsArraySize) {
+        try {
+            return (byte) Handles12.ISteamInventory_GetResultItems.invokeExact(a_resultHandle, Bridge.address(a_pOutItemsArray), Bridge.address(a_punOutItemsArraySize));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamInventory_GetResultItemProperty(int a_resultHandle, int a_unItemIndex, String a_pchPropertyName, MemorySegment a_pchValueBuffer, MemorySegment a_punValueBufferSizeOut) {
+        try (var scope = Arena.ofConfined()) {
+            return (byte) Handles12.ISteamInventory_GetResultItemProperty.invokeExact(a_resultHandle, a_unItemIndex, Bridge.utf8(scope, a_pchPropertyName), Bridge.address(a_pchValueBuffer), Bridge.address(a_punValueBufferSizeOut));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamInventory_GetResultTimestamp(int a_resultHandle) {
+        try {
+            return (int) Handles12.ISteamInventory_GetResultTimestamp.invokeExact(a_resultHandle);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamInventory_CheckResultSteamID(int a_resultHandle, long a_steamIDExpected) {
+        try {
+            return (byte) Handles12.ISteamInventory_CheckResultSteamID.invokeExact(a_resultHandle, a_steamIDExpected);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamInventory_DestroyResult(int a_resultHandle) {
+        try {
+            Handles12.ISteamInventory_DestroyResult.invokeExact(a_resultHandle);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamInventory_GetAllItems(MemorySegment a_pResultHandle) {
+        try {
+            return (byte) Handles12.ISteamInventory_GetAllItems.invokeExact(Bridge.address(a_pResultHandle));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamInventory_GetItemsByID(MemorySegment a_pResultHandle, MemorySegment a_pInstanceIDs, int a_unCountInstanceIDs) {
+        try {
+            return (byte) Handles12.ISteamInventory_GetItemsByID.invokeExact(Bridge.address(a_pResultHandle), Bridge.address(a_pInstanceIDs), a_unCountInstanceIDs);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamInventory_SerializeResult(int a_resultHandle, MemorySegment a_pOutBuffer, MemorySegment a_punOutBufferSize) {
+        try {
+            return (byte) Handles12.ISteamInventory_SerializeResult.invokeExact(a_resultHandle, Bridge.address(a_pOutBuffer), Bridge.address(a_punOutBufferSize));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamInventory_DeserializeResult(MemorySegment a_pOutResultHandle, MemorySegment a_pBuffer, int a_unBufferSize, byte a_bRESERVED_MUST_BE_FALSE) {
+        try {
+            return (byte) Handles12.ISteamInventory_DeserializeResult.invokeExact(Bridge.address(a_pOutResultHandle), Bridge.address(a_pBuffer), a_unBufferSize, a_bRESERVED_MUST_BE_FALSE);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamInventory_GenerateItems(MemorySegment a_pResultHandle, MemorySegment a_pArrayItemDefs, MemorySegment a_punArrayQuantity, int a_unArrayLength) {
+        try {
+            return (byte) Handles12.ISteamInventory_GenerateItems.invokeExact(Bridge.address(a_pResultHandle), Bridge.address(a_pArrayItemDefs), Bridge.address(a_punArrayQuantity), a_unArrayLength);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public byte ISteamInventory_GrantPromoItems(MemorySegment a_pResultHandle) {
@@ -7726,95 +7814,18 @@ public final class Steam {
         }
     }
 
-    public byte ISteamParentalSettings_BIsFeatureBlocked(int a_eFeature) {
-        try {
-            return (byte) Handles12.ISteamParentalSettings_BIsFeatureBlocked.invokeExact(a_eFeature);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamParentalSettings_BIsFeatureInBlockList(int a_eFeature) {
-        try {
-            return (byte) Handles12.ISteamParentalSettings_BIsFeatureInBlockList.invokeExact(a_eFeature);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamRemotePlay_GetSessionCount() {
-        try {
-            return (int) Handles12.ISteamRemotePlay_GetSessionCount.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamRemotePlay_GetSessionID(int a_iSessionIndex) {
-        try {
-            return (int) Handles12.ISteamRemotePlay_GetSessionID.invokeExact(a_iSessionIndex);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamRemotePlay_BSessionRemotePlayTogether(int a_unSessionID) {
-        try {
-            return (byte) Handles12.ISteamRemotePlay_BSessionRemotePlayTogether.invokeExact(a_unSessionID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public long ISteamRemotePlay_GetSessionSteamID(int a_unSessionID) {
-        try {
-            return (long) Handles12.ISteamRemotePlay_GetSessionSteamID.invokeExact(a_unSessionID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamRemotePlay_GetSessionGuestID(int a_unSessionID) {
-        try {
-            return (int) Handles12.ISteamRemotePlay_GetSessionGuestID.invokeExact(a_unSessionID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamRemotePlay_GetSmallSessionAvatar(int a_unSessionID) {
-        try {
-            return (int) Handles12.ISteamRemotePlay_GetSmallSessionAvatar.invokeExact(a_unSessionID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamRemotePlay_GetMediumSessionAvatar(int a_unSessionID) {
-        try {
-            return (int) Handles12.ISteamRemotePlay_GetMediumSessionAvatar.invokeExact(a_unSessionID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamRemotePlay_GetLargeSessionAvatar(int a_unSessionID) {
-        try {
-            return (int) Handles12.ISteamRemotePlay_GetLargeSessionAvatar.invokeExact(a_unSessionID);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public String ISteamRemotePlay_GetSessionClientName(int a_unSessionID) {
-        try {
-            return Bridge.copyString((MemorySegment) Handles12.ISteamRemotePlay_GetSessionClientName.invokeExact(a_unSessionID));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles13 {
+        static final MethodHandle ISteamParentalSettings_BIsFeatureBlocked = LIB.bind("osw_ISteamParentalSettings_BIsFeatureBlocked", JAVA_BYTE, JAVA_INT);
+        static final MethodHandle ISteamParentalSettings_BIsFeatureInBlockList = LIB.bind("osw_ISteamParentalSettings_BIsFeatureInBlockList", JAVA_BYTE, JAVA_INT);
+        static final MethodHandle ISteamRemotePlay_GetSessionCount = LIB.bind("osw_ISteamRemotePlay_GetSessionCount", JAVA_INT);
+        static final MethodHandle ISteamRemotePlay_GetSessionID = LIB.bind("osw_ISteamRemotePlay_GetSessionID", JAVA_INT, JAVA_INT);
+        static final MethodHandle ISteamRemotePlay_BSessionRemotePlayTogether = LIB.bind("osw_ISteamRemotePlay_BSessionRemotePlayTogether", JAVA_BYTE, JAVA_INT);
+        static final MethodHandle ISteamRemotePlay_GetSessionSteamID = LIB.bind("osw_ISteamRemotePlay_GetSessionSteamID", JAVA_LONG, JAVA_INT);
+        static final MethodHandle ISteamRemotePlay_GetSessionGuestID = LIB.bind("osw_ISteamRemotePlay_GetSessionGuestID", JAVA_INT, JAVA_INT);
+        static final MethodHandle ISteamRemotePlay_GetSmallSessionAvatar = LIB.bind("osw_ISteamRemotePlay_GetSmallSessionAvatar", JAVA_INT, JAVA_INT);
+        static final MethodHandle ISteamRemotePlay_GetMediumSessionAvatar = LIB.bind("osw_ISteamRemotePlay_GetMediumSessionAvatar", JAVA_INT, JAVA_INT);
+        static final MethodHandle ISteamRemotePlay_GetLargeSessionAvatar = LIB.bind("osw_ISteamRemotePlay_GetLargeSessionAvatar", JAVA_INT, JAVA_INT);
+        static final MethodHandle ISteamRemotePlay_GetSessionClientName = LIB.bind("osw_ISteamRemotePlay_GetSessionClientName", ADDRESS, JAVA_INT);
         static final MethodHandle ISteamRemotePlay_GetSessionClientFormFactor = LIB.bind("osw_ISteamRemotePlay_GetSessionClientFormFactor", JAVA_INT, JAVA_INT);
         static final MethodHandle ISteamRemotePlay_BGetSessionClientResolution = LIB.bind("osw_ISteamRemotePlay_BGetSessionClientResolution", JAVA_BYTE, JAVA_INT, ADDRESS, ADDRESS);
         static final MethodHandle ISteamRemotePlay_ShowRemotePlayTogetherUI = LIB.bind("osw_ISteamRemotePlay_ShowRemotePlayTogetherUI", JAVA_BYTE);
@@ -7868,17 +7879,94 @@ public final class Steam {
         static final MethodHandle ISteamNetworkingSockets_GetHostedDedicatedServerAddress = LIB.bind("osw_ISteamNetworkingSockets_GetHostedDedicatedServerAddress", JAVA_INT, ADDRESS);
         static final MethodHandle ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket = LIB.bind("osw_ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket", JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS);
         static final MethodHandle ISteamNetworkingSockets_GetGameCoordinatorServerLogin = LIB.bind("osw_ISteamNetworkingSockets_GetGameCoordinatorServerLogin", JAVA_INT, ADDRESS, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamNetworkingSockets_ConnectP2PCustomSignaling = LIB.bind("osw_ISteamNetworkingSockets_ConnectP2PCustomSignaling", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamNetworkingSockets_ReceivedP2PCustomSignal = LIB.bind("osw_ISteamNetworkingSockets_ReceivedP2PCustomSignal", JAVA_BYTE, ADDRESS, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamNetworkingSockets_GetCertificateRequest = LIB.bind("osw_ISteamNetworkingSockets_GetCertificateRequest", JAVA_BYTE, ADDRESS, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamNetworkingSockets_SetCertificate = LIB.bind("osw_ISteamNetworkingSockets_SetCertificate", JAVA_BYTE, ADDRESS, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamNetworkingSockets_ResetIdentity = LIB.bind("osw_ISteamNetworkingSockets_ResetIdentity", null, ADDRESS);
-        static final MethodHandle ISteamNetworkingSockets_RunCallbacks = LIB.bind("osw_ISteamNetworkingSockets_RunCallbacks", null);
-        static final MethodHandle ISteamNetworkingSockets_BeginAsyncRequestFakeIP = LIB.bind("osw_ISteamNetworkingSockets_BeginAsyncRequestFakeIP", JAVA_BYTE, JAVA_INT);
-        static final MethodHandle ISteamNetworkingSockets_GetFakeIP = LIB.bind("osw_ISteamNetworkingSockets_GetFakeIP", null, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamNetworkingSockets_CreateListenSocketP2PFakeIP = LIB.bind("osw_ISteamNetworkingSockets_CreateListenSocketP2PFakeIP", JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamNetworkingSockets_GetRemoteFakeIPForConnection = LIB.bind("osw_ISteamNetworkingSockets_GetRemoteFakeIPForConnection", JAVA_INT, JAVA_INT, ADDRESS);
-        static final MethodHandle ISteamNetworkingSockets_CreateFakeUDPPort = LIB.bind("osw_ISteamNetworkingSockets_CreateFakeUDPPort", ADDRESS, JAVA_INT);
+    }
+
+    public byte ISteamParentalSettings_BIsFeatureBlocked(int a_eFeature) {
+        try {
+            return (byte) Handles13.ISteamParentalSettings_BIsFeatureBlocked.invokeExact(a_eFeature);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamParentalSettings_BIsFeatureInBlockList(int a_eFeature) {
+        try {
+            return (byte) Handles13.ISteamParentalSettings_BIsFeatureInBlockList.invokeExact(a_eFeature);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamRemotePlay_GetSessionCount() {
+        try {
+            return (int) Handles13.ISteamRemotePlay_GetSessionCount.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamRemotePlay_GetSessionID(int a_iSessionIndex) {
+        try {
+            return (int) Handles13.ISteamRemotePlay_GetSessionID.invokeExact(a_iSessionIndex);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamRemotePlay_BSessionRemotePlayTogether(int a_unSessionID) {
+        try {
+            return (byte) Handles13.ISteamRemotePlay_BSessionRemotePlayTogether.invokeExact(a_unSessionID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public long ISteamRemotePlay_GetSessionSteamID(int a_unSessionID) {
+        try {
+            return (long) Handles13.ISteamRemotePlay_GetSessionSteamID.invokeExact(a_unSessionID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamRemotePlay_GetSessionGuestID(int a_unSessionID) {
+        try {
+            return (int) Handles13.ISteamRemotePlay_GetSessionGuestID.invokeExact(a_unSessionID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamRemotePlay_GetSmallSessionAvatar(int a_unSessionID) {
+        try {
+            return (int) Handles13.ISteamRemotePlay_GetSmallSessionAvatar.invokeExact(a_unSessionID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamRemotePlay_GetMediumSessionAvatar(int a_unSessionID) {
+        try {
+            return (int) Handles13.ISteamRemotePlay_GetMediumSessionAvatar.invokeExact(a_unSessionID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamRemotePlay_GetLargeSessionAvatar(int a_unSessionID) {
+        try {
+            return (int) Handles13.ISteamRemotePlay_GetLargeSessionAvatar.invokeExact(a_unSessionID);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public String ISteamRemotePlay_GetSessionClientName(int a_unSessionID) {
+        try {
+            return Bridge.copyString((MemorySegment) Handles13.ISteamRemotePlay_GetSessionClientName.invokeExact(a_unSessionID));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public int ISteamRemotePlay_GetSessionClientFormFactor(int a_unSessionID) {
@@ -8305,95 +8393,18 @@ public final class Steam {
         }
     }
 
-    public int ISteamNetworkingSockets_ConnectP2PCustomSignaling(MemorySegment a_pSignaling, MemorySegment a_pPeerIdentity, int a_nRemoteVirtualPort, int a_nOptions, MemorySegment a_pOptions) {
-        try {
-            return (int) Handles13.ISteamNetworkingSockets_ConnectP2PCustomSignaling.invokeExact(Bridge.address(a_pSignaling), Bridge.address(a_pPeerIdentity), a_nRemoteVirtualPort, a_nOptions, Bridge.address(a_pOptions));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamNetworkingSockets_ReceivedP2PCustomSignal(MemorySegment a_pMsg, int a_cbMsg, MemorySegment a_pContext) {
-        try {
-            return (byte) Handles13.ISteamNetworkingSockets_ReceivedP2PCustomSignal.invokeExact(Bridge.address(a_pMsg), a_cbMsg, Bridge.address(a_pContext));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamNetworkingSockets_GetCertificateRequest(MemorySegment a_pcbBlob, MemorySegment a_pBlob, MemorySegment a_errMsg) {
-        try {
-            return (byte) Handles13.ISteamNetworkingSockets_GetCertificateRequest.invokeExact(Bridge.address(a_pcbBlob), Bridge.address(a_pBlob), Bridge.address(a_errMsg));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamNetworkingSockets_SetCertificate(MemorySegment a_pCertificate, int a_cbCertificate, MemorySegment a_errMsg) {
-        try {
-            return (byte) Handles13.ISteamNetworkingSockets_SetCertificate.invokeExact(Bridge.address(a_pCertificate), a_cbCertificate, Bridge.address(a_errMsg));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamNetworkingSockets_ResetIdentity(MemorySegment a_pIdentity) {
-        try {
-            Handles13.ISteamNetworkingSockets_ResetIdentity.invokeExact(Bridge.address(a_pIdentity));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamNetworkingSockets_RunCallbacks() {
-        try {
-            Handles13.ISteamNetworkingSockets_RunCallbacks.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte ISteamNetworkingSockets_BeginAsyncRequestFakeIP(int a_nNumPorts) {
-        try {
-            return (byte) Handles13.ISteamNetworkingSockets_BeginAsyncRequestFakeIP.invokeExact(a_nNumPorts);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamNetworkingSockets_GetFakeIP(int a_idxFirstPort, MemorySegment a_pInfo) {
-        try {
-            Handles13.ISteamNetworkingSockets_GetFakeIP.invokeExact(a_idxFirstPort, Bridge.address(a_pInfo));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamNetworkingSockets_CreateListenSocketP2PFakeIP(int a_idxFakePort, int a_nOptions, MemorySegment a_pOptions) {
-        try {
-            return (int) Handles13.ISteamNetworkingSockets_CreateListenSocketP2PFakeIP.invokeExact(a_idxFakePort, a_nOptions, Bridge.address(a_pOptions));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int ISteamNetworkingSockets_GetRemoteFakeIPForConnection(int a_hConn, MemorySegment a_pOutAddr) {
-        try {
-            return (int) Handles13.ISteamNetworkingSockets_GetRemoteFakeIPForConnection.invokeExact(a_hConn, Bridge.address(a_pOutAddr));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public MemorySegment ISteamNetworkingSockets_CreateFakeUDPPort(int a_idxFakeServerPort) {
-        try {
-            return (MemorySegment) Handles13.ISteamNetworkingSockets_CreateFakeUDPPort.invokeExact(a_idxFakeServerPort);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles14 {
+        static final MethodHandle ISteamNetworkingSockets_ConnectP2PCustomSignaling = LIB.bind("osw_ISteamNetworkingSockets_ConnectP2PCustomSignaling", JAVA_INT, ADDRESS, ADDRESS, JAVA_INT, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamNetworkingSockets_ReceivedP2PCustomSignal = LIB.bind("osw_ISteamNetworkingSockets_ReceivedP2PCustomSignal", JAVA_BYTE, ADDRESS, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamNetworkingSockets_GetCertificateRequest = LIB.bind("osw_ISteamNetworkingSockets_GetCertificateRequest", JAVA_BYTE, ADDRESS, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamNetworkingSockets_SetCertificate = LIB.bind("osw_ISteamNetworkingSockets_SetCertificate", JAVA_BYTE, ADDRESS, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamNetworkingSockets_ResetIdentity = LIB.bind("osw_ISteamNetworkingSockets_ResetIdentity", null, ADDRESS);
+        static final MethodHandle ISteamNetworkingSockets_RunCallbacks = LIB.bind("osw_ISteamNetworkingSockets_RunCallbacks", null);
+        static final MethodHandle ISteamNetworkingSockets_BeginAsyncRequestFakeIP = LIB.bind("osw_ISteamNetworkingSockets_BeginAsyncRequestFakeIP", JAVA_BYTE, JAVA_INT);
+        static final MethodHandle ISteamNetworkingSockets_GetFakeIP = LIB.bind("osw_ISteamNetworkingSockets_GetFakeIP", null, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamNetworkingSockets_CreateListenSocketP2PFakeIP = LIB.bind("osw_ISteamNetworkingSockets_CreateListenSocketP2PFakeIP", JAVA_INT, JAVA_INT, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamNetworkingSockets_GetRemoteFakeIPForConnection = LIB.bind("osw_ISteamNetworkingSockets_GetRemoteFakeIPForConnection", JAVA_INT, JAVA_INT, ADDRESS);
+        static final MethodHandle ISteamNetworkingSockets_CreateFakeUDPPort = LIB.bind("osw_ISteamNetworkingSockets_CreateFakeUDPPort", ADDRESS, JAVA_INT);
         static final MethodHandle ISteamNetworkingUtils_AllocateMessage = LIB.bind("osw_ISteamNetworkingUtils_AllocateMessage", ADDRESS, JAVA_INT);
         static final MethodHandle ISteamNetworkingUtils_InitRelayNetworkAccess = LIB.bind("osw_ISteamNetworkingUtils_InitRelayNetworkAccess", null);
         static final MethodHandle ISteamNetworkingUtils_GetRelayNetworkStatus = LIB.bind("osw_ISteamNetworkingUtils_GetRelayNetworkStatus", JAVA_INT, ADDRESS);
@@ -8447,17 +8458,94 @@ public final class Steam {
         static final MethodHandle ISteamGameServer_GetSteamID = LIB.bind("osw_ISteamGameServer_GetSteamID", JAVA_LONG);
         static final MethodHandle ISteamGameServer_WasRestartRequested = LIB.bind("osw_ISteamGameServer_WasRestartRequested", JAVA_BYTE);
         static final MethodHandle ISteamGameServer_SetMaxPlayerCount = LIB.bind("osw_ISteamGameServer_SetMaxPlayerCount", null, JAVA_INT);
-        static final MethodHandle ISteamGameServer_SetBotPlayerCount = LIB.bind("osw_ISteamGameServer_SetBotPlayerCount", null, JAVA_INT);
-        static final MethodHandle ISteamGameServer_SetServerName = LIB.bind("osw_ISteamGameServer_SetServerName", null, ADDRESS);
-        static final MethodHandle ISteamGameServer_SetMapName = LIB.bind("osw_ISteamGameServer_SetMapName", null, ADDRESS);
-        static final MethodHandle ISteamGameServer_SetPasswordProtected = LIB.bind("osw_ISteamGameServer_SetPasswordProtected", null, JAVA_BYTE);
-        static final MethodHandle ISteamGameServer_SetSpectatorPort = LIB.bind("osw_ISteamGameServer_SetSpectatorPort", null, JAVA_SHORT);
-        static final MethodHandle ISteamGameServer_SetSpectatorServerName = LIB.bind("osw_ISteamGameServer_SetSpectatorServerName", null, ADDRESS);
-        static final MethodHandle ISteamGameServer_ClearAllKeyValues = LIB.bind("osw_ISteamGameServer_ClearAllKeyValues", null);
-        static final MethodHandle ISteamGameServer_SetKeyValue = LIB.bind("osw_ISteamGameServer_SetKeyValue", null, ADDRESS, ADDRESS);
-        static final MethodHandle ISteamGameServer_SetGameTags = LIB.bind("osw_ISteamGameServer_SetGameTags", null, ADDRESS);
-        static final MethodHandle ISteamGameServer_SetGameData = LIB.bind("osw_ISteamGameServer_SetGameData", null, ADDRESS);
-        static final MethodHandle ISteamGameServer_SetRegion = LIB.bind("osw_ISteamGameServer_SetRegion", null, ADDRESS);
+    }
+
+    public int ISteamNetworkingSockets_ConnectP2PCustomSignaling(MemorySegment a_pSignaling, MemorySegment a_pPeerIdentity, int a_nRemoteVirtualPort, int a_nOptions, MemorySegment a_pOptions) {
+        try {
+            return (int) Handles14.ISteamNetworkingSockets_ConnectP2PCustomSignaling.invokeExact(Bridge.address(a_pSignaling), Bridge.address(a_pPeerIdentity), a_nRemoteVirtualPort, a_nOptions, Bridge.address(a_pOptions));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamNetworkingSockets_ReceivedP2PCustomSignal(MemorySegment a_pMsg, int a_cbMsg, MemorySegment a_pContext) {
+        try {
+            return (byte) Handles14.ISteamNetworkingSockets_ReceivedP2PCustomSignal.invokeExact(Bridge.address(a_pMsg), a_cbMsg, Bridge.address(a_pContext));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamNetworkingSockets_GetCertificateRequest(MemorySegment a_pcbBlob, MemorySegment a_pBlob, MemorySegment a_errMsg) {
+        try {
+            return (byte) Handles14.ISteamNetworkingSockets_GetCertificateRequest.invokeExact(Bridge.address(a_pcbBlob), Bridge.address(a_pBlob), Bridge.address(a_errMsg));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamNetworkingSockets_SetCertificate(MemorySegment a_pCertificate, int a_cbCertificate, MemorySegment a_errMsg) {
+        try {
+            return (byte) Handles14.ISteamNetworkingSockets_SetCertificate.invokeExact(Bridge.address(a_pCertificate), a_cbCertificate, Bridge.address(a_errMsg));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamNetworkingSockets_ResetIdentity(MemorySegment a_pIdentity) {
+        try {
+            Handles14.ISteamNetworkingSockets_ResetIdentity.invokeExact(Bridge.address(a_pIdentity));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamNetworkingSockets_RunCallbacks() {
+        try {
+            Handles14.ISteamNetworkingSockets_RunCallbacks.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte ISteamNetworkingSockets_BeginAsyncRequestFakeIP(int a_nNumPorts) {
+        try {
+            return (byte) Handles14.ISteamNetworkingSockets_BeginAsyncRequestFakeIP.invokeExact(a_nNumPorts);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamNetworkingSockets_GetFakeIP(int a_idxFirstPort, MemorySegment a_pInfo) {
+        try {
+            Handles14.ISteamNetworkingSockets_GetFakeIP.invokeExact(a_idxFirstPort, Bridge.address(a_pInfo));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamNetworkingSockets_CreateListenSocketP2PFakeIP(int a_idxFakePort, int a_nOptions, MemorySegment a_pOptions) {
+        try {
+            return (int) Handles14.ISteamNetworkingSockets_CreateListenSocketP2PFakeIP.invokeExact(a_idxFakePort, a_nOptions, Bridge.address(a_pOptions));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int ISteamNetworkingSockets_GetRemoteFakeIPForConnection(int a_hConn, MemorySegment a_pOutAddr) {
+        try {
+            return (int) Handles14.ISteamNetworkingSockets_GetRemoteFakeIPForConnection.invokeExact(a_hConn, Bridge.address(a_pOutAddr));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public MemorySegment ISteamNetworkingSockets_CreateFakeUDPPort(int a_idxFakeServerPort) {
+        try {
+            return (MemorySegment) Handles14.ISteamNetworkingSockets_CreateFakeUDPPort.invokeExact(a_idxFakeServerPort);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public MemorySegment ISteamNetworkingUtils_AllocateMessage(int a_cbAllocateBuffer) {
@@ -8884,95 +8972,18 @@ public final class Steam {
         }
     }
 
-    public void ISteamGameServer_SetBotPlayerCount(int a_cBotplayers) {
-        try {
-            Handles14.ISteamGameServer_SetBotPlayerCount.invokeExact(a_cBotplayers);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_SetServerName(String a_pszServerName) {
-        try (var scope = Arena.ofConfined()) {
-            Handles14.ISteamGameServer_SetServerName.invokeExact(Bridge.utf8(scope, a_pszServerName));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_SetMapName(String a_pszMapName) {
-        try (var scope = Arena.ofConfined()) {
-            Handles14.ISteamGameServer_SetMapName.invokeExact(Bridge.utf8(scope, a_pszMapName));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_SetPasswordProtected(byte a_bPasswordProtected) {
-        try {
-            Handles14.ISteamGameServer_SetPasswordProtected.invokeExact(a_bPasswordProtected);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_SetSpectatorPort(short a_unSpectatorPort) {
-        try {
-            Handles14.ISteamGameServer_SetSpectatorPort.invokeExact(a_unSpectatorPort);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_SetSpectatorServerName(String a_pszSpectatorServerName) {
-        try (var scope = Arena.ofConfined()) {
-            Handles14.ISteamGameServer_SetSpectatorServerName.invokeExact(Bridge.utf8(scope, a_pszSpectatorServerName));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_ClearAllKeyValues() {
-        try {
-            Handles14.ISteamGameServer_ClearAllKeyValues.invokeExact();
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_SetKeyValue(String a_pKey, String a_pValue) {
-        try (var scope = Arena.ofConfined()) {
-            Handles14.ISteamGameServer_SetKeyValue.invokeExact(Bridge.utf8(scope, a_pKey), Bridge.utf8(scope, a_pValue));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_SetGameTags(String a_pchGameTags) {
-        try (var scope = Arena.ofConfined()) {
-            Handles14.ISteamGameServer_SetGameTags.invokeExact(Bridge.utf8(scope, a_pchGameTags));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_SetGameData(String a_pchGameData) {
-        try (var scope = Arena.ofConfined()) {
-            Handles14.ISteamGameServer_SetGameData.invokeExact(Bridge.utf8(scope, a_pchGameData));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void ISteamGameServer_SetRegion(String a_pszRegion) {
-        try (var scope = Arena.ofConfined()) {
-            Handles14.ISteamGameServer_SetRegion.invokeExact(Bridge.utf8(scope, a_pszRegion));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles15 {
+        static final MethodHandle ISteamGameServer_SetBotPlayerCount = LIB.bind("osw_ISteamGameServer_SetBotPlayerCount", null, JAVA_INT);
+        static final MethodHandle ISteamGameServer_SetServerName = LIB.bind("osw_ISteamGameServer_SetServerName", null, ADDRESS);
+        static final MethodHandle ISteamGameServer_SetMapName = LIB.bind("osw_ISteamGameServer_SetMapName", null, ADDRESS);
+        static final MethodHandle ISteamGameServer_SetPasswordProtected = LIB.bind("osw_ISteamGameServer_SetPasswordProtected", null, JAVA_BYTE);
+        static final MethodHandle ISteamGameServer_SetSpectatorPort = LIB.bind("osw_ISteamGameServer_SetSpectatorPort", null, JAVA_SHORT);
+        static final MethodHandle ISteamGameServer_SetSpectatorServerName = LIB.bind("osw_ISteamGameServer_SetSpectatorServerName", null, ADDRESS);
+        static final MethodHandle ISteamGameServer_ClearAllKeyValues = LIB.bind("osw_ISteamGameServer_ClearAllKeyValues", null);
+        static final MethodHandle ISteamGameServer_SetKeyValue = LIB.bind("osw_ISteamGameServer_SetKeyValue", null, ADDRESS, ADDRESS);
+        static final MethodHandle ISteamGameServer_SetGameTags = LIB.bind("osw_ISteamGameServer_SetGameTags", null, ADDRESS);
+        static final MethodHandle ISteamGameServer_SetGameData = LIB.bind("osw_ISteamGameServer_SetGameData", null, ADDRESS);
+        static final MethodHandle ISteamGameServer_SetRegion = LIB.bind("osw_ISteamGameServer_SetRegion", null, ADDRESS);
         static final MethodHandle ISteamGameServer_SetAdvertiseServerActive = LIB.bind("osw_ISteamGameServer_SetAdvertiseServerActive", null, JAVA_BYTE);
         static final MethodHandle ISteamGameServer_GetAuthSessionTicket = LIB.bind("osw_ISteamGameServer_GetAuthSessionTicket", JAVA_INT, ADDRESS, JAVA_INT, ADDRESS, ADDRESS);
         static final MethodHandle ISteamGameServer_BeginAuthSession = LIB.bind("osw_ISteamGameServer_BeginAuthSession", JAVA_INT, ADDRESS, JAVA_INT, JAVA_LONG);
@@ -9026,17 +9037,94 @@ public final class Steam {
         static final MethodHandle gameserveritem_t_IsEqualTo = LIB.bind("osw_gameserveritem_t_IsEqualTo", JAVA_BYTE, ADDRESS, ADDRESS);
         static final MethodHandle SteamNetworkingIPAddr_Clear = LIB.bind("osw_SteamNetworkingIPAddr_Clear", null, ADDRESS);
         static final MethodHandle SteamNetworkingIPAddr_IsIPv6AllZeros = LIB.bind("osw_SteamNetworkingIPAddr_IsIPv6AllZeros", JAVA_BYTE, ADDRESS);
-        static final MethodHandle SteamNetworkingIPAddr_SetIPv6 = LIB.bind("osw_SteamNetworkingIPAddr_SetIPv6", null, ADDRESS, ADDRESS, JAVA_SHORT);
-        static final MethodHandle SteamNetworkingIPAddr_SetIPv4 = LIB.bind("osw_SteamNetworkingIPAddr_SetIPv4", null, ADDRESS, JAVA_INT, JAVA_SHORT);
-        static final MethodHandle SteamNetworkingIPAddr_IsIPv4 = LIB.bind("osw_SteamNetworkingIPAddr_IsIPv4", JAVA_BYTE, ADDRESS);
-        static final MethodHandle SteamNetworkingIPAddr_GetIPv4 = LIB.bind("osw_SteamNetworkingIPAddr_GetIPv4", JAVA_INT, ADDRESS);
-        static final MethodHandle SteamNetworkingIPAddr_SetIPv6LocalHost = LIB.bind("osw_SteamNetworkingIPAddr_SetIPv6LocalHost", null, ADDRESS, JAVA_SHORT);
-        static final MethodHandle SteamNetworkingIPAddr_IsLocalHost = LIB.bind("osw_SteamNetworkingIPAddr_IsLocalHost", JAVA_BYTE, ADDRESS);
-        static final MethodHandle SteamNetworkingIPAddr_ToString = LIB.bind("osw_SteamNetworkingIPAddr_ToString", null, ADDRESS, ADDRESS, JAVA_INT, JAVA_BYTE);
-        static final MethodHandle SteamNetworkingIPAddr_ParseString = LIB.bind("osw_SteamNetworkingIPAddr_ParseString", JAVA_BYTE, ADDRESS, ADDRESS);
-        static final MethodHandle SteamNetworkingIPAddr_IsEqualTo = LIB.bind("osw_SteamNetworkingIPAddr_IsEqualTo", JAVA_BYTE, ADDRESS, ADDRESS);
-        static final MethodHandle SteamNetworkingIPAddr_GetFakeIPType = LIB.bind("osw_SteamNetworkingIPAddr_GetFakeIPType", JAVA_INT, ADDRESS);
-        static final MethodHandle SteamNetworkingIPAddr_IsFakeIP = LIB.bind("osw_SteamNetworkingIPAddr_IsFakeIP", JAVA_BYTE, ADDRESS);
+    }
+
+    public void ISteamGameServer_SetBotPlayerCount(int a_cBotplayers) {
+        try {
+            Handles15.ISteamGameServer_SetBotPlayerCount.invokeExact(a_cBotplayers);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_SetServerName(String a_pszServerName) {
+        try (var scope = Arena.ofConfined()) {
+            Handles15.ISteamGameServer_SetServerName.invokeExact(Bridge.utf8(scope, a_pszServerName));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_SetMapName(String a_pszMapName) {
+        try (var scope = Arena.ofConfined()) {
+            Handles15.ISteamGameServer_SetMapName.invokeExact(Bridge.utf8(scope, a_pszMapName));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_SetPasswordProtected(byte a_bPasswordProtected) {
+        try {
+            Handles15.ISteamGameServer_SetPasswordProtected.invokeExact(a_bPasswordProtected);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_SetSpectatorPort(short a_unSpectatorPort) {
+        try {
+            Handles15.ISteamGameServer_SetSpectatorPort.invokeExact(a_unSpectatorPort);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_SetSpectatorServerName(String a_pszSpectatorServerName) {
+        try (var scope = Arena.ofConfined()) {
+            Handles15.ISteamGameServer_SetSpectatorServerName.invokeExact(Bridge.utf8(scope, a_pszSpectatorServerName));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_ClearAllKeyValues() {
+        try {
+            Handles15.ISteamGameServer_ClearAllKeyValues.invokeExact();
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_SetKeyValue(String a_pKey, String a_pValue) {
+        try (var scope = Arena.ofConfined()) {
+            Handles15.ISteamGameServer_SetKeyValue.invokeExact(Bridge.utf8(scope, a_pKey), Bridge.utf8(scope, a_pValue));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_SetGameTags(String a_pchGameTags) {
+        try (var scope = Arena.ofConfined()) {
+            Handles15.ISteamGameServer_SetGameTags.invokeExact(Bridge.utf8(scope, a_pchGameTags));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_SetGameData(String a_pchGameData) {
+        try (var scope = Arena.ofConfined()) {
+            Handles15.ISteamGameServer_SetGameData.invokeExact(Bridge.utf8(scope, a_pchGameData));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void ISteamGameServer_SetRegion(String a_pszRegion) {
+        try (var scope = Arena.ofConfined()) {
+            Handles15.ISteamGameServer_SetRegion.invokeExact(Bridge.utf8(scope, a_pszRegion));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public void ISteamGameServer_SetAdvertiseServerActive(byte a_bActive) {
@@ -9463,95 +9551,18 @@ public final class Steam {
         }
     }
 
-    public void SteamNetworkingIPAddr_SetIPv6(MemorySegment a_self, MemorySegment a_ipv6, short a_nPort) {
-        try {
-            Handles15.SteamNetworkingIPAddr_SetIPv6.invokeExact(Bridge.address(a_self), Bridge.address(a_ipv6), a_nPort);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void SteamNetworkingIPAddr_SetIPv4(MemorySegment a_self, int a_nIP, short a_nPort) {
-        try {
-            Handles15.SteamNetworkingIPAddr_SetIPv4.invokeExact(Bridge.address(a_self), a_nIP, a_nPort);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte SteamNetworkingIPAddr_IsIPv4(MemorySegment a_self) {
-        try {
-            return (byte) Handles15.SteamNetworkingIPAddr_IsIPv4.invokeExact(Bridge.address(a_self));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int SteamNetworkingIPAddr_GetIPv4(MemorySegment a_self) {
-        try {
-            return (int) Handles15.SteamNetworkingIPAddr_GetIPv4.invokeExact(Bridge.address(a_self));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void SteamNetworkingIPAddr_SetIPv6LocalHost(MemorySegment a_self, short a_nPort) {
-        try {
-            Handles15.SteamNetworkingIPAddr_SetIPv6LocalHost.invokeExact(Bridge.address(a_self), a_nPort);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte SteamNetworkingIPAddr_IsLocalHost(MemorySegment a_self) {
-        try {
-            return (byte) Handles15.SteamNetworkingIPAddr_IsLocalHost.invokeExact(Bridge.address(a_self));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public void SteamNetworkingIPAddr_ToString(MemorySegment a_self, MemorySegment a_buf, int a_cbBuf, byte a_bWithPort) {
-        try {
-            Handles15.SteamNetworkingIPAddr_ToString.invokeExact(Bridge.address(a_self), Bridge.address(a_buf), a_cbBuf, a_bWithPort);
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte SteamNetworkingIPAddr_ParseString(MemorySegment a_self, String a_pszStr) {
-        try (var scope = Arena.ofConfined()) {
-            return (byte) Handles15.SteamNetworkingIPAddr_ParseString.invokeExact(Bridge.address(a_self), Bridge.utf8(scope, a_pszStr));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte SteamNetworkingIPAddr_IsEqualTo(MemorySegment a_self, MemorySegment a_x) {
-        try {
-            return (byte) Handles15.SteamNetworkingIPAddr_IsEqualTo.invokeExact(Bridge.address(a_self), Bridge.address(a_x));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public int SteamNetworkingIPAddr_GetFakeIPType(MemorySegment a_self) {
-        try {
-            return (int) Handles15.SteamNetworkingIPAddr_GetFakeIPType.invokeExact(Bridge.address(a_self));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
-    public byte SteamNetworkingIPAddr_IsFakeIP(MemorySegment a_self) {
-        try {
-            return (byte) Handles15.SteamNetworkingIPAddr_IsFakeIP.invokeExact(Bridge.address(a_self));
-        } catch (Throwable error) {
-            throw Bridge.failure(error);
-        }
-    }
-
     private static final class Handles16 {
+        static final MethodHandle SteamNetworkingIPAddr_SetIPv6 = LIB.bind("osw_SteamNetworkingIPAddr_SetIPv6", null, ADDRESS, ADDRESS, JAVA_SHORT);
+        static final MethodHandle SteamNetworkingIPAddr_SetIPv4 = LIB.bind("osw_SteamNetworkingIPAddr_SetIPv4", null, ADDRESS, JAVA_INT, JAVA_SHORT);
+        static final MethodHandle SteamNetworkingIPAddr_IsIPv4 = LIB.bind("osw_SteamNetworkingIPAddr_IsIPv4", JAVA_BYTE, ADDRESS);
+        static final MethodHandle SteamNetworkingIPAddr_GetIPv4 = LIB.bind("osw_SteamNetworkingIPAddr_GetIPv4", JAVA_INT, ADDRESS);
+        static final MethodHandle SteamNetworkingIPAddr_SetIPv6LocalHost = LIB.bind("osw_SteamNetworkingIPAddr_SetIPv6LocalHost", null, ADDRESS, JAVA_SHORT);
+        static final MethodHandle SteamNetworkingIPAddr_IsLocalHost = LIB.bind("osw_SteamNetworkingIPAddr_IsLocalHost", JAVA_BYTE, ADDRESS);
+        static final MethodHandle SteamNetworkingIPAddr_ToString = LIB.bind("osw_SteamNetworkingIPAddr_ToString", null, ADDRESS, ADDRESS, JAVA_INT, JAVA_BYTE);
+        static final MethodHandle SteamNetworkingIPAddr_ParseString = LIB.bind("osw_SteamNetworkingIPAddr_ParseString", JAVA_BYTE, ADDRESS, ADDRESS);
+        static final MethodHandle SteamNetworkingIPAddr_IsEqualTo = LIB.bind("osw_SteamNetworkingIPAddr_IsEqualTo", JAVA_BYTE, ADDRESS, ADDRESS);
+        static final MethodHandle SteamNetworkingIPAddr_GetFakeIPType = LIB.bind("osw_SteamNetworkingIPAddr_GetFakeIPType", JAVA_INT, ADDRESS);
+        static final MethodHandle SteamNetworkingIPAddr_IsFakeIP = LIB.bind("osw_SteamNetworkingIPAddr_IsFakeIP", JAVA_BYTE, ADDRESS);
         static final MethodHandle SteamNetworkingIdentity_Clear = LIB.bind("osw_SteamNetworkingIdentity_Clear", null, ADDRESS);
         static final MethodHandle SteamNetworkingIdentity_IsInvalid = LIB.bind("osw_SteamNetworkingIdentity_IsInvalid", JAVA_BYTE, ADDRESS);
         static final MethodHandle SteamNetworkingIdentity_SetSteamID = LIB.bind("osw_SteamNetworkingIdentity_SetSteamID", null, ADDRESS, JAVA_LONG);
@@ -9586,6 +9597,94 @@ public final class Steam {
         static final MethodHandle SteamDatagramHostedAddress_Clear = LIB.bind("osw_SteamDatagramHostedAddress_Clear", null, ADDRESS);
         static final MethodHandle SteamDatagramHostedAddress_GetPopID = LIB.bind("osw_SteamDatagramHostedAddress_GetPopID", JAVA_INT, ADDRESS);
         static final MethodHandle SteamDatagramHostedAddress_SetDevAddress = LIB.bind("osw_SteamDatagramHostedAddress_SetDevAddress", null, ADDRESS, JAVA_INT, JAVA_SHORT, JAVA_INT);
+    }
+
+    public void SteamNetworkingIPAddr_SetIPv6(MemorySegment a_self, MemorySegment a_ipv6, short a_nPort) {
+        try {
+            Handles16.SteamNetworkingIPAddr_SetIPv6.invokeExact(Bridge.address(a_self), Bridge.address(a_ipv6), a_nPort);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void SteamNetworkingIPAddr_SetIPv4(MemorySegment a_self, int a_nIP, short a_nPort) {
+        try {
+            Handles16.SteamNetworkingIPAddr_SetIPv4.invokeExact(Bridge.address(a_self), a_nIP, a_nPort);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte SteamNetworkingIPAddr_IsIPv4(MemorySegment a_self) {
+        try {
+            return (byte) Handles16.SteamNetworkingIPAddr_IsIPv4.invokeExact(Bridge.address(a_self));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int SteamNetworkingIPAddr_GetIPv4(MemorySegment a_self) {
+        try {
+            return (int) Handles16.SteamNetworkingIPAddr_GetIPv4.invokeExact(Bridge.address(a_self));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void SteamNetworkingIPAddr_SetIPv6LocalHost(MemorySegment a_self, short a_nPort) {
+        try {
+            Handles16.SteamNetworkingIPAddr_SetIPv6LocalHost.invokeExact(Bridge.address(a_self), a_nPort);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte SteamNetworkingIPAddr_IsLocalHost(MemorySegment a_self) {
+        try {
+            return (byte) Handles16.SteamNetworkingIPAddr_IsLocalHost.invokeExact(Bridge.address(a_self));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public void SteamNetworkingIPAddr_ToString(MemorySegment a_self, MemorySegment a_buf, int a_cbBuf, byte a_bWithPort) {
+        try {
+            Handles16.SteamNetworkingIPAddr_ToString.invokeExact(Bridge.address(a_self), Bridge.address(a_buf), a_cbBuf, a_bWithPort);
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte SteamNetworkingIPAddr_ParseString(MemorySegment a_self, String a_pszStr) {
+        try (var scope = Arena.ofConfined()) {
+            return (byte) Handles16.SteamNetworkingIPAddr_ParseString.invokeExact(Bridge.address(a_self), Bridge.utf8(scope, a_pszStr));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte SteamNetworkingIPAddr_IsEqualTo(MemorySegment a_self, MemorySegment a_x) {
+        try {
+            return (byte) Handles16.SteamNetworkingIPAddr_IsEqualTo.invokeExact(Bridge.address(a_self), Bridge.address(a_x));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public int SteamNetworkingIPAddr_GetFakeIPType(MemorySegment a_self) {
+        try {
+            return (int) Handles16.SteamNetworkingIPAddr_GetFakeIPType.invokeExact(Bridge.address(a_self));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
+    }
+
+    public byte SteamNetworkingIPAddr_IsFakeIP(MemorySegment a_self) {
+        try {
+            return (byte) Handles16.SteamNetworkingIPAddr_IsFakeIP.invokeExact(Bridge.address(a_self));
+        } catch (Throwable error) {
+            throw Bridge.failure(error);
+        }
     }
 
     public void SteamNetworkingIdentity_Clear(MemorySegment a_self) {

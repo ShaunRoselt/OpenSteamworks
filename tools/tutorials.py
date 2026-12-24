@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+from lessons import GAMES
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -93,7 +95,7 @@ LANGUAGES = {
         "TypeScript",
         "main.ts",
         "ts",
-        "Use a current TypeScript compiler and Node.js 26. Node can run the erasable TypeScript in these examples directly. Run `npm ci --prefix javascript` once for the desktop examples.",
+        "Use a current TypeScript compiler and Node.js 26. Node can run the erasable TypeScript in these examples directly. Run `npm ci --prefix javascript` once for the desktop examples. To check all 13 programs, run `npm ci --prefix typescript` followed by `npm run --prefix typescript check`.",
         "`index.ts` exposes the OpenSteamworks runtime with its generated types. The `: number` annotation lets your editor check the return type.",
         "The route tells TypeScript which reply to expect. After `await` you can access `info.servertimestring` directly. A misspelled property is a type error.",
         "The SDK can return a missing name. The `??` expression supplies a fallback. `using` closes the session automatically when the code leaves this scope.",
@@ -351,6 +353,8 @@ def render(folder, lang):
         "",
         lang.setup,
         "",
+        "See the [language version history and tested toolchains](../docs/versions.md).",
+        "",
         "Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and open a terminal in the folder containing `CMakeLists.txt`. The small example runner uses Python 3.14 or newer. Use `py` in place of `python3` on Windows if that is the name of your Python command.",
         "",
     ]
@@ -372,13 +376,13 @@ def render(folder, lang):
             [
                 "## Choose an application type",
                 "",
-                "Open one `.dpr` in Delphi, choose a target and run it. Put the matching OpenSteamworks and Steam runtime files beside the executable. For the two form examples, press the button after the window opens.",
+                "Open one `.dpr` in Delphi, choose a target and run it. Put the matching OpenSteamworks and Steam runtime files beside the executable. For VCL and FMX, press the button after the window opens.",
                 "",
                 "| Lesson | Console | VCL for Windows | FMX for desktop |",
                 "| --- | --- | --- | --- |",
             ]
         )
-        for d, _, title, name in LESSONS:
+        for d, _, title, name in LESSONS + [(i.folder, i.command, i.title, i.name) for i in GAMES]:
             lines.append(
                 "| "
                 + title
@@ -465,6 +469,34 @@ def render(folder, lang):
                     "",
                 ]
             )
+    lines.extend(
+        [
+            "## Game features",
+            "",
+            "Run the player example first. Keep Steam open and replace `123456` with your development App ID. Rebuild the desktop files if you used an earlier checkout. Click a lesson title to see the full source.",
+            "",
+            "The commands below only read game data. To try a change, read [what each write does](../docs/game-examples.md) first. Only achievements, leaderboards, Cloud and Rich Presence accept `--apply`. Add it to the end of the command with an explicit `--app-id` and a test account.",
+            "",
+            "These short desktop programs can wait for Steam. In a game, process [events](../docs/guide.md) each frame so the screen keeps updating.",
+            "",
+        ]
+    )
+    for i, lesson in enumerate(GAMES, 4):
+        src = f"examples/{lesson.folder}/{lang.main.format(name=lesson.name)}"
+        lines.extend(
+            [
+                f"### {i}. [{lesson.title}]({src})",
+                "",
+                lesson.guide,
+                "",
+                "```sh",
+                f"python3 tools/example.py {folder} {lesson.command} --app-id 123456",
+                "```",
+                "",
+            ]
+        )
+        if lesson.writes:
+            lines.extend([f"**With `--apply`**  {lesson.writes}", ""])
     lines.extend(["## Use it in your game", "", lang.integrate, ""])
     if folder in ("javascript", "typescript"):
         lines.extend(
@@ -499,7 +531,7 @@ def index():
     lines = [
         "# OpenSteamworks tutorials",
         "",
-        "Choose a language for a step-by-step guide. Every row links to the same three tasks. The version example works offline after setup. The clock uses the public Web API. The player example needs Steam running and an App ID.",
+        "Choose a language for a step-by-step guide. Each language has 13 lessons. Start with these three, then try the [game features](game-examples.md) below. The version example works offline after setup. The clock uses the public Web API. The player example needs Steam running and an App ID.",
         "",
         "[Desktop setup](start.md) · [Browser example](../javascript/examples/02-server-time/browser/) · [Managing sessions](guide.md)",
         "",
@@ -512,6 +544,20 @@ def index():
             path = lang.main.format(name=name)
             links.append(f"[{command}](../{folder}/examples/{d}/{path})")
         lines.append("| " + " | ".join(links) + " |")
+    for group in (GAMES[:5], GAMES[5:]):
+        lines.extend(
+            [
+                "",
+                "| Language | " + " | ".join(i.title for i in group) + " |",
+                "| " + " | ".join(["---"] * 6) + " |",
+            ]
+        )
+        for folder, lang in sorted(LANGUAGES.items(), key=lambda pair: pair[1].name.casefold()):
+            links = [f"[{lang.name}](../{folder}/README.md#game-features)"]
+            for lesson in group:
+                path = lang.main.format(name=lesson.name)
+                links.append(f"[{lesson.command}](../{folder}/examples/{lesson.folder}/{path})")
+            lines.append("| " + " | ".join(links) + " |")
     return "\n".join(lines) + "\n"
 
 

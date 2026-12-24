@@ -8,6 +8,39 @@ class Native {
   late final Version = _lib.lookupFunction<
       Uint32 Function(),
       int Function()>('osw_Version');
+  late final AchievementState = _lib.lookupFunction<
+      Int32 Function(Pointer<Utf8>),
+      int Function(Pointer<Utf8> p_name)>('osw_AchievementState');
+  late final WaitForStatsStored = _lib.lookupFunction<
+      Uint8 Function(Uint32),
+      int Function(int p_timeout)>('osw_WaitForStatsStored');
+  late final WaitForLeaderboard = _lib.lookupFunction<
+      Uint64 Function(Uint64, Uint32),
+      int Function(int p_handle, int p_timeout)>('osw_WaitForLeaderboard');
+  late final UploadBestScore = _lib.lookupFunction<
+      Uint64 Function(Uint64, Int32),
+      int Function(int p_board, int p_score)>('osw_UploadBestScore');
+  late final WaitForLeaderboardRank = _lib.lookupFunction<
+      Int32 Function(Uint64, Uint32),
+      int Function(int p_handle, int p_timeout)>('osw_WaitForLeaderboardRank');
+  late final WaitForPlayerCount = _lib.lookupFunction<
+      Int32 Function(Uint64, Uint32),
+      int Function(int p_handle, int p_timeout)>('osw_WaitForPlayerCount');
+  late final CloudWriteNewText = _lib.lookupFunction<
+      Uint8 Function(Pointer<Utf8>, Pointer<Utf8>),
+      int Function(Pointer<Utf8> p_file, Pointer<Utf8> p_text)>('osw_CloudWriteNewText');
+  late final CloudReadText = _lib.lookupFunction<
+      Pointer<Utf8> Function(Pointer<Utf8>),
+      Pointer<Utf8> Function(Pointer<Utf8> p_file)>('osw_CloudReadText');
+  late final FirstSubscribedItem = _lib.lookupFunction<
+      Uint64 Function(),
+      int Function()>('osw_FirstSubscribedItem');
+  late final DlcAppIdAt = _lib.lookupFunction<
+      Uint32 Function(Int32),
+      int Function(int p_index)>('osw_DlcAppIdAt');
+  late final PumpFor = _lib.lookupFunction<
+      Void Function(Uint32),
+      void Function(int p_duration)>('osw_PumpFor');
   late final Init = _lib.lookupFunction<
       Int32 Function(),
       int Function()>('osw_Init');
