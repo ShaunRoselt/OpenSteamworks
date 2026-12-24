@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam server time · OpenSteamworks</title>
+<style>
+  body { color: #f3f8ff; background: #101b2a; font: 1rem system-ui; margin: 0; }
+  main { margin: 12vh auto; width: min(90vw, 34rem); }
+  small { color: #72d4ff; font-weight: 650; letter-spacing: .05em; }
+  h1 { margin: .4em 0; }
+  output { display: block; margin: 1.5rem 0; font-size: 1.25rem; }
+  button { background: #80d8ff; color: #122740; font: inherit; font-weight: 600; padding: .65rem 1rem; border: 0; border-radius: .45rem; cursor: pointer; }
+  button:disabled { opacity: .6; }
+</style>
+<main>
+  <small>OpenSteamworks / Web API</small>
+  <h1>Steam server time</h1>
+  <p>Read Steam’s clock and display it in your local time zone.</p>
+  <button>Get Steam time</button>
+  <output aria-live="polite"></output>
+</main>
+<script type="module">
+  const button = document.querySelector('button')
+  const result = document.querySelector('output')
+
+  button.onclick = async () => {
+    button.disabled = true
+    result.textContent = 'Asking Steam…'
+    try {
+      const response = await fetch('/time')
+      if (!response.ok) throw new Error('Request failed')
+      const { seconds } = await response.json()
+      result.textContent = new Date(seconds * 1000).toLocaleString()
+    } catch {
+      result.textContent = 'Unable to read Steam time. Please try again.'
+    } finally {
+      button.disabled = false
+    }
+  }
+</script>
+</html>

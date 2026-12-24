@@ -152,7 +152,7 @@ for f in ticket_functions:
     pylines.append(f"    def {f.name}(self, {a}) -> {r}: ...")
 save("python/opensteamworks/native.pyi", pylines)
 
-# Delphi and Lazarus use cdecl, fixed-width values, and UTF-8 at the ABI.
+# Generate independent Delphi and Free Pascal units from one fixed-width ABI.
 pas = mapping(
     "void ShortInt Byte SmallInt Word LongInt Cardinal Int64 UInt64 NativeInt Single Double PAnsiChar Pointer"
 )
@@ -168,13 +168,12 @@ for group, fs, constants in [
     lines = [
         "// " + banner,
         "unit " + unit + ";",
-        "{$IFDEF FPC}{$mode delphi}{$ENDIF}",
         "interface",
         "const",
         "{$IFDEF MSWINDOWS}",
         f"  LibraryName = '{lib}.dll';",
         "{$ELSE}",
-        "{$IFDEF DARWIN}",
+        "{$IF Defined(MACOS) or Defined(DARWIN)}",
         f"  LibraryName = 'lib{lib}.dylib';",
         "{$ELSE}",
         f"  LibraryName = 'lib{lib}.so';",
@@ -188,7 +187,9 @@ for group, fs, constants in [
         lines.append(
             f"{head} {f.name}({a.replace(', ', '; ')}){ret}; cdecl; external LibraryName name 'osw_{f.name}';"
         )
-    save(f"delphi/{unit}.pas", lines + ["implementation", "end."])
+    lines += ["implementation", "end."]
+    save(f"delphi/{unit}.pas", lines)
+    save(f"pascal/{unit}.pas", lines[:2] + ["{$mode objfpc}{$H+}{$codepage utf8}"] + lines[2:])
 
 cs = mapping("void sbyte byte short ushort int uint long ulong IntPtr float double string IntPtr")
 for cls, lib, fs, constants in [
@@ -207,34 +208,14 @@ for cls, lib, fs, constants in [
         lines.append(f"    public const {'string' if isinstance(v, str) else 'int'} {k} = {json.dumps(v)};")
     for f in fs:
         r, a = render(f, cs, "{t} {n}", "IntPtr")
-        a = a.replace("string ", "[MarshalAs(UnmanagedType.LPUTF8Str)] string ")
         lines += [
-            f'    [DllImport("{lib}", EntryPoint="osw_{f.name}", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]',
-            f"    public static extern {r} {f.name}({a});",
+            f'    [LibraryImport("{lib}", EntryPoint="osw_{f.name}", StringMarshalling=StringMarshalling.Utf8)]',
+            "    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]",
+            f"    public static partial {r} {f.name}({a});",
         ]
     save("csharp/" + cls + ".cs", lines + ["}", "}"])
 
-java = mapping("void byte byte short short int int long long Pointer float double String Pointer")
-for cls, lib, fs, constants in [
-    ("Steam", "opensteamworks", functions, events),
-    ("Web", "opensteamweb", web_functions, paths),
-    ("Tickets", "opensteamtickets", ticket_functions, {}),
-]:
-    lines = [
-        "// " + banner,
-        "package org.opensteamworks;",
-        "import com.sun.jna.*;",
-        "import java.util.Map;",
-        f"public interface {cls} extends Library {{",
-        f'    {cls} API = Native.load("{lib}", {cls}.class, Map.of(Library.OPTION_STRING_ENCODING, "UTF-8",',
-        '        Library.OPTION_FUNCTION_MAPPER, (FunctionMapper)(library,method) -> "osw_" + method.getName()));',
-    ]
-    for k, v in constants.items():
-        lines.append(f"    {'String' if isinstance(v, str) else 'int'} {k} = {json.dumps(v)};")
-    for f in fs:
-        r, a = render(f, java, "{t} {n}")
-        lines.append(f"    {r} {f.name}({a});")
-    save("java/src/main/java/org/opensteamworks/" + cls + ".java", lines + ["}"])
+extra.java(events, paths)
 
 rust = mapping("() i8 u8 i16 u16 i32 u32 i64 u64 isize f32 f64 CStrPtr Ptr")
 lines = [
@@ -250,7 +231,7 @@ for feature, lib, fs, constants in [
 ]:
     for k, v in constants.items():
         lines.append(f"pub const {k}: {'&str' if isinstance(v, str) else 'i32'} = {json.dumps(v)};")
-    lines += [f'#[cfg(feature = "{feature}")]', f'#[link(name="{lib}")]', 'extern "C" {']
+    lines += [f'#[cfg(feature = "{feature}")]', f'#[link(name="{lib}")]', 'unsafe extern "C" {']
     for f in fs:
         r, a = render(f, rust, "{n}: {t}")
         lines += [f'    #[link_name = "osw_{f.name}"]', f"    pub fn {f.name}({a}) -> {r};"]
@@ -369,3 +350,4 @@ save("docs/web.md", index)
 extra.generate(events, paths)
 extra.game_engines(events, paths)
 extra.odin_julia(events, paths)
+extra.crystal(events, paths)

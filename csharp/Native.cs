@@ -280,2121 +280,3179 @@ public static partial class Native {
     public const int Result_ISteamGameServer_ComputeNewPlayerCompatibility = 211;
     public const int Result_ISteamGameServerStats_RequestUserStats = 1800;
     public const int Result_ISteamGameServerStats_StoreUserStats = 1801;
-    [DllImport("opensteamworks", EntryPoint="osw_Version", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint Version();
-    [DllImport("opensteamworks", EntryPoint="osw_Init", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int Init();
-    [DllImport("opensteamworks", EntryPoint="osw_InitServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int InitServer(uint a_ip, ushort a_gamePort, ushort a_queryPort, int a_mode, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_version);
-    [DllImport("opensteamworks", EntryPoint="osw_Shutdown", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void Shutdown();
-    [DllImport("opensteamworks", EntryPoint="osw_RestartAppIfNecessary", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte RestartAppIfNecessary(uint a_appID);
-    [DllImport("opensteamworks", EntryPoint="osw_IsSteamRunning", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte IsSteamRunning();
-    [DllImport("opensteamworks", EntryPoint="osw_Error", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr Error();
-    [DllImport("opensteamworks", EntryPoint="osw_ReleaseCurrentThreadMemory", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ReleaseCurrentThreadMemory();
-    [DllImport("opensteamworks", EntryPoint="osw_ResponsesCreate", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ResponsesCreate();
-    [DllImport("opensteamworks", EntryPoint="osw_ResponsesFree", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ResponsesFree(IntPtr a_sink);
-    [DllImport("opensteamworks", EntryPoint="osw_ResponsesInterface", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ResponsesInterface(IntPtr a_sink, int a_kind);
-    [DllImport("opensteamworks", EntryPoint="osw_ResponsesNext", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ResponsesNext(IntPtr a_sink);
-    [DllImport("opensteamworks", EntryPoint="osw_ResponseRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ResponseRequest(IntPtr a_sink);
-    [DllImport("opensteamworks", EntryPoint="osw_ResponseServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ResponseServer(IntPtr a_sink);
-    [DllImport("opensteamworks", EntryPoint="osw_ResponseName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ResponseName(IntPtr a_sink);
-    [DllImport("opensteamworks", EntryPoint="osw_ResponseText", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ResponseText(IntPtr a_sink);
-    [DllImport("opensteamworks", EntryPoint="osw_ResponseValue", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ResponseValue(IntPtr a_sink);
-    [DllImport("opensteamworks", EntryPoint="osw_ResponseSeconds", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern float ResponseSeconds(IntPtr a_sink);
-    [DllImport("opensteamworks", EntryPoint="osw_ResponseUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ResponseUser(IntPtr a_sink);
-    [DllImport("opensteamworks", EntryPoint="osw_GetSteamInstallPath", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr GetSteamInstallPath();
-    [DllImport("opensteamworks", EntryPoint="osw_SetTryCatchCallbacks", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SetTryCatchCallbacks(byte a_enabled);
-    [DllImport("opensteamworks", EntryPoint="osw_WriteMiniDump", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void WriteMiniDump(uint a_exception, IntPtr a_info, uint a_build);
-    [DllImport("opensteamworks", EntryPoint="osw_SetMiniDumpComment", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SetMiniDumpComment([MarshalAs(UnmanagedType.LPUTF8Str)] string a_message);
-    [DllImport("opensteamworks", EntryPoint="osw_GameServer_BSecure", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte GameServer_BSecure();
-    [DllImport("opensteamworks", EntryPoint="osw_GameServer_GetSteamID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong GameServer_GetSteamID();
-    [DllImport("opensteamworks", EntryPoint="osw_Pipe", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int Pipe();
-    [DllImport("opensteamworks", EntryPoint="osw_UserHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int UserHandle();
-    [DllImport("opensteamworks", EntryPoint="osw_RunFrame", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void RunFrame();
-    [DllImport("opensteamworks", EntryPoint="osw_Poll", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int Poll();
-    [DllImport("opensteamworks", EntryPoint="osw_EventData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr EventData();
-    [DllImport("opensteamworks", EntryPoint="osw_EventSize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint EventSize();
-    [DllImport("opensteamworks", EntryPoint="osw_EventCall", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong EventCall();
-    [DllImport("opensteamworks", EntryPoint="osw_EventFailed", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte EventFailed();
-    [DllImport("opensteamworks", EntryPoint="osw_SizeOf", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int SizeOf([MarshalAs(UnmanagedType.LPUTF8Str)] string a_record);
-    [DllImport("opensteamworks", EntryPoint="osw_OffsetOf", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int OffsetOf([MarshalAs(UnmanagedType.LPUTF8Str)] string a_record, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_field);
-    [DllImport("opensteamworks", EntryPoint="osw_FieldSize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int FieldSize([MarshalAs(UnmanagedType.LPUTF8Str)] string a_record, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_field);
-    [DllImport("opensteamworks", EntryPoint="osw_Constant", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong Constant([MarshalAs(UnmanagedType.LPUTF8Str)] string a_symbol);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamUser_v023", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamUser_v023();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamFriends_v018", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamFriends_v018();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamUtils_v011", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamUtils_v011();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamGameServerUtils_v011", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamGameServerUtils_v011();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamMatchmaking_v009", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamMatchmaking_v009();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamMatchmakingServers_v003", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamMatchmakingServers_v003();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamParties_v002", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamParties_v002();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamRemoteStorage_v016", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamRemoteStorage_v016();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamUserStats_v013", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamUserStats_v013();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamApps_v009", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamApps_v009();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworking_v006", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamNetworking_v006();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamGameServerNetworking_v006", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamGameServerNetworking_v006();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamScreenshots_v003", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamScreenshots_v003();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamMusic_v001", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamMusic_v001();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamHTTP_v003", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamHTTP_v003();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamGameServerHTTP_v003", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamGameServerHTTP_v003();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamInput_v007", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamInput_v007();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamController_v008", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamController_v008();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamUGC_v021", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamUGC_v021();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamGameServerUGC_v021", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamGameServerUGC_v021();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamHTMLSurface_v005", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamHTMLSurface_v005();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamInventory_v003", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamInventory_v003();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamGameServerInventory_v003", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamGameServerInventory_v003();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamTimeline_v004", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamTimeline_v004();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamVideo_v007", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamVideo_v007();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamParentalSettings_v001", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamParentalSettings_v001();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamRemotePlay_v004", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamRemotePlay_v004();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingMessages_SteamAPI_v002", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamNetworkingMessages_SteamAPI_v002();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamGameServerNetworkingMessages_SteamAPI_v002", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamGameServerNetworkingMessages_SteamAPI_v002();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingSockets_SteamAPI_v013", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamNetworkingSockets_SteamAPI_v013();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamGameServerNetworkingSockets_SteamAPI_v013", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamGameServerNetworkingSockets_SteamAPI_v013();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingUtils_SteamAPI_v004", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamNetworkingUtils_SteamAPI_v004();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamGameServer_v015", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamGameServer_v015();
-    [DllImport("opensteamworks", EntryPoint="osw_SteamGameServerStats_v001", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamGameServerStats_v001();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_CreateSteamPipe", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamClient_CreateSteamPipe();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_BReleaseSteamPipe", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamClient_BReleaseSteamPipe(int a_hSteamPipe);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_ConnectToGlobalUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamClient_ConnectToGlobalUser(int a_hSteamPipe);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_CreateLocalUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamClient_CreateLocalUser(IntPtr a_phSteamPipe, int a_eAccountType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_ReleaseUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamClient_ReleaseUser(int a_hSteamPipe, int a_hUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamUser(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamGameServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamGameServer(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_SetLocalIPBinding", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamClient_SetLocalIPBinding(IntPtr a_unIP, ushort a_usPort);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamFriends", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamFriends(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamUtils", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamUtils(int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamMatchmaking", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamMatchmaking(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamMatchmakingServers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamMatchmakingServers(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamGenericInterface", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamGenericInterface(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamUserStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamUserStats(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamGameServerStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamGameServerStats(int a_hSteamuser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamApps", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamApps(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamNetworking", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamNetworking(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamRemoteStorage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamRemoteStorage(int a_hSteamuser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamScreenshots", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamScreenshots(int a_hSteamuser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetIPCCallCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamClient_GetIPCCallCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_SetWarningMessageHook", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamClient_SetWarningMessageHook(IntPtr a_pFunction);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_BShutdownIfAllPipesClosed", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamClient_BShutdownIfAllPipesClosed();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamHTTP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamHTTP(int a_hSteamuser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamController", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamController(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamUGC", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamUGC(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamMusic", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamMusic(int a_hSteamuser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamHTMLSurface", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamHTMLSurface(int a_hSteamuser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamInventory", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamInventory(int a_hSteamuser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamVideo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamVideo(int a_hSteamuser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamParentalSettings", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamParentalSettings(int a_hSteamuser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamInput", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamInput(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamParties", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamParties(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamRemotePlay", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamClient_GetISteamRemotePlay(int a_hSteamUser, int a_hSteamPipe, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVersion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetHSteamUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUser_GetHSteamUser();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_BLoggedOn", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUser_BLoggedOn();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetSteamID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUser_GetSteamID();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_InitiateGameConnection_DEPRECATED", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUser_InitiateGameConnection_DEPRECATED(IntPtr a_pAuthBlob, int a_cbMaxAuthBlob, ulong a_steamIDGameServer, uint a_unIPServer, ushort a_usPortServer, byte a_bSecure);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_TerminateGameConnection_DEPRECATED", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUser_TerminateGameConnection_DEPRECATED(uint a_unIPServer, ushort a_usPortServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_TrackAppUsageEvent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUser_TrackAppUsageEvent(ulong a_gameID, int a_eAppUsageEvent, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchExtraInfo);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetUserDataFolder", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUser_GetUserDataFolder(IntPtr a_pchBuffer, int a_cubBuffer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_StartVoiceRecording", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUser_StartVoiceRecording();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_StopVoiceRecording", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUser_StopVoiceRecording();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetAvailableVoice", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUser_GetAvailableVoice(IntPtr a_pcbCompressed, IntPtr a_pcbUncompressed_Deprecated, uint a_nUncompressedVoiceDesiredSampleRate_Deprecated);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetVoice", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUser_GetVoice(byte a_bWantCompressed, IntPtr a_pDestBuffer, uint a_cbDestBufferSize, IntPtr a_nBytesWritten, byte a_bWantUncompressed_Deprecated, IntPtr a_pUncompressedDestBuffer_Deprecated, uint a_cbUncompressedDestBufferSize_Deprecated, IntPtr a_nUncompressBytesWritten_Deprecated, uint a_nUncompressedVoiceDesiredSampleRate_Deprecated);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_DecompressVoice", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUser_DecompressVoice(IntPtr a_pCompressed, uint a_cbCompressed, IntPtr a_pDestBuffer, uint a_cbDestBufferSize, IntPtr a_nBytesWritten, uint a_nDesiredSampleRate);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetVoiceOptimalSampleRate", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUser_GetVoiceOptimalSampleRate();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetAuthSessionTicket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUser_GetAuthSessionTicket(IntPtr a_pTicket, int a_cbMaxTicket, IntPtr a_pcbTicket, IntPtr a_pSteamNetworkingIdentity);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetAuthTicketForWebApi", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUser_GetAuthTicketForWebApi([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchIdentity);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_BeginAuthSession", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUser_BeginAuthSession(IntPtr a_pAuthTicket, int a_cbAuthTicket, ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_EndAuthSession", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUser_EndAuthSession(ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_CancelAuthTicket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUser_CancelAuthTicket(uint a_hAuthTicket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_UserHasLicenseForApp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUser_UserHasLicenseForApp(ulong a_steamID, uint a_appID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsBehindNAT", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUser_BIsBehindNAT();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_AdvertiseGame", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUser_AdvertiseGame(ulong a_steamIDGameServer, uint a_unIPServer, ushort a_usPortServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_RequestEncryptedAppTicket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUser_RequestEncryptedAppTicket(IntPtr a_pDataToInclude, int a_cbDataToInclude);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetEncryptedAppTicket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUser_GetEncryptedAppTicket(IntPtr a_pTicket, int a_cbMaxTicket, IntPtr a_pcbTicket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetGameBadgeLevel", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUser_GetGameBadgeLevel(int a_nSeries, byte a_bFoil);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetPlayerSteamLevel", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUser_GetPlayerSteamLevel();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_RequestStoreAuthURL", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUser_RequestStoreAuthURL([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchRedirectURL);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsPhoneVerified", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUser_BIsPhoneVerified();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsTwoFactorEnabled", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUser_BIsTwoFactorEnabled();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsPhoneIdentifying", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUser_BIsPhoneIdentifying();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsPhoneRequiringVerification", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUser_BIsPhoneRequiringVerification();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetMarketEligibility", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUser_GetMarketEligibility();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_GetDurationControl", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUser_GetDurationControl();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUser_BSetDurationControlOnlineState", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUser_BSetDurationControlOnlineState(int a_eNewState);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetPersonaName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetPersonaName();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetPersonaState", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetPersonaState();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendCount(int a_iFriendFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_GetFriendByIndex(int a_iFriend, int a_iFriendFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendRelationship", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendRelationship(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendPersonaState", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendPersonaState(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendPersonaName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetFriendPersonaName(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendGamePlayed", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_GetFriendGamePlayed(ulong a_steamIDFriend, IntPtr a_pFriendGameInfo);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendPersonaNameHistory", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetFriendPersonaNameHistory(ulong a_steamIDFriend, int a_iPersonaName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendSteamLevel", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendSteamLevel(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetPlayerNickname", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetPlayerNickname(ulong a_steamIDPlayer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendsGroupCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupIDByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern short ISteamFriends_GetFriendsGroupIDByIndex(int a_iFG);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetFriendsGroupName(short a_friendsGroupID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupMembersCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendsGroupMembersCount(short a_friendsGroupID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupMembersList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_GetFriendsGroupMembersList(short a_friendsGroupID, IntPtr a_pOutSteamIDMembers, int a_nMembersCount);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_HasFriend", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_HasFriend(ulong a_steamIDFriend, int a_iFriendFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetClanCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_GetClanByIndex(int a_iClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetClanName(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetClanTag(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanActivityCounts", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_GetClanActivityCounts(ulong a_steamIDClan, IntPtr a_pnOnline, IntPtr a_pnInGame, IntPtr a_pnChatting);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_DownloadClanActivityCounts", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_DownloadClanActivityCounts(IntPtr a_psteamIDClans, int a_cClansToRequest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendCountFromSource", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendCountFromSource(ulong a_steamIDSource);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendFromSourceByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_GetFriendFromSourceByIndex(ulong a_steamIDSource, int a_iFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsUserInSource", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_IsUserInSource(ulong a_steamIDUser, ulong a_steamIDSource);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_SetInGameVoiceSpeaking", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_SetInGameVoiceSpeaking(ulong a_steamIDUser, byte a_bSpeaking);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlay", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_ActivateGameOverlay([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDialog);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayToUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_ActivateGameOverlayToUser([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDialog, ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayToWebPage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_ActivateGameOverlayToWebPage([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchURL, int a_eMode);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayToStore", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_ActivateGameOverlayToStore(uint a_nAppID, int a_eFlag);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_SetPlayedWith", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_SetPlayedWith(ulong a_steamIDUserPlayedWith);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayInviteDialog", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_ActivateGameOverlayInviteDialog(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetSmallFriendAvatar", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetSmallFriendAvatar(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetMediumFriendAvatar", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetMediumFriendAvatar(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetLargeFriendAvatar", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetLargeFriendAvatar(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_RequestUserInformation", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_RequestUserInformation(ulong a_steamIDUser, byte a_bRequireNameOnly);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_RequestClanOfficerList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_RequestClanOfficerList(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanOwner", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_GetClanOwner(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanOfficerCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetClanOfficerCount(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanOfficerByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_GetClanOfficerByIndex(ulong a_steamIDClan, int a_iOfficer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_SetRichPresence", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_SetRichPresence([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_ClearRichPresence", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_ClearRichPresence();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendRichPresence", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetFriendRichPresence(ulong a_steamIDFriend, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendRichPresenceKeyCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendRichPresenceKeyCount(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendRichPresenceKeyByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetFriendRichPresenceKeyByIndex(ulong a_steamIDFriend, int a_iKey);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_RequestFriendRichPresence", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_RequestFriendRichPresence(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_InviteUserToGame", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_InviteUserToGame(ulong a_steamIDFriend, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchConnectString);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetCoplayFriendCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetCoplayFriendCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetCoplayFriend", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_GetCoplayFriend(int a_iCoplayFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendCoplayTime", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendCoplayTime(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendCoplayGame", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamFriends_GetFriendCoplayGame(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_JoinClanChatRoom", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_JoinClanChatRoom(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_LeaveClanChatRoom", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_LeaveClanChatRoom(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanChatMemberCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetClanChatMemberCount(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetChatMemberByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_GetChatMemberByIndex(ulong a_steamIDClan, int a_iUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_SendClanChatMessage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_SendClanChatMessage(ulong a_steamIDClanChat, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchText);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanChatMessage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetClanChatMessage(ulong a_steamIDClanChat, int a_iMessage, IntPtr a_prgchText, int a_cchTextMax, IntPtr a_peChatEntryType, IntPtr a_psteamidChatter);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsClanChatAdmin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_IsClanChatAdmin(ulong a_steamIDClanChat, ulong a_steamIDUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsClanChatWindowOpenInSteam", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_IsClanChatWindowOpenInSteam(ulong a_steamIDClanChat);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_OpenClanChatWindowInSteam", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_OpenClanChatWindowInSteam(ulong a_steamIDClanChat);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_CloseClanChatWindowInSteam", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_CloseClanChatWindowInSteam(ulong a_steamIDClanChat);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_SetListenForFriendsMessages", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_SetListenForFriendsMessages(byte a_bInterceptEnabled);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_ReplyToFriendMessage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_ReplyToFriendMessage(ulong a_steamIDFriend, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchMsgToSend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendMessage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetFriendMessage(ulong a_steamIDFriend, int a_iMessageID, IntPtr a_pvData, int a_cubData, IntPtr a_peChatEntryType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFollowerCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_GetFollowerCount(ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsFollowing", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_IsFollowing(ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_EnumerateFollowingList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_EnumerateFollowingList(uint a_unStartIndex);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsClanPublic", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_IsClanPublic(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsClanOfficialGameGroup", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_IsClanOfficialGameGroup(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetNumChatsWithUnreadPriorityMessages", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamFriends_GetNumChatsWithUnreadPriorityMessages();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_RegisterProtocolInOverlayBrowser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_RegisterProtocolInOverlayBrowser([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchProtocol);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayInviteDialogConnectString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamFriends_ActivateGameOverlayInviteDialogConnectString([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchConnectString);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_RequestEquippedProfileItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamFriends_RequestEquippedProfileItems(ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_BHasEquippedProfileItem", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamFriends_BHasEquippedProfileItem(ulong a_steamID, int a_itemType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetProfileItemPropertyString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamFriends_GetProfileItemPropertyString(ulong a_steamID, int a_itemType, int a_prop);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetProfileItemPropertyUint", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamFriends_GetProfileItemPropertyUint(ulong a_steamID, int a_itemType, int a_prop);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetSecondsSinceAppActive", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUtils_GetSecondsSinceAppActive();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetSecondsSinceComputerActive", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUtils_GetSecondsSinceComputerActive();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetConnectedUniverse", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUtils_GetConnectedUniverse();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetServerRealTime", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUtils_GetServerRealTime();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetIPCountry", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamUtils_GetIPCountry();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetImageSize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_GetImageSize(int a_iImage, IntPtr a_pnWidth, IntPtr a_pnHeight);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetImageRGBA", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_GetImageRGBA(int a_iImage, IntPtr a_pubDest, int a_nDestBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetCurrentBatteryPower", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_GetCurrentBatteryPower();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetAppID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUtils_GetAppID();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetOverlayNotificationPosition", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUtils_SetOverlayNotificationPosition(int a_eNotificationPosition);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsAPICallCompleted", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_IsAPICallCompleted(ulong a_hSteamAPICall, IntPtr a_pbFailed);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetAPICallFailureReason", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUtils_GetAPICallFailureReason(ulong a_hSteamAPICall);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetAPICallResult", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_GetAPICallResult(ulong a_hSteamAPICall, IntPtr a_pCallback, int a_cubCallback, int a_iCallbackExpected, IntPtr a_pbFailed);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetIPCCallCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUtils_GetIPCCallCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetWarningMessageHook", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUtils_SetWarningMessageHook(IntPtr a_pFunction);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsOverlayEnabled", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_IsOverlayEnabled();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_BOverlayNeedsPresent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_BOverlayNeedsPresent();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_CheckFileSignature", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUtils_CheckFileSignature([MarshalAs(UnmanagedType.LPUTF8Str)] string a_szFileName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_ShowGamepadTextInput", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_ShowGamepadTextInput(int a_eInputMode, int a_eLineInputMode, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription, uint a_unCharMax, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchExistingText);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetEnteredGamepadTextLength", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUtils_GetEnteredGamepadTextLength();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetEnteredGamepadTextInput", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_GetEnteredGamepadTextInput(IntPtr a_pchText, uint a_cchText);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetSteamUILanguage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamUtils_GetSteamUILanguage();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsSteamRunningInVR", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_IsSteamRunningInVR();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetOverlayNotificationInset", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUtils_SetOverlayNotificationInset(int a_nHorizontalInset, int a_nVerticalInset);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsSteamInBigPictureMode", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_IsSteamInBigPictureMode();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_StartVRDashboard", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUtils_StartVRDashboard();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsVRHeadsetStreamingEnabled", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_IsVRHeadsetStreamingEnabled();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetVRHeadsetStreamingEnabled", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUtils_SetVRHeadsetStreamingEnabled(byte a_bEnabled);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsSteamChinaLauncher", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_IsSteamChinaLauncher();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_InitFilterText", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_InitFilterText(uint a_unFilterOptions);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_FilterText", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUtils_FilterText(int a_eContext, ulong a_sourceSteamID, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchInputMessage, IntPtr a_pchOutFilteredText, uint a_nByteSizeOutFilteredText);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetIPv6ConnectivityState", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUtils_GetIPv6ConnectivityState(int a_eProtocol);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_ShowFloatingGamepadTextInput", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_ShowFloatingGamepadTextInput(int a_eKeyboardMode, int a_nTextFieldXPosition, int a_nTextFieldYPosition, int a_nTextFieldWidth, int a_nTextFieldHeight);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetGameLauncherMode", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUtils_SetGameLauncherMode(byte a_bLauncherMode);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_DismissFloatingGamepadTextInput", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_DismissFloatingGamepadTextInput();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_DismissGamepadTextInput", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_DismissGamepadTextInput();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsRunningOnSteamHardware", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUtils_IsRunningOnSteamHardware();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetSteamHardwareDefaultConfig", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUtils_GetSteamHardwareDefaultConfig();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsRunningUnderProton", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUtils_IsRunningUnderProton();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetFavoriteGameCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmaking_GetFavoriteGameCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetFavoriteGame", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_GetFavoriteGame(int a_iGame, IntPtr a_pnAppID, IntPtr a_pnIP, IntPtr a_pnConnPort, IntPtr a_pnQueryPort, IntPtr a_punFlags, IntPtr a_pRTime32LastPlayedOnServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddFavoriteGame", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmaking_AddFavoriteGame(uint a_nAppID, uint a_nIP, ushort a_nConnPort, ushort a_nQueryPort, uint a_unFlags, uint a_rTime32LastPlayedOnServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_RemoveFavoriteGame", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_RemoveFavoriteGame(uint a_nAppID, uint a_nIP, ushort a_nConnPort, ushort a_nQueryPort, uint a_unFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_RequestLobbyList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamMatchmaking_RequestLobbyList();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListStringFilter", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_AddRequestLobbyListStringFilter([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKeyToMatch, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchValueToMatch, int a_eComparisonType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListNumericalFilter", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_AddRequestLobbyListNumericalFilter([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKeyToMatch, int a_nValueToMatch, int a_eComparisonType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListNearValueFilter", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_AddRequestLobbyListNearValueFilter([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKeyToMatch, int a_nValueToBeCloseTo);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable(int a_nSlotsAvailable);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListDistanceFilter", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_AddRequestLobbyListDistanceFilter(int a_eLobbyDistanceFilter);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListResultCountFilter", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_AddRequestLobbyListResultCountFilter(int a_cMaxResults);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamMatchmaking_GetLobbyByIndex(int a_iLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_CreateLobby", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamMatchmaking_CreateLobby(int a_eLobbyType, int a_cMaxMembers);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_JoinLobby", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamMatchmaking_JoinLobby(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_LeaveLobby", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_LeaveLobby(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_InviteUserToLobby", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_InviteUserToLobby(ulong a_steamIDLobby, ulong a_steamIDInvitee);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetNumLobbyMembers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmaking_GetNumLobbyMembers(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyMemberByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamMatchmaking_GetLobbyMemberByIndex(ulong a_steamIDLobby, int a_iMember);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamMatchmaking_GetLobbyData(ulong a_steamIDLobby, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_SetLobbyData(ulong a_steamIDLobby, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyDataCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmaking_GetLobbyDataCount(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyDataByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_GetLobbyDataByIndex(ulong a_steamIDLobby, int a_iLobbyData, IntPtr a_pchKey, int a_cchKeyBufferSize, IntPtr a_pchValue, int a_cchValueBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_DeleteLobbyData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_DeleteLobbyData(ulong a_steamIDLobby, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyMemberData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamMatchmaking_GetLobbyMemberData(ulong a_steamIDLobby, ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyMemberData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_SetLobbyMemberData(ulong a_steamIDLobby, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SendLobbyChatMsg", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_SendLobbyChatMsg(ulong a_steamIDLobby, IntPtr a_pvMsgBody, int a_cubMsgBody);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyChatEntry", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmaking_GetLobbyChatEntry(ulong a_steamIDLobby, int a_iChatID, IntPtr a_pSteamIDUser, IntPtr a_pvData, int a_cubData, IntPtr a_peChatEntryType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_RequestLobbyData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_RequestLobbyData(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyGameServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmaking_SetLobbyGameServer(ulong a_steamIDLobby, uint a_unGameServerIP, ushort a_unGameServerPort, ulong a_steamIDGameServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyGameServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_GetLobbyGameServer(ulong a_steamIDLobby, IntPtr a_punGameServerIP, IntPtr a_punGameServerPort, IntPtr a_psteamIDGameServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyMemberLimit", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_SetLobbyMemberLimit(ulong a_steamIDLobby, int a_cMaxMembers);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyMemberLimit", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmaking_GetLobbyMemberLimit(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyType", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_SetLobbyType(ulong a_steamIDLobby, int a_eLobbyType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyJoinable", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_SetLobbyJoinable(ulong a_steamIDLobby, byte a_bLobbyJoinable);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyOwner", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamMatchmaking_GetLobbyOwner(ulong a_steamIDLobby);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyOwner", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_SetLobbyOwner(ulong a_steamIDLobby, ulong a_steamIDNewOwner);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLinkedLobby", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmaking_SetLinkedLobby(ulong a_steamIDLobby, ulong a_steamIDLobbyDependent);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerListResponse_ServerResponded", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServerListResponse_ServerResponded(IntPtr a_self, IntPtr a_hRequest, int a_iServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerListResponse_ServerFailedToRespond", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServerListResponse_ServerFailedToRespond(IntPtr a_self, IntPtr a_hRequest, int a_iServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerListResponse_RefreshComplete", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServerListResponse_RefreshComplete(IntPtr a_self, IntPtr a_hRequest, int a_response);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPingResponse_ServerResponded", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingPingResponse_ServerResponded(IntPtr a_self, IntPtr a_server);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPingResponse_ServerFailedToRespond", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingPingResponse_ServerFailedToRespond(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPlayersResponse_AddPlayerToList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingPlayersResponse_AddPlayerToList(IntPtr a_self, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, int a_nScore, float a_flTimePlayed);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPlayersResponse_PlayersFailedToRespond", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingPlayersResponse_PlayersFailedToRespond(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPlayersResponse_PlayersRefreshComplete", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingPlayersResponse_PlayersRefreshComplete(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingRulesResponse_RulesResponded", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingRulesResponse_RulesResponded(IntPtr a_self, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchRule, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingRulesResponse_RulesFailedToRespond", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingRulesResponse_RulesFailedToRespond(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingRulesResponse_RulesRefreshComplete", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingRulesResponse_RulesRefreshComplete(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerFriendsResponse_AddFriendToList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServerFriendsResponse_AddFriendToList(IntPtr a_self, ulong a_steamID, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, byte a_bCurrentlyConnected);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestInternetServerList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamMatchmakingServers_RequestInternetServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestLANServerList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamMatchmakingServers_RequestLANServerList(uint a_iApp, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestFriendsServerList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamMatchmakingServers_RequestFriendsServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestFavoritesServerList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamMatchmakingServers_RequestFavoritesServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestHistoryServerList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamMatchmakingServers_RequestHistoryServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestSpectatorServerList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamMatchmakingServers_RequestSpectatorServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_ReleaseRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServers_ReleaseRequest(IntPtr a_hServerListRequest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_GetServerDetails", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamMatchmakingServers_GetServerDetails(IntPtr a_hRequest, int a_iServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_CancelQuery", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServers_CancelQuery(IntPtr a_hRequest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RefreshQuery", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServers_RefreshQuery(IntPtr a_hRequest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_IsRefreshing", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMatchmakingServers_IsRefreshing(IntPtr a_hRequest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_GetServerCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmakingServers_GetServerCount(IntPtr a_hRequest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RefreshServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServers_RefreshServer(IntPtr a_hRequest, int a_iServer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_PingServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmakingServers_PingServer(uint a_unIP, ushort a_usPort, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_PlayerDetails", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmakingServers_PlayerDetails(uint a_unIP, ushort a_usPort, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_ServerRules", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmakingServers_ServerRules(uint a_unIP, ushort a_usPort, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_ServerFriends", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMatchmakingServers_ServerFriends(uint a_unIP, ushort a_usPort, IntPtr a_pRequestServersResponse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_CancelServerQuery", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMatchmakingServers_CancelServerQuery(int a_hServerQuery);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_GetNumActiveBeacons", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamParties_GetNumActiveBeacons();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_GetBeaconByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamParties_GetBeaconByIndex(uint a_unIndex);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_GetBeaconDetails", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParties_GetBeaconDetails(ulong a_ulBeaconID, IntPtr a_pSteamIDBeaconOwner, IntPtr a_pLocation, IntPtr a_pchMetadata, int a_cchMetadata);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_JoinParty", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamParties_JoinParty(ulong a_ulBeaconID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_GetNumAvailableBeaconLocations", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParties_GetNumAvailableBeaconLocations(IntPtr a_puNumLocations);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_GetAvailableBeaconLocations", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParties_GetAvailableBeaconLocations(IntPtr a_pLocationList, uint a_uMaxNumLocations);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_CreateBeacon", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamParties_CreateBeacon(uint a_unOpenSlots, IntPtr a_pBeaconLocation, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchConnectString, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchMetadata);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_OnReservationCompleted", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamParties_OnReservationCompleted(ulong a_ulBeacon, ulong a_steamIDUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_CancelReservation", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamParties_CancelReservation(ulong a_ulBeacon, ulong a_steamIDUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_ChangeNumOpenSlots", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamParties_ChangeNumOpenSlots(ulong a_ulBeacon, uint a_unOpenSlots);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_DestroyBeacon", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParties_DestroyBeacon(ulong a_ulBeacon);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParties_GetBeaconLocationData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParties_GetBeaconLocationData(IntPtr a_BeaconLocation, int a_eData, IntPtr a_pchDataStringOut, int a_cchDataStringOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWrite", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_FileWrite([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile, IntPtr a_pvData, int a_cubData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileRead", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemoteStorage_FileRead([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile, IntPtr a_pvData, int a_cubDataToRead);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteAsync", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_FileWriteAsync([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile, IntPtr a_pvData, uint a_cubData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileReadAsync", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_FileReadAsync([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile, uint a_nOffset, uint a_cubToRead);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileReadAsyncComplete", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_FileReadAsyncComplete(ulong a_hReadCall, IntPtr a_pvBuffer, uint a_cubToRead);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileForget", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_FileForget([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileDelete", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_FileDelete([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileShare", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_FileShare([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_SetSyncPlatforms", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_SetSyncPlatforms([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile, int a_eRemoteStoragePlatform);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteStreamOpen", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_FileWriteStreamOpen([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteStreamWriteChunk", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_FileWriteStreamWriteChunk(ulong a_writeHandle, IntPtr a_pvData, int a_cubData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteStreamClose", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_FileWriteStreamClose(ulong a_writeHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteStreamCancel", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_FileWriteStreamCancel(ulong a_writeHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileExists", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_FileExists([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FilePersisted", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_FilePersisted([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetFileSize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemoteStorage_GetFileSize([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetFileTimestamp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern long ISteamRemoteStorage_GetFileTimestamp([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetSyncPlatforms", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemoteStorage_GetSyncPlatforms([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetFileCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemoteStorage_GetFileCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetFileNameAndSize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamRemoteStorage_GetFileNameAndSize(int a_iFile, IntPtr a_pnFileSizeInBytes);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetQuota", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_GetQuota(IntPtr a_pnTotalBytes, IntPtr a_puAvailableBytes);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_IsCloudEnabledForAccount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_IsCloudEnabledForAccount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_IsCloudEnabledForApp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_IsCloudEnabledForApp();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_SetCloudEnabledForApp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamRemoteStorage_SetCloudEnabledForApp(byte a_bEnabled);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UGCDownload", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_UGCDownload(ulong a_hContent, uint a_unPriority);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetUGCDownloadProgress", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_GetUGCDownloadProgress(ulong a_hContent, IntPtr a_pnBytesDownloaded, IntPtr a_pnBytesExpected);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetUGCDetails", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_GetUGCDetails(ulong a_hContent, IntPtr a_pnAppID, IntPtr a_ppchName, IntPtr a_pnFileSizeInBytes, IntPtr a_pSteamIDOwner);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UGCRead", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemoteStorage_UGCRead(ulong a_hContent, IntPtr a_pvData, int a_cubDataToRead, uint a_cOffset, int a_eAction);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetCachedUGCCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemoteStorage_GetCachedUGCCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetCachedUGCHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_GetCachedUGCHandle(int a_iCachedContent);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_PublishWorkshopFile", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_PublishWorkshopFile([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPreviewFile, uint a_nConsumerAppId, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTitle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription, int a_eVisibility, IntPtr a_pTags, int a_eWorkshopFileType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_CreatePublishedFileUpdateRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_CreatePublishedFileUpdateRequest(ulong a_unPublishedFileId);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileFile", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_UpdatePublishedFileFile(ulong a_updateHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFilePreviewFile", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_UpdatePublishedFilePreviewFile(ulong a_updateHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPreviewFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileTitle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_UpdatePublishedFileTitle(ulong a_updateHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTitle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileDescription", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_UpdatePublishedFileDescription(ulong a_updateHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileVisibility", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_UpdatePublishedFileVisibility(ulong a_updateHandle, int a_eVisibility);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileTags", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_UpdatePublishedFileTags(ulong a_updateHandle, IntPtr a_pTags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_CommitPublishedFileUpdate", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_CommitPublishedFileUpdate(ulong a_updateHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetPublishedFileDetails", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_GetPublishedFileDetails(ulong a_unPublishedFileId, uint a_unMaxSecondsOld);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_DeletePublishedFile", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_DeletePublishedFile(ulong a_unPublishedFileId);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumerateUserPublishedFiles", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_EnumerateUserPublishedFiles(uint a_unStartIndex);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_SubscribePublishedFile", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_SubscribePublishedFile(ulong a_unPublishedFileId);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumerateUserSubscribedFiles", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_EnumerateUserSubscribedFiles(uint a_unStartIndex);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UnsubscribePublishedFile", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_UnsubscribePublishedFile(ulong a_unPublishedFileId);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription(ulong a_updateHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchChangeDescription);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetPublishedItemVoteDetails", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_GetPublishedItemVoteDetails(ulong a_unPublishedFileId);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdateUserPublishedItemVote", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_UpdateUserPublishedItemVote(ulong a_unPublishedFileId, byte a_bVoteUp);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetUserPublishedItemVoteDetails", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_GetUserPublishedItemVoteDetails(ulong a_unPublishedFileId);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles(ulong a_steamId, uint a_unStartIndex, IntPtr a_pRequiredTags, IntPtr a_pExcludedTags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_PublishVideo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_PublishVideo(int a_eVideoProvider, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVideoAccount, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVideoIdentifier, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPreviewFile, uint a_nConsumerAppId, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTitle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription, int a_eVisibility, IntPtr a_pTags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_SetUserPublishedFileAction", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_SetUserPublishedFileAction(ulong a_unPublishedFileId, int a_eAction);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumeratePublishedFilesByUserAction", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_EnumeratePublishedFilesByUserAction(int a_eAction, uint a_unStartIndex);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumeratePublishedWorkshopFiles", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_EnumeratePublishedWorkshopFiles(int a_eEnumerationType, uint a_unStartIndex, uint a_unCount, uint a_unDays, IntPtr a_pTags, IntPtr a_pUserTags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UGCDownloadToLocation", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemoteStorage_UGCDownloadToLocation(ulong a_hContent, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchLocation, uint a_unPriority);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetLocalFileChangeCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemoteStorage_GetLocalFileChangeCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetLocalFileChange", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamRemoteStorage_GetLocalFileChange(int a_iFile, IntPtr a_pEChangeType, IntPtr a_pEFilePathType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_BeginFileWriteBatch", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_BeginFileWriteBatch();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EndFileWriteBatch", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemoteStorage_EndFileWriteBatch();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetStatInt32", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetStatInt32([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetStatFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetStatFloat([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_SetStatInt32", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_SetStatInt32([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, int a_nData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_SetStatFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_SetStatFloat([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, float a_fData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_UpdateAvgRateStat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_UpdateAvgRateStat([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, float a_flCountThisSession, double a_dSessionLength);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievement", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetAchievement([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pbAchieved);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_SetAchievement", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_SetAchievement([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_ClearAchievement", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_ClearAchievement([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementAndUnlockTime", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetAchievementAndUnlockTime([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pbAchieved, IntPtr a_punUnlockTime);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_StoreStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_StoreStats();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementIcon", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUserStats_GetAchievementIcon([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementDisplayAttribute", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamUserStats_GetAchievementDisplayAttribute([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_IndicateAchievementProgress", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_IndicateAchievementProgress([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, uint a_nCurProgress, uint a_nMaxProgress);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetNumAchievements", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUserStats_GetNumAchievements();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamUserStats_GetAchievementName(uint a_iAchievement);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_RequestUserStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_RequestUserStats(ulong a_steamIDUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetUserStatInt32", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetUserStatInt32(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetUserStatFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetUserStatFloat(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetUserAchievement", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetUserAchievement(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pbAchieved);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetUserAchievementAndUnlockTime", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetUserAchievementAndUnlockTime(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pbAchieved, IntPtr a_punUnlockTime);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_ResetAllStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_ResetAllStats(byte a_bAchievementsToo);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_FindOrCreateLeaderboard", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_FindOrCreateLeaderboard([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchLeaderboardName, int a_eLeaderboardSortMethod, int a_eLeaderboardDisplayType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_FindLeaderboard", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_FindLeaderboard([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchLeaderboardName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetLeaderboardName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamUserStats_GetLeaderboardName(ulong a_hSteamLeaderboard);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetLeaderboardEntryCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUserStats_GetLeaderboardEntryCount(ulong a_hSteamLeaderboard);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetLeaderboardSortMethod", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUserStats_GetLeaderboardSortMethod(ulong a_hSteamLeaderboard);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetLeaderboardDisplayType", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUserStats_GetLeaderboardDisplayType(ulong a_hSteamLeaderboard);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_DownloadLeaderboardEntries", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_DownloadLeaderboardEntries(ulong a_hSteamLeaderboard, int a_eLeaderboardDataRequest, int a_nRangeStart, int a_nRangeEnd);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_DownloadLeaderboardEntriesForUsers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_DownloadLeaderboardEntriesForUsers(ulong a_hSteamLeaderboard, IntPtr a_prgUsers, int a_cUsers);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetDownloadedLeaderboardEntry", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetDownloadedLeaderboardEntry(ulong a_hSteamLeaderboardEntries, int a_index, IntPtr a_pLeaderboardEntry, IntPtr a_pDetails, int a_cDetailsMax);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_UploadLeaderboardScore", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_UploadLeaderboardScore(ulong a_hSteamLeaderboard, int a_eLeaderboardUploadScoreMethod, int a_nScore, IntPtr a_pScoreDetails, int a_cScoreDetailsCount);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_AttachLeaderboardUGC", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_AttachLeaderboardUGC(ulong a_hSteamLeaderboard, ulong a_hUGC);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetNumberOfCurrentPlayers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_GetNumberOfCurrentPlayers();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_RequestGlobalAchievementPercentages", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_RequestGlobalAchievementPercentages();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetMostAchievedAchievementInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUserStats_GetMostAchievedAchievementInfo(IntPtr a_pchName, uint a_unNameBufLen, IntPtr a_pflPercent, IntPtr a_pbAchieved);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetNextMostAchievedAchievementInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUserStats_GetNextMostAchievedAchievementInfo(int a_iIteratorPrevious, IntPtr a_pchName, uint a_unNameBufLen, IntPtr a_pflPercent, IntPtr a_pbAchieved);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementAchievedPercent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetAchievementAchievedPercent([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pflPercent);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_RequestGlobalStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUserStats_RequestGlobalStats(int a_nHistoryDays);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetGlobalStatInt64", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetGlobalStatInt64([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchStatName, IntPtr a_pData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetGlobalStatDouble", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetGlobalStatDouble([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchStatName, IntPtr a_pData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetGlobalStatHistoryInt64", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUserStats_GetGlobalStatHistoryInt64([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchStatName, IntPtr a_pData, uint a_cubData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetGlobalStatHistoryDouble", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUserStats_GetGlobalStatHistoryDouble([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchStatName, IntPtr a_pData, uint a_cubData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementProgressLimitsInt32", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetAchievementProgressLimitsInt32([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pnMinProgress, IntPtr a_pnMaxProgress);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementProgressLimitsFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUserStats_GetAchievementProgressLimitsFloat([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pfMinProgress, IntPtr a_pfMaxProgress);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsSubscribed", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsSubscribed();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsLowViolence", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsLowViolence();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsCybercafe", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsCybercafe();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsVACBanned", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsVACBanned();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetCurrentGameLanguage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamApps_GetCurrentGameLanguage();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetAvailableGameLanguages", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamApps_GetAvailableGameLanguages();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsSubscribedApp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsSubscribedApp(uint a_appID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsDlcInstalled", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsDlcInstalled(uint a_appID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetEarliestPurchaseUnixTime", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamApps_GetEarliestPurchaseUnixTime(uint a_nAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsSubscribedFromFreeWeekend", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsSubscribedFromFreeWeekend();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetDLCCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamApps_GetDLCCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BGetDLCDataByIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BGetDLCDataByIndex(int a_iDLC, IntPtr a_pAppID, IntPtr a_pbAvailable, IntPtr a_pchName, int a_cchNameBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_InstallDLC", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamApps_InstallDLC(uint a_nAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_UninstallDLC", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamApps_UninstallDLC(uint a_nAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_RequestAppProofOfPurchaseKey", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamApps_RequestAppProofOfPurchaseKey(uint a_nAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetCurrentBetaName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_GetCurrentBetaName(IntPtr a_pchName, int a_cchNameBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_MarkContentCorrupt", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_MarkContentCorrupt(byte a_bMissingFilesOnly);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetInstalledDepots", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamApps_GetInstalledDepots(uint a_appID, IntPtr a_pvecDepots, uint a_cMaxDepots);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetAppInstallDir", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamApps_GetAppInstallDir(uint a_appID, IntPtr a_pchFolder, uint a_cchFolderBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsAppInstalled", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsAppInstalled(uint a_appID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetAppOwner", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamApps_GetAppOwner();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetLaunchQueryParam", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamApps_GetLaunchQueryParam([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetDlcDownloadProgress", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_GetDlcDownloadProgress(uint a_nAppID, IntPtr a_punBytesDownloaded, IntPtr a_punBytesTotal);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetAppBuildId", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamApps_GetAppBuildId();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_RequestAllProofOfPurchaseKeys", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamApps_RequestAllProofOfPurchaseKeys();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetFileDetails", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamApps_GetFileDetails([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszFileName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetLaunchCommandLine", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamApps_GetLaunchCommandLine(IntPtr a_pszCommandLine, int a_cubCommandLine);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsSubscribedFromFamilySharing", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsSubscribedFromFamilySharing();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsTimedTrial", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_BIsTimedTrial(IntPtr a_punSecondsAllowed, IntPtr a_punSecondsPlayed);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_SetDlcContext", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_SetDlcContext(uint a_nAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetNumBetas", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamApps_GetNumBetas(IntPtr a_pnAvailable, IntPtr a_pnPrivate);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_GetBetaInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_GetBetaInfo(int a_iBetaIndex, IntPtr a_punFlags, IntPtr a_punBuildID, IntPtr a_pchBetaName, int a_cchBetaName, IntPtr a_pchDescription, int a_cchDescription, IntPtr a_punLastUpdated);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_SetActiveBeta", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamApps_SetActiveBeta([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchBetaName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_SetGamePerformanceSetting", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamApps_SetGamePerformanceSetting(int a_setting);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamApps_SetGameRenderResolution", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamApps_SetGameRenderResolution(uint a_unWidth, uint a_unHeight);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_SendP2PPacket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_SendP2PPacket(ulong a_steamIDRemote, IntPtr a_pubData, uint a_cubData, int a_eP2PSendType, int a_nChannel);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_IsP2PPacketAvailable", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_IsP2PPacketAvailable(IntPtr a_pcubMsgSize, int a_nChannel);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_ReadP2PPacket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_ReadP2PPacket(IntPtr a_pubDest, uint a_cubDest, IntPtr a_pcubMsgSize, IntPtr a_psteamIDRemote, int a_nChannel);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_AcceptP2PSessionWithUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_AcceptP2PSessionWithUser(ulong a_steamIDRemote);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CloseP2PSessionWithUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_CloseP2PSessionWithUser(ulong a_steamIDRemote);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CloseP2PChannelWithUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_CloseP2PChannelWithUser(ulong a_steamIDRemote, int a_nChannel);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetP2PSessionState", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_GetP2PSessionState(ulong a_steamIDRemote, IntPtr a_pConnectionState);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_AllowP2PPacketRelay", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_AllowP2PPacketRelay(byte a_bAllow);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CreateListenSocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworking_CreateListenSocket(int a_nVirtualP2PPort, IntPtr a_nIP, ushort a_nPort, byte a_bAllowUseOfPacketRelay);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CreateP2PConnectionSocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworking_CreateP2PConnectionSocket(ulong a_steamIDTarget, int a_nVirtualPort, int a_nTimeoutSec, byte a_bAllowUseOfPacketRelay);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CreateConnectionSocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworking_CreateConnectionSocket(IntPtr a_nIP, ushort a_nPort, int a_nTimeoutSec);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_DestroySocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_DestroySocket(uint a_hSocket, byte a_bNotifyRemoteEnd);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_DestroyListenSocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_DestroyListenSocket(uint a_hSocket, byte a_bNotifyRemoteEnd);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_SendDataOnSocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_SendDataOnSocket(uint a_hSocket, IntPtr a_pubData, uint a_cubData, byte a_bReliable);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_IsDataAvailableOnSocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_IsDataAvailableOnSocket(uint a_hSocket, IntPtr a_pcubMsgSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_RetrieveDataFromSocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_RetrieveDataFromSocket(uint a_hSocket, IntPtr a_pubDest, uint a_cubDest, IntPtr a_pcubMsgSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_IsDataAvailable", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_IsDataAvailable(uint a_hListenSocket, IntPtr a_pcubMsgSize, IntPtr a_phSocket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_RetrieveData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_RetrieveData(uint a_hListenSocket, IntPtr a_pubDest, uint a_cubDest, IntPtr a_pcubMsgSize, IntPtr a_phSocket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetSocketInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_GetSocketInfo(uint a_hSocket, IntPtr a_pSteamIDRemote, IntPtr a_peSocketStatus, IntPtr a_punIPRemote, IntPtr a_punPortRemote);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetListenSocketInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworking_GetListenSocketInfo(uint a_hListenSocket, IntPtr a_pnIP, IntPtr a_pnPort);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetSocketConnectionType", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworking_GetSocketConnectionType(uint a_hSocket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetMaxPacketSize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworking_GetMaxPacketSize(uint a_hSocket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_WriteScreenshot", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamScreenshots_WriteScreenshot(IntPtr a_pubRGB, uint a_cubRGB, int a_nWidth, int a_nHeight);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_AddScreenshotToLibrary", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamScreenshots_AddScreenshotToLibrary([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFilename, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchThumbnailFilename, int a_nWidth, int a_nHeight);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_TriggerScreenshot", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamScreenshots_TriggerScreenshot();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_HookScreenshots", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamScreenshots_HookScreenshots(byte a_bHook);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_SetLocation", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamScreenshots_SetLocation(uint a_hScreenshot, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchLocation);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_TagUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamScreenshots_TagUser(uint a_hScreenshot, ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_TagPublishedFile", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamScreenshots_TagPublishedFile(uint a_hScreenshot, ulong a_unPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_IsScreenshotsHooked", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamScreenshots_IsScreenshotsHooked();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_AddVRScreenshotToLibrary", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamScreenshots_AddVRScreenshotToLibrary(int a_eType, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchFilename, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchVRFilename);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMusic_BIsEnabled", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMusic_BIsEnabled();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMusic_BIsPlaying", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamMusic_BIsPlaying();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMusic_GetPlaybackStatus", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamMusic_GetPlaybackStatus();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMusic_Play", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMusic_Play();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMusic_Pause", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMusic_Pause();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMusic_PlayPrevious", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMusic_PlayPrevious();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMusic_PlayNext", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMusic_PlayNext();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMusic_SetVolume", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamMusic_SetVolume(float a_flVolume);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamMusic_GetVolume", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern float ISteamMusic_GetVolume();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_CreateHTTPRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamHTTP_CreateHTTPRequest(int a_eHTTPRequestMethod, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchAbsoluteURL);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestContextValue", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetHTTPRequestContextValue(uint a_hRequest, ulong a_ulContextValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestNetworkActivityTimeout", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetHTTPRequestNetworkActivityTimeout(uint a_hRequest, uint a_unTimeoutSeconds);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestHeaderValue", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetHTTPRequestHeaderValue(uint a_hRequest, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchHeaderName, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchHeaderValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestGetOrPostParameter", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetHTTPRequestGetOrPostParameter(uint a_hRequest, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchParamName, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchParamValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SendHTTPRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SendHTTPRequest(uint a_hRequest, IntPtr a_pCallHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SendHTTPRequestAndStreamResponse", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SendHTTPRequestAndStreamResponse(uint a_hRequest, IntPtr a_pCallHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_DeferHTTPRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_DeferHTTPRequest(uint a_hRequest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_PrioritizeHTTPRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_PrioritizeHTTPRequest(uint a_hRequest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPResponseHeaderSize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_GetHTTPResponseHeaderSize(uint a_hRequest, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchHeaderName, IntPtr a_unResponseHeaderSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPResponseHeaderValue", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_GetHTTPResponseHeaderValue(uint a_hRequest, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchHeaderName, IntPtr a_pHeaderValueBuffer, uint a_unBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPResponseBodySize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_GetHTTPResponseBodySize(uint a_hRequest, IntPtr a_unBodySize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPResponseBodyData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_GetHTTPResponseBodyData(uint a_hRequest, IntPtr a_pBodyDataBuffer, uint a_unBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPStreamingResponseBodyData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_GetHTTPStreamingResponseBodyData(uint a_hRequest, uint a_cOffset, IntPtr a_pBodyDataBuffer, uint a_unBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_ReleaseHTTPRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_ReleaseHTTPRequest(uint a_hRequest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPDownloadProgressPct", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_GetHTTPDownloadProgressPct(uint a_hRequest, IntPtr a_pflPercentOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestRawPostBody", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetHTTPRequestRawPostBody(uint a_hRequest, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchContentType, IntPtr a_pubBody, uint a_unBodyLen);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_CreateCookieContainer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamHTTP_CreateCookieContainer(byte a_bAllowResponsesToModify);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_ReleaseCookieContainer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_ReleaseCookieContainer(uint a_hCookieContainer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetCookie", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetCookie(uint a_hCookieContainer, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchHost, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchUrl, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchCookie);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestCookieContainer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetHTTPRequestCookieContainer(uint a_hRequest, uint a_hCookieContainer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestUserAgentInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetHTTPRequestUserAgentInfo(uint a_hRequest, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchUserAgentInfo);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate(uint a_hRequest, byte a_bRequireVerifiedCertificate);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS(uint a_hRequest, uint a_unMilliseconds);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPRequestWasTimedOut", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTTP_GetHTTPRequestWasTimedOut(uint a_hRequest, IntPtr a_pbWasTimedOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_Init", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInput_Init(byte a_bExplicitlyCallRunFrame);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_Shutdown", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInput_Shutdown();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_SetInputActionManifestFilePath", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInput_SetInputActionManifestFilePath([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchInputActionManifestAbsolutePath);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_RunFrame", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_RunFrame(byte a_bReservedValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_BWaitForData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInput_BWaitForData(byte a_bWaitForever, uint a_unTimeout);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_BNewDataAvailable", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInput_BNewDataAvailable();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetConnectedControllers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamInput_GetConnectedControllers(IntPtr a_handlesOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_EnableDeviceCallbacks", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_EnableDeviceCallbacks();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_EnableActionEventCallbacks", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_EnableActionEventCallbacks(IntPtr a_pCallback);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetActionSetHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamInput_GetActionSetHandle([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszActionSetName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_ActivateActionSet", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_ActivateActionSet(ulong a_inputHandle, ulong a_actionSetHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetCurrentActionSet", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamInput_GetCurrentActionSet(ulong a_inputHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_ActivateActionSetLayer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_ActivateActionSetLayer(ulong a_inputHandle, ulong a_actionSetLayerHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_DeactivateActionSetLayer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_DeactivateActionSetLayer(ulong a_inputHandle, ulong a_actionSetLayerHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_DeactivateAllActionSetLayers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_DeactivateAllActionSetLayers(ulong a_inputHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetActiveActionSetLayers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamInput_GetActiveActionSetLayers(ulong a_inputHandle, IntPtr a_handlesOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetDigitalActionHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamInput_GetDigitalActionHandle([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszActionName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetDigitalActionData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_GetDigitalActionData(ulong a_inputHandle, ulong a_digitalActionHandle, IntPtr a_outValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetDigitalActionOrigins", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamInput_GetDigitalActionOrigins(ulong a_inputHandle, ulong a_actionSetHandle, ulong a_digitalActionHandle, IntPtr a_originsOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetStringForDigitalActionName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamInput_GetStringForDigitalActionName(ulong a_eActionHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetAnalogActionHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamInput_GetAnalogActionHandle([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszActionName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetAnalogActionData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_GetAnalogActionData(ulong a_inputHandle, ulong a_analogActionHandle, IntPtr a_outValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetAnalogActionOrigins", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamInput_GetAnalogActionOrigins(ulong a_inputHandle, ulong a_actionSetHandle, ulong a_analogActionHandle, IntPtr a_originsOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGlyphPNGForActionOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamInput_GetGlyphPNGForActionOrigin(int a_eOrigin, int a_eSize, uint a_unFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGlyphSVGForActionOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamInput_GetGlyphSVGForActionOrigin(int a_eOrigin, uint a_unFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGlyphForActionOrigin_Legacy", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamInput_GetGlyphForActionOrigin_Legacy(int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetStringForActionOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamInput_GetStringForActionOrigin(int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetStringForAnalogActionName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamInput_GetStringForAnalogActionName(ulong a_eActionHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_StopAnalogActionMomentum", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_StopAnalogActionMomentum(ulong a_inputHandle, ulong a_eAction);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetMotionData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_GetMotionData(ulong a_inputHandle, IntPtr a_outValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_TriggerVibration", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_TriggerVibration(ulong a_inputHandle, ushort a_usLeftSpeed, ushort a_usRightSpeed);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_TriggerVibrationExtended", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_TriggerVibrationExtended(ulong a_inputHandle, ushort a_usLeftSpeed, ushort a_usRightSpeed, ushort a_usLeftTriggerSpeed, ushort a_usRightTriggerSpeed);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_TriggerSimpleHapticEvent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_TriggerSimpleHapticEvent(ulong a_inputHandle, int a_eHapticLocation, byte a_nIntensity, sbyte a_nGainDB, byte a_nOtherIntensity, sbyte a_nOtherGainDB);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_SetLEDColor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_SetLEDColor(ulong a_inputHandle, byte a_nColorR, byte a_nColorG, byte a_nColorB, uint a_nFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_Legacy_TriggerHapticPulse", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_Legacy_TriggerHapticPulse(ulong a_inputHandle, int a_eTargetPad, ushort a_usDurationMicroSec);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_Legacy_TriggerRepeatedHapticPulse", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_Legacy_TriggerRepeatedHapticPulse(ulong a_inputHandle, int a_eTargetPad, ushort a_usDurationMicroSec, ushort a_usOffMicroSec, ushort a_unRepeat, uint a_nFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_ShowBindingPanel", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInput_ShowBindingPanel(ulong a_inputHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetInputTypeForHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamInput_GetInputTypeForHandle(ulong a_inputHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetControllerForGamepadIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamInput_GetControllerForGamepadIndex(int a_nIndex);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGamepadIndexForController", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamInput_GetGamepadIndexForController(ulong a_ulinputHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetStringForXboxOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamInput_GetStringForXboxOrigin(int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGlyphForXboxOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamInput_GetGlyphForXboxOrigin(int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetActionOriginFromXboxOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamInput_GetActionOriginFromXboxOrigin(ulong a_inputHandle, int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_TranslateActionOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamInput_TranslateActionOrigin(int a_eDestinationInputType, int a_eSourceOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetDeviceBindingRevision", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInput_GetDeviceBindingRevision(ulong a_inputHandle, IntPtr a_pMajor, IntPtr a_pMinor);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetRemotePlaySessionID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamInput_GetRemotePlaySessionID(ulong a_inputHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_GetSessionInputConfigurationSettings", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ushort ISteamInput_GetSessionInputConfigurationSettings();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInput_SetDualSenseTriggerEffect", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInput_SetDualSenseTriggerEffect(ulong a_inputHandle, IntPtr a_pParam);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_Init", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamController_Init();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_Shutdown", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamController_Shutdown();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_RunFrame", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_RunFrame();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetConnectedControllers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamController_GetConnectedControllers(IntPtr a_handlesOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetActionSetHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamController_GetActionSetHandle([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszActionSetName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_ActivateActionSet", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_ActivateActionSet(ulong a_controllerHandle, ulong a_actionSetHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetCurrentActionSet", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamController_GetCurrentActionSet(ulong a_controllerHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_ActivateActionSetLayer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_ActivateActionSetLayer(ulong a_controllerHandle, ulong a_actionSetLayerHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_DeactivateActionSetLayer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_DeactivateActionSetLayer(ulong a_controllerHandle, ulong a_actionSetLayerHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_DeactivateAllActionSetLayers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_DeactivateAllActionSetLayers(ulong a_controllerHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetActiveActionSetLayers", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamController_GetActiveActionSetLayers(ulong a_controllerHandle, IntPtr a_handlesOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetDigitalActionHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamController_GetDigitalActionHandle([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszActionName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetDigitalActionData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_GetDigitalActionData(ulong a_controllerHandle, ulong a_digitalActionHandle, IntPtr a_outValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetDigitalActionOrigins", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamController_GetDigitalActionOrigins(ulong a_controllerHandle, ulong a_actionSetHandle, ulong a_digitalActionHandle, IntPtr a_originsOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetAnalogActionHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamController_GetAnalogActionHandle([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszActionName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetAnalogActionData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_GetAnalogActionData(ulong a_controllerHandle, ulong a_analogActionHandle, IntPtr a_outValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetAnalogActionOrigins", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamController_GetAnalogActionOrigins(ulong a_controllerHandle, ulong a_actionSetHandle, ulong a_analogActionHandle, IntPtr a_originsOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetGlyphForActionOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamController_GetGlyphForActionOrigin(int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetStringForActionOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamController_GetStringForActionOrigin(int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_StopAnalogActionMomentum", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_StopAnalogActionMomentum(ulong a_controllerHandle, ulong a_eAction);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetMotionData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_GetMotionData(ulong a_controllerHandle, IntPtr a_outValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_TriggerHapticPulse", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_TriggerHapticPulse(ulong a_controllerHandle, int a_eTargetPad, ushort a_usDurationMicroSec);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_TriggerRepeatedHapticPulse", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_TriggerRepeatedHapticPulse(ulong a_controllerHandle, int a_eTargetPad, ushort a_usDurationMicroSec, ushort a_usOffMicroSec, ushort a_unRepeat, uint a_nFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_TriggerVibration", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_TriggerVibration(ulong a_controllerHandle, ushort a_usLeftSpeed, ushort a_usRightSpeed);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_SetLEDColor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamController_SetLEDColor(ulong a_controllerHandle, byte a_nColorR, byte a_nColorG, byte a_nColorB, uint a_nFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_ShowBindingPanel", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamController_ShowBindingPanel(ulong a_controllerHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetInputTypeForHandle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamController_GetInputTypeForHandle(ulong a_controllerHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetControllerForGamepadIndex", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamController_GetControllerForGamepadIndex(int a_nIndex);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetGamepadIndexForController", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamController_GetGamepadIndexForController(ulong a_ulControllerHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetStringForXboxOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamController_GetStringForXboxOrigin(int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetGlyphForXboxOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamController_GetGlyphForXboxOrigin(int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetActionOriginFromXboxOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamController_GetActionOriginFromXboxOrigin(ulong a_controllerHandle, int a_eOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_TranslateActionOrigin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamController_TranslateActionOrigin(int a_eDestinationInputType, int a_eSourceOrigin);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamController_GetControllerBindingRevision", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamController_GetControllerBindingRevision(ulong a_controllerHandle, IntPtr a_pMajor, IntPtr a_pMinor);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateQueryUserUGCRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_CreateQueryUserUGCRequest(uint a_unAccountID, int a_eListType, int a_eMatchingUGCType, int a_eSortOrder, uint a_nCreatorAppID, uint a_nConsumerAppID, uint a_unPage);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateQueryAllUGCRequestPage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_CreateQueryAllUGCRequestPage(int a_eQueryType, int a_eMatchingeMatchingUGCTypeFileType, uint a_nCreatorAppID, uint a_nConsumerAppID, uint a_unPage);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateQueryAllUGCRequestCursor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_CreateQueryAllUGCRequestCursor(int a_eQueryType, int a_eMatchingeMatchingUGCTypeFileType, uint a_nCreatorAppID, uint a_nConsumerAppID, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchCursor);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateQueryUGCDetailsRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_CreateQueryUGCDetailsRequest(IntPtr a_pvecPublishedFileID, uint a_unNumPublishedFileIDs);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SendQueryUGCRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_SendQueryUGCRequest(ulong a_handle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCResult", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryUGCResult(ulong a_handle, uint a_index, IntPtr a_pDetails);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCNumTags", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetQueryUGCNumTags(ulong a_handle, uint a_index);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryUGCTag(ulong a_handle, uint a_index, uint a_indexTag, IntPtr a_pchValue, uint a_cchValueSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCTagDisplayName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryUGCTagDisplayName(ulong a_handle, uint a_index, uint a_indexTag, IntPtr a_pchValue, uint a_cchValueSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCPreviewURL", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryUGCPreviewURL(ulong a_handle, uint a_index, IntPtr a_pchURL, uint a_cchURLSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCMetadata", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryUGCMetadata(ulong a_handle, uint a_index, IntPtr a_pchMetadata, uint a_cchMetadatasize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCChildren", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryUGCChildren(ulong a_handle, uint a_index, IntPtr a_pvecPublishedFileID, uint a_cMaxEntries);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCStatistic", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryUGCStatistic(ulong a_handle, uint a_index, int a_eStatType, IntPtr a_pStatValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCNumAdditionalPreviews", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetQueryUGCNumAdditionalPreviews(ulong a_handle, uint a_index);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCAdditionalPreview", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryUGCAdditionalPreview(ulong a_handle, uint a_index, uint a_previewIndex, IntPtr a_pchURLOrVideoID, uint a_cchURLSize, IntPtr a_pchOriginalFileName, uint a_cchOriginalFileNameSize, IntPtr a_pPreviewType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCNumKeyValueTags", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetQueryUGCNumKeyValueTags(ulong a_handle, uint a_index);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCKeyValueTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryUGCKeyValueTag(ulong a_handle, uint a_index, uint a_keyValueTagIndex, IntPtr a_pchKey, uint a_cchKeySize, IntPtr a_pchValue, uint a_cchValueSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryFirstUGCKeyValueTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetQueryFirstUGCKeyValueTag(ulong a_handle, uint a_index, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey, IntPtr a_pchValue, uint a_cchValueSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetNumSupportedGameVersions", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetNumSupportedGameVersions(ulong a_handle, uint a_index);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetSupportedGameVersionData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetSupportedGameVersionData(ulong a_handle, uint a_index, uint a_versionIndex, IntPtr a_pchGameBranchMin, IntPtr a_pchGameBranchMax, uint a_cchGameBranchSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCContentDescriptors", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetQueryUGCContentDescriptors(ulong a_handle, uint a_index, IntPtr a_pvecDescriptors, uint a_cMaxEntries);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_ReleaseQueryUGCRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_ReleaseQueryUGCRequest(ulong a_handle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddRequiredTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_AddRequiredTag(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pTagName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddRequiredTagGroup", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_AddRequiredTagGroup(ulong a_handle, IntPtr a_pTagGroups);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddExcludedTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_AddExcludedTag(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pTagName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnOnlyIDs", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetReturnOnlyIDs(ulong a_handle, byte a_bReturnOnlyIDs);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnKeyValueTags", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetReturnKeyValueTags(ulong a_handle, byte a_bReturnKeyValueTags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnLongDescription", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetReturnLongDescription(ulong a_handle, byte a_bReturnLongDescription);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnMetadata", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetReturnMetadata(ulong a_handle, byte a_bReturnMetadata);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnChildren", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetReturnChildren(ulong a_handle, byte a_bReturnChildren);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnAdditionalPreviews", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetReturnAdditionalPreviews(ulong a_handle, byte a_bReturnAdditionalPreviews);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnTotalOnly", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetReturnTotalOnly(ulong a_handle, byte a_bReturnTotalOnly);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnPlaytimeStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetReturnPlaytimeStats(ulong a_handle, uint a_unDays);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetLanguage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetLanguage(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchLanguage);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetAllowCachedResponse", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetAllowCachedResponse(ulong a_handle, uint a_unMaxAgeSeconds);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetAdminQuery", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetAdminQuery(ulong a_handle, byte a_bAdminQuery);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetCloudFileNameFilter", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetCloudFileNameFilter(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pMatchCloudFileName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetMatchAnyTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetMatchAnyTag(ulong a_handle, byte a_bMatchAnyTag);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetSearchText", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetSearchText(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pSearchText);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetRankedByTrendDays", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetRankedByTrendDays(ulong a_handle, uint a_unDays);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetTimeCreatedDateRange", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetTimeCreatedDateRange(ulong a_handle, uint a_rtStart, uint a_rtEnd);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetTimeUpdatedDateRange", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetTimeUpdatedDateRange(ulong a_handle, uint a_rtStart, uint a_rtEnd);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddRequiredKeyValueTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_AddRequiredKeyValueTag(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pKey, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_RequestUGCDetails", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_RequestUGCDetails(ulong a_nPublishedFileID, uint a_unMaxAgeSeconds);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateItem", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_CreateItem(uint a_nConsumerAppId, int a_eFileType);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_StartItemUpdate", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_StartItemUpdate(uint a_nConsumerAppId, ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemTitle", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetItemTitle(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTitle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemDescription", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetItemDescription(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemUpdateLanguage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetItemUpdateLanguage(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchLanguage);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemMetadata", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetItemMetadata(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchMetaData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemVisibility", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetItemVisibility(ulong a_handle, int a_eVisibility);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemTags", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetItemTags(ulong a_updateHandle, IntPtr a_pTags, byte a_bAllowAdminTags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemContent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetItemContent(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszContentFolder);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemPreview", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetItemPreview(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszPreviewFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetAllowLegacyUpload", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetAllowLegacyUpload(ulong a_handle, byte a_bAllowLegacyUpload);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveAllItemKeyValueTags", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_RemoveAllItemKeyValueTags(ulong a_handle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveItemKeyValueTags", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_RemoveItemKeyValueTags(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddItemKeyValueTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_AddItemKeyValueTag(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddItemPreviewFile", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_AddItemPreviewFile(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszPreviewFile, int a_type);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddItemPreviewVideo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_AddItemPreviewVideo(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszVideoID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_UpdateItemPreviewFile", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_UpdateItemPreviewFile(ulong a_handle, uint a_index, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszPreviewFile);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_UpdateItemPreviewVideo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_UpdateItemPreviewVideo(ulong a_handle, uint a_index, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszVideoID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveItemPreview", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_RemoveItemPreview(ulong a_handle, uint a_index);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddContentDescriptor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_AddContentDescriptor(ulong a_handle, int a_descid);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveContentDescriptor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_RemoveContentDescriptor(ulong a_handle, int a_descid);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetRequiredGameVersions", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetRequiredGameVersions(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszGameBranchMin, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszGameBranchMax);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SubmitItemUpdate", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_SubmitItemUpdate(ulong a_handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchChangeNote);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetItemUpdateProgress", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamUGC_GetItemUpdateProgress(ulong a_handle, IntPtr a_punBytesProcessed, IntPtr a_punBytesTotal);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetUserItemVote", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_SetUserItemVote(ulong a_nPublishedFileID, byte a_bVoteUp);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetUserItemVote", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_GetUserItemVote(ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddItemToFavorites", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_AddItemToFavorites(uint a_nAppId, ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveItemFromFavorites", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_RemoveItemFromFavorites(uint a_nAppId, ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SubscribeItem", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_SubscribeItem(ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_UnsubscribeItem", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_UnsubscribeItem(ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetNumSubscribedItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetNumSubscribedItems(byte a_bIncludeLocallyDisabled);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetSubscribedItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetSubscribedItems(IntPtr a_pvecPublishedFileID, uint a_cMaxEntries, byte a_bIncludeLocallyDisabled);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetItemState", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetItemState(ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetItemInstallInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetItemInstallInfo(ulong a_nPublishedFileID, IntPtr a_punSizeOnDisk, IntPtr a_pchFolder, uint a_cchFolderSize, IntPtr a_punTimeStamp);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetItemDownloadInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_GetItemDownloadInfo(ulong a_nPublishedFileID, IntPtr a_punBytesDownloaded, IntPtr a_punBytesTotal);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_DownloadItem", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_DownloadItem(ulong a_nPublishedFileID, byte a_bHighPriority);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_BInitWorkshopForGameServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_BInitWorkshopForGameServer(uint a_unWorkshopDepotID, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszFolder);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SuspendDownloads", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamUGC_SuspendDownloads(byte a_bSuspend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_StartPlaytimeTracking", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_StartPlaytimeTracking(IntPtr a_pvecPublishedFileID, uint a_unNumPublishedFileIDs);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_StopPlaytimeTracking", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_StopPlaytimeTracking(IntPtr a_pvecPublishedFileID, uint a_unNumPublishedFileIDs);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_StopPlaytimeTrackingForAllItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_StopPlaytimeTrackingForAllItems();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddDependency", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_AddDependency(ulong a_nParentPublishedFileID, ulong a_nChildPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveDependency", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_RemoveDependency(ulong a_nParentPublishedFileID, ulong a_nChildPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddAppDependency", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_AddAppDependency(ulong a_nPublishedFileID, uint a_nAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveAppDependency", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_RemoveAppDependency(ulong a_nPublishedFileID, uint a_nAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetAppDependencies", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_GetAppDependencies(ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_DeleteItem", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_DeleteItem(ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_ShowWorkshopEULA", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_ShowWorkshopEULA();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetWorkshopEULAStatus", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamUGC_GetWorkshopEULAStatus();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetUserContentDescriptorPreferences", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetUserContentDescriptorPreferences(IntPtr a_pvecDescriptors, uint a_cMaxEntries);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemsDisabledLocally", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetItemsDisabledLocally(IntPtr a_pvecPublishedFileIDs, uint a_unNumPublishedFileIDs, byte a_bDisabledLocally);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetSubscriptionsLoadOrder", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_SetSubscriptionsLoadOrder(IntPtr a_pvecPublishedFileIDs, uint a_unNumPublishedFileIDs);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_MarkDownloadedItemAsUnused", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamUGC_MarkDownloadedItemAsUnused(ulong a_nPublishedFileID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetNumDownloadedItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetNumDownloadedItems();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetDownloadedItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamUGC_GetDownloadedItems(IntPtr a_pvecPublishedFileIDs, uint a_cMaxEntries);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_Init", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTMLSurface_Init();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_Shutdown", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamHTMLSurface_Shutdown();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_CreateBrowser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamHTMLSurface_CreateBrowser([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchUserAgent, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchUserCSS);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_RemoveBrowser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_RemoveBrowser(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_LoadURL", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_LoadURL(uint a_unBrowserHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchURL, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPostData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetSize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_SetSize(uint a_unBrowserHandle, uint a_unWidth, uint a_unHeight);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_StopLoad", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_StopLoad(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_Reload", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_Reload(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_GoBack", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_GoBack(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_GoForward", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_GoForward(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_AddHeader", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_AddHeader(uint a_unBrowserHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_ExecuteJavascript", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_ExecuteJavascript(uint a_unBrowserHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchScript);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseUp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_MouseUp(uint a_unBrowserHandle, int a_eMouseButton);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseDown", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_MouseDown(uint a_unBrowserHandle, int a_eMouseButton);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseDoubleClick", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_MouseDoubleClick(uint a_unBrowserHandle, int a_eMouseButton);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseMove", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_MouseMove(uint a_unBrowserHandle, int a_x, int a_y);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseWheel", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_MouseWheel(uint a_unBrowserHandle, int a_nDelta);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_KeyDown", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_KeyDown(uint a_unBrowserHandle, uint a_nNativeKeyCode, int a_eHTMLKeyModifiers, byte a_bIsSystemKey);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_KeyUp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_KeyUp(uint a_unBrowserHandle, uint a_nNativeKeyCode, int a_eHTMLKeyModifiers);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_KeyChar", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_KeyChar(uint a_unBrowserHandle, uint a_cUnicodeChar, int a_eHTMLKeyModifiers);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetHorizontalScroll", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_SetHorizontalScroll(uint a_unBrowserHandle, uint a_nAbsolutePixelScroll);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetVerticalScroll", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_SetVerticalScroll(uint a_unBrowserHandle, uint a_nAbsolutePixelScroll);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetKeyFocus", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_SetKeyFocus(uint a_unBrowserHandle, byte a_bHasKeyFocus);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_ViewSource", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_ViewSource(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_CopyToClipboard", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_CopyToClipboard(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_PasteFromClipboard", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_PasteFromClipboard(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_Find", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_Find(uint a_unBrowserHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchSearchStr, byte a_bCurrentlyInFind, byte a_bReverse);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_StopFind", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_StopFind(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_GetLinkAtPosition", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_GetLinkAtPosition(uint a_unBrowserHandle, int a_x, int a_y);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetCookie", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_SetCookie([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchHostname, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchKey, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchValue, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPath, uint a_nExpires, byte a_bSecure, byte a_bHTTPOnly);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetPageScaleFactor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_SetPageScaleFactor(uint a_unBrowserHandle, float a_flZoom, int a_nPointX, int a_nPointY);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetBackgroundMode", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_SetBackgroundMode(uint a_unBrowserHandle, byte a_bBackgroundMode);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetDPIScalingFactor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_SetDPIScalingFactor(uint a_unBrowserHandle, float a_flDPIScaling);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_OpenDeveloperTools", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_OpenDeveloperTools(uint a_unBrowserHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_AllowStartRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_AllowStartRequest(uint a_unBrowserHandle, byte a_bAllowed);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_JSDialogResponse", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_JSDialogResponse(uint a_unBrowserHandle, byte a_bResult);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_FileLoadDialogResponse", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamHTMLSurface_FileLoadDialogResponse(uint a_unBrowserHandle, IntPtr a_pchSelectedFiles);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetResultStatus", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamInventory_GetResultStatus(int a_resultHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetResultItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GetResultItems(int a_resultHandle, IntPtr a_pOutItemsArray, IntPtr a_punOutItemsArraySize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetResultItemProperty", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GetResultItemProperty(int a_resultHandle, uint a_unItemIndex, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPropertyName, IntPtr a_pchValueBuffer, IntPtr a_punValueBufferSizeOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetResultTimestamp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamInventory_GetResultTimestamp(int a_resultHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_CheckResultSteamID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_CheckResultSteamID(int a_resultHandle, ulong a_steamIDExpected);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_DestroyResult", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInventory_DestroyResult(int a_resultHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetAllItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GetAllItems(IntPtr a_pResultHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemsByID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GetItemsByID(IntPtr a_pResultHandle, IntPtr a_pInstanceIDs, uint a_unCountInstanceIDs);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_SerializeResult", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_SerializeResult(int a_resultHandle, IntPtr a_pOutBuffer, IntPtr a_punOutBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_DeserializeResult", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_DeserializeResult(IntPtr a_pOutResultHandle, IntPtr a_pBuffer, uint a_unBufferSize, byte a_bRESERVED_MUST_BE_FALSE);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GenerateItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GenerateItems(IntPtr a_pResultHandle, IntPtr a_pArrayItemDefs, IntPtr a_punArrayQuantity, uint a_unArrayLength);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GrantPromoItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GrantPromoItems(IntPtr a_pResultHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_AddPromoItem", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_AddPromoItem(IntPtr a_pResultHandle, int a_itemDef);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_AddPromoItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_AddPromoItems(IntPtr a_pResultHandle, IntPtr a_pArrayItemDefs, uint a_unArrayLength);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_ConsumeItem", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_ConsumeItem(IntPtr a_pResultHandle, ulong a_itemConsume, uint a_unQuantity);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_ExchangeItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_ExchangeItems(IntPtr a_pResultHandle, IntPtr a_pArrayGenerate, IntPtr a_punArrayGenerateQuantity, uint a_unArrayGenerateLength, IntPtr a_pArrayDestroy, IntPtr a_punArrayDestroyQuantity, uint a_unArrayDestroyLength);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_TransferItemQuantity", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_TransferItemQuantity(IntPtr a_pResultHandle, ulong a_itemIdSource, uint a_unQuantity, ulong a_itemIdDest);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_SendItemDropHeartbeat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamInventory_SendItemDropHeartbeat();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_TriggerItemDrop", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_TriggerItemDrop(IntPtr a_pResultHandle, int a_dropListDefinition);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_TradeItems", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_TradeItems(IntPtr a_pResultHandle, ulong a_steamIDTradePartner, IntPtr a_pArrayGive, IntPtr a_pArrayGiveQuantity, uint a_nArrayGiveLength, IntPtr a_pArrayGet, IntPtr a_pArrayGetQuantity, uint a_nArrayGetLength);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_LoadItemDefinitions", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_LoadItemDefinitions();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemDefinitionIDs", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GetItemDefinitionIDs(IntPtr a_pItemDefIDs, IntPtr a_punItemDefIDsArraySize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemDefinitionProperty", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GetItemDefinitionProperty(int a_iDefinition, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPropertyName, IntPtr a_pchValueBuffer, IntPtr a_punValueBufferSizeOut);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_RequestEligiblePromoItemDefinitionsIDs", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamInventory_RequestEligiblePromoItemDefinitionsIDs(ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetEligiblePromoItemDefinitionIDs", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GetEligiblePromoItemDefinitionIDs(ulong a_steamID, IntPtr a_pItemDefIDs, IntPtr a_punItemDefIDsArraySize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_StartPurchase", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamInventory_StartPurchase(IntPtr a_pArrayItemDefs, IntPtr a_punArrayQuantity, uint a_unArrayLength);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_RequestPrices", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamInventory_RequestPrices();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetNumItemsWithPrices", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamInventory_GetNumItemsWithPrices();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemsWithPrices", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GetItemsWithPrices(IntPtr a_pArrayItemDefs, IntPtr a_pCurrentPrices, IntPtr a_pBasePrices, uint a_unArrayLength);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemPrice", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_GetItemPrice(int a_iDefinition, IntPtr a_pCurrentPrice, IntPtr a_pBasePrice);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_StartUpdateProperties", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamInventory_StartUpdateProperties();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_RemoveProperty", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_RemoveProperty(ulong a_handle, ulong a_nItemID, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPropertyName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_SetPropertyString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_SetPropertyString(ulong a_handle, ulong a_nItemID, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPropertyName, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPropertyValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_SetPropertyBool", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_SetPropertyBool(ulong a_handle, ulong a_nItemID, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPropertyName, byte a_bValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_SetPropertyInt64", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_SetPropertyInt64(ulong a_handle, ulong a_nItemID, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPropertyName, long a_nValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_SetPropertyFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_SetPropertyFloat(ulong a_handle, ulong a_nItemID, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPropertyName, float a_flValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_SubmitUpdateProperties", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_SubmitUpdateProperties(ulong a_handle, IntPtr a_pResultHandle);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamInventory_InspectItem", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamInventory_InspectItem(IntPtr a_pResultHandle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchItemToken);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_SetTimelineTooltip", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_SetTimelineTooltip([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription, float a_flTimeDelta);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_ClearTimelineTooltip", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_ClearTimelineTooltip(float a_flTimeDelta);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_SetTimelineGameMode", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_SetTimelineGameMode(int a_eMode);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_AddInstantaneousTimelineEvent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamTimeline_AddInstantaneousTimelineEvent([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTitle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchIcon, uint a_unIconPriority, float a_flStartOffsetSeconds, int a_ePossibleClip);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_AddRangeTimelineEvent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamTimeline_AddRangeTimelineEvent([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTitle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchIcon, uint a_unIconPriority, float a_flStartOffsetSeconds, float a_flDuration, int a_ePossibleClip);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_StartRangeTimelineEvent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamTimeline_StartRangeTimelineEvent([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTitle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchIcon, uint a_unPriority, float a_flStartOffsetSeconds, int a_ePossibleClip);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_UpdateRangeTimelineEvent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_UpdateRangeTimelineEvent(ulong a_ulEvent, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTitle, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchDescription, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchIcon, uint a_unPriority, int a_ePossibleClip);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_EndRangeTimelineEvent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_EndRangeTimelineEvent(ulong a_ulEvent, float a_flEndOffsetSeconds);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_RemoveTimelineEvent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_RemoveTimelineEvent(ulong a_ulEvent);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_DoesEventRecordingExist", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamTimeline_DoesEventRecordingExist(ulong a_ulEvent);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_StartGamePhase", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_StartGamePhase();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_EndGamePhase", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_EndGamePhase();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_SetGamePhaseID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_SetGamePhaseID([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPhaseID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_DoesGamePhaseRecordingExist", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamTimeline_DoesGamePhaseRecordingExist([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPhaseID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_AddGamePhaseTag", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_AddGamePhaseTag([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTagName, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTagIcon, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchTagGroup, uint a_unPriority);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_SetGamePhaseAttribute", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_SetGamePhaseAttribute([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchAttributeGroup, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchAttributeValue, uint a_unPriority);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_OpenOverlayToGamePhase", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_OpenOverlayToGamePhase([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPhaseID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamTimeline_OpenOverlayToTimelineEvent", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamTimeline_OpenOverlayToTimelineEvent(ulong a_ulEvent);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamVideo_GetVideoURL", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamVideo_GetVideoURL(uint a_unVideoAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamVideo_IsBroadcasting", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamVideo_IsBroadcasting(IntPtr a_pnNumViewers);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamVideo_GetOPFSettings", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamVideo_GetOPFSettings(uint a_unVideoAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamVideo_GetOPFStringForApp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamVideo_GetOPFStringForApp(uint a_unVideoAppID, IntPtr a_pchBuffer, IntPtr a_pnBufferSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsParentalLockEnabled", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParentalSettings_BIsParentalLockEnabled();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsParentalLockLocked", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParentalSettings_BIsParentalLockLocked();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsAppBlocked", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParentalSettings_BIsAppBlocked(uint a_nAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsAppInBlockList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParentalSettings_BIsAppInBlockList(uint a_nAppID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsFeatureBlocked", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParentalSettings_BIsFeatureBlocked(int a_eFeature);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsFeatureInBlockList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamParentalSettings_BIsFeatureInBlockList(int a_eFeature);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamRemotePlay_GetSessionCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamRemotePlay_GetSessionID(int a_iSessionIndex);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_BSessionRemotePlayTogether", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemotePlay_BSessionRemotePlayTogether(uint a_unSessionID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionSteamID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamRemotePlay_GetSessionSteamID(uint a_unSessionID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionGuestID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamRemotePlay_GetSessionGuestID(uint a_unSessionID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSmallSessionAvatar", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemotePlay_GetSmallSessionAvatar(uint a_unSessionID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetMediumSessionAvatar", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemotePlay_GetMediumSessionAvatar(uint a_unSessionID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetLargeSessionAvatar", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemotePlay_GetLargeSessionAvatar(uint a_unSessionID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionClientName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamRemotePlay_GetSessionClientName(uint a_unSessionID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionClientFormFactor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamRemotePlay_GetSessionClientFormFactor(uint a_unSessionID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_BGetSessionClientResolution", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemotePlay_BGetSessionClientResolution(uint a_unSessionID, IntPtr a_pnResolutionX, IntPtr a_pnResolutionY);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_ShowRemotePlayTogetherUI", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemotePlay_ShowRemotePlayTogetherUI();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_BSendRemotePlayTogetherInvite", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemotePlay_BSendRemotePlayTogetherInvite(ulong a_steamIDFriend);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_DisableRemotePlayTogetherDirectInput", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamRemotePlay_DisableRemotePlayTogetherDirectInput();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetInput", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamRemotePlay_GetInput(IntPtr a_pInput, uint a_unMaxEvents);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_SetMouseVisibility", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamRemotePlay_SetMouseVisibility(uint a_unSessionID, byte a_bVisible);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_SetMousePosition", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamRemotePlay_SetMousePosition(uint a_unSessionID, float a_flNormalizedX, float a_flNormalizedY);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_CreateMouseCursor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamRemotePlay_CreateMouseCursor(int a_nWidth, int a_nHeight, int a_nHotX, int a_nHotY, IntPtr a_pBGRA, int a_nPitch);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_SetMouseCursor", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamRemotePlay_SetMouseCursor(uint a_unSessionID, uint a_unCursorID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_SendMessageToUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingMessages_SendMessageToUser(IntPtr a_identityRemote, IntPtr a_pubData, uint a_cubData, int a_nSendFlags, int a_nRemoteChannel);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_ReceiveMessagesOnChannel", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingMessages_ReceiveMessagesOnChannel(int a_nLocalChannel, IntPtr a_ppOutMessages, int a_nMaxMessages);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_AcceptSessionWithUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingMessages_AcceptSessionWithUser(IntPtr a_identityRemote);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_CloseSessionWithUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingMessages_CloseSessionWithUser(IntPtr a_identityRemote);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_CloseChannelWithUser", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingMessages_CloseChannelWithUser(IntPtr a_identityRemote, int a_nLocalChannel);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_GetSessionConnectionInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingMessages_GetSessionConnectionInfo(IntPtr a_identityRemote, IntPtr a_pConnectionInfo, IntPtr a_pQuickStatus);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateListenSocketIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_CreateListenSocketIP(IntPtr a_localAddress, int a_nOptions, IntPtr a_pOptions);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConnectByIPAddress", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_ConnectByIPAddress(IntPtr a_address, int a_nOptions, IntPtr a_pOptions);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateListenSocketP2P", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_CreateListenSocketP2P(int a_nLocalVirtualPort, int a_nOptions, IntPtr a_pOptions);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConnectP2P", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_ConnectP2P(IntPtr a_identityRemote, int a_nRemoteVirtualPort, int a_nOptions, IntPtr a_pOptions);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_AcceptConnection", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_AcceptConnection(uint a_hConn);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CloseConnection", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_CloseConnection(uint a_hPeer, int a_nReason, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszDebug, byte a_bEnableLinger);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CloseListenSocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_CloseListenSocket(uint a_hSocket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SetConnectionUserData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_SetConnectionUserData(uint a_hPeer, long a_nUserData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetConnectionUserData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern long ISteamNetworkingSockets_GetConnectionUserData(uint a_hPeer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SetConnectionName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingSockets_SetConnectionName(uint a_hPeer, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetConnectionName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_GetConnectionName(uint a_hPeer, IntPtr a_pszName, int a_nMaxLen);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SendMessageToConnection", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_SendMessageToConnection(uint a_hConn, IntPtr a_pData, uint a_cbData, int a_nSendFlags, IntPtr a_pOutMessageNumber);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SendMessages", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingSockets_SendMessages(int a_nMessages, IntPtr a_pMessages, IntPtr a_pOutMessageNumberOrResult, byte a_bDeleteFailedMessages);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_FlushMessagesOnConnection", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_FlushMessagesOnConnection(uint a_hConn);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ReceiveMessagesOnConnection", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_ReceiveMessagesOnConnection(uint a_hConn, IntPtr a_ppOutMessages, int a_nMaxMessages);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetConnectionInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_GetConnectionInfo(uint a_hConn, IntPtr a_pInfo);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetConnectionRealTimeStatus", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_GetConnectionRealTimeStatus(uint a_hConn, IntPtr a_pStatus, int a_nLanes, IntPtr a_pLanes);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetDetailedConnectionStatus", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_GetDetailedConnectionStatus(uint a_hConn, IntPtr a_pszBuf, int a_cbBuf);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetListenSocketAddress", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_GetListenSocketAddress(uint a_hSocket, IntPtr a_address);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateSocketPair", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_CreateSocketPair(IntPtr a_pOutConnection1, IntPtr a_pOutConnection2, byte a_bUseNetworkLoopback, IntPtr a_pPeerIdentity1, IntPtr a_pPeerIdentity2);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConfigureConnectionLanes", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_ConfigureConnectionLanes(uint a_hConn, int a_nNumLanes, IntPtr a_pLanePriorities, IntPtr a_pLaneWeights);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetIdentity", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_GetIdentity(IntPtr a_pIdentity);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_InitAuthentication", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_InitAuthentication();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetAuthenticationStatus", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_GetAuthenticationStatus(IntPtr a_pDetails);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreatePollGroup", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_CreatePollGroup();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_DestroyPollGroup", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_DestroyPollGroup(uint a_hPollGroup);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SetConnectionPollGroup", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_SetConnectionPollGroup(uint a_hConn, uint a_hPollGroup);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ReceiveMessagesOnPollGroup", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_ReceiveMessagesOnPollGroup(uint a_hPollGroup, IntPtr a_ppOutMessages, int a_nMaxMessages);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ReceivedRelayAuthTicket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_ReceivedRelayAuthTicket(IntPtr a_pvTicket, int a_cbTicket, IntPtr a_pOutParsedTicket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_FindRelayAuthTicketForServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_FindRelayAuthTicketForServer(IntPtr a_identityGameServer, int a_nRemoteVirtualPort, IntPtr a_pOutParsedTicket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConnectToHostedDedicatedServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_ConnectToHostedDedicatedServer(IntPtr a_identityTarget, int a_nRemoteVirtualPort, int a_nOptions, IntPtr a_pOptions);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetHostedDedicatedServerPort", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ushort ISteamNetworkingSockets_GetHostedDedicatedServerPort();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetHostedDedicatedServerPOPID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_GetHostedDedicatedServerPOPID();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetHostedDedicatedServerAddress", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_GetHostedDedicatedServerAddress(IntPtr a_pRouting);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket(int a_nLocalVirtualPort, int a_nOptions, IntPtr a_pOptions);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetGameCoordinatorServerLogin", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_GetGameCoordinatorServerLogin(IntPtr a_pLoginInfo, IntPtr a_pcbSignedBlob, IntPtr a_pBlob);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConnectP2PCustomSignaling", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_ConnectP2PCustomSignaling(IntPtr a_pSignaling, IntPtr a_pPeerIdentity, int a_nRemoteVirtualPort, int a_nOptions, IntPtr a_pOptions);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ReceivedP2PCustomSignal", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_ReceivedP2PCustomSignal(IntPtr a_pMsg, int a_cbMsg, IntPtr a_pContext);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetCertificateRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_GetCertificateRequest(IntPtr a_pcbBlob, IntPtr a_pBlob, IntPtr a_errMsg);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SetCertificate", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_SetCertificate(IntPtr a_pCertificate, int a_cbCertificate, IntPtr a_errMsg);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ResetIdentity", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingSockets_ResetIdentity(IntPtr a_pIdentity);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_RunCallbacks", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingSockets_RunCallbacks();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_BeginAsyncRequestFakeIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingSockets_BeginAsyncRequestFakeIP(int a_nNumPorts);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetFakeIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingSockets_GetFakeIP(int a_idxFirstPort, IntPtr a_pInfo);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateListenSocketP2PFakeIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamNetworkingSockets_CreateListenSocketP2PFakeIP(int a_idxFakePort, int a_nOptions, IntPtr a_pOptions);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetRemoteFakeIPForConnection", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingSockets_GetRemoteFakeIPForConnection(uint a_hConn, IntPtr a_pOutAddr);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateFakeUDPPort", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamNetworkingSockets_CreateFakeUDPPort(int a_idxFakeServerPort);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_AllocateMessage", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamNetworkingUtils_AllocateMessage(int a_cbAllocateBuffer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_InitRelayNetworkAccess", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingUtils_InitRelayNetworkAccess();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetRelayNetworkStatus", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_GetRelayNetworkStatus(IntPtr a_pDetails);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetLocalPingLocation", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern float ISteamNetworkingUtils_GetLocalPingLocation(IntPtr a_result);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations(IntPtr a_location1, IntPtr a_location2);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_EstimatePingTimeFromLocalHost", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_EstimatePingTimeFromLocalHost(IntPtr a_remoteLocation);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_ConvertPingLocationToString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingUtils_ConvertPingLocationToString(IntPtr a_location, IntPtr a_pszBuf, int a_cchBufSize);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_ParsePingLocationString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_ParsePingLocationString([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszString, IntPtr a_result);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_CheckPingDataUpToDate", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_CheckPingDataUpToDate(float a_flMaxAgeSeconds);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetPingToDataCenter", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_GetPingToDataCenter(uint a_popID, IntPtr a_pViaRelayPoP);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetDirectPingToPOP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_GetDirectPingToPOP(uint a_popID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetPOPCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_GetPOPCount();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetPOPList", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_GetPOPList(IntPtr a_list, int a_nListSz);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetLocalTimestamp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern long ISteamNetworkingUtils_GetLocalTimestamp();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetDebugOutputFunction", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingUtils_SetDebugOutputFunction(int a_eDetailLevel, IntPtr a_pfnFunc);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_IsFakeIPv4", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_IsFakeIPv4(uint a_nIPv4);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetIPv4FakeIPType", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_GetIPv4FakeIPType(uint a_nIPv4);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetRealIdentityForFakeIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_GetRealIdentityForFakeIP(IntPtr a_fakeIP, IntPtr a_pOutRealIdentity);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalConfigValueInt32", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalConfigValueInt32(int a_eValue, int a_val);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalConfigValueFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalConfigValueFloat(int a_eValue, float a_val);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalConfigValueString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalConfigValueString(int a_eValue, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_val);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalConfigValuePtr", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalConfigValuePtr(int a_eValue, IntPtr a_val);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConnectionConfigValueInt32", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetConnectionConfigValueInt32(uint a_hConn, int a_eValue, int a_val);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConnectionConfigValueFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetConnectionConfigValueFloat(uint a_hConn, int a_eValue, float a_val);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConnectionConfigValueString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetConnectionConfigValueString(uint a_hConn, int a_eValue, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_val);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged(IntPtr a_fnCallback);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged(IntPtr a_fnCallback);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged(IntPtr a_fnCallback);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult(IntPtr a_fnCallback);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest(IntPtr a_fnCallback);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed(IntPtr a_fnCallback);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConfigValue", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetConfigValue(int a_eValue, int a_eScopeType, IntPtr a_scopeObj, int a_eDataType, IntPtr a_pArg);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConfigValueStruct", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SetConfigValueStruct(IntPtr a_opt, int a_eScopeType, IntPtr a_scopeObj);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetConfigValue", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_GetConfigValue(int a_eValue, int a_eScopeType, IntPtr a_scopeObj, IntPtr a_pOutDataType, IntPtr a_pResult, IntPtr a_cbResult);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetConfigValueInfo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr ISteamNetworkingUtils_GetConfigValueInfo(int a_eValue, IntPtr a_pOutDataType, IntPtr a_pOutScope);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_IterateGenericEditableConfigValues", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_IterateGenericEditableConfigValues(int a_eCurrent, byte a_bEnumerateDevVars);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString(IntPtr a_addr, IntPtr a_buf, uint a_cbBuf, byte a_bWithPort);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString(IntPtr a_pAddr, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszStr);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType(IntPtr a_addr);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIdentity_ToString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingUtils_SteamNetworkingIdentity_ToString(IntPtr a_identity, IntPtr a_buf, uint a_cbBuf);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString(IntPtr a_pIdentity, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszStr);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetProduct", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetProduct([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszProduct);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetGameDescription", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetGameDescription([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszGameDescription);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetModDir", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetModDir([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszModDir);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetDedicatedServer", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetDedicatedServer(byte a_bDedicated);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_LogOn", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_LogOn([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszToken);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_LogOnAnonymous", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_LogOnAnonymous();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_LogOff", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_LogOff();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_BLoggedOn", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServer_BLoggedOn();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_BSecure", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServer_BSecure();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetSteamID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamGameServer_GetSteamID();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_WasRestartRequested", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServer_WasRestartRequested();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetMaxPlayerCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetMaxPlayerCount(int a_cPlayersMax);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetBotPlayerCount", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetBotPlayerCount(int a_cBotplayers);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetServerName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetServerName([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszServerName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetMapName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetMapName([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszMapName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetPasswordProtected", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetPasswordProtected(byte a_bPasswordProtected);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetSpectatorPort", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetSpectatorPort(ushort a_unSpectatorPort);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetSpectatorServerName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetSpectatorServerName([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszSpectatorServerName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_ClearAllKeyValues", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_ClearAllKeyValues();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetKeyValue", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetKeyValue([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pKey, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetGameTags", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetGameTags([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchGameTags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetGameData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetGameData([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchGameData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetRegion", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetRegion([MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszRegion);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetAdvertiseServerActive", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SetAdvertiseServerActive(byte a_bActive);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetAuthSessionTicket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint ISteamGameServer_GetAuthSessionTicket(IntPtr a_pTicket, int a_cbMaxTicket, IntPtr a_pcbTicket, IntPtr a_pSnid);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_BeginAuthSession", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamGameServer_BeginAuthSession(IntPtr a_pAuthTicket, int a_cbAuthTicket, ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_EndAuthSession", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_EndAuthSession(ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_CancelAuthTicket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_CancelAuthTicket(uint a_hAuthTicket);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_UserHasLicenseForApp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamGameServer_UserHasLicenseForApp(ulong a_steamID, uint a_appID);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_RequestUserGroupStatus", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServer_RequestUserGroupStatus(ulong a_steamIDUser, ulong a_steamIDGroup);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetGameplayStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_GetGameplayStats();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetServerReputation", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamGameServer_GetServerReputation();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetPublicIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_GetPublicIP(IntPtr a_outValue);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_HandleIncomingPacket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServer_HandleIncomingPacket(IntPtr a_pData, int a_cbData, uint a_srcIP, ushort a_srcPort);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetNextOutgoingPacket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamGameServer_GetNextOutgoingPacket(IntPtr a_pOut, int a_cbMaxOut, IntPtr a_pNetAdr, IntPtr a_pPort);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_AssociateWithClan", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamGameServer_AssociateWithClan(ulong a_steamIDClan);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_ComputeNewPlayerCompatibility", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamGameServer_ComputeNewPlayerCompatibility(ulong a_steamIDNewPlayer);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED(uint a_unIPClient, IntPtr a_pvAuthBlob, uint a_cubAuthBlobSize, IntPtr a_pSteamIDUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_CreateUnauthenticatedUserConnection", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamGameServer_CreateUnauthenticatedUserConnection();
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SendUserDisconnect_DEPRECATED", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamGameServer_SendUserDisconnect_DEPRECATED(ulong a_steamIDUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServer_BUpdateUserData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServer_BUpdateUserData(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchPlayerName, uint a_uScore);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_RequestUserStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamGameServerStats_RequestUserStats(ulong a_steamIDUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_GetUserStatInt32", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServerStats_GetUserStatInt32(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_GetUserStatFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServerStats_GetUserStatFloat(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_GetUserAchievement", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServerStats_GetUserAchievement(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, IntPtr a_pbAchieved);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_SetUserStatInt32", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServerStats_SetUserStatInt32(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, int a_nData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_SetUserStatFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServerStats_SetUserStatFloat(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, float a_fData);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_UpdateUserAvgRateStat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServerStats_UpdateUserAvgRateStat(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName, float a_flCountThisSession, double a_dSessionLength);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_SetUserAchievement", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServerStats_SetUserAchievement(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_ClearUserAchievement", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte ISteamGameServerStats_ClearUserAchievement(ulong a_steamIDUser, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pchName);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_StoreUserStats", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong ISteamGameServerStats_StoreUserStats(ulong a_steamIDUser);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingFakeUDPPort_SendMessageToFakeIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingFakeUDPPort_SendMessageToFakeIP(IntPtr a_self, IntPtr a_remoteAddress, IntPtr a_pData, uint a_cbData, int a_nSendFlags);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingFakeUDPPort_ReceiveMessages", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int ISteamNetworkingFakeUDPPort_ReceiveMessages(IntPtr a_self, IntPtr a_ppOutMessages, int a_nMaxMessages);
-    [DllImport("opensteamworks", EntryPoint="osw_ISteamNetworkingFakeUDPPort_ScheduleCleanup", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void ISteamNetworkingFakeUDPPort_ScheduleCleanup(IntPtr a_self, IntPtr a_remoteAddress);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamIPAddress_t_IsSet", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamIPAddress_t_IsSet(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_MatchMakingKeyValuePair_t_Construct", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void MatchMakingKeyValuePair_t_Construct(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_Construct", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void servernetadr_t_Construct(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_Init", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void servernetadr_t_Init(IntPtr a_self, uint a_ip, ushort a_usQueryPort, ushort a_usConnectionPort);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetQueryPort", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ushort servernetadr_t_GetQueryPort(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_SetQueryPort", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void servernetadr_t_SetQueryPort(IntPtr a_self, ushort a_usPort);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetConnectionPort", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ushort servernetadr_t_GetConnectionPort(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_SetConnectionPort", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void servernetadr_t_SetConnectionPort(IntPtr a_self, ushort a_usPort);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint servernetadr_t_GetIP(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_SetIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void servernetadr_t_SetIP(IntPtr a_self, uint a_unIP);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetConnectionAddressString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr servernetadr_t_GetConnectionAddressString(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetQueryAddressString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr servernetadr_t_GetQueryAddressString(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_IsLessThan", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte servernetadr_t_IsLessThan(IntPtr a_self, IntPtr a_netadr);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_Assign", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void servernetadr_t_Assign(IntPtr a_self, IntPtr a_that);
-    [DllImport("opensteamworks", EntryPoint="osw_servernetadr_t_IsEqualTo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte servernetadr_t_IsEqualTo(IntPtr a_self, IntPtr a_rhs);
-    [DllImport("opensteamworks", EntryPoint="osw_gameserveritem_t_Construct", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void gameserveritem_t_Construct(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_gameserveritem_t_GetName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr gameserveritem_t_GetName(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_gameserveritem_t_SetName", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void gameserveritem_t_SetName(IntPtr a_self, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pName);
-    [DllImport("opensteamworks", EntryPoint="osw_gameserveritem_t_IsEqualTo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte gameserveritem_t_IsEqualTo(IntPtr a_self, IntPtr a_rhs);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_Clear", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIPAddr_Clear(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsIPv6AllZeros", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIPAddr_IsIPv6AllZeros(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_SetIPv6", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIPAddr_SetIPv6(IntPtr a_self, IntPtr a_ipv6, ushort a_nPort);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_SetIPv4", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIPAddr_SetIPv4(IntPtr a_self, uint a_nIP, ushort a_nPort);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsIPv4", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIPAddr_IsIPv4(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_GetIPv4", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint SteamNetworkingIPAddr_GetIPv4(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_SetIPv6LocalHost", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIPAddr_SetIPv6LocalHost(IntPtr a_self, ushort a_nPort);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsLocalHost", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIPAddr_IsLocalHost(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_ToString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIPAddr_ToString(IntPtr a_self, IntPtr a_buf, uint a_cbBuf, byte a_bWithPort);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_ParseString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIPAddr_ParseString(IntPtr a_self, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszStr);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsEqualTo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIPAddr_IsEqualTo(IntPtr a_self, IntPtr a_x);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_GetFakeIPType", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int SteamNetworkingIPAddr_GetFakeIPType(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsFakeIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIPAddr_IsFakeIP(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_Clear", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIdentity_Clear(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_IsInvalid", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIdentity_IsInvalid(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetSteamID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIdentity_SetSteamID(IntPtr a_self, ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetSteamID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong SteamNetworkingIdentity_GetSteamID(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetSteamID64", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIdentity_SetSteamID64(IntPtr a_self, ulong a_steamID);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetSteamID64", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong SteamNetworkingIdentity_GetSteamID64(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetXboxPairwiseID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIdentity_SetXboxPairwiseID(IntPtr a_self, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszString);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetXboxPairwiseID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamNetworkingIdentity_GetXboxPairwiseID(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetPSNID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIdentity_SetPSNID(IntPtr a_self, ulong a_id);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetPSNID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern ulong SteamNetworkingIdentity_GetPSNID(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetIPAddr", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIdentity_SetIPAddr(IntPtr a_self, IntPtr a_addr);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetIPAddr", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamNetworkingIdentity_GetIPAddr(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetIPv4Addr", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIdentity_SetIPv4Addr(IntPtr a_self, uint a_nIPv4, ushort a_nPort);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetIPv4", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint SteamNetworkingIdentity_GetIPv4(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetFakeIPType", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int SteamNetworkingIdentity_GetFakeIPType(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_IsFakeIP", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIdentity_IsFakeIP(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetLocalHost", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIdentity_SetLocalHost(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_IsLocalHost", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIdentity_IsLocalHost(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetGenericString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIdentity_SetGenericString(IntPtr a_self, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszString);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetGenericString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamNetworkingIdentity_GetGenericString(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetGenericBytes", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIdentity_SetGenericBytes(IntPtr a_self, IntPtr a_data, uint a_cbLen);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetGenericBytes", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamNetworkingIdentity_GetGenericBytes(IntPtr a_self, IntPtr a_cbLen);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_IsEqualTo", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIdentity_IsEqualTo(IntPtr a_self, IntPtr a_x);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_ToString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingIdentity_ToString(IntPtr a_self, IntPtr a_buf, uint a_cbBuf);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_ParseString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamNetworkingIdentity_ParseString(IntPtr a_self, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_pszStr);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingMessage_t_Release", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingMessage_t_Release(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetInt32", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingConfigValue_t_SetInt32(IntPtr a_self, int a_eVal, int a_data);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetInt64", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingConfigValue_t_SetInt64(IntPtr a_self, int a_eVal, long a_data);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetFloat", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingConfigValue_t_SetFloat(IntPtr a_self, int a_eVal, float a_data);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetPtr", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingConfigValue_t_SetPtr(IntPtr a_self, int a_eVal, IntPtr a_data);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetString", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamNetworkingConfigValue_t_SetString(IntPtr a_self, int a_eVal, IntPtr a_data);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamDatagramHostedAddress_Clear", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamDatagramHostedAddress_Clear(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamDatagramHostedAddress_GetPopID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint SteamDatagramHostedAddress_GetPopID(IntPtr a_self);
-    [DllImport("opensteamworks", EntryPoint="osw_SteamDatagramHostedAddress_SetDevAddress", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamDatagramHostedAddress_SetDevAddress(IntPtr a_self, uint a_nIP, ushort a_nPort, uint a_popid);
+    [LibraryImport("opensteamworks", EntryPoint="osw_Version", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint Version();
+    [LibraryImport("opensteamworks", EntryPoint="osw_Init", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int Init();
+    [LibraryImport("opensteamworks", EntryPoint="osw_InitServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int InitServer(uint a_ip, ushort a_gamePort, ushort a_queryPort, int a_mode, string a_version);
+    [LibraryImport("opensteamworks", EntryPoint="osw_Shutdown", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void Shutdown();
+    [LibraryImport("opensteamworks", EntryPoint="osw_RestartAppIfNecessary", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte RestartAppIfNecessary(uint a_appID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_IsSteamRunning", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte IsSteamRunning();
+    [LibraryImport("opensteamworks", EntryPoint="osw_Error", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr Error();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ReleaseCurrentThreadMemory", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ReleaseCurrentThreadMemory();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponsesCreate", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ResponsesCreate();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponsesFree", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ResponsesFree(IntPtr a_sink);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponsesInterface", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ResponsesInterface(IntPtr a_sink, int a_kind);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponsesNext", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ResponsesNext(IntPtr a_sink);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponseRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ResponseRequest(IntPtr a_sink);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponseServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ResponseServer(IntPtr a_sink);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponseName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ResponseName(IntPtr a_sink);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponseText", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ResponseText(IntPtr a_sink);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponseValue", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ResponseValue(IntPtr a_sink);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponseSeconds", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial float ResponseSeconds(IntPtr a_sink);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ResponseUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ResponseUser(IntPtr a_sink);
+    [LibraryImport("opensteamworks", EntryPoint="osw_GetSteamInstallPath", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr GetSteamInstallPath();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SetTryCatchCallbacks", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SetTryCatchCallbacks(byte a_enabled);
+    [LibraryImport("opensteamworks", EntryPoint="osw_WriteMiniDump", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void WriteMiniDump(uint a_exception, IntPtr a_info, uint a_build);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SetMiniDumpComment", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SetMiniDumpComment(string a_message);
+    [LibraryImport("opensteamworks", EntryPoint="osw_GameServer_BSecure", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte GameServer_BSecure();
+    [LibraryImport("opensteamworks", EntryPoint="osw_GameServer_GetSteamID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong GameServer_GetSteamID();
+    [LibraryImport("opensteamworks", EntryPoint="osw_Pipe", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int Pipe();
+    [LibraryImport("opensteamworks", EntryPoint="osw_UserHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int UserHandle();
+    [LibraryImport("opensteamworks", EntryPoint="osw_RunFrame", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void RunFrame();
+    [LibraryImport("opensteamworks", EntryPoint="osw_Poll", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int Poll();
+    [LibraryImport("opensteamworks", EntryPoint="osw_EventData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr EventData();
+    [LibraryImport("opensteamworks", EntryPoint="osw_EventSize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint EventSize();
+    [LibraryImport("opensteamworks", EntryPoint="osw_EventCall", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong EventCall();
+    [LibraryImport("opensteamworks", EntryPoint="osw_EventFailed", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte EventFailed();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SizeOf", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int SizeOf(string a_record);
+    [LibraryImport("opensteamworks", EntryPoint="osw_OffsetOf", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int OffsetOf(string a_record, string a_field);
+    [LibraryImport("opensteamworks", EntryPoint="osw_FieldSize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int FieldSize(string a_record, string a_field);
+    [LibraryImport("opensteamworks", EntryPoint="osw_Constant", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong Constant(string a_symbol);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamUser_v023", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamUser_v023();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamFriends_v018", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamFriends_v018();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamUtils_v011", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamUtils_v011();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamGameServerUtils_v011", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamGameServerUtils_v011();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamMatchmaking_v009", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamMatchmaking_v009();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamMatchmakingServers_v003", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamMatchmakingServers_v003();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamParties_v002", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamParties_v002();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamRemoteStorage_v016", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamRemoteStorage_v016();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamUserStats_v013", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamUserStats_v013();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamApps_v009", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamApps_v009();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworking_v006", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamNetworking_v006();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamGameServerNetworking_v006", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamGameServerNetworking_v006();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamScreenshots_v003", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamScreenshots_v003();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamMusic_v001", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamMusic_v001();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamHTTP_v003", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamHTTP_v003();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamGameServerHTTP_v003", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamGameServerHTTP_v003();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamInput_v007", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamInput_v007();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamController_v008", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamController_v008();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamUGC_v021", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamUGC_v021();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamGameServerUGC_v021", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamGameServerUGC_v021();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamHTMLSurface_v005", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamHTMLSurface_v005();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamInventory_v003", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamInventory_v003();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamGameServerInventory_v003", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamGameServerInventory_v003();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamTimeline_v004", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamTimeline_v004();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamVideo_v007", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamVideo_v007();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamParentalSettings_v001", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamParentalSettings_v001();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamRemotePlay_v004", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamRemotePlay_v004();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingMessages_SteamAPI_v002", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamNetworkingMessages_SteamAPI_v002();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamGameServerNetworkingMessages_SteamAPI_v002", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamGameServerNetworkingMessages_SteamAPI_v002();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingSockets_SteamAPI_v013", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamNetworkingSockets_SteamAPI_v013();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamGameServerNetworkingSockets_SteamAPI_v013", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamGameServerNetworkingSockets_SteamAPI_v013();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingUtils_SteamAPI_v004", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamNetworkingUtils_SteamAPI_v004();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamGameServer_v015", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamGameServer_v015();
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamGameServerStats_v001", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamGameServerStats_v001();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_CreateSteamPipe", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamClient_CreateSteamPipe();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_BReleaseSteamPipe", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamClient_BReleaseSteamPipe(int a_hSteamPipe);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_ConnectToGlobalUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamClient_ConnectToGlobalUser(int a_hSteamPipe);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_CreateLocalUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamClient_CreateLocalUser(IntPtr a_phSteamPipe, int a_eAccountType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_ReleaseUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamClient_ReleaseUser(int a_hSteamPipe, int a_hUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamUser(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamGameServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamGameServer(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_SetLocalIPBinding", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamClient_SetLocalIPBinding(IntPtr a_unIP, ushort a_usPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamFriends", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamFriends(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamUtils", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamUtils(int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamMatchmaking", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamMatchmaking(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamMatchmakingServers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamMatchmakingServers(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamGenericInterface", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamGenericInterface(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamUserStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamUserStats(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamGameServerStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamGameServerStats(int a_hSteamuser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamApps", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamApps(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamNetworking", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamNetworking(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamRemoteStorage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamRemoteStorage(int a_hSteamuser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamScreenshots", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamScreenshots(int a_hSteamuser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetIPCCallCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamClient_GetIPCCallCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_SetWarningMessageHook", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamClient_SetWarningMessageHook(IntPtr a_pFunction);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_BShutdownIfAllPipesClosed", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamClient_BShutdownIfAllPipesClosed();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamHTTP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamHTTP(int a_hSteamuser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamController", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamController(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamUGC", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamUGC(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamMusic", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamMusic(int a_hSteamuser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamHTMLSurface", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamHTMLSurface(int a_hSteamuser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamInventory", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamInventory(int a_hSteamuser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamVideo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamVideo(int a_hSteamuser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamParentalSettings", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamParentalSettings(int a_hSteamuser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamInput", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamInput(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamParties", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamParties(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamClient_GetISteamRemotePlay", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamClient_GetISteamRemotePlay(int a_hSteamUser, int a_hSteamPipe, string a_pchVersion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetHSteamUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUser_GetHSteamUser();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_BLoggedOn", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUser_BLoggedOn();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetSteamID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUser_GetSteamID();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_InitiateGameConnection_DEPRECATED", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUser_InitiateGameConnection_DEPRECATED(IntPtr a_pAuthBlob, int a_cbMaxAuthBlob, ulong a_steamIDGameServer, uint a_unIPServer, ushort a_usPortServer, byte a_bSecure);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_TerminateGameConnection_DEPRECATED", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUser_TerminateGameConnection_DEPRECATED(uint a_unIPServer, ushort a_usPortServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_TrackAppUsageEvent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUser_TrackAppUsageEvent(ulong a_gameID, int a_eAppUsageEvent, string a_pchExtraInfo);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetUserDataFolder", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUser_GetUserDataFolder(IntPtr a_pchBuffer, int a_cubBuffer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_StartVoiceRecording", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUser_StartVoiceRecording();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_StopVoiceRecording", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUser_StopVoiceRecording();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetAvailableVoice", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUser_GetAvailableVoice(IntPtr a_pcbCompressed, IntPtr a_pcbUncompressed_Deprecated, uint a_nUncompressedVoiceDesiredSampleRate_Deprecated);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetVoice", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUser_GetVoice(byte a_bWantCompressed, IntPtr a_pDestBuffer, uint a_cbDestBufferSize, IntPtr a_nBytesWritten, byte a_bWantUncompressed_Deprecated, IntPtr a_pUncompressedDestBuffer_Deprecated, uint a_cbUncompressedDestBufferSize_Deprecated, IntPtr a_nUncompressBytesWritten_Deprecated, uint a_nUncompressedVoiceDesiredSampleRate_Deprecated);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_DecompressVoice", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUser_DecompressVoice(IntPtr a_pCompressed, uint a_cbCompressed, IntPtr a_pDestBuffer, uint a_cbDestBufferSize, IntPtr a_nBytesWritten, uint a_nDesiredSampleRate);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetVoiceOptimalSampleRate", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUser_GetVoiceOptimalSampleRate();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetAuthSessionTicket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUser_GetAuthSessionTicket(IntPtr a_pTicket, int a_cbMaxTicket, IntPtr a_pcbTicket, IntPtr a_pSteamNetworkingIdentity);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetAuthTicketForWebApi", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUser_GetAuthTicketForWebApi(string a_pchIdentity);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_BeginAuthSession", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUser_BeginAuthSession(IntPtr a_pAuthTicket, int a_cbAuthTicket, ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_EndAuthSession", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUser_EndAuthSession(ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_CancelAuthTicket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUser_CancelAuthTicket(uint a_hAuthTicket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_UserHasLicenseForApp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUser_UserHasLicenseForApp(ulong a_steamID, uint a_appID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsBehindNAT", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUser_BIsBehindNAT();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_AdvertiseGame", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUser_AdvertiseGame(ulong a_steamIDGameServer, uint a_unIPServer, ushort a_usPortServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_RequestEncryptedAppTicket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUser_RequestEncryptedAppTicket(IntPtr a_pDataToInclude, int a_cbDataToInclude);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetEncryptedAppTicket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUser_GetEncryptedAppTicket(IntPtr a_pTicket, int a_cbMaxTicket, IntPtr a_pcbTicket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetGameBadgeLevel", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUser_GetGameBadgeLevel(int a_nSeries, byte a_bFoil);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetPlayerSteamLevel", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUser_GetPlayerSteamLevel();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_RequestStoreAuthURL", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUser_RequestStoreAuthURL(string a_pchRedirectURL);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsPhoneVerified", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUser_BIsPhoneVerified();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsTwoFactorEnabled", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUser_BIsTwoFactorEnabled();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsPhoneIdentifying", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUser_BIsPhoneIdentifying();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_BIsPhoneRequiringVerification", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUser_BIsPhoneRequiringVerification();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetMarketEligibility", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUser_GetMarketEligibility();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_GetDurationControl", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUser_GetDurationControl();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUser_BSetDurationControlOnlineState", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUser_BSetDurationControlOnlineState(int a_eNewState);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetPersonaName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetPersonaName();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetPersonaState", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetPersonaState();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendCount(int a_iFriendFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_GetFriendByIndex(int a_iFriend, int a_iFriendFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendRelationship", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendRelationship(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendPersonaState", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendPersonaState(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendPersonaName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetFriendPersonaName(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendGamePlayed", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_GetFriendGamePlayed(ulong a_steamIDFriend, IntPtr a_pFriendGameInfo);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendPersonaNameHistory", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetFriendPersonaNameHistory(ulong a_steamIDFriend, int a_iPersonaName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendSteamLevel", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendSteamLevel(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetPlayerNickname", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetPlayerNickname(ulong a_steamIDPlayer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendsGroupCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupIDByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial short ISteamFriends_GetFriendsGroupIDByIndex(int a_iFG);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetFriendsGroupName(short a_friendsGroupID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupMembersCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendsGroupMembersCount(short a_friendsGroupID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendsGroupMembersList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_GetFriendsGroupMembersList(short a_friendsGroupID, IntPtr a_pOutSteamIDMembers, int a_nMembersCount);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_HasFriend", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_HasFriend(ulong a_steamIDFriend, int a_iFriendFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetClanCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_GetClanByIndex(int a_iClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetClanName(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetClanTag(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanActivityCounts", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_GetClanActivityCounts(ulong a_steamIDClan, IntPtr a_pnOnline, IntPtr a_pnInGame, IntPtr a_pnChatting);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_DownloadClanActivityCounts", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_DownloadClanActivityCounts(IntPtr a_psteamIDClans, int a_cClansToRequest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendCountFromSource", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendCountFromSource(ulong a_steamIDSource);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendFromSourceByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_GetFriendFromSourceByIndex(ulong a_steamIDSource, int a_iFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsUserInSource", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_IsUserInSource(ulong a_steamIDUser, ulong a_steamIDSource);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_SetInGameVoiceSpeaking", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_SetInGameVoiceSpeaking(ulong a_steamIDUser, byte a_bSpeaking);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlay", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_ActivateGameOverlay(string a_pchDialog);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayToUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_ActivateGameOverlayToUser(string a_pchDialog, ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayToWebPage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_ActivateGameOverlayToWebPage(string a_pchURL, int a_eMode);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayToStore", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_ActivateGameOverlayToStore(uint a_nAppID, int a_eFlag);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_SetPlayedWith", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_SetPlayedWith(ulong a_steamIDUserPlayedWith);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayInviteDialog", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_ActivateGameOverlayInviteDialog(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetSmallFriendAvatar", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetSmallFriendAvatar(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetMediumFriendAvatar", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetMediumFriendAvatar(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetLargeFriendAvatar", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetLargeFriendAvatar(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_RequestUserInformation", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_RequestUserInformation(ulong a_steamIDUser, byte a_bRequireNameOnly);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_RequestClanOfficerList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_RequestClanOfficerList(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanOwner", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_GetClanOwner(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanOfficerCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetClanOfficerCount(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanOfficerByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_GetClanOfficerByIndex(ulong a_steamIDClan, int a_iOfficer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_SetRichPresence", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_SetRichPresence(string a_pchKey, string a_pchValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_ClearRichPresence", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_ClearRichPresence();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendRichPresence", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetFriendRichPresence(ulong a_steamIDFriend, string a_pchKey);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendRichPresenceKeyCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendRichPresenceKeyCount(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendRichPresenceKeyByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetFriendRichPresenceKeyByIndex(ulong a_steamIDFriend, int a_iKey);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_RequestFriendRichPresence", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_RequestFriendRichPresence(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_InviteUserToGame", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_InviteUserToGame(ulong a_steamIDFriend, string a_pchConnectString);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetCoplayFriendCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetCoplayFriendCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetCoplayFriend", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_GetCoplayFriend(int a_iCoplayFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendCoplayTime", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendCoplayTime(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendCoplayGame", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamFriends_GetFriendCoplayGame(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_JoinClanChatRoom", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_JoinClanChatRoom(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_LeaveClanChatRoom", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_LeaveClanChatRoom(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanChatMemberCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetClanChatMemberCount(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetChatMemberByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_GetChatMemberByIndex(ulong a_steamIDClan, int a_iUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_SendClanChatMessage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_SendClanChatMessage(ulong a_steamIDClanChat, string a_pchText);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetClanChatMessage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetClanChatMessage(ulong a_steamIDClanChat, int a_iMessage, IntPtr a_prgchText, int a_cchTextMax, IntPtr a_peChatEntryType, IntPtr a_psteamidChatter);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsClanChatAdmin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_IsClanChatAdmin(ulong a_steamIDClanChat, ulong a_steamIDUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsClanChatWindowOpenInSteam", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_IsClanChatWindowOpenInSteam(ulong a_steamIDClanChat);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_OpenClanChatWindowInSteam", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_OpenClanChatWindowInSteam(ulong a_steamIDClanChat);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_CloseClanChatWindowInSteam", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_CloseClanChatWindowInSteam(ulong a_steamIDClanChat);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_SetListenForFriendsMessages", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_SetListenForFriendsMessages(byte a_bInterceptEnabled);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_ReplyToFriendMessage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_ReplyToFriendMessage(ulong a_steamIDFriend, string a_pchMsgToSend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFriendMessage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetFriendMessage(ulong a_steamIDFriend, int a_iMessageID, IntPtr a_pvData, int a_cubData, IntPtr a_peChatEntryType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetFollowerCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_GetFollowerCount(ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsFollowing", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_IsFollowing(ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_EnumerateFollowingList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_EnumerateFollowingList(uint a_unStartIndex);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsClanPublic", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_IsClanPublic(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_IsClanOfficialGameGroup", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_IsClanOfficialGameGroup(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetNumChatsWithUnreadPriorityMessages", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamFriends_GetNumChatsWithUnreadPriorityMessages();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_RegisterProtocolInOverlayBrowser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_RegisterProtocolInOverlayBrowser(string a_pchProtocol);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_ActivateGameOverlayInviteDialogConnectString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamFriends_ActivateGameOverlayInviteDialogConnectString(string a_pchConnectString);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_RequestEquippedProfileItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamFriends_RequestEquippedProfileItems(ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_BHasEquippedProfileItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamFriends_BHasEquippedProfileItem(ulong a_steamID, int a_itemType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetProfileItemPropertyString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamFriends_GetProfileItemPropertyString(ulong a_steamID, int a_itemType, int a_prop);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamFriends_GetProfileItemPropertyUint", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamFriends_GetProfileItemPropertyUint(ulong a_steamID, int a_itemType, int a_prop);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetSecondsSinceAppActive", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUtils_GetSecondsSinceAppActive();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetSecondsSinceComputerActive", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUtils_GetSecondsSinceComputerActive();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetConnectedUniverse", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUtils_GetConnectedUniverse();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetServerRealTime", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUtils_GetServerRealTime();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetIPCountry", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamUtils_GetIPCountry();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetImageSize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_GetImageSize(int a_iImage, IntPtr a_pnWidth, IntPtr a_pnHeight);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetImageRGBA", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_GetImageRGBA(int a_iImage, IntPtr a_pubDest, int a_nDestBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetCurrentBatteryPower", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_GetCurrentBatteryPower();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetAppID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUtils_GetAppID();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetOverlayNotificationPosition", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUtils_SetOverlayNotificationPosition(int a_eNotificationPosition);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsAPICallCompleted", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_IsAPICallCompleted(ulong a_hSteamAPICall, IntPtr a_pbFailed);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetAPICallFailureReason", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUtils_GetAPICallFailureReason(ulong a_hSteamAPICall);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetAPICallResult", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_GetAPICallResult(ulong a_hSteamAPICall, IntPtr a_pCallback, int a_cubCallback, int a_iCallbackExpected, IntPtr a_pbFailed);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetIPCCallCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUtils_GetIPCCallCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetWarningMessageHook", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUtils_SetWarningMessageHook(IntPtr a_pFunction);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsOverlayEnabled", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_IsOverlayEnabled();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_BOverlayNeedsPresent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_BOverlayNeedsPresent();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_CheckFileSignature", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUtils_CheckFileSignature(string a_szFileName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_ShowGamepadTextInput", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_ShowGamepadTextInput(int a_eInputMode, int a_eLineInputMode, string a_pchDescription, uint a_unCharMax, string a_pchExistingText);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetEnteredGamepadTextLength", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUtils_GetEnteredGamepadTextLength();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetEnteredGamepadTextInput", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_GetEnteredGamepadTextInput(IntPtr a_pchText, uint a_cchText);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetSteamUILanguage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamUtils_GetSteamUILanguage();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsSteamRunningInVR", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_IsSteamRunningInVR();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetOverlayNotificationInset", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUtils_SetOverlayNotificationInset(int a_nHorizontalInset, int a_nVerticalInset);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsSteamInBigPictureMode", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_IsSteamInBigPictureMode();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_StartVRDashboard", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUtils_StartVRDashboard();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsVRHeadsetStreamingEnabled", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_IsVRHeadsetStreamingEnabled();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetVRHeadsetStreamingEnabled", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUtils_SetVRHeadsetStreamingEnabled(byte a_bEnabled);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsSteamChinaLauncher", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_IsSteamChinaLauncher();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_InitFilterText", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_InitFilterText(uint a_unFilterOptions);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_FilterText", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUtils_FilterText(int a_eContext, ulong a_sourceSteamID, string a_pchInputMessage, IntPtr a_pchOutFilteredText, uint a_nByteSizeOutFilteredText);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetIPv6ConnectivityState", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUtils_GetIPv6ConnectivityState(int a_eProtocol);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_ShowFloatingGamepadTextInput", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_ShowFloatingGamepadTextInput(int a_eKeyboardMode, int a_nTextFieldXPosition, int a_nTextFieldYPosition, int a_nTextFieldWidth, int a_nTextFieldHeight);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_SetGameLauncherMode", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUtils_SetGameLauncherMode(byte a_bLauncherMode);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_DismissFloatingGamepadTextInput", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_DismissFloatingGamepadTextInput();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_DismissGamepadTextInput", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_DismissGamepadTextInput();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsRunningOnSteamHardware", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUtils_IsRunningOnSteamHardware();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_GetSteamHardwareDefaultConfig", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUtils_GetSteamHardwareDefaultConfig();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUtils_IsRunningUnderProton", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUtils_IsRunningUnderProton();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetFavoriteGameCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmaking_GetFavoriteGameCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetFavoriteGame", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_GetFavoriteGame(int a_iGame, IntPtr a_pnAppID, IntPtr a_pnIP, IntPtr a_pnConnPort, IntPtr a_pnQueryPort, IntPtr a_punFlags, IntPtr a_pRTime32LastPlayedOnServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddFavoriteGame", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmaking_AddFavoriteGame(uint a_nAppID, uint a_nIP, ushort a_nConnPort, ushort a_nQueryPort, uint a_unFlags, uint a_rTime32LastPlayedOnServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_RemoveFavoriteGame", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_RemoveFavoriteGame(uint a_nAppID, uint a_nIP, ushort a_nConnPort, ushort a_nQueryPort, uint a_unFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_RequestLobbyList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamMatchmaking_RequestLobbyList();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListStringFilter", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_AddRequestLobbyListStringFilter(string a_pchKeyToMatch, string a_pchValueToMatch, int a_eComparisonType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListNumericalFilter", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_AddRequestLobbyListNumericalFilter(string a_pchKeyToMatch, int a_nValueToMatch, int a_eComparisonType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListNearValueFilter", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_AddRequestLobbyListNearValueFilter(string a_pchKeyToMatch, int a_nValueToBeCloseTo);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable(int a_nSlotsAvailable);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListDistanceFilter", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_AddRequestLobbyListDistanceFilter(int a_eLobbyDistanceFilter);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListResultCountFilter", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_AddRequestLobbyListResultCountFilter(int a_cMaxResults);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamMatchmaking_GetLobbyByIndex(int a_iLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_CreateLobby", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamMatchmaking_CreateLobby(int a_eLobbyType, int a_cMaxMembers);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_JoinLobby", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamMatchmaking_JoinLobby(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_LeaveLobby", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_LeaveLobby(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_InviteUserToLobby", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_InviteUserToLobby(ulong a_steamIDLobby, ulong a_steamIDInvitee);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetNumLobbyMembers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmaking_GetNumLobbyMembers(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyMemberByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamMatchmaking_GetLobbyMemberByIndex(ulong a_steamIDLobby, int a_iMember);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamMatchmaking_GetLobbyData(ulong a_steamIDLobby, string a_pchKey);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_SetLobbyData(ulong a_steamIDLobby, string a_pchKey, string a_pchValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyDataCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmaking_GetLobbyDataCount(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyDataByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_GetLobbyDataByIndex(ulong a_steamIDLobby, int a_iLobbyData, IntPtr a_pchKey, int a_cchKeyBufferSize, IntPtr a_pchValue, int a_cchValueBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_DeleteLobbyData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_DeleteLobbyData(ulong a_steamIDLobby, string a_pchKey);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyMemberData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamMatchmaking_GetLobbyMemberData(ulong a_steamIDLobby, ulong a_steamIDUser, string a_pchKey);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyMemberData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_SetLobbyMemberData(ulong a_steamIDLobby, string a_pchKey, string a_pchValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SendLobbyChatMsg", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_SendLobbyChatMsg(ulong a_steamIDLobby, IntPtr a_pvMsgBody, int a_cubMsgBody);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyChatEntry", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmaking_GetLobbyChatEntry(ulong a_steamIDLobby, int a_iChatID, IntPtr a_pSteamIDUser, IntPtr a_pvData, int a_cubData, IntPtr a_peChatEntryType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_RequestLobbyData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_RequestLobbyData(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyGameServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmaking_SetLobbyGameServer(ulong a_steamIDLobby, uint a_unGameServerIP, ushort a_unGameServerPort, ulong a_steamIDGameServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyGameServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_GetLobbyGameServer(ulong a_steamIDLobby, IntPtr a_punGameServerIP, IntPtr a_punGameServerPort, IntPtr a_psteamIDGameServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyMemberLimit", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_SetLobbyMemberLimit(ulong a_steamIDLobby, int a_cMaxMembers);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyMemberLimit", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmaking_GetLobbyMemberLimit(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyType", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_SetLobbyType(ulong a_steamIDLobby, int a_eLobbyType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyJoinable", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_SetLobbyJoinable(ulong a_steamIDLobby, byte a_bLobbyJoinable);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_GetLobbyOwner", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamMatchmaking_GetLobbyOwner(ulong a_steamIDLobby);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLobbyOwner", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_SetLobbyOwner(ulong a_steamIDLobby, ulong a_steamIDNewOwner);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmaking_SetLinkedLobby", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmaking_SetLinkedLobby(ulong a_steamIDLobby, ulong a_steamIDLobbyDependent);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerListResponse_ServerResponded", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServerListResponse_ServerResponded(IntPtr a_self, IntPtr a_hRequest, int a_iServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerListResponse_ServerFailedToRespond", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServerListResponse_ServerFailedToRespond(IntPtr a_self, IntPtr a_hRequest, int a_iServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerListResponse_RefreshComplete", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServerListResponse_RefreshComplete(IntPtr a_self, IntPtr a_hRequest, int a_response);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPingResponse_ServerResponded", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingPingResponse_ServerResponded(IntPtr a_self, IntPtr a_server);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPingResponse_ServerFailedToRespond", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingPingResponse_ServerFailedToRespond(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPlayersResponse_AddPlayerToList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingPlayersResponse_AddPlayerToList(IntPtr a_self, string a_pchName, int a_nScore, float a_flTimePlayed);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPlayersResponse_PlayersFailedToRespond", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingPlayersResponse_PlayersFailedToRespond(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingPlayersResponse_PlayersRefreshComplete", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingPlayersResponse_PlayersRefreshComplete(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingRulesResponse_RulesResponded", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingRulesResponse_RulesResponded(IntPtr a_self, string a_pchRule, string a_pchValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingRulesResponse_RulesFailedToRespond", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingRulesResponse_RulesFailedToRespond(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingRulesResponse_RulesRefreshComplete", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingRulesResponse_RulesRefreshComplete(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerFriendsResponse_AddFriendToList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServerFriendsResponse_AddFriendToList(IntPtr a_self, ulong a_steamID, string a_pchName, byte a_bCurrentlyConnected);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestInternetServerList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamMatchmakingServers_RequestInternetServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestLANServerList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamMatchmakingServers_RequestLANServerList(uint a_iApp, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestFriendsServerList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamMatchmakingServers_RequestFriendsServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestFavoritesServerList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamMatchmakingServers_RequestFavoritesServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestHistoryServerList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamMatchmakingServers_RequestHistoryServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RequestSpectatorServerList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamMatchmakingServers_RequestSpectatorServerList(uint a_iApp, IntPtr a_ppchFilters, uint a_nFilters, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_ReleaseRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServers_ReleaseRequest(IntPtr a_hServerListRequest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_GetServerDetails", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamMatchmakingServers_GetServerDetails(IntPtr a_hRequest, int a_iServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_CancelQuery", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServers_CancelQuery(IntPtr a_hRequest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RefreshQuery", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServers_RefreshQuery(IntPtr a_hRequest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_IsRefreshing", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMatchmakingServers_IsRefreshing(IntPtr a_hRequest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_GetServerCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmakingServers_GetServerCount(IntPtr a_hRequest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_RefreshServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServers_RefreshServer(IntPtr a_hRequest, int a_iServer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_PingServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmakingServers_PingServer(uint a_unIP, ushort a_usPort, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_PlayerDetails", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmakingServers_PlayerDetails(uint a_unIP, ushort a_usPort, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_ServerRules", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmakingServers_ServerRules(uint a_unIP, ushort a_usPort, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_ServerFriends", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMatchmakingServers_ServerFriends(uint a_unIP, ushort a_usPort, IntPtr a_pRequestServersResponse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMatchmakingServers_CancelServerQuery", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMatchmakingServers_CancelServerQuery(int a_hServerQuery);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_GetNumActiveBeacons", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamParties_GetNumActiveBeacons();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_GetBeaconByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamParties_GetBeaconByIndex(uint a_unIndex);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_GetBeaconDetails", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParties_GetBeaconDetails(ulong a_ulBeaconID, IntPtr a_pSteamIDBeaconOwner, IntPtr a_pLocation, IntPtr a_pchMetadata, int a_cchMetadata);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_JoinParty", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamParties_JoinParty(ulong a_ulBeaconID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_GetNumAvailableBeaconLocations", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParties_GetNumAvailableBeaconLocations(IntPtr a_puNumLocations);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_GetAvailableBeaconLocations", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParties_GetAvailableBeaconLocations(IntPtr a_pLocationList, uint a_uMaxNumLocations);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_CreateBeacon", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamParties_CreateBeacon(uint a_unOpenSlots, IntPtr a_pBeaconLocation, string a_pchConnectString, string a_pchMetadata);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_OnReservationCompleted", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamParties_OnReservationCompleted(ulong a_ulBeacon, ulong a_steamIDUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_CancelReservation", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamParties_CancelReservation(ulong a_ulBeacon, ulong a_steamIDUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_ChangeNumOpenSlots", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamParties_ChangeNumOpenSlots(ulong a_ulBeacon, uint a_unOpenSlots);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_DestroyBeacon", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParties_DestroyBeacon(ulong a_ulBeacon);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParties_GetBeaconLocationData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParties_GetBeaconLocationData(IntPtr a_BeaconLocation, int a_eData, IntPtr a_pchDataStringOut, int a_cchDataStringOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWrite", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_FileWrite(string a_pchFile, IntPtr a_pvData, int a_cubData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileRead", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemoteStorage_FileRead(string a_pchFile, IntPtr a_pvData, int a_cubDataToRead);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteAsync", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_FileWriteAsync(string a_pchFile, IntPtr a_pvData, uint a_cubData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileReadAsync", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_FileReadAsync(string a_pchFile, uint a_nOffset, uint a_cubToRead);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileReadAsyncComplete", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_FileReadAsyncComplete(ulong a_hReadCall, IntPtr a_pvBuffer, uint a_cubToRead);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileForget", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_FileForget(string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileDelete", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_FileDelete(string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileShare", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_FileShare(string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_SetSyncPlatforms", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_SetSyncPlatforms(string a_pchFile, int a_eRemoteStoragePlatform);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteStreamOpen", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_FileWriteStreamOpen(string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteStreamWriteChunk", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_FileWriteStreamWriteChunk(ulong a_writeHandle, IntPtr a_pvData, int a_cubData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteStreamClose", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_FileWriteStreamClose(ulong a_writeHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileWriteStreamCancel", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_FileWriteStreamCancel(ulong a_writeHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FileExists", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_FileExists(string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_FilePersisted", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_FilePersisted(string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetFileSize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemoteStorage_GetFileSize(string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetFileTimestamp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial long ISteamRemoteStorage_GetFileTimestamp(string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetSyncPlatforms", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemoteStorage_GetSyncPlatforms(string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetFileCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemoteStorage_GetFileCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetFileNameAndSize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamRemoteStorage_GetFileNameAndSize(int a_iFile, IntPtr a_pnFileSizeInBytes);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetQuota", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_GetQuota(IntPtr a_pnTotalBytes, IntPtr a_puAvailableBytes);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_IsCloudEnabledForAccount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_IsCloudEnabledForAccount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_IsCloudEnabledForApp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_IsCloudEnabledForApp();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_SetCloudEnabledForApp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamRemoteStorage_SetCloudEnabledForApp(byte a_bEnabled);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UGCDownload", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_UGCDownload(ulong a_hContent, uint a_unPriority);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetUGCDownloadProgress", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_GetUGCDownloadProgress(ulong a_hContent, IntPtr a_pnBytesDownloaded, IntPtr a_pnBytesExpected);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetUGCDetails", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_GetUGCDetails(ulong a_hContent, IntPtr a_pnAppID, IntPtr a_ppchName, IntPtr a_pnFileSizeInBytes, IntPtr a_pSteamIDOwner);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UGCRead", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemoteStorage_UGCRead(ulong a_hContent, IntPtr a_pvData, int a_cubDataToRead, uint a_cOffset, int a_eAction);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetCachedUGCCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemoteStorage_GetCachedUGCCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetCachedUGCHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_GetCachedUGCHandle(int a_iCachedContent);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_PublishWorkshopFile", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_PublishWorkshopFile(string a_pchFile, string a_pchPreviewFile, uint a_nConsumerAppId, string a_pchTitle, string a_pchDescription, int a_eVisibility, IntPtr a_pTags, int a_eWorkshopFileType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_CreatePublishedFileUpdateRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_CreatePublishedFileUpdateRequest(ulong a_unPublishedFileId);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileFile", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_UpdatePublishedFileFile(ulong a_updateHandle, string a_pchFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFilePreviewFile", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_UpdatePublishedFilePreviewFile(ulong a_updateHandle, string a_pchPreviewFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileTitle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_UpdatePublishedFileTitle(ulong a_updateHandle, string a_pchTitle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileDescription", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_UpdatePublishedFileDescription(ulong a_updateHandle, string a_pchDescription);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileVisibility", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_UpdatePublishedFileVisibility(ulong a_updateHandle, int a_eVisibility);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileTags", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_UpdatePublishedFileTags(ulong a_updateHandle, IntPtr a_pTags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_CommitPublishedFileUpdate", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_CommitPublishedFileUpdate(ulong a_updateHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetPublishedFileDetails", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_GetPublishedFileDetails(ulong a_unPublishedFileId, uint a_unMaxSecondsOld);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_DeletePublishedFile", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_DeletePublishedFile(ulong a_unPublishedFileId);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumerateUserPublishedFiles", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_EnumerateUserPublishedFiles(uint a_unStartIndex);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_SubscribePublishedFile", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_SubscribePublishedFile(ulong a_unPublishedFileId);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumerateUserSubscribedFiles", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_EnumerateUserSubscribedFiles(uint a_unStartIndex);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UnsubscribePublishedFile", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_UnsubscribePublishedFile(ulong a_unPublishedFileId);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription(ulong a_updateHandle, string a_pchChangeDescription);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetPublishedItemVoteDetails", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_GetPublishedItemVoteDetails(ulong a_unPublishedFileId);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UpdateUserPublishedItemVote", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_UpdateUserPublishedItemVote(ulong a_unPublishedFileId, byte a_bVoteUp);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetUserPublishedItemVoteDetails", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_GetUserPublishedItemVoteDetails(ulong a_unPublishedFileId);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles(ulong a_steamId, uint a_unStartIndex, IntPtr a_pRequiredTags, IntPtr a_pExcludedTags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_PublishVideo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_PublishVideo(int a_eVideoProvider, string a_pchVideoAccount, string a_pchVideoIdentifier, string a_pchPreviewFile, uint a_nConsumerAppId, string a_pchTitle, string a_pchDescription, int a_eVisibility, IntPtr a_pTags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_SetUserPublishedFileAction", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_SetUserPublishedFileAction(ulong a_unPublishedFileId, int a_eAction);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumeratePublishedFilesByUserAction", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_EnumeratePublishedFilesByUserAction(int a_eAction, uint a_unStartIndex);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EnumeratePublishedWorkshopFiles", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_EnumeratePublishedWorkshopFiles(int a_eEnumerationType, uint a_unStartIndex, uint a_unCount, uint a_unDays, IntPtr a_pTags, IntPtr a_pUserTags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_UGCDownloadToLocation", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemoteStorage_UGCDownloadToLocation(ulong a_hContent, string a_pchLocation, uint a_unPriority);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetLocalFileChangeCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemoteStorage_GetLocalFileChangeCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_GetLocalFileChange", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamRemoteStorage_GetLocalFileChange(int a_iFile, IntPtr a_pEChangeType, IntPtr a_pEFilePathType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_BeginFileWriteBatch", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_BeginFileWriteBatch();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemoteStorage_EndFileWriteBatch", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemoteStorage_EndFileWriteBatch();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetStatInt32", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetStatInt32(string a_pchName, IntPtr a_pData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetStatFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetStatFloat(string a_pchName, IntPtr a_pData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_SetStatInt32", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_SetStatInt32(string a_pchName, int a_nData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_SetStatFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_SetStatFloat(string a_pchName, float a_fData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_UpdateAvgRateStat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_UpdateAvgRateStat(string a_pchName, float a_flCountThisSession, double a_dSessionLength);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievement", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetAchievement(string a_pchName, IntPtr a_pbAchieved);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_SetAchievement", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_SetAchievement(string a_pchName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_ClearAchievement", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_ClearAchievement(string a_pchName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementAndUnlockTime", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetAchievementAndUnlockTime(string a_pchName, IntPtr a_pbAchieved, IntPtr a_punUnlockTime);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_StoreStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_StoreStats();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementIcon", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUserStats_GetAchievementIcon(string a_pchName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementDisplayAttribute", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamUserStats_GetAchievementDisplayAttribute(string a_pchName, string a_pchKey);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_IndicateAchievementProgress", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_IndicateAchievementProgress(string a_pchName, uint a_nCurProgress, uint a_nMaxProgress);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetNumAchievements", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUserStats_GetNumAchievements();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamUserStats_GetAchievementName(uint a_iAchievement);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_RequestUserStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_RequestUserStats(ulong a_steamIDUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetUserStatInt32", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetUserStatInt32(ulong a_steamIDUser, string a_pchName, IntPtr a_pData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetUserStatFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetUserStatFloat(ulong a_steamIDUser, string a_pchName, IntPtr a_pData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetUserAchievement", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetUserAchievement(ulong a_steamIDUser, string a_pchName, IntPtr a_pbAchieved);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetUserAchievementAndUnlockTime", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetUserAchievementAndUnlockTime(ulong a_steamIDUser, string a_pchName, IntPtr a_pbAchieved, IntPtr a_punUnlockTime);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_ResetAllStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_ResetAllStats(byte a_bAchievementsToo);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_FindOrCreateLeaderboard", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_FindOrCreateLeaderboard(string a_pchLeaderboardName, int a_eLeaderboardSortMethod, int a_eLeaderboardDisplayType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_FindLeaderboard", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_FindLeaderboard(string a_pchLeaderboardName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetLeaderboardName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamUserStats_GetLeaderboardName(ulong a_hSteamLeaderboard);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetLeaderboardEntryCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUserStats_GetLeaderboardEntryCount(ulong a_hSteamLeaderboard);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetLeaderboardSortMethod", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUserStats_GetLeaderboardSortMethod(ulong a_hSteamLeaderboard);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetLeaderboardDisplayType", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUserStats_GetLeaderboardDisplayType(ulong a_hSteamLeaderboard);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_DownloadLeaderboardEntries", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_DownloadLeaderboardEntries(ulong a_hSteamLeaderboard, int a_eLeaderboardDataRequest, int a_nRangeStart, int a_nRangeEnd);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_DownloadLeaderboardEntriesForUsers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_DownloadLeaderboardEntriesForUsers(ulong a_hSteamLeaderboard, IntPtr a_prgUsers, int a_cUsers);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetDownloadedLeaderboardEntry", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetDownloadedLeaderboardEntry(ulong a_hSteamLeaderboardEntries, int a_index, IntPtr a_pLeaderboardEntry, IntPtr a_pDetails, int a_cDetailsMax);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_UploadLeaderboardScore", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_UploadLeaderboardScore(ulong a_hSteamLeaderboard, int a_eLeaderboardUploadScoreMethod, int a_nScore, IntPtr a_pScoreDetails, int a_cScoreDetailsCount);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_AttachLeaderboardUGC", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_AttachLeaderboardUGC(ulong a_hSteamLeaderboard, ulong a_hUGC);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetNumberOfCurrentPlayers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_GetNumberOfCurrentPlayers();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_RequestGlobalAchievementPercentages", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_RequestGlobalAchievementPercentages();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetMostAchievedAchievementInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUserStats_GetMostAchievedAchievementInfo(IntPtr a_pchName, uint a_unNameBufLen, IntPtr a_pflPercent, IntPtr a_pbAchieved);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetNextMostAchievedAchievementInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUserStats_GetNextMostAchievedAchievementInfo(int a_iIteratorPrevious, IntPtr a_pchName, uint a_unNameBufLen, IntPtr a_pflPercent, IntPtr a_pbAchieved);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementAchievedPercent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetAchievementAchievedPercent(string a_pchName, IntPtr a_pflPercent);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_RequestGlobalStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUserStats_RequestGlobalStats(int a_nHistoryDays);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetGlobalStatInt64", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetGlobalStatInt64(string a_pchStatName, IntPtr a_pData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetGlobalStatDouble", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetGlobalStatDouble(string a_pchStatName, IntPtr a_pData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetGlobalStatHistoryInt64", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUserStats_GetGlobalStatHistoryInt64(string a_pchStatName, IntPtr a_pData, uint a_cubData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetGlobalStatHistoryDouble", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUserStats_GetGlobalStatHistoryDouble(string a_pchStatName, IntPtr a_pData, uint a_cubData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementProgressLimitsInt32", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetAchievementProgressLimitsInt32(string a_pchName, IntPtr a_pnMinProgress, IntPtr a_pnMaxProgress);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUserStats_GetAchievementProgressLimitsFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUserStats_GetAchievementProgressLimitsFloat(string a_pchName, IntPtr a_pfMinProgress, IntPtr a_pfMaxProgress);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsSubscribed", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsSubscribed();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsLowViolence", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsLowViolence();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsCybercafe", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsCybercafe();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsVACBanned", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsVACBanned();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetCurrentGameLanguage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamApps_GetCurrentGameLanguage();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetAvailableGameLanguages", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamApps_GetAvailableGameLanguages();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsSubscribedApp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsSubscribedApp(uint a_appID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsDlcInstalled", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsDlcInstalled(uint a_appID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetEarliestPurchaseUnixTime", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamApps_GetEarliestPurchaseUnixTime(uint a_nAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsSubscribedFromFreeWeekend", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsSubscribedFromFreeWeekend();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetDLCCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamApps_GetDLCCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BGetDLCDataByIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BGetDLCDataByIndex(int a_iDLC, IntPtr a_pAppID, IntPtr a_pbAvailable, IntPtr a_pchName, int a_cchNameBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_InstallDLC", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamApps_InstallDLC(uint a_nAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_UninstallDLC", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamApps_UninstallDLC(uint a_nAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_RequestAppProofOfPurchaseKey", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamApps_RequestAppProofOfPurchaseKey(uint a_nAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetCurrentBetaName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_GetCurrentBetaName(IntPtr a_pchName, int a_cchNameBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_MarkContentCorrupt", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_MarkContentCorrupt(byte a_bMissingFilesOnly);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetInstalledDepots", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamApps_GetInstalledDepots(uint a_appID, IntPtr a_pvecDepots, uint a_cMaxDepots);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetAppInstallDir", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamApps_GetAppInstallDir(uint a_appID, IntPtr a_pchFolder, uint a_cchFolderBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsAppInstalled", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsAppInstalled(uint a_appID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetAppOwner", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamApps_GetAppOwner();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetLaunchQueryParam", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamApps_GetLaunchQueryParam(string a_pchKey);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetDlcDownloadProgress", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_GetDlcDownloadProgress(uint a_nAppID, IntPtr a_punBytesDownloaded, IntPtr a_punBytesTotal);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetAppBuildId", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamApps_GetAppBuildId();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_RequestAllProofOfPurchaseKeys", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamApps_RequestAllProofOfPurchaseKeys();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetFileDetails", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamApps_GetFileDetails(string a_pszFileName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetLaunchCommandLine", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamApps_GetLaunchCommandLine(IntPtr a_pszCommandLine, int a_cubCommandLine);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsSubscribedFromFamilySharing", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsSubscribedFromFamilySharing();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_BIsTimedTrial", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_BIsTimedTrial(IntPtr a_punSecondsAllowed, IntPtr a_punSecondsPlayed);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_SetDlcContext", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_SetDlcContext(uint a_nAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetNumBetas", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamApps_GetNumBetas(IntPtr a_pnAvailable, IntPtr a_pnPrivate);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_GetBetaInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_GetBetaInfo(int a_iBetaIndex, IntPtr a_punFlags, IntPtr a_punBuildID, IntPtr a_pchBetaName, int a_cchBetaName, IntPtr a_pchDescription, int a_cchDescription, IntPtr a_punLastUpdated);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_SetActiveBeta", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamApps_SetActiveBeta(string a_pchBetaName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_SetGamePerformanceSetting", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamApps_SetGamePerformanceSetting(int a_setting);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamApps_SetGameRenderResolution", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamApps_SetGameRenderResolution(uint a_unWidth, uint a_unHeight);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_SendP2PPacket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_SendP2PPacket(ulong a_steamIDRemote, IntPtr a_pubData, uint a_cubData, int a_eP2PSendType, int a_nChannel);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_IsP2PPacketAvailable", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_IsP2PPacketAvailable(IntPtr a_pcubMsgSize, int a_nChannel);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_ReadP2PPacket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_ReadP2PPacket(IntPtr a_pubDest, uint a_cubDest, IntPtr a_pcubMsgSize, IntPtr a_psteamIDRemote, int a_nChannel);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_AcceptP2PSessionWithUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_AcceptP2PSessionWithUser(ulong a_steamIDRemote);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CloseP2PSessionWithUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_CloseP2PSessionWithUser(ulong a_steamIDRemote);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CloseP2PChannelWithUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_CloseP2PChannelWithUser(ulong a_steamIDRemote, int a_nChannel);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetP2PSessionState", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_GetP2PSessionState(ulong a_steamIDRemote, IntPtr a_pConnectionState);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_AllowP2PPacketRelay", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_AllowP2PPacketRelay(byte a_bAllow);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CreateListenSocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworking_CreateListenSocket(int a_nVirtualP2PPort, IntPtr a_nIP, ushort a_nPort, byte a_bAllowUseOfPacketRelay);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CreateP2PConnectionSocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworking_CreateP2PConnectionSocket(ulong a_steamIDTarget, int a_nVirtualPort, int a_nTimeoutSec, byte a_bAllowUseOfPacketRelay);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_CreateConnectionSocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworking_CreateConnectionSocket(IntPtr a_nIP, ushort a_nPort, int a_nTimeoutSec);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_DestroySocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_DestroySocket(uint a_hSocket, byte a_bNotifyRemoteEnd);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_DestroyListenSocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_DestroyListenSocket(uint a_hSocket, byte a_bNotifyRemoteEnd);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_SendDataOnSocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_SendDataOnSocket(uint a_hSocket, IntPtr a_pubData, uint a_cubData, byte a_bReliable);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_IsDataAvailableOnSocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_IsDataAvailableOnSocket(uint a_hSocket, IntPtr a_pcubMsgSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_RetrieveDataFromSocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_RetrieveDataFromSocket(uint a_hSocket, IntPtr a_pubDest, uint a_cubDest, IntPtr a_pcubMsgSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_IsDataAvailable", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_IsDataAvailable(uint a_hListenSocket, IntPtr a_pcubMsgSize, IntPtr a_phSocket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_RetrieveData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_RetrieveData(uint a_hListenSocket, IntPtr a_pubDest, uint a_cubDest, IntPtr a_pcubMsgSize, IntPtr a_phSocket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetSocketInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_GetSocketInfo(uint a_hSocket, IntPtr a_pSteamIDRemote, IntPtr a_peSocketStatus, IntPtr a_punIPRemote, IntPtr a_punPortRemote);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetListenSocketInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworking_GetListenSocketInfo(uint a_hListenSocket, IntPtr a_pnIP, IntPtr a_pnPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetSocketConnectionType", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworking_GetSocketConnectionType(uint a_hSocket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworking_GetMaxPacketSize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworking_GetMaxPacketSize(uint a_hSocket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_WriteScreenshot", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamScreenshots_WriteScreenshot(IntPtr a_pubRGB, uint a_cubRGB, int a_nWidth, int a_nHeight);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_AddScreenshotToLibrary", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamScreenshots_AddScreenshotToLibrary(string a_pchFilename, string a_pchThumbnailFilename, int a_nWidth, int a_nHeight);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_TriggerScreenshot", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamScreenshots_TriggerScreenshot();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_HookScreenshots", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamScreenshots_HookScreenshots(byte a_bHook);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_SetLocation", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamScreenshots_SetLocation(uint a_hScreenshot, string a_pchLocation);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_TagUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamScreenshots_TagUser(uint a_hScreenshot, ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_TagPublishedFile", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamScreenshots_TagPublishedFile(uint a_hScreenshot, ulong a_unPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_IsScreenshotsHooked", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamScreenshots_IsScreenshotsHooked();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamScreenshots_AddVRScreenshotToLibrary", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamScreenshots_AddVRScreenshotToLibrary(int a_eType, string a_pchFilename, string a_pchVRFilename);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMusic_BIsEnabled", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMusic_BIsEnabled();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMusic_BIsPlaying", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamMusic_BIsPlaying();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMusic_GetPlaybackStatus", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamMusic_GetPlaybackStatus();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMusic_Play", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMusic_Play();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMusic_Pause", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMusic_Pause();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMusic_PlayPrevious", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMusic_PlayPrevious();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMusic_PlayNext", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMusic_PlayNext();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMusic_SetVolume", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamMusic_SetVolume(float a_flVolume);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamMusic_GetVolume", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial float ISteamMusic_GetVolume();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_CreateHTTPRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamHTTP_CreateHTTPRequest(int a_eHTTPRequestMethod, string a_pchAbsoluteURL);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestContextValue", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetHTTPRequestContextValue(uint a_hRequest, ulong a_ulContextValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestNetworkActivityTimeout", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetHTTPRequestNetworkActivityTimeout(uint a_hRequest, uint a_unTimeoutSeconds);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestHeaderValue", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetHTTPRequestHeaderValue(uint a_hRequest, string a_pchHeaderName, string a_pchHeaderValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestGetOrPostParameter", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetHTTPRequestGetOrPostParameter(uint a_hRequest, string a_pchParamName, string a_pchParamValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SendHTTPRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SendHTTPRequest(uint a_hRequest, IntPtr a_pCallHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SendHTTPRequestAndStreamResponse", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SendHTTPRequestAndStreamResponse(uint a_hRequest, IntPtr a_pCallHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_DeferHTTPRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_DeferHTTPRequest(uint a_hRequest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_PrioritizeHTTPRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_PrioritizeHTTPRequest(uint a_hRequest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPResponseHeaderSize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_GetHTTPResponseHeaderSize(uint a_hRequest, string a_pchHeaderName, IntPtr a_unResponseHeaderSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPResponseHeaderValue", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_GetHTTPResponseHeaderValue(uint a_hRequest, string a_pchHeaderName, IntPtr a_pHeaderValueBuffer, uint a_unBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPResponseBodySize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_GetHTTPResponseBodySize(uint a_hRequest, IntPtr a_unBodySize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPResponseBodyData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_GetHTTPResponseBodyData(uint a_hRequest, IntPtr a_pBodyDataBuffer, uint a_unBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPStreamingResponseBodyData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_GetHTTPStreamingResponseBodyData(uint a_hRequest, uint a_cOffset, IntPtr a_pBodyDataBuffer, uint a_unBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_ReleaseHTTPRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_ReleaseHTTPRequest(uint a_hRequest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPDownloadProgressPct", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_GetHTTPDownloadProgressPct(uint a_hRequest, IntPtr a_pflPercentOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestRawPostBody", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetHTTPRequestRawPostBody(uint a_hRequest, string a_pchContentType, IntPtr a_pubBody, uint a_unBodyLen);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_CreateCookieContainer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamHTTP_CreateCookieContainer(byte a_bAllowResponsesToModify);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_ReleaseCookieContainer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_ReleaseCookieContainer(uint a_hCookieContainer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetCookie", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetCookie(uint a_hCookieContainer, string a_pchHost, string a_pchUrl, string a_pchCookie);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestCookieContainer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetHTTPRequestCookieContainer(uint a_hRequest, uint a_hCookieContainer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestUserAgentInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetHTTPRequestUserAgentInfo(uint a_hRequest, string a_pchUserAgentInfo);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate(uint a_hRequest, byte a_bRequireVerifiedCertificate);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS(uint a_hRequest, uint a_unMilliseconds);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTTP_GetHTTPRequestWasTimedOut", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTTP_GetHTTPRequestWasTimedOut(uint a_hRequest, IntPtr a_pbWasTimedOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_Init", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInput_Init(byte a_bExplicitlyCallRunFrame);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_Shutdown", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInput_Shutdown();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_SetInputActionManifestFilePath", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInput_SetInputActionManifestFilePath(string a_pchInputActionManifestAbsolutePath);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_RunFrame", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_RunFrame(byte a_bReservedValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_BWaitForData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInput_BWaitForData(byte a_bWaitForever, uint a_unTimeout);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_BNewDataAvailable", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInput_BNewDataAvailable();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetConnectedControllers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamInput_GetConnectedControllers(IntPtr a_handlesOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_EnableDeviceCallbacks", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_EnableDeviceCallbacks();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_EnableActionEventCallbacks", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_EnableActionEventCallbacks(IntPtr a_pCallback);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetActionSetHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamInput_GetActionSetHandle(string a_pszActionSetName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_ActivateActionSet", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_ActivateActionSet(ulong a_inputHandle, ulong a_actionSetHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetCurrentActionSet", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamInput_GetCurrentActionSet(ulong a_inputHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_ActivateActionSetLayer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_ActivateActionSetLayer(ulong a_inputHandle, ulong a_actionSetLayerHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_DeactivateActionSetLayer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_DeactivateActionSetLayer(ulong a_inputHandle, ulong a_actionSetLayerHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_DeactivateAllActionSetLayers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_DeactivateAllActionSetLayers(ulong a_inputHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetActiveActionSetLayers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamInput_GetActiveActionSetLayers(ulong a_inputHandle, IntPtr a_handlesOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetDigitalActionHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamInput_GetDigitalActionHandle(string a_pszActionName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetDigitalActionData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_GetDigitalActionData(ulong a_inputHandle, ulong a_digitalActionHandle, IntPtr a_outValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetDigitalActionOrigins", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamInput_GetDigitalActionOrigins(ulong a_inputHandle, ulong a_actionSetHandle, ulong a_digitalActionHandle, IntPtr a_originsOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetStringForDigitalActionName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamInput_GetStringForDigitalActionName(ulong a_eActionHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetAnalogActionHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamInput_GetAnalogActionHandle(string a_pszActionName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetAnalogActionData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_GetAnalogActionData(ulong a_inputHandle, ulong a_analogActionHandle, IntPtr a_outValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetAnalogActionOrigins", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamInput_GetAnalogActionOrigins(ulong a_inputHandle, ulong a_actionSetHandle, ulong a_analogActionHandle, IntPtr a_originsOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGlyphPNGForActionOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamInput_GetGlyphPNGForActionOrigin(int a_eOrigin, int a_eSize, uint a_unFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGlyphSVGForActionOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamInput_GetGlyphSVGForActionOrigin(int a_eOrigin, uint a_unFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGlyphForActionOrigin_Legacy", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamInput_GetGlyphForActionOrigin_Legacy(int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetStringForActionOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamInput_GetStringForActionOrigin(int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetStringForAnalogActionName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamInput_GetStringForAnalogActionName(ulong a_eActionHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_StopAnalogActionMomentum", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_StopAnalogActionMomentum(ulong a_inputHandle, ulong a_eAction);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetMotionData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_GetMotionData(ulong a_inputHandle, IntPtr a_outValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_TriggerVibration", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_TriggerVibration(ulong a_inputHandle, ushort a_usLeftSpeed, ushort a_usRightSpeed);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_TriggerVibrationExtended", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_TriggerVibrationExtended(ulong a_inputHandle, ushort a_usLeftSpeed, ushort a_usRightSpeed, ushort a_usLeftTriggerSpeed, ushort a_usRightTriggerSpeed);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_TriggerSimpleHapticEvent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_TriggerSimpleHapticEvent(ulong a_inputHandle, int a_eHapticLocation, byte a_nIntensity, sbyte a_nGainDB, byte a_nOtherIntensity, sbyte a_nOtherGainDB);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_SetLEDColor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_SetLEDColor(ulong a_inputHandle, byte a_nColorR, byte a_nColorG, byte a_nColorB, uint a_nFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_Legacy_TriggerHapticPulse", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_Legacy_TriggerHapticPulse(ulong a_inputHandle, int a_eTargetPad, ushort a_usDurationMicroSec);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_Legacy_TriggerRepeatedHapticPulse", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_Legacy_TriggerRepeatedHapticPulse(ulong a_inputHandle, int a_eTargetPad, ushort a_usDurationMicroSec, ushort a_usOffMicroSec, ushort a_unRepeat, uint a_nFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_ShowBindingPanel", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInput_ShowBindingPanel(ulong a_inputHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetInputTypeForHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamInput_GetInputTypeForHandle(ulong a_inputHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetControllerForGamepadIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamInput_GetControllerForGamepadIndex(int a_nIndex);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGamepadIndexForController", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamInput_GetGamepadIndexForController(ulong a_ulinputHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetStringForXboxOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamInput_GetStringForXboxOrigin(int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetGlyphForXboxOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamInput_GetGlyphForXboxOrigin(int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetActionOriginFromXboxOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamInput_GetActionOriginFromXboxOrigin(ulong a_inputHandle, int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_TranslateActionOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamInput_TranslateActionOrigin(int a_eDestinationInputType, int a_eSourceOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetDeviceBindingRevision", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInput_GetDeviceBindingRevision(ulong a_inputHandle, IntPtr a_pMajor, IntPtr a_pMinor);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetRemotePlaySessionID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamInput_GetRemotePlaySessionID(ulong a_inputHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_GetSessionInputConfigurationSettings", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ushort ISteamInput_GetSessionInputConfigurationSettings();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInput_SetDualSenseTriggerEffect", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInput_SetDualSenseTriggerEffect(ulong a_inputHandle, IntPtr a_pParam);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_Init", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamController_Init();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_Shutdown", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamController_Shutdown();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_RunFrame", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_RunFrame();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetConnectedControllers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamController_GetConnectedControllers(IntPtr a_handlesOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetActionSetHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamController_GetActionSetHandle(string a_pszActionSetName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_ActivateActionSet", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_ActivateActionSet(ulong a_controllerHandle, ulong a_actionSetHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetCurrentActionSet", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamController_GetCurrentActionSet(ulong a_controllerHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_ActivateActionSetLayer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_ActivateActionSetLayer(ulong a_controllerHandle, ulong a_actionSetLayerHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_DeactivateActionSetLayer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_DeactivateActionSetLayer(ulong a_controllerHandle, ulong a_actionSetLayerHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_DeactivateAllActionSetLayers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_DeactivateAllActionSetLayers(ulong a_controllerHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetActiveActionSetLayers", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamController_GetActiveActionSetLayers(ulong a_controllerHandle, IntPtr a_handlesOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetDigitalActionHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamController_GetDigitalActionHandle(string a_pszActionName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetDigitalActionData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_GetDigitalActionData(ulong a_controllerHandle, ulong a_digitalActionHandle, IntPtr a_outValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetDigitalActionOrigins", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamController_GetDigitalActionOrigins(ulong a_controllerHandle, ulong a_actionSetHandle, ulong a_digitalActionHandle, IntPtr a_originsOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetAnalogActionHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamController_GetAnalogActionHandle(string a_pszActionName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetAnalogActionData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_GetAnalogActionData(ulong a_controllerHandle, ulong a_analogActionHandle, IntPtr a_outValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetAnalogActionOrigins", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamController_GetAnalogActionOrigins(ulong a_controllerHandle, ulong a_actionSetHandle, ulong a_analogActionHandle, IntPtr a_originsOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetGlyphForActionOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamController_GetGlyphForActionOrigin(int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetStringForActionOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamController_GetStringForActionOrigin(int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_StopAnalogActionMomentum", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_StopAnalogActionMomentum(ulong a_controllerHandle, ulong a_eAction);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetMotionData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_GetMotionData(ulong a_controllerHandle, IntPtr a_outValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_TriggerHapticPulse", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_TriggerHapticPulse(ulong a_controllerHandle, int a_eTargetPad, ushort a_usDurationMicroSec);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_TriggerRepeatedHapticPulse", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_TriggerRepeatedHapticPulse(ulong a_controllerHandle, int a_eTargetPad, ushort a_usDurationMicroSec, ushort a_usOffMicroSec, ushort a_unRepeat, uint a_nFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_TriggerVibration", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_TriggerVibration(ulong a_controllerHandle, ushort a_usLeftSpeed, ushort a_usRightSpeed);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_SetLEDColor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamController_SetLEDColor(ulong a_controllerHandle, byte a_nColorR, byte a_nColorG, byte a_nColorB, uint a_nFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_ShowBindingPanel", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamController_ShowBindingPanel(ulong a_controllerHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetInputTypeForHandle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamController_GetInputTypeForHandle(ulong a_controllerHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetControllerForGamepadIndex", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamController_GetControllerForGamepadIndex(int a_nIndex);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetGamepadIndexForController", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamController_GetGamepadIndexForController(ulong a_ulControllerHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetStringForXboxOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamController_GetStringForXboxOrigin(int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetGlyphForXboxOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamController_GetGlyphForXboxOrigin(int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetActionOriginFromXboxOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamController_GetActionOriginFromXboxOrigin(ulong a_controllerHandle, int a_eOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_TranslateActionOrigin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamController_TranslateActionOrigin(int a_eDestinationInputType, int a_eSourceOrigin);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamController_GetControllerBindingRevision", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamController_GetControllerBindingRevision(ulong a_controllerHandle, IntPtr a_pMajor, IntPtr a_pMinor);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateQueryUserUGCRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_CreateQueryUserUGCRequest(uint a_unAccountID, int a_eListType, int a_eMatchingUGCType, int a_eSortOrder, uint a_nCreatorAppID, uint a_nConsumerAppID, uint a_unPage);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateQueryAllUGCRequestPage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_CreateQueryAllUGCRequestPage(int a_eQueryType, int a_eMatchingeMatchingUGCTypeFileType, uint a_nCreatorAppID, uint a_nConsumerAppID, uint a_unPage);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateQueryAllUGCRequestCursor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_CreateQueryAllUGCRequestCursor(int a_eQueryType, int a_eMatchingeMatchingUGCTypeFileType, uint a_nCreatorAppID, uint a_nConsumerAppID, string a_pchCursor);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateQueryUGCDetailsRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_CreateQueryUGCDetailsRequest(IntPtr a_pvecPublishedFileID, uint a_unNumPublishedFileIDs);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SendQueryUGCRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_SendQueryUGCRequest(ulong a_handle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCResult", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryUGCResult(ulong a_handle, uint a_index, IntPtr a_pDetails);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCNumTags", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetQueryUGCNumTags(ulong a_handle, uint a_index);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryUGCTag(ulong a_handle, uint a_index, uint a_indexTag, IntPtr a_pchValue, uint a_cchValueSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCTagDisplayName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryUGCTagDisplayName(ulong a_handle, uint a_index, uint a_indexTag, IntPtr a_pchValue, uint a_cchValueSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCPreviewURL", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryUGCPreviewURL(ulong a_handle, uint a_index, IntPtr a_pchURL, uint a_cchURLSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCMetadata", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryUGCMetadata(ulong a_handle, uint a_index, IntPtr a_pchMetadata, uint a_cchMetadatasize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCChildren", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryUGCChildren(ulong a_handle, uint a_index, IntPtr a_pvecPublishedFileID, uint a_cMaxEntries);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCStatistic", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryUGCStatistic(ulong a_handle, uint a_index, int a_eStatType, IntPtr a_pStatValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCNumAdditionalPreviews", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetQueryUGCNumAdditionalPreviews(ulong a_handle, uint a_index);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCAdditionalPreview", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryUGCAdditionalPreview(ulong a_handle, uint a_index, uint a_previewIndex, IntPtr a_pchURLOrVideoID, uint a_cchURLSize, IntPtr a_pchOriginalFileName, uint a_cchOriginalFileNameSize, IntPtr a_pPreviewType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCNumKeyValueTags", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetQueryUGCNumKeyValueTags(ulong a_handle, uint a_index);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCKeyValueTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryUGCKeyValueTag(ulong a_handle, uint a_index, uint a_keyValueTagIndex, IntPtr a_pchKey, uint a_cchKeySize, IntPtr a_pchValue, uint a_cchValueSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryFirstUGCKeyValueTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetQueryFirstUGCKeyValueTag(ulong a_handle, uint a_index, string a_pchKey, IntPtr a_pchValue, uint a_cchValueSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetNumSupportedGameVersions", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetNumSupportedGameVersions(ulong a_handle, uint a_index);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetSupportedGameVersionData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetSupportedGameVersionData(ulong a_handle, uint a_index, uint a_versionIndex, IntPtr a_pchGameBranchMin, IntPtr a_pchGameBranchMax, uint a_cchGameBranchSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetQueryUGCContentDescriptors", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetQueryUGCContentDescriptors(ulong a_handle, uint a_index, IntPtr a_pvecDescriptors, uint a_cMaxEntries);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_ReleaseQueryUGCRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_ReleaseQueryUGCRequest(ulong a_handle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddRequiredTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_AddRequiredTag(ulong a_handle, string a_pTagName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddRequiredTagGroup", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_AddRequiredTagGroup(ulong a_handle, IntPtr a_pTagGroups);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddExcludedTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_AddExcludedTag(ulong a_handle, string a_pTagName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnOnlyIDs", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetReturnOnlyIDs(ulong a_handle, byte a_bReturnOnlyIDs);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnKeyValueTags", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetReturnKeyValueTags(ulong a_handle, byte a_bReturnKeyValueTags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnLongDescription", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetReturnLongDescription(ulong a_handle, byte a_bReturnLongDescription);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnMetadata", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetReturnMetadata(ulong a_handle, byte a_bReturnMetadata);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnChildren", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetReturnChildren(ulong a_handle, byte a_bReturnChildren);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnAdditionalPreviews", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetReturnAdditionalPreviews(ulong a_handle, byte a_bReturnAdditionalPreviews);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnTotalOnly", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetReturnTotalOnly(ulong a_handle, byte a_bReturnTotalOnly);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetReturnPlaytimeStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetReturnPlaytimeStats(ulong a_handle, uint a_unDays);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetLanguage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetLanguage(ulong a_handle, string a_pchLanguage);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetAllowCachedResponse", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetAllowCachedResponse(ulong a_handle, uint a_unMaxAgeSeconds);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetAdminQuery", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetAdminQuery(ulong a_handle, byte a_bAdminQuery);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetCloudFileNameFilter", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetCloudFileNameFilter(ulong a_handle, string a_pMatchCloudFileName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetMatchAnyTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetMatchAnyTag(ulong a_handle, byte a_bMatchAnyTag);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetSearchText", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetSearchText(ulong a_handle, string a_pSearchText);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetRankedByTrendDays", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetRankedByTrendDays(ulong a_handle, uint a_unDays);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetTimeCreatedDateRange", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetTimeCreatedDateRange(ulong a_handle, uint a_rtStart, uint a_rtEnd);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetTimeUpdatedDateRange", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetTimeUpdatedDateRange(ulong a_handle, uint a_rtStart, uint a_rtEnd);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddRequiredKeyValueTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_AddRequiredKeyValueTag(ulong a_handle, string a_pKey, string a_pValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_RequestUGCDetails", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_RequestUGCDetails(ulong a_nPublishedFileID, uint a_unMaxAgeSeconds);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_CreateItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_CreateItem(uint a_nConsumerAppId, int a_eFileType);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_StartItemUpdate", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_StartItemUpdate(uint a_nConsumerAppId, ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemTitle", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetItemTitle(ulong a_handle, string a_pchTitle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemDescription", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetItemDescription(ulong a_handle, string a_pchDescription);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemUpdateLanguage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetItemUpdateLanguage(ulong a_handle, string a_pchLanguage);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemMetadata", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetItemMetadata(ulong a_handle, string a_pchMetaData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemVisibility", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetItemVisibility(ulong a_handle, int a_eVisibility);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemTags", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetItemTags(ulong a_updateHandle, IntPtr a_pTags, byte a_bAllowAdminTags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemContent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetItemContent(ulong a_handle, string a_pszContentFolder);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemPreview", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetItemPreview(ulong a_handle, string a_pszPreviewFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetAllowLegacyUpload", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetAllowLegacyUpload(ulong a_handle, byte a_bAllowLegacyUpload);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveAllItemKeyValueTags", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_RemoveAllItemKeyValueTags(ulong a_handle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveItemKeyValueTags", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_RemoveItemKeyValueTags(ulong a_handle, string a_pchKey);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddItemKeyValueTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_AddItemKeyValueTag(ulong a_handle, string a_pchKey, string a_pchValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddItemPreviewFile", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_AddItemPreviewFile(ulong a_handle, string a_pszPreviewFile, int a_type);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddItemPreviewVideo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_AddItemPreviewVideo(ulong a_handle, string a_pszVideoID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_UpdateItemPreviewFile", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_UpdateItemPreviewFile(ulong a_handle, uint a_index, string a_pszPreviewFile);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_UpdateItemPreviewVideo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_UpdateItemPreviewVideo(ulong a_handle, uint a_index, string a_pszVideoID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveItemPreview", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_RemoveItemPreview(ulong a_handle, uint a_index);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddContentDescriptor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_AddContentDescriptor(ulong a_handle, int a_descid);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveContentDescriptor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_RemoveContentDescriptor(ulong a_handle, int a_descid);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetRequiredGameVersions", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetRequiredGameVersions(ulong a_handle, string a_pszGameBranchMin, string a_pszGameBranchMax);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SubmitItemUpdate", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_SubmitItemUpdate(ulong a_handle, string a_pchChangeNote);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetItemUpdateProgress", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamUGC_GetItemUpdateProgress(ulong a_handle, IntPtr a_punBytesProcessed, IntPtr a_punBytesTotal);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetUserItemVote", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_SetUserItemVote(ulong a_nPublishedFileID, byte a_bVoteUp);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetUserItemVote", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_GetUserItemVote(ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddItemToFavorites", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_AddItemToFavorites(uint a_nAppId, ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveItemFromFavorites", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_RemoveItemFromFavorites(uint a_nAppId, ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SubscribeItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_SubscribeItem(ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_UnsubscribeItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_UnsubscribeItem(ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetNumSubscribedItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetNumSubscribedItems(byte a_bIncludeLocallyDisabled);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetSubscribedItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetSubscribedItems(IntPtr a_pvecPublishedFileID, uint a_cMaxEntries, byte a_bIncludeLocallyDisabled);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetItemState", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetItemState(ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetItemInstallInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetItemInstallInfo(ulong a_nPublishedFileID, IntPtr a_punSizeOnDisk, IntPtr a_pchFolder, uint a_cchFolderSize, IntPtr a_punTimeStamp);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetItemDownloadInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_GetItemDownloadInfo(ulong a_nPublishedFileID, IntPtr a_punBytesDownloaded, IntPtr a_punBytesTotal);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_DownloadItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_DownloadItem(ulong a_nPublishedFileID, byte a_bHighPriority);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_BInitWorkshopForGameServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_BInitWorkshopForGameServer(uint a_unWorkshopDepotID, string a_pszFolder);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SuspendDownloads", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamUGC_SuspendDownloads(byte a_bSuspend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_StartPlaytimeTracking", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_StartPlaytimeTracking(IntPtr a_pvecPublishedFileID, uint a_unNumPublishedFileIDs);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_StopPlaytimeTracking", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_StopPlaytimeTracking(IntPtr a_pvecPublishedFileID, uint a_unNumPublishedFileIDs);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_StopPlaytimeTrackingForAllItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_StopPlaytimeTrackingForAllItems();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddDependency", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_AddDependency(ulong a_nParentPublishedFileID, ulong a_nChildPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveDependency", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_RemoveDependency(ulong a_nParentPublishedFileID, ulong a_nChildPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_AddAppDependency", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_AddAppDependency(ulong a_nPublishedFileID, uint a_nAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_RemoveAppDependency", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_RemoveAppDependency(ulong a_nPublishedFileID, uint a_nAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetAppDependencies", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_GetAppDependencies(ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_DeleteItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_DeleteItem(ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_ShowWorkshopEULA", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_ShowWorkshopEULA();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetWorkshopEULAStatus", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamUGC_GetWorkshopEULAStatus();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetUserContentDescriptorPreferences", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetUserContentDescriptorPreferences(IntPtr a_pvecDescriptors, uint a_cMaxEntries);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetItemsDisabledLocally", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetItemsDisabledLocally(IntPtr a_pvecPublishedFileIDs, uint a_unNumPublishedFileIDs, byte a_bDisabledLocally);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_SetSubscriptionsLoadOrder", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_SetSubscriptionsLoadOrder(IntPtr a_pvecPublishedFileIDs, uint a_unNumPublishedFileIDs);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_MarkDownloadedItemAsUnused", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamUGC_MarkDownloadedItemAsUnused(ulong a_nPublishedFileID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetNumDownloadedItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetNumDownloadedItems();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamUGC_GetDownloadedItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamUGC_GetDownloadedItems(IntPtr a_pvecPublishedFileIDs, uint a_cMaxEntries);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_Init", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTMLSurface_Init();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_Shutdown", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamHTMLSurface_Shutdown();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_CreateBrowser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamHTMLSurface_CreateBrowser(string a_pchUserAgent, string a_pchUserCSS);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_RemoveBrowser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_RemoveBrowser(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_LoadURL", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_LoadURL(uint a_unBrowserHandle, string a_pchURL, string a_pchPostData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetSize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_SetSize(uint a_unBrowserHandle, uint a_unWidth, uint a_unHeight);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_StopLoad", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_StopLoad(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_Reload", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_Reload(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_GoBack", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_GoBack(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_GoForward", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_GoForward(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_AddHeader", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_AddHeader(uint a_unBrowserHandle, string a_pchKey, string a_pchValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_ExecuteJavascript", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_ExecuteJavascript(uint a_unBrowserHandle, string a_pchScript);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseUp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_MouseUp(uint a_unBrowserHandle, int a_eMouseButton);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseDown", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_MouseDown(uint a_unBrowserHandle, int a_eMouseButton);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseDoubleClick", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_MouseDoubleClick(uint a_unBrowserHandle, int a_eMouseButton);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseMove", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_MouseMove(uint a_unBrowserHandle, int a_x, int a_y);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_MouseWheel", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_MouseWheel(uint a_unBrowserHandle, int a_nDelta);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_KeyDown", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_KeyDown(uint a_unBrowserHandle, uint a_nNativeKeyCode, int a_eHTMLKeyModifiers, byte a_bIsSystemKey);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_KeyUp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_KeyUp(uint a_unBrowserHandle, uint a_nNativeKeyCode, int a_eHTMLKeyModifiers);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_KeyChar", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_KeyChar(uint a_unBrowserHandle, uint a_cUnicodeChar, int a_eHTMLKeyModifiers);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetHorizontalScroll", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_SetHorizontalScroll(uint a_unBrowserHandle, uint a_nAbsolutePixelScroll);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetVerticalScroll", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_SetVerticalScroll(uint a_unBrowserHandle, uint a_nAbsolutePixelScroll);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetKeyFocus", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_SetKeyFocus(uint a_unBrowserHandle, byte a_bHasKeyFocus);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_ViewSource", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_ViewSource(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_CopyToClipboard", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_CopyToClipboard(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_PasteFromClipboard", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_PasteFromClipboard(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_Find", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_Find(uint a_unBrowserHandle, string a_pchSearchStr, byte a_bCurrentlyInFind, byte a_bReverse);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_StopFind", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_StopFind(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_GetLinkAtPosition", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_GetLinkAtPosition(uint a_unBrowserHandle, int a_x, int a_y);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetCookie", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_SetCookie(string a_pchHostname, string a_pchKey, string a_pchValue, string a_pchPath, uint a_nExpires, byte a_bSecure, byte a_bHTTPOnly);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetPageScaleFactor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_SetPageScaleFactor(uint a_unBrowserHandle, float a_flZoom, int a_nPointX, int a_nPointY);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetBackgroundMode", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_SetBackgroundMode(uint a_unBrowserHandle, byte a_bBackgroundMode);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_SetDPIScalingFactor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_SetDPIScalingFactor(uint a_unBrowserHandle, float a_flDPIScaling);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_OpenDeveloperTools", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_OpenDeveloperTools(uint a_unBrowserHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_AllowStartRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_AllowStartRequest(uint a_unBrowserHandle, byte a_bAllowed);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_JSDialogResponse", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_JSDialogResponse(uint a_unBrowserHandle, byte a_bResult);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamHTMLSurface_FileLoadDialogResponse", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamHTMLSurface_FileLoadDialogResponse(uint a_unBrowserHandle, IntPtr a_pchSelectedFiles);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetResultStatus", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamInventory_GetResultStatus(int a_resultHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetResultItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GetResultItems(int a_resultHandle, IntPtr a_pOutItemsArray, IntPtr a_punOutItemsArraySize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetResultItemProperty", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GetResultItemProperty(int a_resultHandle, uint a_unItemIndex, string a_pchPropertyName, IntPtr a_pchValueBuffer, IntPtr a_punValueBufferSizeOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetResultTimestamp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamInventory_GetResultTimestamp(int a_resultHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_CheckResultSteamID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_CheckResultSteamID(int a_resultHandle, ulong a_steamIDExpected);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_DestroyResult", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInventory_DestroyResult(int a_resultHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetAllItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GetAllItems(IntPtr a_pResultHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemsByID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GetItemsByID(IntPtr a_pResultHandle, IntPtr a_pInstanceIDs, uint a_unCountInstanceIDs);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_SerializeResult", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_SerializeResult(int a_resultHandle, IntPtr a_pOutBuffer, IntPtr a_punOutBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_DeserializeResult", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_DeserializeResult(IntPtr a_pOutResultHandle, IntPtr a_pBuffer, uint a_unBufferSize, byte a_bRESERVED_MUST_BE_FALSE);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GenerateItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GenerateItems(IntPtr a_pResultHandle, IntPtr a_pArrayItemDefs, IntPtr a_punArrayQuantity, uint a_unArrayLength);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GrantPromoItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GrantPromoItems(IntPtr a_pResultHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_AddPromoItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_AddPromoItem(IntPtr a_pResultHandle, int a_itemDef);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_AddPromoItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_AddPromoItems(IntPtr a_pResultHandle, IntPtr a_pArrayItemDefs, uint a_unArrayLength);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_ConsumeItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_ConsumeItem(IntPtr a_pResultHandle, ulong a_itemConsume, uint a_unQuantity);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_ExchangeItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_ExchangeItems(IntPtr a_pResultHandle, IntPtr a_pArrayGenerate, IntPtr a_punArrayGenerateQuantity, uint a_unArrayGenerateLength, IntPtr a_pArrayDestroy, IntPtr a_punArrayDestroyQuantity, uint a_unArrayDestroyLength);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_TransferItemQuantity", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_TransferItemQuantity(IntPtr a_pResultHandle, ulong a_itemIdSource, uint a_unQuantity, ulong a_itemIdDest);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_SendItemDropHeartbeat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamInventory_SendItemDropHeartbeat();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_TriggerItemDrop", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_TriggerItemDrop(IntPtr a_pResultHandle, int a_dropListDefinition);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_TradeItems", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_TradeItems(IntPtr a_pResultHandle, ulong a_steamIDTradePartner, IntPtr a_pArrayGive, IntPtr a_pArrayGiveQuantity, uint a_nArrayGiveLength, IntPtr a_pArrayGet, IntPtr a_pArrayGetQuantity, uint a_nArrayGetLength);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_LoadItemDefinitions", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_LoadItemDefinitions();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemDefinitionIDs", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GetItemDefinitionIDs(IntPtr a_pItemDefIDs, IntPtr a_punItemDefIDsArraySize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemDefinitionProperty", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GetItemDefinitionProperty(int a_iDefinition, string a_pchPropertyName, IntPtr a_pchValueBuffer, IntPtr a_punValueBufferSizeOut);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_RequestEligiblePromoItemDefinitionsIDs", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamInventory_RequestEligiblePromoItemDefinitionsIDs(ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetEligiblePromoItemDefinitionIDs", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GetEligiblePromoItemDefinitionIDs(ulong a_steamID, IntPtr a_pItemDefIDs, IntPtr a_punItemDefIDsArraySize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_StartPurchase", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamInventory_StartPurchase(IntPtr a_pArrayItemDefs, IntPtr a_punArrayQuantity, uint a_unArrayLength);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_RequestPrices", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamInventory_RequestPrices();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetNumItemsWithPrices", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamInventory_GetNumItemsWithPrices();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemsWithPrices", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GetItemsWithPrices(IntPtr a_pArrayItemDefs, IntPtr a_pCurrentPrices, IntPtr a_pBasePrices, uint a_unArrayLength);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_GetItemPrice", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_GetItemPrice(int a_iDefinition, IntPtr a_pCurrentPrice, IntPtr a_pBasePrice);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_StartUpdateProperties", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamInventory_StartUpdateProperties();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_RemoveProperty", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_RemoveProperty(ulong a_handle, ulong a_nItemID, string a_pchPropertyName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_SetPropertyString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_SetPropertyString(ulong a_handle, ulong a_nItemID, string a_pchPropertyName, string a_pchPropertyValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_SetPropertyBool", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_SetPropertyBool(ulong a_handle, ulong a_nItemID, string a_pchPropertyName, byte a_bValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_SetPropertyInt64", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_SetPropertyInt64(ulong a_handle, ulong a_nItemID, string a_pchPropertyName, long a_nValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_SetPropertyFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_SetPropertyFloat(ulong a_handle, ulong a_nItemID, string a_pchPropertyName, float a_flValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_SubmitUpdateProperties", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_SubmitUpdateProperties(ulong a_handle, IntPtr a_pResultHandle);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamInventory_InspectItem", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamInventory_InspectItem(IntPtr a_pResultHandle, string a_pchItemToken);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_SetTimelineTooltip", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_SetTimelineTooltip(string a_pchDescription, float a_flTimeDelta);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_ClearTimelineTooltip", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_ClearTimelineTooltip(float a_flTimeDelta);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_SetTimelineGameMode", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_SetTimelineGameMode(int a_eMode);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_AddInstantaneousTimelineEvent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamTimeline_AddInstantaneousTimelineEvent(string a_pchTitle, string a_pchDescription, string a_pchIcon, uint a_unIconPriority, float a_flStartOffsetSeconds, int a_ePossibleClip);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_AddRangeTimelineEvent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamTimeline_AddRangeTimelineEvent(string a_pchTitle, string a_pchDescription, string a_pchIcon, uint a_unIconPriority, float a_flStartOffsetSeconds, float a_flDuration, int a_ePossibleClip);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_StartRangeTimelineEvent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamTimeline_StartRangeTimelineEvent(string a_pchTitle, string a_pchDescription, string a_pchIcon, uint a_unPriority, float a_flStartOffsetSeconds, int a_ePossibleClip);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_UpdateRangeTimelineEvent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_UpdateRangeTimelineEvent(ulong a_ulEvent, string a_pchTitle, string a_pchDescription, string a_pchIcon, uint a_unPriority, int a_ePossibleClip);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_EndRangeTimelineEvent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_EndRangeTimelineEvent(ulong a_ulEvent, float a_flEndOffsetSeconds);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_RemoveTimelineEvent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_RemoveTimelineEvent(ulong a_ulEvent);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_DoesEventRecordingExist", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamTimeline_DoesEventRecordingExist(ulong a_ulEvent);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_StartGamePhase", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_StartGamePhase();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_EndGamePhase", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_EndGamePhase();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_SetGamePhaseID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_SetGamePhaseID(string a_pchPhaseID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_DoesGamePhaseRecordingExist", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamTimeline_DoesGamePhaseRecordingExist(string a_pchPhaseID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_AddGamePhaseTag", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_AddGamePhaseTag(string a_pchTagName, string a_pchTagIcon, string a_pchTagGroup, uint a_unPriority);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_SetGamePhaseAttribute", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_SetGamePhaseAttribute(string a_pchAttributeGroup, string a_pchAttributeValue, uint a_unPriority);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_OpenOverlayToGamePhase", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_OpenOverlayToGamePhase(string a_pchPhaseID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamTimeline_OpenOverlayToTimelineEvent", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamTimeline_OpenOverlayToTimelineEvent(ulong a_ulEvent);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamVideo_GetVideoURL", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamVideo_GetVideoURL(uint a_unVideoAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamVideo_IsBroadcasting", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamVideo_IsBroadcasting(IntPtr a_pnNumViewers);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamVideo_GetOPFSettings", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamVideo_GetOPFSettings(uint a_unVideoAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamVideo_GetOPFStringForApp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamVideo_GetOPFStringForApp(uint a_unVideoAppID, IntPtr a_pchBuffer, IntPtr a_pnBufferSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsParentalLockEnabled", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParentalSettings_BIsParentalLockEnabled();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsParentalLockLocked", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParentalSettings_BIsParentalLockLocked();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsAppBlocked", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParentalSettings_BIsAppBlocked(uint a_nAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsAppInBlockList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParentalSettings_BIsAppInBlockList(uint a_nAppID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsFeatureBlocked", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParentalSettings_BIsFeatureBlocked(int a_eFeature);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamParentalSettings_BIsFeatureInBlockList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamParentalSettings_BIsFeatureInBlockList(int a_eFeature);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamRemotePlay_GetSessionCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamRemotePlay_GetSessionID(int a_iSessionIndex);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_BSessionRemotePlayTogether", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemotePlay_BSessionRemotePlayTogether(uint a_unSessionID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionSteamID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamRemotePlay_GetSessionSteamID(uint a_unSessionID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionGuestID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamRemotePlay_GetSessionGuestID(uint a_unSessionID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSmallSessionAvatar", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemotePlay_GetSmallSessionAvatar(uint a_unSessionID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetMediumSessionAvatar", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemotePlay_GetMediumSessionAvatar(uint a_unSessionID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetLargeSessionAvatar", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemotePlay_GetLargeSessionAvatar(uint a_unSessionID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionClientName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamRemotePlay_GetSessionClientName(uint a_unSessionID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetSessionClientFormFactor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamRemotePlay_GetSessionClientFormFactor(uint a_unSessionID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_BGetSessionClientResolution", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemotePlay_BGetSessionClientResolution(uint a_unSessionID, IntPtr a_pnResolutionX, IntPtr a_pnResolutionY);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_ShowRemotePlayTogetherUI", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemotePlay_ShowRemotePlayTogetherUI();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_BSendRemotePlayTogetherInvite", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemotePlay_BSendRemotePlayTogetherInvite(ulong a_steamIDFriend);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_DisableRemotePlayTogetherDirectInput", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamRemotePlay_DisableRemotePlayTogetherDirectInput();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_GetInput", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamRemotePlay_GetInput(IntPtr a_pInput, uint a_unMaxEvents);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_SetMouseVisibility", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamRemotePlay_SetMouseVisibility(uint a_unSessionID, byte a_bVisible);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_SetMousePosition", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamRemotePlay_SetMousePosition(uint a_unSessionID, float a_flNormalizedX, float a_flNormalizedY);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_CreateMouseCursor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamRemotePlay_CreateMouseCursor(int a_nWidth, int a_nHeight, int a_nHotX, int a_nHotY, IntPtr a_pBGRA, int a_nPitch);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamRemotePlay_SetMouseCursor", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamRemotePlay_SetMouseCursor(uint a_unSessionID, uint a_unCursorID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_SendMessageToUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingMessages_SendMessageToUser(IntPtr a_identityRemote, IntPtr a_pubData, uint a_cubData, int a_nSendFlags, int a_nRemoteChannel);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_ReceiveMessagesOnChannel", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingMessages_ReceiveMessagesOnChannel(int a_nLocalChannel, IntPtr a_ppOutMessages, int a_nMaxMessages);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_AcceptSessionWithUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingMessages_AcceptSessionWithUser(IntPtr a_identityRemote);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_CloseSessionWithUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingMessages_CloseSessionWithUser(IntPtr a_identityRemote);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_CloseChannelWithUser", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingMessages_CloseChannelWithUser(IntPtr a_identityRemote, int a_nLocalChannel);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingMessages_GetSessionConnectionInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingMessages_GetSessionConnectionInfo(IntPtr a_identityRemote, IntPtr a_pConnectionInfo, IntPtr a_pQuickStatus);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateListenSocketIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_CreateListenSocketIP(IntPtr a_localAddress, int a_nOptions, IntPtr a_pOptions);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConnectByIPAddress", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_ConnectByIPAddress(IntPtr a_address, int a_nOptions, IntPtr a_pOptions);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateListenSocketP2P", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_CreateListenSocketP2P(int a_nLocalVirtualPort, int a_nOptions, IntPtr a_pOptions);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConnectP2P", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_ConnectP2P(IntPtr a_identityRemote, int a_nRemoteVirtualPort, int a_nOptions, IntPtr a_pOptions);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_AcceptConnection", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_AcceptConnection(uint a_hConn);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CloseConnection", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_CloseConnection(uint a_hPeer, int a_nReason, string a_pszDebug, byte a_bEnableLinger);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CloseListenSocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_CloseListenSocket(uint a_hSocket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SetConnectionUserData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_SetConnectionUserData(uint a_hPeer, long a_nUserData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetConnectionUserData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial long ISteamNetworkingSockets_GetConnectionUserData(uint a_hPeer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SetConnectionName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingSockets_SetConnectionName(uint a_hPeer, string a_pszName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetConnectionName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_GetConnectionName(uint a_hPeer, IntPtr a_pszName, int a_nMaxLen);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SendMessageToConnection", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_SendMessageToConnection(uint a_hConn, IntPtr a_pData, uint a_cbData, int a_nSendFlags, IntPtr a_pOutMessageNumber);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SendMessages", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingSockets_SendMessages(int a_nMessages, IntPtr a_pMessages, IntPtr a_pOutMessageNumberOrResult, byte a_bDeleteFailedMessages);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_FlushMessagesOnConnection", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_FlushMessagesOnConnection(uint a_hConn);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ReceiveMessagesOnConnection", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_ReceiveMessagesOnConnection(uint a_hConn, IntPtr a_ppOutMessages, int a_nMaxMessages);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetConnectionInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_GetConnectionInfo(uint a_hConn, IntPtr a_pInfo);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetConnectionRealTimeStatus", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_GetConnectionRealTimeStatus(uint a_hConn, IntPtr a_pStatus, int a_nLanes, IntPtr a_pLanes);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetDetailedConnectionStatus", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_GetDetailedConnectionStatus(uint a_hConn, IntPtr a_pszBuf, int a_cbBuf);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetListenSocketAddress", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_GetListenSocketAddress(uint a_hSocket, IntPtr a_address);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateSocketPair", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_CreateSocketPair(IntPtr a_pOutConnection1, IntPtr a_pOutConnection2, byte a_bUseNetworkLoopback, IntPtr a_pPeerIdentity1, IntPtr a_pPeerIdentity2);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConfigureConnectionLanes", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_ConfigureConnectionLanes(uint a_hConn, int a_nNumLanes, IntPtr a_pLanePriorities, IntPtr a_pLaneWeights);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetIdentity", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_GetIdentity(IntPtr a_pIdentity);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_InitAuthentication", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_InitAuthentication();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetAuthenticationStatus", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_GetAuthenticationStatus(IntPtr a_pDetails);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreatePollGroup", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_CreatePollGroup();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_DestroyPollGroup", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_DestroyPollGroup(uint a_hPollGroup);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SetConnectionPollGroup", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_SetConnectionPollGroup(uint a_hConn, uint a_hPollGroup);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ReceiveMessagesOnPollGroup", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_ReceiveMessagesOnPollGroup(uint a_hPollGroup, IntPtr a_ppOutMessages, int a_nMaxMessages);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ReceivedRelayAuthTicket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_ReceivedRelayAuthTicket(IntPtr a_pvTicket, int a_cbTicket, IntPtr a_pOutParsedTicket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_FindRelayAuthTicketForServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_FindRelayAuthTicketForServer(IntPtr a_identityGameServer, int a_nRemoteVirtualPort, IntPtr a_pOutParsedTicket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConnectToHostedDedicatedServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_ConnectToHostedDedicatedServer(IntPtr a_identityTarget, int a_nRemoteVirtualPort, int a_nOptions, IntPtr a_pOptions);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetHostedDedicatedServerPort", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ushort ISteamNetworkingSockets_GetHostedDedicatedServerPort();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetHostedDedicatedServerPOPID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_GetHostedDedicatedServerPOPID();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetHostedDedicatedServerAddress", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_GetHostedDedicatedServerAddress(IntPtr a_pRouting);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket(int a_nLocalVirtualPort, int a_nOptions, IntPtr a_pOptions);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetGameCoordinatorServerLogin", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_GetGameCoordinatorServerLogin(IntPtr a_pLoginInfo, IntPtr a_pcbSignedBlob, IntPtr a_pBlob);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ConnectP2PCustomSignaling", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_ConnectP2PCustomSignaling(IntPtr a_pSignaling, IntPtr a_pPeerIdentity, int a_nRemoteVirtualPort, int a_nOptions, IntPtr a_pOptions);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ReceivedP2PCustomSignal", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_ReceivedP2PCustomSignal(IntPtr a_pMsg, int a_cbMsg, IntPtr a_pContext);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetCertificateRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_GetCertificateRequest(IntPtr a_pcbBlob, IntPtr a_pBlob, IntPtr a_errMsg);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_SetCertificate", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_SetCertificate(IntPtr a_pCertificate, int a_cbCertificate, IntPtr a_errMsg);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_ResetIdentity", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingSockets_ResetIdentity(IntPtr a_pIdentity);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_RunCallbacks", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingSockets_RunCallbacks();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_BeginAsyncRequestFakeIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingSockets_BeginAsyncRequestFakeIP(int a_nNumPorts);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetFakeIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingSockets_GetFakeIP(int a_idxFirstPort, IntPtr a_pInfo);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateListenSocketP2PFakeIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamNetworkingSockets_CreateListenSocketP2PFakeIP(int a_idxFakePort, int a_nOptions, IntPtr a_pOptions);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_GetRemoteFakeIPForConnection", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingSockets_GetRemoteFakeIPForConnection(uint a_hConn, IntPtr a_pOutAddr);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingSockets_CreateFakeUDPPort", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamNetworkingSockets_CreateFakeUDPPort(int a_idxFakeServerPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_AllocateMessage", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamNetworkingUtils_AllocateMessage(int a_cbAllocateBuffer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_InitRelayNetworkAccess", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingUtils_InitRelayNetworkAccess();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetRelayNetworkStatus", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_GetRelayNetworkStatus(IntPtr a_pDetails);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetLocalPingLocation", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial float ISteamNetworkingUtils_GetLocalPingLocation(IntPtr a_result);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations(IntPtr a_location1, IntPtr a_location2);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_EstimatePingTimeFromLocalHost", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_EstimatePingTimeFromLocalHost(IntPtr a_remoteLocation);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_ConvertPingLocationToString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingUtils_ConvertPingLocationToString(IntPtr a_location, IntPtr a_pszBuf, int a_cchBufSize);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_ParsePingLocationString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_ParsePingLocationString(string a_pszString, IntPtr a_result);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_CheckPingDataUpToDate", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_CheckPingDataUpToDate(float a_flMaxAgeSeconds);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetPingToDataCenter", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_GetPingToDataCenter(uint a_popID, IntPtr a_pViaRelayPoP);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetDirectPingToPOP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_GetDirectPingToPOP(uint a_popID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetPOPCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_GetPOPCount();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetPOPList", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_GetPOPList(IntPtr a_list, int a_nListSz);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetLocalTimestamp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial long ISteamNetworkingUtils_GetLocalTimestamp();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetDebugOutputFunction", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingUtils_SetDebugOutputFunction(int a_eDetailLevel, IntPtr a_pfnFunc);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_IsFakeIPv4", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_IsFakeIPv4(uint a_nIPv4);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetIPv4FakeIPType", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_GetIPv4FakeIPType(uint a_nIPv4);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetRealIdentityForFakeIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_GetRealIdentityForFakeIP(IntPtr a_fakeIP, IntPtr a_pOutRealIdentity);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalConfigValueInt32", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalConfigValueInt32(int a_eValue, int a_val);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalConfigValueFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalConfigValueFloat(int a_eValue, float a_val);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalConfigValueString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalConfigValueString(int a_eValue, string a_val);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalConfigValuePtr", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalConfigValuePtr(int a_eValue, IntPtr a_val);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConnectionConfigValueInt32", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetConnectionConfigValueInt32(uint a_hConn, int a_eValue, int a_val);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConnectionConfigValueFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetConnectionConfigValueFloat(uint a_hConn, int a_eValue, float a_val);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConnectionConfigValueString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetConnectionConfigValueString(uint a_hConn, int a_eValue, string a_val);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged(IntPtr a_fnCallback);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged(IntPtr a_fnCallback);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged(IntPtr a_fnCallback);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult(IntPtr a_fnCallback);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest(IntPtr a_fnCallback);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed(IntPtr a_fnCallback);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConfigValue", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetConfigValue(int a_eValue, int a_eScopeType, IntPtr a_scopeObj, int a_eDataType, IntPtr a_pArg);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SetConfigValueStruct", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SetConfigValueStruct(IntPtr a_opt, int a_eScopeType, IntPtr a_scopeObj);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetConfigValue", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_GetConfigValue(int a_eValue, int a_eScopeType, IntPtr a_scopeObj, IntPtr a_pOutDataType, IntPtr a_pResult, IntPtr a_cbResult);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_GetConfigValueInfo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr ISteamNetworkingUtils_GetConfigValueInfo(int a_eValue, IntPtr a_pOutDataType, IntPtr a_pOutScope);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_IterateGenericEditableConfigValues", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_IterateGenericEditableConfigValues(int a_eCurrent, byte a_bEnumerateDevVars);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString(IntPtr a_addr, IntPtr a_buf, uint a_cbBuf, byte a_bWithPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString(IntPtr a_pAddr, string a_pszStr);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType(IntPtr a_addr);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIdentity_ToString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingUtils_SteamNetworkingIdentity_ToString(IntPtr a_identity, IntPtr a_buf, uint a_cbBuf);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString(IntPtr a_pIdentity, string a_pszStr);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetProduct", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetProduct(string a_pszProduct);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetGameDescription", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetGameDescription(string a_pszGameDescription);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetModDir", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetModDir(string a_pszModDir);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetDedicatedServer", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetDedicatedServer(byte a_bDedicated);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_LogOn", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_LogOn(string a_pszToken);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_LogOnAnonymous", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_LogOnAnonymous();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_LogOff", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_LogOff();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_BLoggedOn", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServer_BLoggedOn();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_BSecure", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServer_BSecure();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetSteamID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamGameServer_GetSteamID();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_WasRestartRequested", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServer_WasRestartRequested();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetMaxPlayerCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetMaxPlayerCount(int a_cPlayersMax);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetBotPlayerCount", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetBotPlayerCount(int a_cBotplayers);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetServerName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetServerName(string a_pszServerName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetMapName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetMapName(string a_pszMapName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetPasswordProtected", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetPasswordProtected(byte a_bPasswordProtected);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetSpectatorPort", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetSpectatorPort(ushort a_unSpectatorPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetSpectatorServerName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetSpectatorServerName(string a_pszSpectatorServerName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_ClearAllKeyValues", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_ClearAllKeyValues();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetKeyValue", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetKeyValue(string a_pKey, string a_pValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetGameTags", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetGameTags(string a_pchGameTags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetGameData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetGameData(string a_pchGameData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetRegion", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetRegion(string a_pszRegion);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SetAdvertiseServerActive", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SetAdvertiseServerActive(byte a_bActive);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetAuthSessionTicket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint ISteamGameServer_GetAuthSessionTicket(IntPtr a_pTicket, int a_cbMaxTicket, IntPtr a_pcbTicket, IntPtr a_pSnid);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_BeginAuthSession", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamGameServer_BeginAuthSession(IntPtr a_pAuthTicket, int a_cbAuthTicket, ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_EndAuthSession", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_EndAuthSession(ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_CancelAuthTicket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_CancelAuthTicket(uint a_hAuthTicket);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_UserHasLicenseForApp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamGameServer_UserHasLicenseForApp(ulong a_steamID, uint a_appID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_RequestUserGroupStatus", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServer_RequestUserGroupStatus(ulong a_steamIDUser, ulong a_steamIDGroup);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetGameplayStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_GetGameplayStats();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetServerReputation", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamGameServer_GetServerReputation();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetPublicIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_GetPublicIP(IntPtr a_outValue);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_HandleIncomingPacket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServer_HandleIncomingPacket(IntPtr a_pData, int a_cbData, uint a_srcIP, ushort a_srcPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_GetNextOutgoingPacket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamGameServer_GetNextOutgoingPacket(IntPtr a_pOut, int a_cbMaxOut, IntPtr a_pNetAdr, IntPtr a_pPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_AssociateWithClan", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamGameServer_AssociateWithClan(ulong a_steamIDClan);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_ComputeNewPlayerCompatibility", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamGameServer_ComputeNewPlayerCompatibility(ulong a_steamIDNewPlayer);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED(uint a_unIPClient, IntPtr a_pvAuthBlob, uint a_cubAuthBlobSize, IntPtr a_pSteamIDUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_CreateUnauthenticatedUserConnection", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamGameServer_CreateUnauthenticatedUserConnection();
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_SendUserDisconnect_DEPRECATED", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamGameServer_SendUserDisconnect_DEPRECATED(ulong a_steamIDUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServer_BUpdateUserData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServer_BUpdateUserData(ulong a_steamIDUser, string a_pchPlayerName, uint a_uScore);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_RequestUserStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamGameServerStats_RequestUserStats(ulong a_steamIDUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_GetUserStatInt32", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServerStats_GetUserStatInt32(ulong a_steamIDUser, string a_pchName, IntPtr a_pData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_GetUserStatFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServerStats_GetUserStatFloat(ulong a_steamIDUser, string a_pchName, IntPtr a_pData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_GetUserAchievement", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServerStats_GetUserAchievement(ulong a_steamIDUser, string a_pchName, IntPtr a_pbAchieved);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_SetUserStatInt32", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServerStats_SetUserStatInt32(ulong a_steamIDUser, string a_pchName, int a_nData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_SetUserStatFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServerStats_SetUserStatFloat(ulong a_steamIDUser, string a_pchName, float a_fData);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_UpdateUserAvgRateStat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServerStats_UpdateUserAvgRateStat(ulong a_steamIDUser, string a_pchName, float a_flCountThisSession, double a_dSessionLength);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_SetUserAchievement", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServerStats_SetUserAchievement(ulong a_steamIDUser, string a_pchName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_ClearUserAchievement", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte ISteamGameServerStats_ClearUserAchievement(ulong a_steamIDUser, string a_pchName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamGameServerStats_StoreUserStats", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong ISteamGameServerStats_StoreUserStats(ulong a_steamIDUser);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingFakeUDPPort_SendMessageToFakeIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingFakeUDPPort_SendMessageToFakeIP(IntPtr a_self, IntPtr a_remoteAddress, IntPtr a_pData, uint a_cbData, int a_nSendFlags);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingFakeUDPPort_ReceiveMessages", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int ISteamNetworkingFakeUDPPort_ReceiveMessages(IntPtr a_self, IntPtr a_ppOutMessages, int a_nMaxMessages);
+    [LibraryImport("opensteamworks", EntryPoint="osw_ISteamNetworkingFakeUDPPort_ScheduleCleanup", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void ISteamNetworkingFakeUDPPort_ScheduleCleanup(IntPtr a_self, IntPtr a_remoteAddress);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamIPAddress_t_IsSet", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamIPAddress_t_IsSet(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_MatchMakingKeyValuePair_t_Construct", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void MatchMakingKeyValuePair_t_Construct(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_Construct", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void servernetadr_t_Construct(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_Init", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void servernetadr_t_Init(IntPtr a_self, uint a_ip, ushort a_usQueryPort, ushort a_usConnectionPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetQueryPort", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ushort servernetadr_t_GetQueryPort(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_SetQueryPort", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void servernetadr_t_SetQueryPort(IntPtr a_self, ushort a_usPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetConnectionPort", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ushort servernetadr_t_GetConnectionPort(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_SetConnectionPort", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void servernetadr_t_SetConnectionPort(IntPtr a_self, ushort a_usPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint servernetadr_t_GetIP(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_SetIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void servernetadr_t_SetIP(IntPtr a_self, uint a_unIP);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetConnectionAddressString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr servernetadr_t_GetConnectionAddressString(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_GetQueryAddressString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr servernetadr_t_GetQueryAddressString(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_IsLessThan", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte servernetadr_t_IsLessThan(IntPtr a_self, IntPtr a_netadr);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_Assign", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void servernetadr_t_Assign(IntPtr a_self, IntPtr a_that);
+    [LibraryImport("opensteamworks", EntryPoint="osw_servernetadr_t_IsEqualTo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte servernetadr_t_IsEqualTo(IntPtr a_self, IntPtr a_rhs);
+    [LibraryImport("opensteamworks", EntryPoint="osw_gameserveritem_t_Construct", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void gameserveritem_t_Construct(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_gameserveritem_t_GetName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr gameserveritem_t_GetName(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_gameserveritem_t_SetName", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void gameserveritem_t_SetName(IntPtr a_self, string a_pName);
+    [LibraryImport("opensteamworks", EntryPoint="osw_gameserveritem_t_IsEqualTo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte gameserveritem_t_IsEqualTo(IntPtr a_self, IntPtr a_rhs);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_Clear", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIPAddr_Clear(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsIPv6AllZeros", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIPAddr_IsIPv6AllZeros(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_SetIPv6", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIPAddr_SetIPv6(IntPtr a_self, IntPtr a_ipv6, ushort a_nPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_SetIPv4", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIPAddr_SetIPv4(IntPtr a_self, uint a_nIP, ushort a_nPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsIPv4", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIPAddr_IsIPv4(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_GetIPv4", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint SteamNetworkingIPAddr_GetIPv4(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_SetIPv6LocalHost", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIPAddr_SetIPv6LocalHost(IntPtr a_self, ushort a_nPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsLocalHost", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIPAddr_IsLocalHost(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_ToString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIPAddr_ToString(IntPtr a_self, IntPtr a_buf, uint a_cbBuf, byte a_bWithPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_ParseString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIPAddr_ParseString(IntPtr a_self, string a_pszStr);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsEqualTo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIPAddr_IsEqualTo(IntPtr a_self, IntPtr a_x);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_GetFakeIPType", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int SteamNetworkingIPAddr_GetFakeIPType(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIPAddr_IsFakeIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIPAddr_IsFakeIP(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_Clear", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIdentity_Clear(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_IsInvalid", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIdentity_IsInvalid(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetSteamID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIdentity_SetSteamID(IntPtr a_self, ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetSteamID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong SteamNetworkingIdentity_GetSteamID(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetSteamID64", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIdentity_SetSteamID64(IntPtr a_self, ulong a_steamID);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetSteamID64", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong SteamNetworkingIdentity_GetSteamID64(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetXboxPairwiseID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIdentity_SetXboxPairwiseID(IntPtr a_self, string a_pszString);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetXboxPairwiseID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamNetworkingIdentity_GetXboxPairwiseID(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetPSNID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIdentity_SetPSNID(IntPtr a_self, ulong a_id);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetPSNID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial ulong SteamNetworkingIdentity_GetPSNID(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetIPAddr", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIdentity_SetIPAddr(IntPtr a_self, IntPtr a_addr);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetIPAddr", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamNetworkingIdentity_GetIPAddr(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetIPv4Addr", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIdentity_SetIPv4Addr(IntPtr a_self, uint a_nIPv4, ushort a_nPort);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetIPv4", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint SteamNetworkingIdentity_GetIPv4(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetFakeIPType", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int SteamNetworkingIdentity_GetFakeIPType(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_IsFakeIP", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIdentity_IsFakeIP(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetLocalHost", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIdentity_SetLocalHost(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_IsLocalHost", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIdentity_IsLocalHost(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetGenericString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIdentity_SetGenericString(IntPtr a_self, string a_pszString);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetGenericString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamNetworkingIdentity_GetGenericString(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_SetGenericBytes", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIdentity_SetGenericBytes(IntPtr a_self, IntPtr a_data, uint a_cbLen);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_GetGenericBytes", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamNetworkingIdentity_GetGenericBytes(IntPtr a_self, IntPtr a_cbLen);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_IsEqualTo", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIdentity_IsEqualTo(IntPtr a_self, IntPtr a_x);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_ToString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingIdentity_ToString(IntPtr a_self, IntPtr a_buf, uint a_cbBuf);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingIdentity_ParseString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamNetworkingIdentity_ParseString(IntPtr a_self, string a_pszStr);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingMessage_t_Release", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingMessage_t_Release(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetInt32", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingConfigValue_t_SetInt32(IntPtr a_self, int a_eVal, int a_data);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetInt64", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingConfigValue_t_SetInt64(IntPtr a_self, int a_eVal, long a_data);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetFloat", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingConfigValue_t_SetFloat(IntPtr a_self, int a_eVal, float a_data);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetPtr", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingConfigValue_t_SetPtr(IntPtr a_self, int a_eVal, IntPtr a_data);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamNetworkingConfigValue_t_SetString", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamNetworkingConfigValue_t_SetString(IntPtr a_self, int a_eVal, IntPtr a_data);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamDatagramHostedAddress_Clear", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamDatagramHostedAddress_Clear(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamDatagramHostedAddress_GetPopID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint SteamDatagramHostedAddress_GetPopID(IntPtr a_self);
+    [LibraryImport("opensteamworks", EntryPoint="osw_SteamDatagramHostedAddress_SetDevAddress", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamDatagramHostedAddress_SetDevAddress(IntPtr a_self, uint a_nIP, ushort a_nPort, uint a_popid);
 }
 }

@@ -1,0 +1,21 @@
+object MainForm: TMainForm
+  Caption = 'Steam player name'
+  ClientWidth = 500
+  ClientHeight = 200
+  object ReadButton: TButton
+    Position.X = 20.000000000000000000
+    Position.Y = 20.000000000000000000
+    Width = 260.000000000000000000
+    Height = 36.000000000000000000
+    Text = 'Read Steam player name'
+    OnClick = ReadButtonClick
+  end
+  object Output: TLabel
+    TextSettings.WordWrap = True
+    Position.X = 20.000000000000000000
+    Position.Y = 74.000000000000000000
+    Width = 460.000000000000000000
+    Height = 110.000000000000000000
+    Text = 'Press the button to start.'
+  end
+end

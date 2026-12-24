@@ -1,0 +1,3 @@
+import oswNative
+
+echo Version()

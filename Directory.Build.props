@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- The generated source links currently require 40-character Git object IDs.
+         This repo uses SHA-256, so build without those source queries. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>

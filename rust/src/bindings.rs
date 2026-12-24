@@ -281,7 +281,7 @@ pub const Result_ISteamGameServerStats_RequestUserStats: i32 = 1800;
 pub const Result_ISteamGameServerStats_StoreUserStats: i32 = 1801;
 #[cfg(feature = "native")]
 #[link(name="opensteamworks")]
-extern "C" {
+unsafe extern "C" {
     #[link_name = "osw_Version"]
     pub fn Version() -> u32;
     #[link_name = "osw_Init"]
@@ -2613,7 +2613,7 @@ pub const IWorkshopService_PopulateItemDescriptions_v1: &str = "POST IWorkshopSe
 pub const IWorkshopService_SetItemPaymentRules_v1: &str = "POST IWorkshopService/SetItemPaymentRules/v1";
 #[cfg(feature = "web")]
 #[link(name="opensteamweb")]
-extern "C" {
+unsafe extern "C" {
     #[link_name = "osw_WebCreate"]
     pub fn WebCreate(a_partner: u8, a_key: CStrPtr) -> Ptr;
     #[link_name = "osw_WebAdd"]
@@ -2631,7 +2631,7 @@ extern "C" {
 }
 #[cfg(feature = "tickets")]
 #[link(name="opensteamtickets")]
-extern "C" {
+unsafe extern "C" {
     #[link_name = "osw_SteamEncryptedAppTicket_BDecryptTicket"]
     pub fn SteamEncryptedAppTicket_BDecryptTicket(a_rgubTicketEncrypted: Ptr, a_cubTicketEncrypted: u32, a_rgubTicketDecrypted: Ptr, a_pcubTicketDecrypted: Ptr, a_rgubKey: Ptr, a_cubKey: i32) -> u8;
     #[link_name = "osw_SteamEncryptedAppTicket_BIsTicketForApp"]

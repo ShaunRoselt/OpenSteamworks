@@ -10,6 +10,13 @@ namespace OpenSteamworks {
             if (Native.Init() != 0) throw new InvalidOperationException(Marshal.PtrToStringUTF8(Native.Error()));
             open = true;
         }
+        public string PersonaName {
+            get {
+                ObjectDisposedException.ThrowIf(!open, this);
+                return Marshal.PtrToStringUTF8(Native.ISteamFriends_GetPersonaName())
+                    ?? throw new InvalidOperationException(Marshal.PtrToStringUTF8(Native.Error()));
+            }
+        }
         public void Pump(Action<int, ulong, bool, byte[]> handler) {
             if (!open) throw new ObjectDisposedException(nameof(Session));
             Native.RunFrame();

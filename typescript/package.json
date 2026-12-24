@@ -1,0 +1,6 @@
+{
+  "name": "opensteamworks-typescript",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" }
+}

@@ -5,8 +5,8 @@
   "main": "index.cjs",
   "types": "index.d.ts",
   "license": "MIT",
-  "engines": {"node": ">=20"},
+  "engines": {"node": ">=24"},
   "scripts": {"test":"node --test test.cjs"},
-  "files": ["index.cjs","api.json","api.d.ts","index.d.ts"],
+  "files": ["index.cjs","api.json","api.d.ts","index.d.ts","index.d.cts"],
   "dependencies": {"koffi":"^3.5.1"}
 }

@@ -1,4 +1,4 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 6.0
 import PackageDescription
 
 let package = Package(
@@ -12,6 +12,9 @@ let package = Package(
         .target(name: "OpenSteamworks", dependencies: ["COpenSteamworks"],
                 path: "swift/Sources/OpenSteamworks",
                 linkerSettings: [.linkedLibrary("opensteamworks"), .linkedLibrary("opensteamweb")]),
+        .executableTarget(name: "VersionExample", dependencies: ["OpenSteamworks"], path: "swift/examples/01-version"),
+        .executableTarget(name: "TimeExample", dependencies: ["OpenSteamworks"], path: "swift/examples/02-server-time"),
+        .executableTarget(name: "PlayerExample", dependencies: ["OpenSteamworks"], path: "swift/examples/03-player-name"),
         .executableTarget(name: "SteamSmoke", dependencies: ["OpenSteamworks"],
                           path: "swift/Smoke")
     ])

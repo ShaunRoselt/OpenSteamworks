@@ -49,3 +49,21 @@ extension Request on Web {
     });
   }
 }
+
+T withSteam<T>(T Function(Native) run) {
+  final steam = native();
+  if (steam.Init() != 0) throw StateError(steam.Error().toDartString());
+  try {
+    return run(steam);
+  } finally {
+    steam.Shutdown();
+  }
+}
+
+extension Player on Native {
+  String get personaName {
+    final name = ISteamFriends_GetPersonaName();
+    if (name == nullptr) throw StateError(this.Error().toDartString());
+    return name.toDartString();
+  }
+}

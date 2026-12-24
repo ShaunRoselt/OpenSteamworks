@@ -1,7 +1,8 @@
 [package]
 name = "opensteamworks"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.93"
 license = "MIT"
 description = "Steamworks and Steam Web API bindings"
 
@@ -10,3 +11,15 @@ default = ["native","web"]
 native = []
 web = []
 tickets = []
+
+[[example]]
+name = "01-version"
+required-features = ["native"]
+
+[[example]]
+name = "02-server-time"
+required-features = ["web"]
+
+[[example]]
+name = "03-player-name"
+required-features = ["native"]

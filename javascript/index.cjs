@@ -152,6 +152,7 @@ function init({ library, appId, server, interval = 16 } = {}) {
     request,
     poll,
     close,
+    [Symbol.dispose]: close,
     onEvent(fn) {
       listeners.add(fn)
       return () => listeners.delete(fn)

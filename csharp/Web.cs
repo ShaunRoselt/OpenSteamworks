@@ -215,19 +215,26 @@ public static partial class Web {
     public const string IWorkshopService_GetItemDailyRevenue_v1 = "GET IWorkshopService/GetItemDailyRevenue/v1";
     public const string IWorkshopService_PopulateItemDescriptions_v1 = "POST IWorkshopService/PopulateItemDescriptions/v1";
     public const string IWorkshopService_SetItemPaymentRules_v1 = "POST IWorkshopService/SetItemPaymentRules/v1";
-    [DllImport("opensteamweb", EntryPoint="osw_WebCreate", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr WebCreate(byte a_partner, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_key);
-    [DllImport("opensteamweb", EntryPoint="osw_WebAdd", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte WebAdd(IntPtr a_request, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_name, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_value);
-    [DllImport("opensteamweb", EntryPoint="osw_WebSend", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern int WebSend(IntPtr a_request, [MarshalAs(UnmanagedType.LPUTF8Str)] string a_route);
-    [DllImport("opensteamweb", EntryPoint="osw_WebData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr WebData(IntPtr a_request);
-    [DllImport("opensteamweb", EntryPoint="osw_WebSize", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint WebSize(IntPtr a_request);
-    [DllImport("opensteamweb", EntryPoint="osw_WebError", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr WebError(IntPtr a_request);
-    [DllImport("opensteamweb", EntryPoint="osw_WebFree", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void WebFree(IntPtr a_request);
+    [LibraryImport("opensteamweb", EntryPoint="osw_WebCreate", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr WebCreate(byte a_partner, string a_key);
+    [LibraryImport("opensteamweb", EntryPoint="osw_WebAdd", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte WebAdd(IntPtr a_request, string a_name, string a_value);
+    [LibraryImport("opensteamweb", EntryPoint="osw_WebSend", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial int WebSend(IntPtr a_request, string a_route);
+    [LibraryImport("opensteamweb", EntryPoint="osw_WebData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr WebData(IntPtr a_request);
+    [LibraryImport("opensteamweb", EntryPoint="osw_WebSize", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint WebSize(IntPtr a_request);
+    [LibraryImport("opensteamweb", EntryPoint="osw_WebError", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr WebError(IntPtr a_request);
+    [LibraryImport("opensteamweb", EntryPoint="osw_WebFree", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void WebFree(IntPtr a_request);
 }
 }

@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <OptionStrict>On</OptionStrict>
     <RootNamespace>OpenSteamworks.VisualBasic</RootNamespace>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../csharp/OpenSteamworks.csproj" /></ItemGroup>
+  <ItemGroup><Compile Remove="examples/**/*.vb" /></ItemGroup>
 </Project>

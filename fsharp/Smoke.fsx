@@ -1,5 +1,5 @@
-#r "../csharp/bin/Release/netstandard2.1/OpenSteamworks.dll"
-#r "bin/Release/netstandard2.1/OpenSteamworks.FSharp.dll"
+#r "../csharp/bin/Release/net10.0/OpenSteamworks.dll"
+#r "bin/Release/net10.0/OpenSteamworks.FSharp.dll"
 open OpenSteamworks
 open OpenSteamworks.FSharp
 if Native.Version() <> 165u || Native.SizeOf("SteamNetworkingIdentity") <> 136 then failwith "ABI"

@@ -4,7 +4,7 @@ The checked-in bindings are generated. Applications need the built libraries and
 
 ## Build
 
-Set STEAMWORKS_SDK to a private, extracted SDK 1.65 folder outside the repository. It should contain public/steam/steam_api.json. Use Python 3.10 or newer for generation.
+Set STEAMWORKS_SDK to a private, extracted SDK 1.65 folder outside the repository. It should contain public/steam/steam_api.json. Use Python 3.14 or newer for generation.
 
 ```sh
 export STEAMWORKS_SDK="/absolute/path/to/sdk"
@@ -16,15 +16,15 @@ python3 tools/verify.py build
 python3 tests/test_contract.py
 ```
 
-For multi-configuration builds use the output folder such as build/Release for verification. On Windows use an appropriate Visual Studio Developer shell and set the SDK directory through CMake or the environment. On macOS install CMake and the command-line tools. Keep matching runtime libraries together. Use a suitable native compiler and libcurl development package for your target.
+For multi-configuration builds use the output folder such as build/Release for verification. On Windows use an appropriate Visual Studio Developer shell and set the SDK directory through CMake or the environment. On macOS install CMake and the command-line tools. Keep matching runtime libraries together. Use a suitable native compiler and HTTPS development files for your target.
 
 | CMake option | Default | Dependencies |
 | --- | --- | --- |
 | OSW_NATIVE | ON | Steamworks SDK and its Steam runtime |
-| OSW_WEB | ON | libcurl with HTTPS support |
+| OSW_WEB | ON | HTTPS development files for the target platform |
 | OSW_TICKETS | OFF | SDK server ticket library |
 
-The web-only target can be built without a Steam installation or SDK. JavaScript, Haxe, Julia and Python Web helpers need no native build.
+The web-only target can be built without a Steam installation or SDK. JavaScript, TypeScript, Haxe, Julia and Python Web helpers need no native build.
 
 ```sh
 cmake -S . -B build/web -DOSW_NATIVE=OFF
@@ -33,9 +33,9 @@ cmake --build build/web --config Release
 
 ## Platform builds and installation
 
-CMake uses the target CPU, OS and pointer size. Build separate trees for each architecture. On Windows use the appropriate Visual Studio architecture, such as `-A x64` or `-A Win32`. Provide a matching libcurl package if building the Web client. Linux supports the SDK's linux32, linux64 and linuxarm64 runtimes. For a macOS universal build use `-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"` and universal dependencies. For cross builds supply a CMake toolchain file with the target system, processor and compilers. Run the resulting tests on a compatible system or emulator.
+CMake uses the target CPU, OS and pointer size. Build separate trees for each architecture. On Windows use the appropriate Visual Studio architecture, such as `-A x64` or `-A Win32`. Provide matching HTTPS development files if building the Web client. Linux supports the SDK's linux32, linux64 and linuxarm64 runtimes. For a macOS universal build use `-DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"` and universal dependencies. For cross builds supply a CMake toolchain file with the target system, processor and compilers. Run the resulting tests on a compatible system or emulator.
 
-Installation places headers below `include/opensteamworks`. Shared libraries and the required Steam runtime go into the library directory on Unix or `bin` on Windows. Supply libcurl and its dependencies separately when dynamically linked. Stage files locally for your target and review Valve’s applicable distribution terms. Avoid publishing private SDK files. Build ticket libraries only for server deployments.
+Installation places headers below `include/opensteamworks`. Shared libraries and the required Steam runtime go into the library directory on Unix or `bin` on Windows. Include the Web component’s runtime dependencies when linking dynamically. Stage files locally for your target and review Valve’s applicable distribution terms. Avoid publishing private SDK files. Build ticket libraries only for server deployments.
 
 The default CTest checks run without a key or Steam account. Run `build/osw_smoke --web` for a live public read. To check a relocated install, run the verifier against its library directory with Python of matching bitness. A typical SDK build resolves 1,058 bridge exports, including the 1,021 flat SDK declarations and 37 helpers. The Web and ticket libraries add 7 and 12 exports respectively.
 
@@ -54,22 +54,26 @@ For builds with Web disabled, add `--native-only`. Use `--tickets` to require th
 4. Rebuild and run `python3 tools/verify.py build`. This reads the official header, checks all generated names, loads the built libraries and resolves every expected binding symbol. Linux toolchains should record the ticket runtime by basename. Check the NEEDED entries with readelf when relocating a server build.
 5. Run the tests below. Inspect the Git diff before publishing. Never add the downloaded SDK, API keys, local development App IDs or runtime binaries.
 
+## Maintaining tutorials
+
+The programs under each language's `examples` folder are the source for its tutorial. Change the example or its explanation in `tools/tutorials.py`, then run `python3 tools/tutorials.py` and `python3 tests/test_tutorials.py`. This refreshes the code snippets and checks each linked file. The `player` lesson can start Steam. Use the version or time lessons for sign-in-free tests.
+
 ## Linux checks
 
-Run from the checkout root. The [language guide](languages.md) includes toolchains and additional smoke tests for the other bindings. The commands below use the normal default output directory and a JNA 5.17 jar supplied via JNA_JAR.
+Run from the checkout root. The [language guide](languages.md) includes toolchains and additional smoke tests for the other bindings. The commands below use the normal default output directory.
 
 ```sh
 export LD_LIBRARY_PATH="$PWD/build${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export OPENSTEAMWORKS_LIB_DIR="$PWD/build"
 python3 tests/test_sdk.py
 (cd javascript && npm ci && npm test)
-c++ -std=c++17 tests/smoke.cpp -Lbuild -lopensteamworks -lopensteamweb -o build/smoke
+c++ -std=c++23 tests/smoke.cpp -Lbuild -lopensteamworks -lopensteamweb -o build/smoke
 build/smoke
-fpc -Mdelphi -Fudelphi -Flbuild -FEbuild -FUbuild delphi/Smoke.dpr
+fpc -Fupascal -Flbuild -FEbuild -FUbuild pascal/Smoke.lpr
 build/Smoke
-dotnet run --project tests/dotnet/Smoke.csproj -p:EnableSourceControlManagerQueries=false
-javac -cp "$JNA_JAR" -d build java/src/main/java/org/opensteamworks/*.java tests/Smoke.java
-java -cp "$JNA_JAR:build" Smoke
+dotnet run --project tests/dotnet/Smoke.csproj
+javac -d build java/src/main/java/org/opensteamworks/*.java tests/Smoke.java
+java --enable-native-access=ALL-UNNAMED -cp build Smoke
 (cd rust && cargo test)
 (cd go && CGO_ENABLED=1 CGO_LDFLAGS="-L$OPENSTEAMWORKS_LIB_DIR" go test ./...)
 (cd lua && luajit smoke.lua)

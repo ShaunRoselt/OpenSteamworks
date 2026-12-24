@@ -3,29 +3,41 @@ using System;
 using System.Runtime.InteropServices;
 namespace OpenSteamworks {
 public static partial class Tickets {
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BDecryptTicket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamEncryptedAppTicket_BDecryptTicket(IntPtr a_rgubTicketEncrypted, uint a_cubTicketEncrypted, IntPtr a_rgubTicketDecrypted, IntPtr a_pcubTicketDecrypted, IntPtr a_rgubKey, int a_cubKey);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BIsTicketForApp", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamEncryptedAppTicket_BIsTicketForApp(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, uint a_nAppID);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_GetTicketIssueTime", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint SteamEncryptedAppTicket_GetTicketIssueTime(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_GetTicketSteamID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern void SteamEncryptedAppTicket_GetTicketSteamID(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, IntPtr a_psteamID);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_GetTicketAppID", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern uint SteamEncryptedAppTicket_GetTicketAppID(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BUserOwnsAppInTicket", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamEncryptedAppTicket_BUserOwnsAppInTicket(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, uint a_nAppID);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BUserIsVacBanned", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamEncryptedAppTicket_BUserIsVacBanned(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BGetAppDefinedValue", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamEncryptedAppTicket_BGetAppDefinedValue(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, IntPtr a_pValue);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_GetUserVariableData", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern IntPtr SteamEncryptedAppTicket_GetUserVariableData(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, IntPtr a_pcubUserData);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BIsTicketSigned", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamEncryptedAppTicket_BIsTicketSigned(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, IntPtr a_pubRSAKey, uint a_cubRSAKey);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BIsLicenseBorrowed", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamEncryptedAppTicket_BIsLicenseBorrowed(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
-    [DllImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BIsLicenseTemporary", CallingConvention=CallingConvention.Cdecl, ExactSpelling=true)]
-    public static extern byte SteamEncryptedAppTicket_BIsLicenseTemporary(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BDecryptTicket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamEncryptedAppTicket_BDecryptTicket(IntPtr a_rgubTicketEncrypted, uint a_cubTicketEncrypted, IntPtr a_rgubTicketDecrypted, IntPtr a_pcubTicketDecrypted, IntPtr a_rgubKey, int a_cubKey);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BIsTicketForApp", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamEncryptedAppTicket_BIsTicketForApp(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, uint a_nAppID);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_GetTicketIssueTime", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint SteamEncryptedAppTicket_GetTicketIssueTime(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_GetTicketSteamID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial void SteamEncryptedAppTicket_GetTicketSteamID(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, IntPtr a_psteamID);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_GetTicketAppID", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial uint SteamEncryptedAppTicket_GetTicketAppID(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BUserOwnsAppInTicket", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamEncryptedAppTicket_BUserOwnsAppInTicket(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, uint a_nAppID);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BUserIsVacBanned", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamEncryptedAppTicket_BUserIsVacBanned(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BGetAppDefinedValue", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamEncryptedAppTicket_BGetAppDefinedValue(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, IntPtr a_pValue);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_GetUserVariableData", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial IntPtr SteamEncryptedAppTicket_GetUserVariableData(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, IntPtr a_pcubUserData);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BIsTicketSigned", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamEncryptedAppTicket_BIsTicketSigned(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted, IntPtr a_pubRSAKey, uint a_cubRSAKey);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BIsLicenseBorrowed", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamEncryptedAppTicket_BIsLicenseBorrowed(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
+    [LibraryImport("opensteamtickets", EntryPoint="osw_SteamEncryptedAppTicket_BIsLicenseTemporary", StringMarshalling=StringMarshalling.Utf8)]
+    [UnmanagedCallConv(CallConvs = [typeof(System.Runtime.CompilerServices.CallConvCdecl)])]
+    public static partial byte SteamEncryptedAppTicket_BIsLicenseTemporary(IntPtr a_rgubTicketDecrypted, uint a_cubTicketDecrypted);
 }
 }

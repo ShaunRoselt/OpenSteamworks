@@ -13,10 +13,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, detects SHA-256 repositories
       - name: Check generated SDK, ticket and Web API names
-        run: python3 tests/test_contract.py
+        run: |
+          python3 tests/test_contract.py
+          python3 tests/test_tutorials.py
         if: runner.os != 'Windows'
       - name: Check generated SDK, ticket and Web API names
-        run: python tests/test_contract.py
+        run: |
+          python tests/test_contract.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/test_tutorials.py
         if: runner.os == 'Windows'
       - name: Install Linux curl headers
         if: runner.os == 'Linux'

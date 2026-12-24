@@ -26,4 +26,17 @@ function api.pump(handler)
             n.EventSize()>0 and ffi.string(n.EventData(),n.EventSize()) or '')
     end
 end
+function api.text(value)
+    assert(value ~= nil, 'Expected text from Steam')
+    return ffi.string(value)
+end
+
+function api.withSession(run)
+    local steam = require('native')
+    if steam.Init() ~= 0 then error(api.text(steam.Error())) end
+    local ok, result = pcall(run, steam)
+    steam.Shutdown()
+    if not ok then error(result) end
+    return result
+end
 return api

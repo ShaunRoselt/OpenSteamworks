@@ -22,7 +22,9 @@ export function init(options?: {
   onEvent(listener: (event: Event) => void): () => boolean
   poll(): void
   close(): void
+  [Symbol.dispose](): void
 }
+export function web(route: Routes["ISteamWebAPIUtil_GetServerInfo_v1"]): Promise<{ servertime: number; servertimestring: string }>
 export function web(
   route: string,
   fields?: Record<string, string | number | bigint | boolean>,

@@ -1,6 +1,10 @@
 //! Explicit low-level calls, plus a Web API client independent of the Steam process.
 mod bindings;
 pub use bindings::*;
+#[cfg(feature = "native")]
+mod session;
+#[cfg(feature = "native")]
+pub use session::Session;
 
 #[cfg(feature = "web")]
 pub fn request(
