@@ -14,15 +14,16 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
-## Optional Steam Client Protocol
+## Steam Client Protocol
 
-To look up Spacewar with the Steam desktop client closed, follow the [optional setup](../docs/client-protocol.md#try-the-anonymous-example). The [example](examples/14-client-protocol/) uses an independent connection. It needs no personal login.
+The [example](examples/14-client-protocol/) looks up the Workshop voting instructions offline. It never casts a vote. Follow the [one-time setup](../docs/client-protocol.md#try-the-anonymous-example) and run this from the repository root.
 
 ```sh
+python3 tools/protocol.py common-lisp
 python3 tools/protocol.py common-lisp --live
 ```
 
-Look for `Spacewar` in the reply. Leave off `--live` to list the supported commands offline.
+The first command lists Workshop operations and describes `PublishedFile.Vote`. Its two fields are the item ID, written as a decimal string, and a yes or no vote. The second command also connects anonymously and looks up `Spacewar`. The desktop Steam app can stay closed. See the [operation index](../docs/client-operations.md) for other services.
 
 ## 1. Check your SDK version
 

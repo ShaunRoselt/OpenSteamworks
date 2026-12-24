@@ -1,9 +1,19 @@
-#[path = "../../protocol/client.rs"]
+#[cfg(feature = "protocol")]
+use opensteamworks::protocol as client;
+#[cfg(not(feature = "protocol"))]
+#[path = "../../src/protocol.rs"]
 mod client;
 
 fn main() -> std::io::Result<()> {
     let mut client = client::Client::open()?;
-    println!("{}", client.request(r#"{"method":"info"}"#)?);
+    println!(
+        "{}",
+        client.request(r#"{"method":"catalog","service":"PublishedFile"}"#)?
+    );
+    println!(
+        "{}",
+        client.request(r#"{"method":"describe","operation":"PublishedFile.Vote"}"#)?
+    );
     if std::env::var("OPENSTEAMWORKS_PROTOCOL_LIVE").as_deref() == Ok("1") {
         println!(
             "{}",

@@ -1,3 +1,4 @@
+import EMsg from 'steam-user/enums/EMsg.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { EventEmitter } from 'node:events'
@@ -284,4 +285,51 @@ test('the real protobuf codec encodes only the signed-in account and reads a bin
   const rows = await provider.userStats(fake, 480, 'achievements')
   assert.equal(rows[0].name, 'WIN')
   assert.equal(rows[0].unlocked, true)
+})
+
+test('the same account interface dispatches named calls, notifications and local helpers', async (t) => {
+  const { approve, ok, call } = fixture(t)
+  const c = await approve()
+  c.emit('friendsList')
+  const event = 'PublishedFileClient.NotifyFileSubscribed'
+  assert.deepEqual(await ok('listen', { names: [event, event] }), { names: [event] })
+  assert.equal((await call('listen', { names: ['unexpected'] })).error.code, 'invalid')
+  assert.equal(
+    (await call('PublishedFile.Delete', { params: { publishedfileid: '4' } })).error.code,
+    'confirmation',
+  )
+  assert.equal((await call('PublishedFile.Vote', { publishedfileid: '4' })).error.code, 'invalid')
+  assert.equal(
+    (await call('FriendMessages.SendMessage', { params: { steamid: stranger, message: 'hi' } })).error.code,
+    'relationship',
+  )
+  let sent = 0
+  c._send = (header, body, reply) => {
+    sent++
+    assert.equal(header.proto.target_job_name, 'PublishedFile.Vote#1')
+    const decoded = schema.CPublishedFile_Vote_Request.decode(body)
+    assert.equal(decoded.publishedfileid.toString(), '18446744073709551615')
+    assert.equal(decoded.vote_up, true)
+    reply(Buffer.alloc(0), {
+      msg: EMsg.ServiceMethodResponse,
+      proto: { target_job_name: header.proto.target_job_name, eresult: 1 },
+    })
+  }
+  await ok('PublishedFile.Vote', { params: { publishedfileid: '18446744073709551615', vote_up: true } })
+  assert.equal(sent, 1)
+  c.getPlayerCount = async () => ({ playerCount: 12 })
+  c.getFriendsThatPlay = async () => ({ friends: [friend] })
+  c.getProductChanges = async () => ({
+    currentChangeNumber: 5,
+    appChanges: [{ appid: 480 }],
+    packageChanges: [{ packageid: 6 }],
+  })
+  c.licenses = [{ package_id: 6 }]
+  assert.equal((await ok('players', { appId: 480 })).count, 12)
+  assert.deepEqual((await ok('friendsPlaying', { appId: 480 })).friends, [friend])
+  assert.deepEqual(await ok('productChanges', { since: 2 }), { current: 5, apps: [480], packages: [6] })
+  assert.deepEqual((await ok('ownedPackages')).packages, [6])
+  assert.equal((await ok('appDetails', { appId: 480 })).name, 'Spacewar')
+  c.getProductInfo = async () => ({ packages: { 6: { packageinfo: { appids: [480], depotids: [8] } } } })
+  assert.deepEqual(await ok('package', { packageId: 6 }), { packageId: 6, apps: [480], depots: [8] })
 })

@@ -229,6 +229,10 @@ async function web(route, fields = {}, options = {}) {
 exports.load = load
 exports.tickets = tickets
 exports.init = init
+// Keep the SDK and Web API usable without installing the client connection.
+exports.createProtocol = function createProtocol() {
+  return require('./protocol.mjs').createProtocol()
+}
 exports.routes = routes
 exports.callbacks = callbacks
 exports.results = Object.freeze(api.results)

@@ -11,6 +11,11 @@ default = ["native","web"]
 native = []
 web = []
 tickets = []
+protocol = []
+
+[[example]]
+name = "14-client-protocol"
+required-features = ["protocol"]
 
 [[example]]
 name = "01-version"

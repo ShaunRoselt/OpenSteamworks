@@ -444,15 +444,16 @@ def render(folder, lang):
     )
     lines.extend(
         [
-            "## Optional Steam Client Protocol",
+            "## Steam Client Protocol",
             "",
-            "To look up Spacewar with the Steam desktop client closed, follow the [optional setup](../docs/client-protocol.md#try-the-anonymous-example). The [example](examples/14-client-protocol/) uses an independent connection. It needs no personal login.",
+            "The [example](examples/14-client-protocol/) looks up the Workshop voting instructions offline. It never casts a vote. Follow the [one-time setup](../docs/client-protocol.md#try-the-anonymous-example) and run this from the repository root.",
             "",
             "```sh",
+            f"python3 tools/protocol.py {folder}",
             f"python3 tools/protocol.py {folder} --live",
             "```",
             "",
-            "Look for `Spacewar` in the reply. Leave off `--live` to list the supported commands offline.",
+            "The first command lists Workshop operations and describes `PublishedFile.Vote`. Its two fields are the item ID, written as a decimal string, and a yes or no vote. The second command also connects anonymously and looks up `Spacewar`. The desktop Steam app can stay closed. See the [operation index](../docs/client-operations.md) for other services.",
             "",
         ]
     )
@@ -506,12 +507,14 @@ def render(folder, lang):
             [
                 "## Which unit do I need?",
                 "",
-                "Each line in the `uses` list points Delphi to a source file. The text after `in` is the file location. All three units can be used from a console program, a VCL form or an FMX form.",
+                "Each line in the `uses` list points Delphi to a source file. The text after `in` is the file location. Choose the units your console program, VCL form or FMX form needs.",
                 "",
                 "| Unit | What it gives you | When to use it |",
                 "| --- | --- | --- |",
                 "| [OpenSteamworks](OpenSteamworks.pas) | `TSteamSession`, `NextEvent` and `WebRequest` | Start here for session cleanup, events and simple requests. |",
                 "| [OpenSteamworksNative](OpenSteamworksNative.pas) | Low-level SDK functions such as `Version` and `ISteamFriends_GetPersonaName` | Call a desktop Steam feature directly. The version check works offline. |",
+                "| [OpenSteamworksProtocol](OpenSteamworksProtocol.pas) | `Open`, `Request` and `Close` | Connect independently to Steam and use [client operations](../docs/client-operations.md). |",
+                "| [OpenSteamworksTickets](OpenSteamworksTickets.pas) | Ticket processing | Check a game ticket on your trusted server. |",
                 "| [OpenSteamworksWeb](OpenSteamworksWeb.pas) | Web route constants and low-level HTTP request functions | Pick a route such as `ISteamWebAPIUtil_GetServerInfo_v1` or manage a request yourself. |",
                 "",
                 "The version and clock examples below show two different paths. The first calls `OpenSteamworksNative.Version` directly. The second gives a route from `OpenSteamworksWeb` to `OpenSteamworks.WebRequest`. Only list units whose names your code uses directly. The convenience unit imports both lower-level units internally.",

@@ -5,6 +5,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.fs" />
-    <ProjectReference Include="../../../csharp/protocol/SteamProtocol.csproj" />
+    <ProjectReference Include="../../../csharp/OpenSteamworks.csproj" />
   </ItemGroup>
 </Project>

@@ -5,6 +5,7 @@ import 'package:ffi/ffi.dart';
 import 'src/bindings.dart';
 
 export 'src/bindings.dart';
+export 'protocol.dart';
 
 DynamicLibrary _load(String name, String? path) {
   final file = Platform.isWindows

@@ -5,5 +5,5 @@
     <Version>0.1.0</Version>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
-  <ItemGroup><Compile Remove="examples/**/*.cs;protocol/**/*.cs" /></ItemGroup>
+  <ItemGroup><Compile Remove="examples/**/*.cs" /></ItemGroup>
 </Project>

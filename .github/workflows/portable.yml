@@ -61,6 +61,7 @@ jobs:
           node-version: 26
       - run: npm ci --prefix protocol --ignore-scripts
       - run: npm test --prefix protocol
+      - run: node tools/protocol-reference.mjs --check
       - run: node javascript/examples/14-client-protocol/main.mjs
       - run: node typescript/examples/14-client-protocol/main.ts
       - run: cmake -S . -B build/protocol -DOSW_NATIVE=OFF -DOSW_WEB=OFF -DOSW_PROTOCOL=ON -DCMAKE_BUILD_TYPE=Release

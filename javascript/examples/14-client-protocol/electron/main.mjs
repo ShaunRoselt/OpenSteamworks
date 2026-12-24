@@ -1,6 +1,6 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
 import { fileURLToPath } from 'node:url'
-import { createProtocol } from '../../../protocol/index.mjs'
+import { createProtocol } from '../../../index.cjs'
 
 const file = (name) => fileURLToPath(new URL(name, import.meta.url))
 const client = createProtocol()

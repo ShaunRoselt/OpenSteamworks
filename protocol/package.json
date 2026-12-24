@@ -18,6 +18,8 @@
   "files": [
     "*.mjs",
     "index.d.mts",
+    "contract.json",
+    "operations.d.mts",
     "browser",
     "native",
     "test",
@@ -30,6 +32,7 @@
   },
   "dependencies": {
     "binarykvparser": "2.3.0",
+    "protobufjs": "7.6.6",
     "qrcode": "1.5.4",
     "steam-session": "1.9.4",
     "steam-user": "5.3.0"

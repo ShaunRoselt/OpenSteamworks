@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, NamedTuple
 from urllib.parse import urlencode
 
+from .protocol import SteamProtocol as SteamProtocol
+
 if TYPE_CHECKING:
     from .native import Native, Tickets
 _api = json.loads(Path(__file__).with_name("api.json").read_text())

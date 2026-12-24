@@ -4,3 +4,4 @@
 #include "../cpp/callbacks.h"
 #include "../cpp/web.h"
 #include "../cpp/tickets.h"
+#include "opensteamworks_protocol.h"

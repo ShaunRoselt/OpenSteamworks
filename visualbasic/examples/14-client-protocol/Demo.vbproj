@@ -4,6 +4,6 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../csharp/protocol/SteamProtocol.csproj" />
+    <ProjectReference Include="../../../csharp/OpenSteamworks.csproj" />
   </ItemGroup>
 </Project>

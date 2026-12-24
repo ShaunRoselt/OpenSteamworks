@@ -3,6 +3,7 @@ require 'fiddle'
 require_relative 'api'
 
 module OpenSteamworks
+  autoload :SteamProtocol, File.expand_path("protocol", __dir__)
   class Library
     TYPES = {
       void: Fiddle::TYPE_VOID, ptr: Fiddle::TYPE_VOIDP, str: Fiddle::TYPE_VOIDP,

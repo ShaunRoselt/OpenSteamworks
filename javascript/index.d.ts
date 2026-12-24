@@ -1,3 +1,5 @@
+export { createProtocol } from './protocol.mjs'
+export type { Client as ProtocolClient, Request as ProtocolRequest, Results as ProtocolResults } from './protocol.mjs'
 import type { DesktopFeatures } from './client.js'
 export type * from './client.js'
 import type { Callbacks, Native, Results, Routes, Tickets } from './api'

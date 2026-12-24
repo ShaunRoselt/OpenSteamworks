@@ -93,18 +93,20 @@ class Contract(unittest.TestCase):
     def test_additional_exports_and_routes(self):
         header = (ROOT / "cpp/web.h").read_text(encoding="utf-8")
         exports = set(API["functions"]) | set(API["tickets"]) | set(re.findall(r"\bosw_(\w+)\(", header))
+        protocol = (ROOT / "protocol/native/protocol.h").read_text(encoding="utf-8")
+        transport = set(re.findall(r"\bosw_(\w+)\(", protocol))
+        self.assertEqual(transport, {"ProtocolOpen", "ProtocolRequest", "ProtocolClose"})
+        native_transport = {"ada/*.ads", "fortran/*.f90", "common-lisp/*.lisp", "lua55/*.c"}
         for pattern in (
-            "ada/*.ads",
-            "fortran/*.f90",
-            "common-lisp/*.lisp",
+            *sorted(native_transport),
             "haskell/*.hs",
-            "lua55/*.c",
             "ocaml/*_stubs.c",
             "perl/*.c",
         ):
             sources = "\n".join(p.read_text(encoding="utf-8") for p in ROOT.glob(pattern))
             with self.subTest(pattern=pattern):
-                self.assertEqual(set(re.findall(r"\bosw_(\w+)", sources)), exports)
+                expected = exports | transport if pattern in native_transport else exports
+                self.assertEqual(set(re.findall(r"\bosw_(\w+)", sources)), expected)
         for pattern in (
             "ada/*.ads",
             "fortran/*.f90",

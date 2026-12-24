@@ -1,3 +1,25 @@
+import type { ServiceRequest, ServiceEvent, ServiceResults, Notifications } from './operations.mjs'
+export type * from './operations.mjs'
+export const notifications: readonly (keyof Notifications)[]
+export type Catalog = {
+  revision: string
+  operations: (keyof ServiceResults)[]
+  notifications: (keyof Notifications)[]
+}
+export type Description = {
+  operation: string
+  source: 'steam' | 'compatibility' | 'legacy'
+  kind: 'event' | 'request' | 'send'
+  allowAnonymous: boolean
+  confirm: boolean
+  input: string
+  output: string | null
+  types: Record<
+    string,
+    | { fields: { name: string; type: string; repeated: boolean; required: boolean }[] }
+    | { values: Record<string, number> }
+  >
+}
 export type SteamError = { code: string; message: string; result?: number }
 export type AccountState = {
   account: string
@@ -28,6 +50,8 @@ export type Relationship =
   | 'unknown'
 export type Receipt = { timestamp: number | null; ordinal: number }
 export type ProtocolEvent =
+  | ServiceEvent
+  | { type: 'notificationError'; name: keyof Notifications }
   | ({ type: 'state' } & AccountState)
   | { type: 'friendsReady' }
   | { type: 'relationship'; steamId: string; relationship: Relationship }
@@ -36,8 +60,16 @@ export type ProtocolEvent =
   | ({ type: 'message'; steamId: string; outgoing: boolean; message: string } & Receipt)
 export type Page = { offset?: number; limit?: number }
 export type Request = { account?: string } & (
+  | ServiceRequest
+  | { method: 'catalog'; service?: string }
+  | { method: 'describe'; operation: keyof ServiceResults | keyof Notifications; event?: boolean }
+  | { method: 'listen'; names: (keyof Notifications)[] }
+  | { method: 'players' | 'friendsPlaying' | 'appDetails'; appId: number }
+  | { method: 'package'; packageId: number }
+  | { method: 'ownedPackages' }
+  | { method: 'productChanges'; since?: number }
   | { method: 'info' | 'accounts' | 'disconnect' | 'status' | 'friends' | 'conversations' }
-  | { method: 'connect'; mode: 'anonymous' | 'qr' }
+  | { method: 'connect'; mode: 'anonymous' | 'qr'; notifications?: (keyof Notifications)[] }
   | { method: 'events'; limit?: number }
   | { method: 'app' | 'badges'; appId: number }
   | { method: 'profile'; steamId?: string }
@@ -49,7 +81,23 @@ export type Request = { account?: string } & (
   | { method: 'sendMessage'; steamId: string; message: string }
   | { method: 'markRead'; steamId: string; timestamp: number }
 )
-export type Results = {
+export type Results = ServiceResults & {
+  catalog: Catalog
+  describe: Description
+  listen: { names: (keyof Notifications)[] }
+  players: { count: number }
+  friendsPlaying: { friends: string[] }
+  productChanges: { current: number; apps: number[]; packages: number[] }
+  package: { packageId: number; apps: number[]; depots: number[] }
+  ownedPackages: { packages: number[] }
+  appDetails: Results['app'] & {
+    developer: string | null
+    publisher: string | null
+    releaseDate: number | null
+    supportedLanguages: string[]
+    genres: string[]
+    depots: number[]
+  }
   info: { protocol: 1; methods: readonly Request['method'][] }
   accounts: AccountState[]
   connect: AccountState & { qrImage?: string }

@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  SteamProtocol;
+  OpenSteamworksProtocol;
 
 type
   TMainForm = class(TForm)
@@ -32,15 +32,15 @@ begin
       Reply: string;
     begin
       try
-        var Client := SteamProtocol.Open();
+        var Client := OpenSteamworksProtocol.Open();
         if Client = nil then
           raise Exception.Create('Cannot start worker');
         try
-          Reply := string(SteamProtocol.Request(Client, '{"method":"connect","mode":"anonymous"}'));
+          Reply := string(OpenSteamworksProtocol.Request(Client, '{"method":"connect","mode":"anonymous"}'));
           if Reply.Contains('"ok":true') then
-            Reply := string(SteamProtocol.Request(Client, '{"method":"app","appId":480}'));
+            Reply := string(OpenSteamworksProtocol.Request(Client, '{"method":"app","appId":480}'));
         finally
-          SteamProtocol.Close(Client);
+          OpenSteamworksProtocol.Close(Client);
         end;
       except
         on E: Exception do

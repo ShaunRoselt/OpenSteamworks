@@ -16,7 +16,8 @@ begin
    if Client = System.Null_Address then
       raise Program_Error with "Cannot start worker";
    end if;
-   Show ("{""method"":""info""}");
+   Show ("{""method"":""catalog"",""service"":""PublishedFile""}");
+   Show ("{""method"":""describe"",""operation"":""PublishedFile.Vote""}");
    if Ada.Environment_Variables.Value ("OPENSTEAMWORKS_PROTOCOL_LIVE", "") = "1" then
       Show ("{""method"":""connect"",""mode"":""anonymous""}");
       Show ("{""method"":""app"",""appId"":480}");

@@ -2,6 +2,7 @@
 #include "opensteamworks.h"
 #include "callbacks.h"
 #include "web.h"
+#include "opensteamworks_protocol.hpp"
 #include <memory>
 #include <stdexcept>
 #include <string>

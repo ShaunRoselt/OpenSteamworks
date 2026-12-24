@@ -6,14 +6,14 @@ Use the Steamworks SDK and Steam Web API from 38 language folders. Each tutorial
 
 ## Connect without the Steam desktop app
 
-The [optional Steam Client Protocol module](docs/client-protocol.md) works from all 38 language folders. Connect anonymously to look up a game or approve a separate account in Steam Guard to read your library, see friends and use direct chat. The SDK and Web API have no dependency on this module.
+The [Steam Client Protocol](docs/client-protocol.md) is part of each of the 38 bindings. The shared runtime is optional. Connect anonymously to look up a game or approve a separate account in Steam Guard to read your library, see friends and use direct chat. The SDK and Web API have no dependency on this module.
 
 ```sh
 npm ci --prefix protocol --ignore-scripts
 npm run --prefix protocol live
 ```
 
-This checks Spacewar’s details without launching it. See the [language setup](docs/client-protocol.md#choose-your-setup) and [supported operations](docs/client-protocol.md#request-reference).
+This checks Spacewar’s details without launching it. See the [language setup](docs/client-protocol.md#choose-your-setup) and [operation index](docs/client-operations.md).
 
 ## Try it in a browser
 

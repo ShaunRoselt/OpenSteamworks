@@ -8,6 +8,11 @@ const app = await client.request({ method: 'app', appId: 480 })
 assert.equal(app.ok, true, app.error?.message)
 assert.equal(app.result.name, 'Spacewar')
 console.log(app.result)
+const details = await client.request({ method: 'appDetails', appId: 480 })
+assert.equal(details.result?.name, app.result.name)
+const changes = await client.request({ method: 'productChanges' })
+assert.ok(changes.result?.current > 0)
+console.log('Product change number', changes.result.current)
 assert.equal((await client.request({ method: 'disconnect' })).ok, true)
 
 if (process.argv.includes('--qr')) {

@@ -7,6 +7,8 @@
   "license": "MIT",
   "engines": {"node": ">=24"},
   "scripts": {"test":"node --test test.cjs client.test.cjs"},
-  "files": ["index.cjs","app-info.cjs","records.cjs","cloud.cjs","workshop.cjs","stats.cjs","client.cjs","client.d.ts","api.json","api.d.ts","index.d.ts","index.d.cts"],
+  "files": ["index.cjs","app-info.cjs","records.cjs","cloud.cjs","workshop.cjs","stats.cjs","client.cjs","client.d.ts","protocol.mjs","protocol.d.mts","api.json","api.d.ts","index.d.ts","index.d.cts"],
+  "peerDependencies": {"@opensteamworks/client-protocol":"^0.1.0"},
+  "peerDependenciesMeta": {"@opensteamworks/client-protocol":{"optional":true}},
   "dependencies": {"koffi":"^3.5.1"}
 }

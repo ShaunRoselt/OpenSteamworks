@@ -2,6 +2,7 @@ module OpenSteamworks
 import Downloads
 
 include("bindings.jl")
+include("protocol.jl")
 
 """Run a function on the Steam thread, with automatic shutdown when it returns."""
 function withsteam(f)

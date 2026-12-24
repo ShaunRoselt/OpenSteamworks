@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace OpenSteamworks;
+require_once __DIR__."/OpenSteamworksProtocol.php";
 require_once __DIR__.'/Signatures.php';
 
 use FFI;

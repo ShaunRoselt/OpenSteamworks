@@ -5,10 +5,14 @@ let package = Package(
     name: "OpenSteamworks",
     products: [
         .library(name: "OpenSteamworks", targets: ["OpenSteamworks"]),
+        .library(name: "OpenSteamworksProtocol", targets: ["OpenSteamworksProtocol"]),
         .library(name: "COpenSteamworks", targets: ["COpenSteamworks"])
     ],
     targets: [
         .systemLibrary(name: "COpenSteamworks", path: "swift/Sources/COpenSteamworks"),
+        .systemLibrary(name: "CSteamProtocol", path: "swift/Sources/CSteamProtocol"),
+        .target(name: "OpenSteamworksProtocol", dependencies: ["CSteamProtocol"],
+                path: "swift/Sources/OpenSteamworksProtocol", linkerSettings: [.linkedLibrary("opensteamprotocol")]),
         .target(name: "OpenSteamworks", dependencies: ["COpenSteamworks"],
                 path: "swift/Sources/OpenSteamworks",
                 linkerSettings: [.linkedLibrary("opensteamworks"), .linkedLibrary("opensteamweb")]),

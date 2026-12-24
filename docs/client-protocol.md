@@ -8,7 +8,7 @@ The module works without a Steamworks SDK download, `steam_appid.txt`, publisher
 
 1. Install current Node.js and the tools listed in your [language tutorial](languages.md). Use Node.js 26 for the examples. Open a terminal in the repository root.
 2. Install the optional module with `npm ci --prefix protocol --ignore-scripts`.
-3. Run one example. The first command prints the protocol version and supported methods offline. The second signs in anonymously, looks up App ID 480 and disconnects.
+3. Run one example. The first command lists Steam Workshop calls and shows the fields for a vote offline. It never votes. The second signs in anonymously, looks up App ID 480 and disconnects.
 
 ```sh
 python3 tools/protocol.py javascript
@@ -22,8 +22,8 @@ Use `py` instead of `python3` on Windows if needed. Replace `javascript` with th
 | Languages | What runs the connection |
 | --- | --- |
 | JavaScript, TypeScript, Haxe targeting Node.js | Import the module in a trusted Node.js process. See the [package tutorial](../protocol/README.md). |
-| C#, F#, Visual Basic | Reference the same [optional .NET project](../csharp/protocol/SteamProtocol.csproj). |
-| Java, Kotlin, Scala, Groovy, Clojure | Compile the [Java client](../java/protocol/SteamProtocol.java) with the language adapter. |
+| C#, F#, Visual Basic | Reference the same [OpenSteamworks .NET project](../csharp/OpenSteamworks.csproj). |
+| Java, Kotlin, Scala, Groovy, Clojure | Compile the [Java client](../java/src/main/java/org/opensteamworks/SteamProtocol.java) with the language adapter. |
 | Python, Ruby, PHP, Perl, Rust, Go, Dart, GDScript, Haskell, OCaml | Use the language's process interface. The examples launch a private worker. |
 | Ada, C, C++, Common Lisp, Crystal, D, Delphi, Fortran, Free Pascal, Julia, LuaJIT, Lua 5.5, Nim, Objective-C, Odin, Swift, Zig | Build the shared library below. It starts the same worker through private pipes. |
 
@@ -62,6 +62,58 @@ Click **Show my sign-in code**. Scan the QR image in Steam Guard on your own pho
 
 No password, Steam Guard code, browser cookie or saved token is required as input. The connection uses an in-memory approval and has no resume file. Protect the process, the screen and its replies as private account data. A client instance is for one owner only. Never use a caller-provided account label as server authorization.
 
+## Use a named operation
+
+Each language can send the same request. The [operation index](client-operations.md) covers the client services, older messages and incoming notifications. The [coverage table](client-operations.md#coverage) tracks unmapped declarations separately.
+
+Try these two offline commands in any binding. The first lists Steam Workshop methods and the second describes the fields of one of them. Neither sends a vote.
+
+```json
+{"method":"catalog","service":"PublishedFile"}
+```
+
+```json
+{"method":"describe","operation":"PublishedFile.Vote"}
+```
+
+The reply contains `input`, the name of the request type, and `types`, its field definitions. For example, `publishedfileid` is a 64-bit integer and `vote_up` is a Boolean. Use a decimal string for that ID to preserve every digit.
+
+After approving your own account, read its equipped avatar frame. Replace the example ID with `status.steamId` from the online account. Pass service fields inside `params`. The labels, operation name and any confirmation stay outside.
+
+```json
+{"account":"home","method":"Player.GetAvatarFrame","params":{"steamid":"76561198000000001","language":"english"}}
+```
+
+Here is the same call in JavaScript after your `home` account is online.
+
+```js
+const current = await client.request({ method: 'status', account: 'home' })
+if (current.ok && current.result.steamId) {
+  const response = await client.request({
+    method: 'Player.GetAvatarFrame', account: 'home',
+    params: { steamid: current.result.steamId, language: 'english' }
+  })
+  if (response.ok) console.log(response.result.avatar_frame?.name ?? 'No frame equipped')
+  else console.warn(response.error.message)
+}
+```
+
+For a connection called `home`, use the following to start receiving Workshop subscription events. Each `listen` replaces the previous selection. An empty list clears it. To receive initial notifications, provide `notifications` with the same list on `connect`. You can inspect an incoming message with `describe` and `"event":true`.
+
+```json
+{"method":"listen","account":"home","names":["PublishedFileClient.NotifyFileSubscribed","PublishedFileClient.NotifyFileUnsubscribed"]}
+```
+
+Call `events` to drain the queue. A service event has `type` equal to `notification`, a `name` and decoded `data`. If Steam sends data the binding cannot decode, you receive `notificationError` with its name.
+
+### Values, permissions and actions
+
+- Field names follow the service declarations exactly. Enums accept their declared names or numeric values. Replies use numbers for enums. Bytes are base64 strings. Use arrays for repeated fields. A field that is optional on the wire can still be required by Steam.
+- `describe` identifies one-way sends, calls that expect a reply and incoming events. `allowAnonymous` means the client permits an anonymous attempt. Steam can still require a signed-in user or additional permissions. An `error.result` of 15 means access denied.
+- For operations marked **confirm** in the index, get explicit confirmation before setting `"confirm":true` on the request. This includes purchases and permanent deletions. Do not automatically retry a payment, message or deletion after a timeout.
+- The operation index covers the message exchange. Some flows need more work in your application. For instance, a Cloud upload exchanges file information with Steam and then transfers bytes to storage. A voice or broadcast session needs its own media implementation.
+- Keep replies private. They can include chat content, account data, purchase receipts and temporary file URLs. Send only the specific information the current user needs to the UI.
+
 ## Request reference
 
 Object bindings take a request object. Text bindings take one compact UTF-8 JSON object. A successful reply is `{"ok":true,"result":...}`. A failure is `{"ok":false,"error":{"code":"offline","message":"Wait for an online connection"}}`. A Steam result number may appear in `error.result`. Worker requests are limited to 64 KiB and replies to 8 MiB. The [TypeScript declarations](../protocol/index.d.mts) describe each field.
@@ -69,6 +121,15 @@ Object bindings take a request object. Text bindings take one compact UTF-8 JSON
 | Method | Input and effect |
 | --- | --- |
 | `info` | Read protocol version and method names offline. |
+| `catalog` | List named operations and notifications. Filter with an optional `service`. |
+| `describe` | Look up an `operation` and its nested fields. Set `event` for notifications. |
+| `listen` | Replace the list of selected notification `names` on this account. |
+| `appDetails` | Pass `appId` for developer, publisher, release date, languages, genres and depot IDs when available. |
+| `package` | Pass `packageId` to read its app IDs and depots. |
+| `productChanges` | Read the current change number. Supply `since` for changed app and package IDs. |
+| `players` | Read the current player count for an `appId`. |
+| `friendsPlaying` | Get friend IDs for an `appId`. |
+| `ownedPackages` | Read the approved account's licensed package IDs. |
 | `accounts` | List the connection states for this owner. |
 | `connect` | Choose `mode` of `anonymous` or `qr`. |
 | `status` | Read state, account label, approved Steam ID and `friendsReady`. |
@@ -95,7 +156,7 @@ Only invoke actions such as invitations, presence changes and messages after a d
 
 ### Receive events
 
-Send `{"method":"events","limit":50}` regularly. Each reply includes `events` and `dropped`. The queue retains the newest 256 entries per label. If older entries were dropped, refresh the relevant list or message history. Handle `state`, `friendsReady`, `persona`, `relationship`, `inventory` and `message`. A message includes the friend's ID, text, direction, timestamp and ordinal. Render untrusted names and chat as text. After an unexpected disconnect, check `status` and start a new connection if the owner requests one.
+Send `{"method":"events","limit":50}` regularly. Each reply includes `events` and `dropped`. Each account retains up to 256 entries or 6 MiB, whichever comes first. If older entries were dropped, refresh the relevant list or message history. Handle `state`, `friendsReady`, `persona`, `relationship`, `inventory` and `message`. A message includes the friend's ID, text, direction, timestamp and ordinal. Render untrusted names and chat as text. After an unexpected disconnect, check `status` and start a new connection if the owner requests one.
 
 ### Use a browser
 
@@ -105,8 +166,12 @@ For a hosted service, run the worker in a trusted backend. Authenticate each vis
 
 ### Package and test
 
-The example runner sets `OPENSTEAMWORKS_NODE` and `OPENSTEAMWORKS_PROTOCOL_WORKER`. In a packaged application set both to trusted absolute paths for your installed Node.js executable and [worker.mjs](../protocol/worker.mjs). The checkout defaults are `node` and `protocol/worker.mjs` relative to the working directory. For Node.js and Electron you can import the [package](../protocol/) directly.
+The example runner sets `OPENSTEAMWORKS_NODE` and `OPENSTEAMWORKS_PROTOCOL_WORKER`. In a packaged application set both to trusted absolute paths for your installed Node.js executable and [worker.mjs](../protocol/worker.mjs). The checkout defaults are `node` and `protocol/worker.mjs` relative to the working directory. For Node.js and Electron use `createProtocol` from the main `opensteamworks` package with the optional runtime installed, or import the [standalone runtime](../protocol/) directly.
 
 `npm test --prefix protocol` exercises offline sign-in state transitions, profile data, friends, messages, the stats codec, the private worker and browser restrictions. `npm run --prefix protocol live` checks a real anonymous connection. Add `-- --qr` to request and cancel a real QR challenge without displaying the code or signing in. An offline pass does not verify permissions or live account actions.
 
 This is an unofficial implementation of the operations above. It is separate from Valve's Steamworks SDK and does not implement every internal Steam client message. The transport dependencies are pinned in the [package lock](../protocol/package-lock.json). Changes to Steam's network services or game schemas may require updates.
+
+## Refresh the operation reference
+
+Run `node tools/protocol-reference.mjs` after editing the contract. Add `--check` to verify the generated files without writing to them. To rebuild the schema itself, use a clean checkout of the [pinned declarations](https://github.com/SteamTracking/Protobufs/tree/b0fca8fcaa149fefd36969c0437227f67edb00ad) and run `node tools/protocol-schema.mjs /path/to/Protobufs` after installing the runtime dependencies. The schema generator checks the revision. Review changes in operation direction, client permissions, field types and notification handling before updating that pin.

@@ -37,7 +37,11 @@ NATIVE = {
 def launch(lang, lib, live):
     folder = ROOT / lang
     src = folder / "examples" / LESSON
-    binding = folder / "protocol"
+    binding = folder / {
+        "clojure": "src",
+        "d": "source/opensteamworks",
+        "swift": "Sources/OpenSteamworksProtocol",
+    }.get(lang, ".")
     out = ROOT / "build/protocol-examples" / lang
     out.mkdir(exist_ok=True, parents=True)
     exe = out / ("demo.exe" if WINDOWS else "demo")
@@ -93,7 +97,7 @@ def launch(lang, lib, live):
         run("haxe", "-cp", binding, "-cp", src, "-main", "Main", "-js", out / "main.cjs")
         run(node, out / "main.cjs")
     elif lang in JVM:
-        run("javac", "-d", out, ROOT / "java/protocol/SteamProtocol.java")
+        run("javac", "-d", out, ROOT / "java/src/main/java/org/opensteamworks/SteamProtocol.java")
         if lang == "java":
             run("java", "-cp", out, src / "Main.java")
         elif lang == "kotlin":
@@ -145,7 +149,16 @@ def launch(lang, lib, live):
             run(compiler, "-std=c++23" if lang == "cpp" else "-std=c17", file, *flags, "-o", exe)
         run(exe)
     elif lang == "swift":
-        run("swiftc", "-I", binding, binding / "SteamProtocol.swift", src / "main.swift", *flags, "-o", exe)
+        run(
+            "swiftc",
+            "-I",
+            folder / "Sources/CSteamProtocol",
+            binding / "SteamProtocol.swift",
+            src / "main.swift",
+            *flags,
+            "-o",
+            exe,
+        )
         run(exe)
     elif lang == "go":
         run("go", "run", "./examples/" + LESSON, cwd=folder)
@@ -172,7 +185,7 @@ def launch(lang, lib, live):
             "--dep",
             "protocol",
             f"-Mroot={src / 'main.zig'}",
-            f"-Mprotocol={binding / 'client.zig'}",
+            f"-Mprotocol={binding / 'protocol.zig'}",
             f"-femit-bin={exe}",
         )
         run(exe)
@@ -182,7 +195,7 @@ def launch(lang, lib, live):
         run(exe)
     elif lang == "d":
         options = [f"-L/LIBPATH:{lib}", "opensteamprotocol.lib"] if WINDOWS else ["-L" + s for s in flags]
-        run("ldc2", binding / "steamprotocol.d", src / "main.d", *options, f"-of={exe}", cwd=out)
+        run("ldc2", binding / "protocol.d", src / "main.d", *options, f"-of={exe}", cwd=out)
         run(exe)
     elif lang == "crystal":
         run("crystal", "run", src / "main.cr", f'--link-flags=-L"{lib}"')
@@ -203,7 +216,7 @@ def launch(lang, lib, live):
         run(
             os.getenv("CC", "cc"),
             *(["-bundle", "-undefined", "dynamic_lookup"] if MAC else ["-shared", "-fPIC"]),
-            binding / "module.c",
+            binding / "opensteamworks_protocol.c",
             *options,
             *flags,
             "-o",

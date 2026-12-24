@@ -1,3 +1,15 @@
+import {
+  anonymous,
+  callService,
+  catalog,
+  describe,
+  isService,
+  isNotification,
+  ProtocolError as Problem,
+  serviceMethods,
+  watch,
+} from './services.mjs'
+export { notifications } from './services.mjs'
 import { provider } from './steam.mjs'
 
 export const methods = Object.freeze([
@@ -22,6 +34,16 @@ export const methods = Object.freeze([
   'history',
   'sendMessage',
   'markRead',
+  'catalog',
+  'describe',
+  'listen',
+  'players',
+  'friendsPlaying',
+  'productChanges',
+  'ownedPackages',
+  'package',
+  'appDetails',
+  ...serviceMethods,
 ])
 const states = ['Offline', 'Online', 'Busy', 'Away', 'Snooze', 'LookingToTrade', 'LookingToPlay', 'Invisible']
 const relationships = [
@@ -36,13 +58,16 @@ const relationships = [
 ]
 const timeout = 25000
 const maxEvents = 256
-
-class Problem extends Error {
-  constructor(code, message) {
-    super(message)
-    this.code = code
-  }
+// Leave room for the worker envelope even if a page contains the entire queue.
+const maxQueueBytes = 6 * 1024 * 1024
+function selection(names) {
+  check(
+    Array.isArray(names) && names.every((name) => typeof name === 'string' && isNotification(name)),
+    'Use names from catalog.notifications',
+  )
+  return new Set(names)
 }
+
 function check(ok, message = 'Invalid request', code = 'invalid') {
   if (!ok) throw new Problem(code, message)
 }
@@ -99,17 +124,20 @@ async function limit(promise, signal, milliseconds = timeout) {
 }
 
 class Account {
-  constructor(label, mode, transport) {
+  constructor(label, mode, transport, selected) {
     this.account = label
     this.mode = mode
     this.provider = transport
     this.phase = 'connecting'
     this.queue = []
+    this.bytes = 0
     this.dropped = 0
     this.abort = new AbortController()
     this.ready = Promise.withResolvers()
     this.ready.promise.catch(() => {})
     this.client = transport.client()
+    this.selected = selected
+    this.unsubscribe = watch(this.client, this.selected, (type, data) => this.event(type, data))
     this.listen()
   }
   get stopped() {
@@ -127,11 +155,18 @@ class Account {
   }
   event(type, data = {}) {
     if (this.stopped) return
-    if (this.queue.length === maxEvents) {
-      this.queue.shift()
+    const item = { type, ...data }
+    const size = Buffer.byteLength(JSON.stringify(item))
+    if (size > maxQueueBytes) {
+      this.dropped++
+      return
+    }
+    while (this.queue.length === maxEvents || this.bytes + size > maxQueueBytes) {
+      this.bytes -= this.queue.shift().size
       this.dropped++
     }
-    this.queue.push({ type, ...data })
+    this.queue.push({ item, size })
+    this.bytes += size
   }
   end(error, logout = true) {
     if (this.stopped) return
@@ -140,6 +175,7 @@ class Account {
     this.phase = error ? 'failed' : 'offline'
     if (error) this.failure = errorInfo(error)
     this.event('state', this.status())
+    this.unsubscribe()
     this.abort.abort()
     this.ready.reject(error ?? new Problem('disconnected', 'Connection closed'))
     this.login?.cancelLoginAttempt()
@@ -225,21 +261,98 @@ class Account {
     if (method === 'status') return this.status()
     if (method === 'events') {
       const dropped = this.dropped
-      const events = this.queue.splice(0, number(req.limit ?? 50, 1, 100))
+      const events = this.queue.splice(0, number(req.limit ?? 50, 1, 100)).map(({ item, size }) => {
+        this.bytes -= size
+        return item
+      })
       this.dropped = 0
       return { dropped, events }
     }
     check(this.phase === 'online', 'Wait for an online connection', 'offline')
     const c = this.client
     const wait = (p) => limit(p, this.abort.signal)
-    if (method === 'app') {
+    if (method === 'listen') {
+      const names = selection(req.names)
+      this.selected.clear()
+      for (const name of names) this.selected.add(name)
+      return { names: [...this.selected] }
+    }
+    if (isService(method)) {
+      check(this.mode === 'qr' || anonymous.has(method), 'Approve a personal account first', 'loginRequired')
+      check(
+        Object.keys(req).every((k) => ['method', 'params', 'account', 'confirm'].includes(k)),
+        'Put operation fields inside params',
+      )
+      const params = req.params === undefined ? {} : req.params
+      // The direct-service form shares the one-to-one chat checks.
+      if (method === 'FriendMessages.SendMessage' || method === 'FriendMessages.AckMessage') {
+        check(
+          this.friendsReady && c.myFriends[peerId(params?.steamid ?? params?.steamid_partner)] === 3,
+          'Select an existing friend',
+          'relationship',
+        )
+        if (
+          method === 'FriendMessages.SendMessage' &&
+          (!params.chat_entry_type || params.chat_entry_type === 1)
+        ) {
+          check(
+            typeof params.message === 'string' &&
+              params.message.trim() &&
+              !params.message.includes('\0') &&
+              Buffer.byteLength(params.message) <= 2048,
+            'Enter a message of up to 2048 bytes',
+          )
+        }
+      }
+      return wait(callService(c, method, params, req.confirm))
+    }
+    if (method === 'productChanges') {
+      const changes = await wait(c.getProductChanges(number(req.since ?? 0, 0)))
+      return {
+        current: changes.currentChangeNumber,
+        apps: changes.appChanges.map((a) => a.appid),
+        packages: changes.packageChanges.map((p) => p.packageid),
+      }
+    }
+    if (method === 'package') {
+      const packageId = number(req.packageId)
+      const data = (await wait(c.getProductInfo([], [packageId], false))).packages[packageId]?.packageinfo
+      check(data, 'Package unavailable', 'unavailable')
+      return { packageId, apps: Object.values(data.appids ?? {}), depots: Object.values(data.depotids ?? {}) }
+    }
+    if (method === 'app' || method === 'appDetails') {
       const appId = number(req.appId)
       const res = await wait(c.getProductInfo([appId], [], false))
       const info = res.apps[appId]?.appinfo?.common
       check(info, 'App is not available for this account', 'unavailable')
-      return { appId, name: info.name, type: info.type, platforms: info.oslist?.split(',') ?? [] }
+      const summary = { appId, name: info.name, type: info.type, platforms: info.oslist?.split(',') ?? [] }
+      if (method === 'appDetails') {
+        const app = res.apps[appId].appinfo
+        return {
+          ...summary,
+          developer: app.extended?.developer ?? null,
+          publisher: app.extended?.publisher ?? null,
+          releaseDate: Number(info.steam_release_date) || null,
+          supportedLanguages: Object.keys(info.supported_languages ?? {}),
+          genres: Object.values(info.genres ?? {}),
+          depots: Object.keys(app.depots ?? {})
+            .filter((id) => /^\d+$/.test(id))
+            .map(Number),
+        }
+      }
+      return summary
     }
     check(this.mode === 'qr', 'Approve a personal account first', 'loginRequired')
+    if (method === 'players')
+      return { count: (await wait(c.getPlayerCount(number(req.appId, 0)))).playerCount }
+    if (method === 'ownedPackages') {
+      check(Array.isArray(c.licenses), 'Wait for license information', 'pending')
+      return { packages: c.licenses.map((l) => l.package_id) }
+    }
+    if (method === 'friendsPlaying') {
+      const { friends } = await wait(c.getFriendsThatPlay(number(req.appId)))
+      return { friends: friends.map(String) }
+    }
     if (method === 'setPresence') {
       check(states.includes(req.state), 'Unknown presence state')
       c.setPersona(states.indexOf(req.state))
@@ -366,12 +479,20 @@ export function createProtocol(transport = provider) {
         'Use QR approval',
       )
       if (method === 'info') return { ok: true, result: { protocol: 1, methods } }
+      if (method === 'catalog') {
+        check(input.service === undefined || typeof input.service === 'string')
+        return { ok: true, result: catalog(input.service) }
+      }
+      if (method === 'describe') {
+        check(typeof input.operation === 'string')
+        return { ok: true, result: describe(input.operation, input.event === true) }
+      }
       if (method === 'accounts') return { ok: true, result: [...accounts.values()].map((a) => a.status()) }
       const old = accounts.get(account)
       if (method === 'connect') {
         check(mode === 'anonymous' || mode === 'qr', 'Choose anonymous or qr')
         check(!old || old.stopped, 'Account already active', 'active')
-        const session = new Account(account, mode, transport)
+        const session = new Account(account, mode, transport, selection(input.notifications ?? []))
         accounts.set(account, session)
         try {
           return { ok: true, result: await session.connect() }

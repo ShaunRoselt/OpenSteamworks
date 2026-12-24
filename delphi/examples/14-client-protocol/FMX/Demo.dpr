@@ -3,7 +3,7 @@ program Demo;
 uses
   FMX.Forms,
   Main in 'Main.pas' {MainForm},
-  SteamProtocol in '../../../protocol/SteamProtocol.pas';
+  OpenSteamworksProtocol in '../../../OpenSteamworksProtocol.pas';
 
 begin
   Application.Initialize;

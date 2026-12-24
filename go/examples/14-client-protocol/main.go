@@ -20,7 +20,8 @@ func main() {
 		}
 		fmt.Print(string(reply))
 	}
-	show(map[string]any{"method": "info"})
+	show(map[string]any{"method": "catalog", "service": "PublishedFile"})
+	show(map[string]any{"method": "describe", "operation": "PublishedFile.Vote"})
 	if os.Getenv("OPENSTEAMWORKS_PROTOCOL_LIVE") == "1" {
 		show(map[string]any{"method": "connect", "mode": "anonymous"})
 		show(map[string]any{"method": "app", "appId": 480})

@@ -44,6 +44,8 @@ class Tutorials(unittest.TestCase):
                     path = path / "Console"
                 sources = [f.read_text(encoding="utf-8") for f in path.iterdir() if f.is_file()]
                 self.assertTrue(any("OPENSTEAMWORKS_PROTOCOL_LIVE" in s and "480" in s for s in sources))
+                self.assertTrue(any("PublishedFile.Vote" in s and "describe" in s for s in sources))
+                self.assertIn("../docs/client-operations.md", tutorial)
 
     def test_game_examples(self):
         self.assertEqual(set(game_examples.RECIPES), {item.command for item in GAMES})
