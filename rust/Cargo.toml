@@ -1,0 +1,12 @@
+[package]
+name = "opensteamworks"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Steamworks and Steam Web API bindings"
+
+[features]
+default = ["native","web"]
+native = []
+web = []
+tickets = []

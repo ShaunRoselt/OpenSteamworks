@@ -1,0 +1,12 @@
+{
+  "name": "opensteamworks",
+  "version": "0.1.0",
+  "description": "Steamworks SDK and Steam Web API bindings for Node.js and Electron",
+  "main": "index.cjs",
+  "types": "index.d.ts",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {"test":"node --test test.cjs"},
+  "files": ["index.cjs","api.json","api.d.ts","index.d.ts"],
+  "dependencies": {"koffi":"^3.5.1"}
+}
