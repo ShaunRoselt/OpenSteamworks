@@ -14,6 +14,23 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
+## Framework examples
+
+After [setting up your framework](../docs/frameworks.md), try the version check below. Replace `version` with any of the other 12 [lesson names](../docs/frameworks.md#pick-a-lesson). These examples only read data. For a project that runs in an editor, choose the lesson there.
+
+| Framework and source | How to run | Setup |
+| --- | --- | --- |
+| [FLTK](../cpp/examples/frameworks/fltk.cpp) | `python3 tools/example.py cpp version --framework fltk` | Install FLTK 1.4 with `fltk-config`. |
+| [Dear ImGui](../cpp/examples/frameworks/imgui.cpp) | `python3 tools/example.py cpp version --framework imgui` | Install SDL 3 and Dear ImGui with pkg-config. Set `IMGUI_BACKENDS` to the directory with the SDL 3 backend sources and headers. |
+| [SDL 3](../c/examples/frameworks/sdl3.c) | `python3 tools/example.py cpp version --framework sdl3` | Install SDL 3 and its development files. The demo uses SDL’s debug font. |
+| [raylib](../c/examples/frameworks/raylib.c) | `python3 tools/example.py cpp version --framework raylib` | Install raylib and its development files. |
+| [GTK 4](../c/examples/frameworks/gtk4.c) | `python3 tools/example.py cpp version --framework gtk4` | Install GTK 4 development files. |
+| [Qt Widgets](../cpp/examples/frameworks/qt-widgets.cpp) | `python3 tools/example.py cpp version --framework qt-widgets` | Install the Qt 6 Widgets development files. |
+| [Qt Quick](../cpp/examples/frameworks/qt-quick.cpp) | `python3 tools/example.py cpp version --framework qt-quick` | Install Qt 6 Quick and the QML runtime modules. |
+| [SFML](../cpp/examples/frameworks/sfml.cpp) | `python3 tools/example.py cpp version --framework sfml` | Install SFML 3. Set `OPENSTEAMWORKS_FONT` to a local TrueType font file. |
+| [wxWidgets](../cpp/examples/frameworks/wxwidgets.cpp) | `python3 tools/example.py cpp version --framework wxwidgets` | Install wxWidgets with `wx-config`. |
+| [Unreal Engine](../cpp/examples/frameworks/unreal/SteamLessonLibrary.cpp) | Open in a host project | Add the two source files to a C++ game module and follow the Blueprint instructions in the setup guide. |
+
 ## 1. Check your SDK version
 
 This program can run offline with Steam closed. It checks the version built into OpenSteamworks.

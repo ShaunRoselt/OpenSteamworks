@@ -1,0 +1,13 @@
+[package]
+name = "opensteamworks-iced-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+opensteamworks = { path = "../../.." }
+iced = "0.14.0"
+
+[[bin]]
+name = "demo"
+path = "main.rs"

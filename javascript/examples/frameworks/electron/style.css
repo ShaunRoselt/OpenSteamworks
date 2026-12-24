@@ -1,0 +1,7 @@
+html { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; color: #f1f6ff; background: #111926 }
+body { margin: 0 }
+main { padding: 32px }
+header { font-size: .9rem; color: #8cdcff; font-weight: 600; letter-spacing: .035em }
+h1 { font-size: 1.65rem; text-transform: capitalize; margin: 20px 0 12px }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 20px; background: #1b2a3c;
+  border: 1px solid #324961; border-radius: 10px; font: 1.05rem/1.6 ui-monospace, monospace }

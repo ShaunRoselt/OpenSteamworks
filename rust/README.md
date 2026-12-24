@@ -14,6 +14,17 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
+## Framework examples
+
+After [setting up your framework](../docs/frameworks.md), try the version check below. Replace `version` with any of the other 12 [lesson names](../docs/frameworks.md#pick-a-lesson). These examples only read data. For a project that runs in an editor, choose the lesson there.
+
+| Framework and source | How to run | Setup |
+| --- | --- | --- |
+| [egui](../rust/examples/frameworks/egui/main.rs) | `python3 tools/example.py rust version --framework egui` | Use Cargo with the desktop graphics packages for your OS. |
+| [Iced](../rust/examples/frameworks/iced/main.rs) | `python3 tools/example.py rust version --framework iced` | Use Cargo with a desktop graphics driver. |
+| [Bevy](../rust/examples/frameworks/bevy/main.rs) | `python3 tools/example.py rust version --framework bevy` | Use Cargo with the development files for your platform’s window, audio and input systems. |
+| [Tauri](../rust/examples/frameworks/tauri/command.rs) | Open in a host project | Copy `lessons.rs` and `command.rs` into `src-tauri/src`. Declare both modules and register `command::steam_lesson` with `tauri::generate_handler!`. Add the local Rust binding as a path dependency. Import `view.ts` in the frontend. |
+
 ## 1. Check your SDK version
 
 This program can run offline with Steam closed. It checks the version built into OpenSteamworks.

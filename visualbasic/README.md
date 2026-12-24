@@ -14,6 +14,16 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
+## Framework examples
+
+After [setting up your framework](../docs/frameworks.md), try the version check below. Replace `version` with any of the other 12 [lesson names](../docs/frameworks.md#pick-a-lesson). These examples only read data. For a project that runs in an editor, choose the lesson there.
+
+| Framework and source | How to run | Setup |
+| --- | --- | --- |
+| [WPF](../visualbasic/examples/frameworks/wpf/Program.vb) | `python3 tools/example.py visualbasic version --framework wpf` | Use Windows with the .NET 10 SDK. Open the adjacent project to run in your IDE. |
+| [Windows Forms](../visualbasic/examples/frameworks/winforms/Program.vb) | `python3 tools/example.py visualbasic version --framework winforms` | Use Windows with the .NET 10 SDK. Open the adjacent project to run in your IDE. |
+| [Avalonia](../visualbasic/examples/frameworks/avalonia/Program.vb) | `python3 tools/example.py visualbasic version --framework avalonia` | Use the .NET 10 SDK and the desktop packages specified in the project. |
+
 ## 1. Check your SDK version
 
 This program can run offline with Steam closed. It checks the version built into OpenSteamworks.

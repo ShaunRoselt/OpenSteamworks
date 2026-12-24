@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
+import frameworks
 from lessons import GAMES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -441,12 +442,44 @@ def render(folder, lang):
             "",
         ]
     )
+    hosts = list(frameworks.entries(folder))
+    if hosts and folder != "delphi":
+        lines.extend(
+            [
+                "## Framework examples",
+                "",
+                "After [setting up your framework](../docs/frameworks.md), try the version check below. Replace `version` with any of the other 12 [lesson names](../docs/frameworks.md#pick-a-lesson). These examples only read data. For a project that runs in an editor, choose the lesson there.",
+                "",
+                "| Framework and source | How to run | Setup |",
+                "| --- | --- | --- |",
+            ]
+        )
+        for key, title, path, setup, editor in hosts:
+            action = (
+                "Open in a host project"
+                if editor
+                else f"`python3 tools/example.py {folder} version --framework {key}`"
+            )
+            lines.append(f"| [{title}](../{path}) | {action} | {setup} |")
+        lines.append("")
     if folder == "delphi":
         lines.extend(
             [
+                "## Which unit do I need?",
+                "",
+                "Each line in the `uses` list points Delphi to a source file. The text after `in` is the file location. All three units can be used from a console program, a VCL form or an FMX form.",
+                "",
+                "| Unit | What it gives you | When to use it |",
+                "| --- | --- | --- |",
+                "| [OpenSteamworks](OpenSteamworks.pas) | `TSteamSession`, `NextEvent` and `WebRequest` | Start here for session cleanup, events and simple requests. |",
+                "| [OpenSteamworksNative](OpenSteamworksNative.pas) | Low-level SDK functions such as `Version` and `ISteamFriends_GetPersonaName` | Call a desktop Steam feature directly. The version check works offline. |",
+                "| [OpenSteamworksWeb](OpenSteamworksWeb.pas) | Web route constants and low-level HTTP request functions | Pick a route such as `ISteamWebAPIUtil_GetServerInfo_v1` or manage a request yourself. |",
+                "",
+                "The version and clock examples below show two different paths. The first calls `OpenSteamworksNative.Version` directly. The second gives a route from `OpenSteamworksWeb` to `OpenSteamworks.WebRequest`. Only list units whose names your code uses directly. The convenience unit imports both lower-level units internally.",
+                "",
                 "## Choose an application type",
                 "",
-                "Open one `.dpr` in Delphi, choose a target and run it. Put the matching OpenSteamworks and Steam runtime files beside the executable. For VCL and FMX, press the button after the window opens.",
+                "Choose Console for terminal output, VCL for native Windows forms or FMX (FireMonkey) for a graphical app on Windows or macOS. Open one `.dpr` in Delphi, choose a target and run it. Put the matching OpenSteamworks and Steam runtime files beside the executable. For VCL and FMX, press the button after the window opens.",
                 "",
                 "| Lesson | Console | VCL for Windows | FMX for desktop |",
                 "| --- | --- | --- | --- |",
@@ -613,7 +646,7 @@ def index():
         "",
         "Choose a language for a step-by-step guide. Each language has 13 lessons. Start with these three, then try the [game features](game-examples.md) below. The version example works offline after setup. The clock uses the public Web API. The player example needs Steam running and an App ID.",
         "",
-        "[Desktop setup](start.md) · [Browser example](../javascript/examples/02-server-time/browser/) · [Managing sessions](guide.md)",
+        "[Desktop setup](start.md) · [Framework examples](frameworks.md) · [Browser example](../javascript/examples/02-server-time/browser/) · [Managing sessions](guide.md)",
         "",
         "| Tutorial | SDK version | Steam time | Player name |",
         "| --- | --- | --- | --- |",
@@ -641,7 +674,24 @@ def index():
     return "\n".join(lines) + "\n"
 
 
+def framework_table():
+    rows = ["| Language | Examples |", "| --- | --- |"]
+    for folder, lang in sorted(LANGUAGES.items(), key=lambda pair: pair[1].name.casefold()):
+        hosts = [title for _, title, *_ in frameworks.entries(folder)]
+        if hosts:
+            anchor = "choose-an-application-type" if folder == "delphi" else "framework-examples"
+            rows.append(f"| [{lang.name}](../{folder}/README.md#{anchor}) | {', '.join(hosts)} |")
+    return "\n".join(rows)
+
+
 if __name__ == "__main__":
     for folder, lang in LANGUAGES.items():
         (ROOT / folder / "README.md").write_text(render(folder, lang), encoding="utf-8")
     (ROOT / "docs/languages.md").write_text(index(), encoding="utf-8")
+    guide = ROOT / "docs/frameworks.md"
+    top, body = guide.read_text(encoding="utf-8").split("## Choose a framework\n")
+    _, bottom = body.split("## Pick a lesson\n")
+    guide.write_text(
+        top + "## Choose a framework\n\n" + framework_table() + "\n\n## Pick a lesson\n" + bottom,
+        encoding="utf-8",
+    )

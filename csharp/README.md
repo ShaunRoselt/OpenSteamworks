@@ -14,6 +14,21 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
+## Framework examples
+
+After [setting up your framework](../docs/frameworks.md), try the version check below. Replace `version` with any of the other 12 [lesson names](../docs/frameworks.md#pick-a-lesson). These examples only read data. For a project that runs in an editor, choose the lesson there.
+
+| Framework and source | How to run | Setup |
+| --- | --- | --- |
+| [WPF](../csharp/examples/frameworks/wpf/Program.cs) | `python3 tools/example.py csharp version --framework wpf` | Use Windows with the .NET 10 SDK. Open the adjacent project to run in your IDE. |
+| [Windows Forms](../csharp/examples/frameworks/winforms/Program.cs) | `python3 tools/example.py csharp version --framework winforms` | Use Windows with the .NET 10 SDK. Open the adjacent project to run in your IDE. |
+| [Avalonia](../csharp/examples/frameworks/avalonia/Program.cs) | `python3 tools/example.py csharp version --framework avalonia` | Use the .NET 10 SDK and the desktop packages specified in the project. |
+| [.NET MAUI](../csharp/examples/frameworks/maui/SteamPage.cs) | Open in a host project | Reference `Lessons.csproj` from a Windows desktop MAUI project. Return `new Window(new SteamPage())` from the app’s `CreateWindow` override. |
+| [WinUI 3](../csharp/examples/frameworks/winui/SteamWindow.cs) | Open in a host project | Reference `Lessons.csproj` from a Windows App SDK project. Store a `new SteamWindow()` in the app's window field and call `Activate()` in `OnLaunched`. |
+| [MonoGame](../csharp/examples/frameworks/monogame/Program.cs) | `python3 tools/example.py csharp version --framework monogame` | Use the .NET 10 SDK and a desktop with OpenGL support. |
+| [Unity](../csharp/examples/frameworks/unity/SteamLesson.cs) | Open in a host project | Build the native lesson plug-in as described in the setup guide. Attach the script to a GameObject and set Lesson in the inspector. |
+| [Godot .NET](../csharp/examples/frameworks/godot/SteamLesson.cs) | Open in a host project | Reference `csharp/examples/frameworks/Lessons.csproj` from your .NET 10 Godot project. Attach the script to a Label node. |
+
 ## 1. Check your SDK version
 
 This program can run offline with Steam closed. It checks the version built into OpenSteamworks.

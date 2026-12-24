@@ -12,6 +12,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import example
+import framework_lessons
+import frameworks
 import game_examples
 import tutorials
 from lessons import GAMES, WRITABLE
@@ -48,6 +50,49 @@ class Tutorials(unittest.TestCase):
                 command = next(item.command for item in GAMES if item.folder in path.parts)
                 self.assertEqual(game_examples.ENV in actual, command in WRITABLE)
 
+    def test_framework_examples(self):
+        guide = (ROOT / "docs/frameworks.md").read_text(encoding="utf-8")
+        self.assertIn(tutorials.framework_table(), guide)
+        for path, code in framework_lessons.files():
+            with self.subTest(path=path):
+                self.assertEqual(
+                    path.read_text(encoding="utf-8"), code, "Run python tools/framework_lessons.py"
+                )
+                self.assertNotIn(game_examples.ENV, code)
+                for command in example.LESSONS:
+                    self.assertIn(command, code)
+        for language in {lang for lang, _ in frameworks.HOSTS}:
+            self.assertIn(language, tutorials.LANGUAGES)
+            self.assertIn(f"../{language}/README.md#", guide)
+            tutorial = (ROOT / language / "README.md").read_text(encoding="utf-8")
+            for key, title, path, setup, editor in frameworks.entries(language):
+                with self.subTest(language=language, framework=key), patch.dict(os.environ):
+                    self.assertTrue((ROOT / path.split("#")[0]).is_file(), path)
+                    self.assertIn(title, tutorial)
+                    if editor:
+                        continue
+                    source = ROOT / language / "examples" / example.LESSONS["version"]
+                    with (
+                        patch("subprocess.check_output", return_value=""),
+                        patch("shutil.which", return_value="tool"),
+                        patch.dict(
+                            os.environ,
+                            {
+                                "IMGUI_BACKENDS": "backends",
+                                "OPENSTEAMWORKS_FONT": "file.ttf",
+                                "PATH_TO_FX": "lib",
+                            },
+                        ),
+                        patch.object(example, "run") as launch,
+                    ):
+                        if key in ("react", "vue", "svelte"):
+                            with patch.object(Path, "is_file", return_value=True):
+                                frameworks.launch(launch, language, key, "version", source, ROOT / "build")
+                        else:
+                            frameworks.launch(launch, language, key, "version", source, ROOT / "build")
+                        self.assertTrue(launch.called)
+                        self.assertEqual(os.environ["OPENSTEAMWORKS_LESSON"], "version")
+
     def test_write_opt_in(self):
         def run(*args):
             with (
@@ -69,6 +114,7 @@ class Tutorials(unittest.TestCase):
             ("workshop", "--apply", "--app-id", "42"),
             ("cloud", "--apply", "--app-id", "0"),
             ("version", "--app-id", "42"),
+            ("cloud", "--apply", "--app-id", "42", "--framework", "tkinter"),
         ]:
             with self.assertRaises(SystemExit):
                 run(*args)

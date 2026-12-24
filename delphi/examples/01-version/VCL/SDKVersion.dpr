@@ -3,9 +3,7 @@ program SDKVersion;
 uses
   Vcl.Forms,
   Main in 'Main.pas' {MainForm},
-  OpenSteamworks in '../../../OpenSteamworks.pas',
-  OpenSteamworksNative in '../../../OpenSteamworksNative.pas',
-  OpenSteamworksWeb in '../../../OpenSteamworksWeb.pas';
+  OpenSteamworksNative in '../../../OpenSteamworksNative.pas';
 
 begin
   Application.Initialize;

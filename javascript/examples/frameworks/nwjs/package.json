@@ -1,0 +1,10 @@
+{
+  "name": "opensteamworks-javascript",
+  "main": "index.html",
+  "node-main": "main.cjs",
+  "window": {
+    "title": "OpenSteamworks",
+    "width": 580,
+    "height": 380
+  }
+}

@@ -2,7 +2,7 @@
 
 Use the Steamworks SDK and Steam Web API from 38 language folders. Each tutorial has 13 examples. Start with the SDK version, Steam’s clock and the player’s name. Then try achievements, leaderboards, Steam Cloud, Rich Presence, Workshop subscriptions, friends, DLC, language, battery and current players.
 
-[Game examples](docs/game-examples.md) · [Testing with Steam](docs/live-testing.md) · [Language versions before and after](docs/versions.md) · [Desktop setup](docs/start.md) · [All tutorials and example files](docs/languages.md) · [SDK methods](docs/sdk.md) · [Web API routes](docs/web.md) · [Using Steam events](docs/guide.md)
+[Framework examples](docs/frameworks.md) · [Game examples](docs/game-examples.md) · [Testing with Steam](docs/live-testing.md) · [Language versions before and after](docs/versions.md) · [Desktop setup](docs/start.md) · [All tutorials and example files](docs/languages.md) · [SDK methods](docs/sdk.md) · [Web API routes](docs/web.md) · [Using Steam events](docs/guide.md)
 
 ## Try it in a browser
 
@@ -31,8 +31,6 @@ A browser can call your game's backend. Client features such as the signed-in us
 **Apple development**
 [Swift](swift/README.md) · [Objective-C](objective-c/README.md)
 
-Delphi has [Console, VCL and FMX projects](delphi/README.md#choose-an-application-type) for each lesson. [Free Pascal](pascal/README.md) has its own units and programs.
-
 ## Build the native libraries
 
 Follow the [one-time platform setup](docs/start.md). For a desktop game, keep the matching runtime files with your application. Use the [build guide](docs/development.md) for custom targets and the [session guide](docs/guide.md) for event handling.
@@ -59,7 +57,7 @@ OpenSteamworks is independent of Valve. The bindings share a generated API model
 | Windows x86 and x64 | Cross-linked | Native C smoke tests through Wine |
 | macOS Intel and Apple silicon | Cross-linked | Runtime checks still needed |
 
-The native C smoke test exercises a 64-bit Steam ID, record layout, an uninitialized call and a matchmaking callback without a signed-in client. The [game tests](docs/development.md#offline-game-tests-on-linux) use simulated Steam data for 370 game programs and their 148 optional writes. The clock examples use real public Web reads. The Pascal check uses Free Pascal. The 39 Delphi projects have structural checks only. Native Windows, macOS, ARM64 hardware, Embarcadero Delphi and account-specific operations need further testing. [Continuous integration](.github/workflows/portable.yml) checks the Web library and generated API names on Linux, Windows and macOS without Valve’s SDK.
+The native C smoke test exercises a 64-bit Steam ID, record layout, an uninitialized call and a matchmaking callback without a signed-in client. The [game tests](docs/development.md#offline-game-tests-on-linux) use simulated Steam data for 370 game programs and their 148 optional writes. The clock examples use real public Web reads. See [the version table](docs/versions.md) for which compilers were run. Native Windows, macOS, ARM64 hardware and account-specific operations need further testing. [Continuous integration](.github/workflows/portable.yml) checks the Web library and generated API names on Linux, Windows and macOS without Valve’s SDK.
 
 ## License
 

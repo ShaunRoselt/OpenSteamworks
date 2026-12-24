@@ -14,9 +14,21 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
+## Which unit do I need?
+
+Each line in the `uses` list points Delphi to a source file. The text after `in` is the file location. All three units can be used from a console program, a VCL form or an FMX form.
+
+| Unit | What it gives you | When to use it |
+| --- | --- | --- |
+| [OpenSteamworks](OpenSteamworks.pas) | `TSteamSession`, `NextEvent` and `WebRequest` | Start here for session cleanup, events and simple requests. |
+| [OpenSteamworksNative](OpenSteamworksNative.pas) | Low-level SDK functions such as `Version` and `ISteamFriends_GetPersonaName` | Call a desktop Steam feature directly. The version check works offline. |
+| [OpenSteamworksWeb](OpenSteamworksWeb.pas) | Web route constants and low-level HTTP request functions | Pick a route such as `ISteamWebAPIUtil_GetServerInfo_v1` or manage a request yourself. |
+
+The version and clock examples below show two different paths. The first calls `OpenSteamworksNative.Version` directly. The second gives a route from `OpenSteamworksWeb` to `OpenSteamworks.WebRequest`. Only list units whose names your code uses directly. The convenience unit imports both lower-level units internally.
+
 ## Choose an application type
 
-Open one `.dpr` in Delphi, choose a target and run it. Put the matching OpenSteamworks and Steam runtime files beside the executable. For VCL and FMX, press the button after the window opens.
+Choose Console for terminal output, VCL for native Windows forms or FMX (FireMonkey) for a graphical app on Windows or macOS. Open one `.dpr` in Delphi, choose a target and run it. Put the matching OpenSteamworks and Steam runtime files beside the executable. For VCL and FMX, press the button after the window opens.
 
 | Lesson | Console | VCL for Windows | FMX for desktop |
 | --- | --- | --- | --- |
@@ -52,9 +64,7 @@ program SDKVersion;
 
 uses
   System.SysUtils,
-  OpenSteamworks in '../../../OpenSteamworks.pas',
-  OpenSteamworksNative in '../../../OpenSteamworksNative.pas',
-  OpenSteamworksWeb in '../../../OpenSteamworksWeb.pas';
+  OpenSteamworksNative in '../../../OpenSteamworksNative.pas';
 
 begin
   try

@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import additional_runner
+import frameworks
 from lessons import DIRECTORIES as LESSONS
 from lessons import GAMES, WRITABLE
 from more_examples import FOLDERS
@@ -30,7 +31,7 @@ def prepend(name, value):
     os.environ[name] = os.pathsep.join(filter(None, (str(value), os.environ.get(name))))
 
 
-def example(language, lesson, lib):
+def example(language, lesson, lib, framework=None):
     folder = ROOT / language
     src = folder / "examples" / LESSONS[lesson]
     out = ROOT / "build" / "examples" / language / lesson
@@ -42,9 +43,15 @@ def example(language, lesson, lib):
     os.environ["OPENSTEAMWORKS_LIB_DIR"] = str(lib)
     binary = "opensteamworks.dll" if WINDOWS else "libopensteamworks.dylib" if MAC else "libopensteamworks.so"
     os.environ["OPENSTEAMWORKS_LIBRARY"] = str(lib / binary)
-    no_build = lesson == "time" and language in {"javascript", "typescript", "python", "haxe", "julia"}
+    no_build = (
+        not framework
+        and lesson == "time"
+        and language in {"javascript", "typescript", "python", "haxe", "julia"}
+    )
     if not no_build and not (lib / binary).exists():
         raise SystemExit(f"Missing {lib / binary}. Follow the build step in {language}/README.md.")
+    if framework:
+        return frameworks.launch(run, language, framework, lesson, src, lib)
     if language in FOLDERS:
         additional_runner.example(run, language, folder, src, lib, flags, out, exe)
     elif language == "python":
@@ -202,6 +209,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("language", choices=LANGUAGES)
     parser.add_argument("lesson", choices=LESSONS)
+    parser.add_argument(
+        "--framework", help="Open a framework example. See docs/frameworks.md for the available hosts."
+    )
     parser.add_argument("--lib-dir", type=Path, help="Override the directory containing the built libraries")
     parser.add_argument("--app-id", type=int, help="Development App ID for a Steam session")
     parser.add_argument(
@@ -211,6 +221,8 @@ def main():
     )
     args = parser.parse_args()
     os.environ.pop("OPENSTEAMWORKS_EXAMPLE_APPLY", None)
+    if args.apply and args.framework:
+        parser.error("Framework examples are read-only. Omit --apply.")
     if args.apply:
         if args.lesson not in WRITABLE or args.app_id is None:
             parser.error("--apply requires --app-id and a writable lesson")
@@ -224,7 +236,7 @@ def main():
     output = ROOT / "build"
     default = output / "Release" if (output / "Release").is_dir() else output
     lib = args.lib_dir or Path(os.environ.get("OPENSTEAMWORKS_LIB_DIR", default))
-    example(args.language, args.lesson, lib.resolve())
+    example(args.language, args.lesson, lib.resolve(), args.framework)
 
 
 if __name__ == "__main__":

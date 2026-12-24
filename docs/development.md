@@ -80,10 +80,11 @@ For server deployments only, use the optional `opensteamtickets` component. Each
 
 ## Maintaining tutorials
 
-The first three examples in each language supply the introductory tutorial snippets. [tools/lessons.py](../tools/lessons.py) defines the game lesson titles, commands and explanations. [tools/game_examples.py](../tools/game_examples.py) renders lessons 4–13 using each language's player session and the API signatures. The [additional lesson renderer](../tools/more_examples.py) also supplies the initial three programs for the seven bindings listed above. Edit those sources first. Regenerate the lessons before updating the tutorials.
+The first three examples in each language supply the introductory tutorial snippets. [tools/lessons.py](../tools/lessons.py) defines the game lesson titles, commands and explanations. [tools/game_examples.py](../tools/game_examples.py) renders lessons 4–13 using each language's player session and the API signatures. The [additional lesson renderer](../tools/more_examples.py) also supplies the initial three programs for the seven bindings listed above. Edit those sources first. [Framework lessons](../tools/framework_lessons.py) reuse those recipes and omit optional writes. Add framework entry points to the [launcher registry](../tools/frameworks.py). Regenerate the lessons before updating the tutorials.
 
 ```sh
 python3 tools/game_examples.py
+python3 tools/framework_lessons.py
 python3 tools/tutorials.py
 python3 tests/test_tutorials.py
 ```
@@ -101,6 +102,10 @@ python3 tools/test_games.py python javascript
 ```
 
 This repeats each writable lesson with simulated writes only after its read pass produced the expected fixture response. It checks 64-bit IDs, Unicode, an external power reading of 255 and the result of each operation.
+
+### Electron window checks on Linux
+
+Follow the [Electron setup](frameworks.md#electron-and-nwjs) including the renderer build. Use a desktop session or virtual display. With `STEAMWORKS_SDK` set, run `python3 tools/test_electron_examples.py`. It builds the Steam fixture, opens each JavaScript and TypeScript window, and checks the displayed text against the fixture. Add `--with-clock` to include the public Web request.
 
 ## Linux checks
 

@@ -3,9 +3,7 @@ program SDKVersion;
 
 uses
   System.SysUtils,
-  OpenSteamworks in '../../../OpenSteamworks.pas',
-  OpenSteamworksNative in '../../../OpenSteamworksNative.pas',
-  OpenSteamworksWeb in '../../../OpenSteamworksWeb.pas';
+  OpenSteamworksNative in '../../../OpenSteamworksNative.pas';
 
 begin
   try

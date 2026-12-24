@@ -16,6 +16,21 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
+## Framework examples
+
+After [setting up your framework](../docs/frameworks.md), try the version check below. Replace `version` with any of the other 12 [lesson names](../docs/frameworks.md#pick-a-lesson). These examples only read data. For a project that runs in an editor, choose the lesson there.
+
+| Framework and source | How to run | Setup |
+| --- | --- | --- |
+| [Tkinter](../python/examples/frameworks/tkinter_demo.py) | `python3 tools/example.py python version --framework tkinter` | Enable Tk in your Python installation in the environment used to run the tutorial. |
+| [PySide6](../python/examples/frameworks/pyside6_demo.py) | `python3 tools/example.py python version --framework pyside6` | Install PySide6 in the environment used to run the tutorial. |
+| [PyQt6](../python/examples/frameworks/pyqt6_demo.py) | `python3 tools/example.py python version --framework pyqt6` | Install PyQt6 in the environment used to run the tutorial. |
+| [Pygame](../python/examples/frameworks/pygame_demo.py) | `python3 tools/example.py python version --framework pygame` | Install pygame-ce in the environment used to run the tutorial. |
+| [wxPython](../python/examples/frameworks/wx_demo.py) | `python3 tools/example.py python version --framework wx` | Install wxPython in the environment used to run the tutorial. |
+| [Kivy](../python/examples/frameworks/kivy_demo.py) | `python3 tools/example.py python version --framework kivy` | Install Kivy in the environment used to run the tutorial. |
+| [GTK 4](../python/examples/frameworks/gtk_demo.py) | `python3 tools/example.py python version --framework gtk` | Install the Python GObject bindings and GTK 4 in the environment used to run the tutorial. |
+| [Ren’Py](../python/examples/frameworks/renpy/steam_lesson.rpy) | Open in a host project | Copy the label and `lessons.py` into `game`. Add the Python binding to `game/python-packages`. Call `steam_lesson` from a script. |
+
 ## 1. Check your SDK version
 
 This program can run offline with Steam closed. It checks the version built into OpenSteamworks.

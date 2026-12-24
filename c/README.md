@@ -14,6 +14,16 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
+## Framework examples
+
+After [setting up your framework](../docs/frameworks.md), try the version check below. Replace `version` with any of the other 12 [lesson names](../docs/frameworks.md#pick-a-lesson). These examples only read data. For a project that runs in an editor, choose the lesson there.
+
+| Framework and source | How to run | Setup |
+| --- | --- | --- |
+| [SDL 3](../c/examples/frameworks/sdl3.c) | `python3 tools/example.py c version --framework sdl3` | Install SDL 3 and its development files. The demo uses SDL’s debug font. |
+| [raylib](../c/examples/frameworks/raylib.c) | `python3 tools/example.py c version --framework raylib` | Install raylib and its development files. |
+| [GTK 4](../c/examples/frameworks/gtk4.c) | `python3 tools/example.py c version --framework gtk4` | Install GTK 4 development files. |
+
 ## 1. Check your SDK version
 
 This program can run offline with Steam closed. It checks the version built into OpenSteamworks.

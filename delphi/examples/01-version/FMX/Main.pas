@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes,
   FMX.Forms, FMX.Controls, FMX.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  OpenSteamworksNative;
 
 type
   TMainForm = class(TForm)
