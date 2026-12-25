@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes,
   FMX.Forms, FMX.Controls, FMX.StdCtrls,
-  OpenSteamworksNative;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -23,7 +23,7 @@ implementation
 
 procedure TMainForm.ReadButtonClick(Sender: TObject);
 begin
-  var Version := OpenSteamworksNative.Version();
+  var Version := Steam.Session.Version();
   Output.Text := Version.ToString;
 end;
 

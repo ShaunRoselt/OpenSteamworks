@@ -4,6 +4,8 @@ Start with three small programs. The first checks your installation. The second 
 
 The **SDK** connects a game to Steam on the same computer. The **Web API** sends requests over the internet. You can try these examples without publishing a game or getting a Web API key.
 
+Learn three starting points. Use `Steam.Session` for the desktop SDK, `Steam.Web` for HTTP requests and `Steam.Protocol` for a separate Steam connection. The examples show how to spell these in your language. See the [shared call guide](../docs/steam.md) to switch languages.
+
 ## Get ready
 
 Install a current GNAT compiler with Ada 2022 support. Check that `gnatmake` is on your command search path.
@@ -15,6 +17,8 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
 ## Steam Client Protocol
+
+Use `Steam.Protocol.Catalog` to find services and `Steam.Protocol.Describe` to read an operation’s fields. In a request object, put the full path in `method`. Service names such as `PublishedFile.Vote` go in `operation`.
 
 The [example](examples/14-client-protocol/) looks up the Workshop voting instructions offline. It never casts a vote. Follow the [one-time setup](../docs/client-protocol.md#try-the-anonymous-example) and run this from the repository root.
 
@@ -39,20 +43,20 @@ python3 tools/example.py ada version
 with Ada.Text_IO; use Ada.Text_IO;
 with Interfaces.C; use Interfaces.C;
 with Interfaces.C.Strings;
-with OpenSteamworks; use OpenSteamworks;
+with Steam;
 procedure Main is
 begin
-   Put_Line (Version'Image);
+   Put_Line (Steam.Session.Version'Image);
 end Main;
 ```
 
-`Version` returns an unsigned integer. The Image attribute turns it into text.
+`Steam.Session.Version` reads the SDK version from the local library. Run this first to check that your program can find the right files.
 
 **Expected output** is `165`, which represents Steamworks SDK 1.65. This is the SDK version used for this build.
 
 ## 2. Read Steam’s clock
 
-Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. Here we use `GetServerInfo`.
+Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. The binding selects `ISteamWebAPIUtil_GetServerInfo_v1` for you.
 
 ```sh
 python3 tools/example.py ada time
@@ -64,28 +68,28 @@ python3 tools/example.py ada time
 with Ada.Text_IO; use Ada.Text_IO;
 with Interfaces.C; use Interfaces.C;
 with Interfaces.C.Strings;
-with OpenSteamworks; use OpenSteamworks;
+with Steam;
 with System;
 procedure Main is
    use type System.Address;
-   Request : constant System.Address := WebCreate (0, To_C (""));
+   Request : constant System.Address := Steam.Web.Create (0, To_C (""));
 begin
    if Request = System.Null_Address then
       raise Program_Error with "Request failed";
    end if;
    begin
-      if WebSend (Request, To_C (ISteamWebAPIUtil_GetServerInfo_v1)) /= 200 then
-         raise Program_Error with Strings.Value (WebError (Request));
+      if Steam.Web.Utils.GetServerInfo (Request) /= 200 then
+         raise Program_Error with Strings.Value (Steam.Web.Error (Request));
       end if;
-      Put_Line (Strings.Value (WebData (Request)));
+      Put_Line (Strings.Value (Steam.Web.Data (Request)));
    exception
-      when others => WebFree (Request); raise;
+      when others => Steam.Web.Free (Request); raise;
    end;
-   WebFree (Request);
+   Steam.Web.Free (Request);
 end Main;
 ```
 
-`To_C` adds a terminator to the request strings. `Strings.Value` copies a reply into an Ada string. The exception handler frees the request if a step fails.
+Pass the request to `Steam.Web.Utils.GetServerInfo`. HTTP status `200` means the request succeeded. Read the reply before releasing the request.
 
 **Expected output** is a short JSON reply. Look for `servertime`, a count of seconds since 1 January 1970 UTC, and `servertimestring`, a readable date.
 
@@ -105,22 +109,22 @@ python3 tools/example.py ada player --app-id 480
 with Ada.Text_IO; use Ada.Text_IO;
 with Interfaces.C; use Interfaces.C;
 with Interfaces.C.Strings;
-with OpenSteamworks; use OpenSteamworks;
+with Steam;
 procedure Main is
 begin
-   if Init /= 0 then
-      raise Program_Error with Strings.Value (Error);
+   if Steam.Session.Init /= 0 then
+      raise Program_Error with Strings.Value (Steam.Session.Error);
    end if;
    begin
-      Put_Line ("Player: " & Strings.Value (ISteamFriends_GetPersonaName));
+      Put_Line ("Player: " & Strings.Value (Steam.Session.Friends.GetPersonaName));
    exception
-      when others => Shutdown; raise;
+      when others => Steam.Session.Shutdown; raise;
    end;
-   Shutdown;
+   Steam.Session.Shutdown;
 end Main;
 ```
 
-Check `Init` before calling the SDK. The exception handler also closes the session if a call raises an exception.
+`Steam.Session.Friends.GetPersonaName` reads the display name of the signed-in player. Keep the session open until you have finished reading the result.
 
 **Expected output** is the display name from your Steam profile. The name can change. Use a Steam ID if your game needs a lasting player identifier.
 
@@ -134,7 +138,7 @@ These short desktop programs can wait for Steam. In a game, process [events](../
 
 ### 4. [Achievements](examples/04-achievements/main.adb)
 
-Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
+`Steam.Session.Achievements.GetState` — Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
 
 ```sh
 python3 tools/example.py ada achievements --app-id 480
@@ -144,7 +148,7 @@ python3 tools/example.py ada achievements --app-id 480
 
 ### 5. [Leaderboards](examples/05-leaderboards/main.adb)
 
-Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
+`Steam.Session.Leaderboards.Find` — Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
 
 ```sh
 python3 tools/example.py ada leaderboards --app-id 480
@@ -154,7 +158,7 @@ python3 tools/example.py ada leaderboards --app-id 480
 
 ### 6. [Steam Cloud](examples/06-steam-cloud/main.adb)
 
-Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
+`Steam.Session.Cloud.GetFileCount` — Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
 
 ```sh
 python3 tools/example.py ada cloud --app-id 480
@@ -164,7 +168,7 @@ python3 tools/example.py ada cloud --app-id 480
 
 ### 7. [Rich Presence](examples/07-rich-presence/main.adb)
 
-Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
+`Steam.Session.Friends.GetFriendRichPresenceKeyCount` — Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
 
 ```sh
 python3 tools/example.py ada presence --app-id 480
@@ -174,7 +178,7 @@ python3 tools/example.py ada presence --app-id 480
 
 ### 8. [Workshop subscriptions](examples/08-workshop/main.adb)
 
-Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
+`Steam.Session.Workshop.GetNumSubscribedItems` — Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
 
 ```sh
 python3 tools/example.py ada workshop --app-id 480
@@ -182,7 +186,7 @@ python3 tools/example.py ada workshop --app-id 480
 
 ### 9. [Friends](examples/09-friends/main.adb)
 
-Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
+`Steam.Session.Friends.GetFriendCount` — Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
 
 ```sh
 python3 tools/example.py ada friends --app-id 480
@@ -190,7 +194,7 @@ python3 tools/example.py ada friends --app-id 480
 
 ### 10. [Downloadable content](examples/10-dlc/main.adb)
 
-Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
+`Steam.Session.Apps.GetDLCCount` — Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
 
 ```sh
 python3 tools/example.py ada dlc --app-id 480
@@ -198,7 +202,7 @@ python3 tools/example.py ada dlc --app-id 480
 
 ### 11. [Game language](examples/11-language/main.adb)
 
-Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
+`Steam.Session.Apps.GetCurrentGameLanguage` — Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
 
 ```sh
 python3 tools/example.py ada language --app-id 480
@@ -206,7 +210,7 @@ python3 tools/example.py ada language --app-id 480
 
 ### 12. [Battery and Big Picture](examples/12-battery/main.adb)
 
-Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
+`Steam.Session.Utils.GetCurrentBatteryPower` — Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
 
 ```sh
 python3 tools/example.py ada battery --app-id 480
@@ -214,7 +218,7 @@ python3 tools/example.py ada battery --app-id 480
 
 ### 13. [Current players](examples/13-player-count/main.adb)
 
-Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
+`Steam.Session.Stats.GetCurrentPlayers` — Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
 
 ```sh
 python3 tools/example.py ada players --app-id 480
@@ -222,7 +226,7 @@ python3 tools/example.py ada players --app-id 480
 
 ## Use it in your game
 
-Put `opensteamworks.ads` on the Ada source path. The imported declarations refer to the same desktop files as the examples. Use `Constant_Value` for the SDK constant lookup because Ada reserves the word constant.
+Put `steam.ads` and `opensteamworks.ads` on your project search path. Ada can omit parentheses for a function with no arguments.
 
 ## Running in a browser
 

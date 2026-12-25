@@ -1,15 +1,15 @@
 import os
-import opensteamworks as steam
+from opensteamworks import Steam
 
-with steam.Session() as session:
-    player = session.raw.ISteamUser_GetSteamID()
-    keys = session.raw.ISteamFriends_GetFriendRichPresenceKeyCount(player)
+with Steam.Session.Init():
+    player = Steam.Session.User.GetSteamID()
+    keys = Steam.Session.Friends.GetFriendRichPresenceKeyCount(player)
     print("Active keys:", keys)
-    print("Status:", session.raw.ISteamFriends_GetFriendRichPresence(player, "status"))
+    print("Status:", Steam.Session.Friends.GetFriendRichPresence(player, "status"))
     if os.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1":
         if keys == 0:
-            published = session.raw.ISteamFriends_SetRichPresence("status", "Exploring level 1")
+            published = Steam.Session.Friends.SetRichPresence("status", "Exploring level 1")
             print("Published:", published)
             if published != 0:
-                session.raw.PumpFor(5000)
-                print("Cleared:", session.raw.ISteamFriends_SetRichPresence("status", ""))
+                Steam.Session.PumpFor(5000)
+                print("Cleared:", Steam.Session.Friends.SetRichPresence("status", ""))

@@ -1,22 +1,19 @@
-import 'package:opensteamworks/opensteamworks.dart';
 import 'dart:io';
-import 'package:ffi/ffi.dart';
+import 'package:opensteamworks/opensteamworks.dart';
 
 void main() {
-  withSteam((steam) {
-    using((arena) {
-      final lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win".toNativeUtf8(allocator: arena));
-      final board = steam.WaitForLeaderboard(lookup, 10000);
-      if (board == 0) {
-        print("Lookup failed: ${steam.Error().toDartString()}");
+  Steam.Session.With((_) {
+    final lookup = Steam.Session.Leaderboards.Find("Quickest Win");
+    final board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000);
+    if (board == 0) {
+      print("Lookup failed: ${Steam.Session.Error()}");
+    }
+    if (board != 0) {
+      print("Entries: ${Steam.Session.Leaderboards.GetEntryCount(board)}");
+      if (Platform.environment["OPENSTEAMWORKS_EXAMPLE_APPLY"] == "1") {
+        final upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200);
+        print("Global rank: ${Steam.Session.Leaderboards.WaitForRank(upload, 10000)}");
       }
-      if (board != 0) {
-        print("Entries: ${steam.ISteamUserStats_GetLeaderboardEntryCount(board)}");
-        if (Platform.environment["OPENSTEAMWORKS_EXAMPLE_APPLY"] == "1") {
-          final upload = steam.UploadBestScore(board, 1200);
-          print("Global rank: ${steam.WaitForLeaderboardRank(upload, 10000)}");
-        }
-      }
-    });
+    }
   });
 }

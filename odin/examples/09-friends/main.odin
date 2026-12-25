@@ -1,18 +1,18 @@
 package main
 
 import "core:fmt"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    if steam.Init() != 0 {
-        fmt.println(steam.Error())
+    if Steam.Session.Init() != 0 {
+        fmt.println(Steam.Session.Error())
         return
     }
-    defer steam.Shutdown()
-    count := steam.ISteamFriends_GetFriendCount(4)
+    defer Steam.Session.Shutdown()
+    count := Steam.Session.Friends.GetFriendCount(4)
     fmt.println("Friends:", count)
     if count > 0 {
-        friend_id := steam.ISteamFriends_GetFriendByIndex(0, 4)
-        fmt.println("First friend:", steam.ISteamFriends_GetFriendPersonaName(friend_id))
+        friend_id := Steam.Session.Friends.GetFriendByIndex(0, 4)
+        fmt.println("First friend:", Steam.Session.Friends.GetFriendPersonaName(friend_id))
     }
 }

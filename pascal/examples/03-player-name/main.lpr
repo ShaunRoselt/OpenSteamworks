@@ -1,15 +1,13 @@
 program PlayerName;
 {$mode objfpc}{$H+}{$codepage utf8}
 
-uses OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+uses SteamAPI;
 
-var
-  Session: TSteamSession;
 begin
-  Session := TSteamSession.Create;
+  Steam.Session.Init();
   try
-    WriteLn(UTF8String(ISteamFriends_GetPersonaName()));
+    WriteLn(Steam.Session.Friends.GetPersonaName());
   finally
-    Session.Free;
+    Steam.Session.Shutdown();
   end;
 end.

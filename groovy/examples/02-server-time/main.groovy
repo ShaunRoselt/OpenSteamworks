@@ -1,4 +1,3 @@
-import org.opensteamworks.groovy.OpenSteamworks as Steam
-import org.opensteamworks.Web
+import org.opensteamworks.Steam
 
-println Steam.request(Web.ISteamWebAPIUtil_GetServerInfo_v1)
+println Steam.Web.Utils.GetServerInfo()

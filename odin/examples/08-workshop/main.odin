@@ -1,21 +1,21 @@
 package main
 
 import "core:fmt"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    if steam.Init() != 0 {
-        fmt.println(steam.Error())
+    if Steam.Session.Init() != 0 {
+        fmt.println(Steam.Session.Error())
         return
     }
-    defer steam.Shutdown()
-    count := steam.ISteamUGC_GetNumSubscribedItems(0)
+    defer Steam.Session.Shutdown()
+    count := Steam.Session.Workshop.GetNumSubscribedItems(0)
     fmt.println("Subscriptions:", count)
     if count > 0 {
-        item := steam.FirstSubscribedItem()
+        item := Steam.Session.Workshop.FirstSubscribedItem()
         if item != 0 {
             fmt.println("Published file ID:", item)
-            fmt.println("State flags:", steam.ISteamUGC_GetItemState(item))
+            fmt.println("State flags:", Steam.Session.Workshop.GetItemState(item))
         }
     }
 }

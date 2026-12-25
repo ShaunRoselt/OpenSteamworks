@@ -1,3 +1,4 @@
-local steam <close> = require("steam").start()
-print("Battery:", steam.ISteamUtils_GetCurrentBatteryPower())
-print("Big Picture:", steam.ISteamUtils_IsSteamInBigPictureMode())
+local Steam = require("SteamAPI")
+local session <close> = Steam.Session.Open()
+print("Battery:", Steam.Session.Utils.GetCurrentBatteryPower())
+print("Big Picture:", Steam.Session.Utils.IsSteamInBigPictureMode())

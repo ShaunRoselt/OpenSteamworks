@@ -1,20 +1,20 @@
 class Main {
     static function main() {
-        final steam = OpenSteamworks.init();
+        Steam.Session.Init();
         try {
-            final count = steam.raw.ISteamApps_GetDLCCount();
-            trace("DLC entries: " + count);
+            final count = Steam.Session.Apps.GetDLCCount();
+            trace("DLC entries: " + Std.string(count));
             if (count > 0) {
-                final appId = steam.raw.DlcAppIdAt(0);
+                final appId = Steam.Session.Apps.GetDLCAppID(0);
                 if (appId != 0) {
-                    trace("First DLC App ID: " + appId);
-                    trace("Installed: " + steam.raw.ISteamApps_BIsDlcInstalled(appId));
+                    trace("First DLC App ID: " + Std.string(appId));
+                    trace("Installed: " + Std.string(Steam.Session.Apps.IsDLCInstalled(appId)));
                 }
             }
         } catch (error:Dynamic) {
-            steam.close();
+            Steam.Session.Shutdown();
             throw error;
         }
-        steam.close();
+        Steam.Session.Shutdown();
     }
 }

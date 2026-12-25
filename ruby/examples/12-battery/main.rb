@@ -1,10 +1,9 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-steam = OpenSteamworks.native
-raise steam.Error unless steam.Init.zero?
+raise Steam.Session.Error unless Steam.Session.Init.zero?
 begin
-  puts "Battery: #{steam.ISteamUtils_GetCurrentBatteryPower()}"
-  puts "Big Picture: #{steam.ISteamUtils_IsSteamInBigPictureMode()}"
+  puts "Battery: #{Steam.Session.Utils.GetCurrentBatteryPower()}"
+  puts "Big Picture: #{Steam.Session.Utils.IsSteamInBigPictureMode()}"
 ensure
-  steam.Shutdown
+  Steam.Session.Shutdown
 end

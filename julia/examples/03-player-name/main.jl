@@ -1,6 +1,6 @@
 import OpenSteamworks as Steam
 
-Steam.withsteam() do
-    name = Steam.ISteamFriends_GetPersonaName()
-    name == C_NULL || println(unsafe_string(name))
+Steam.Session.With() do
+    name = Steam.Session.Friends.GetPersonaName()
+    println(name)
 end

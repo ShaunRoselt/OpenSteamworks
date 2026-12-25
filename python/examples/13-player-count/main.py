@@ -1,5 +1,5 @@
-import opensteamworks as steam
+from opensteamworks import Steam
 
-with steam.Session() as session:
-    request_id = session.raw.ISteamUserStats_GetNumberOfCurrentPlayers()
-    print("Current players:", session.raw.WaitForPlayerCount(request_id, 10000))
+with Steam.Session.Init():
+    request_id = Steam.Session.Stats.GetCurrentPlayers()
+    print("Current players:", Steam.Session.Stats.WaitForPlayerCount(request_id, 10000))

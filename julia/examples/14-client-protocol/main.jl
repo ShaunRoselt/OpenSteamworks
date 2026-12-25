@@ -1,12 +1,12 @@
 include("../../src/protocol.jl")
-using .SteamProtocol: withclient, request
+import .SteamProtocol as Steam
 
-withclient() do client
-    println(request(client, """{"method":"catalog","service":"PublishedFile"}"""))
-    println(request(client, """{"method":"describe","operation":"PublishedFile.Vote"}"""))
-    println(request(client, """{"method":"catalog","service":"GameServerClient"}"""))
+Steam.Protocol.With() do client
+    println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}"""))
+    println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}"""))
+    println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}"""))
     if get(ENV, "OPENSTEAMWORKS_PROTOCOL_LIVE", "") == "1"
-        println(request(client, """{"method":"connect","mode":"anonymous"}"""))
-        println(request(client, """{"method":"app","appId":480}"""))
+        println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Connect","mode":"anonymous"}"""))
+        println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.App","appId":480}"""))
     end
 end

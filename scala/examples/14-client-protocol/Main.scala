@@ -1,12 +1,12 @@
-import Protocol.SteamProtocol
+import org.opensteamworks.Steam
 object Main {
-  def main(args: Array[String]): Unit = scala.util.Using.resource(new SteamProtocol()) { client =>
-    println(client.request("""{"method":"catalog","service":"PublishedFile"}"""))
-    println(client.request("""{"method":"describe","operation":"PublishedFile.Vote"}"""))
-    println(client.request("""{"method":"catalog","service":"GameServerClient"}"""))
+  def main(args: Array[String]): Unit = scala.util.Using.resource(Steam.Protocol.Open()) { client =>
+    println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}"""))
+    println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}"""))
+    println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}"""))
     if (sys.env.get("OPENSTEAMWORKS_PROTOCOL_LIVE").contains("1")) {
-      println(client.request("""{"method":"connect","mode":"anonymous"}"""))
-      println(client.request("""{"method":"app","appId":480}"""))
+      println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Connect","mode":"anonymous"}"""))
+      println(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.App","appId":480}"""))
     }
   }
 }

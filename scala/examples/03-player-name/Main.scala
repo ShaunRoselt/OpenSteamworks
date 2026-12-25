@@ -1,9 +1,9 @@
-import org.opensteamworks.scalaapi.OpenSteamworks._
+import org.opensteamworks.Steam
 
 object Main {
   def main(args: Array[String]): Unit = {
-    withSteam { _ =>
-      println(native.ISteamFriends_GetPersonaName())
+    scala.util.Using.resource(Steam.Session.Init()) { _ =>
+      println(Steam.Session.Friends.GetPersonaName())
     }
   }
 }

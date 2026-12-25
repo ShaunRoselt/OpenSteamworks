@@ -1,4 +1,4 @@
 #:project ../../OpenSteamworks.csproj
 using OpenSteamworks;
 
-Console.WriteLine(Native.Version());
+Console.WriteLine(Steam.Session.Version());

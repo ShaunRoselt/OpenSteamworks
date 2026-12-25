@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 	"os"
 	"runtime"
@@ -11,19 +11,19 @@ import (
 func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		log.Fatal(native.Error())
+	if Steam.Session.Init() != 0 {
+		log.Fatal(Steam.Session.Error())
 	}
-	defer native.Shutdown()
-	fmt.Println("Enabled for account:", native.ISteamRemoteStorage_IsCloudEnabledForAccount())
-	fmt.Println("Enabled for game:", native.ISteamRemoteStorage_IsCloudEnabledForApp())
-	fmt.Println("Files:", native.ISteamRemoteStorage_GetFileCount())
+	defer Steam.Session.Shutdown()
+	fmt.Println("Enabled for account:", Steam.Session.Cloud.IsCloudEnabledForAccount())
+	fmt.Println("Enabled for game:", Steam.Session.Cloud.IsCloudEnabledForApp())
+	fmt.Println("Files:", Steam.Session.Cloud.GetFileCount())
 	if os.Getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1" {
-		fmt.Println("New save created:", native.CloudWriteNewText("opensteamworks-lesson.txt", "level=3"))
+		fmt.Println("New save created:", Steam.Session.Cloud.WriteNewText("opensteamworks-lesson.txt", "level=3"))
 	}
-	exists := native.ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt")
+	exists := Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt")
 	fmt.Println("Example save exists:", exists)
 	if exists != 0 {
-		fmt.Println("Save:", native.CloudReadText("opensteamworks-lesson.txt"))
+		fmt.Println("Save:", Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt"))
 	}
 }

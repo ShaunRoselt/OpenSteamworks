@@ -1,3 +1,3 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-puts OpenSteamworks.request(OpenSteamworks::ISteamWebAPIUtil_GetServerInfo_v1)
+puts Steam.Web.Utils.GetServerInfo()

@@ -161,7 +161,7 @@ for (const s of services) {
       const kind = incoming ? (r.output ? 'Incoming' : 'Event') : r.output ? 'Request' : 'Send'
       md.push(
         '| `' +
-          name +
+          (incoming ? name : 'Steam.Protocol.' + name) +
           '` | ' +
           kind +
           (r.confirmation ? ' **confirm**' : '') +
@@ -184,9 +184,7 @@ function readText(path) {
   return readFileSync(path, 'utf8').replaceAll('\r\n', '\n')
 }
 const definitions = readText(join(repo, 'protocol/index.d.mts'))
-  .split('\n')
-  .filter((line) => !line.includes("from './operations.mjs'"))
-  .join('\n')
+  .replace(/^(?:import|export) type (?:\{[^}]+\}|\*) from '\.\/operations\.mjs'\n/gm, '')
 for (const [file, body] of [
   ['javascript/protocol.d.mts', [...ts, definitions]],
   ['protocol/operations.d.mts', ts],

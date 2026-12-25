@@ -1,4 +1,5 @@
 import Steam
+import qualified SteamAPI as Steam
 
 main :: IO ()
-main = c_Version >>= print
+main = Steam.steam_Session_Version >>= print

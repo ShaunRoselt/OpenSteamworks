@@ -1,18 +1,18 @@
-require "../../src/opensteamworks"
+require "../../src/steam"
 
-OpenSteamworks.with_steam do
-  puts "Achievements: #{OpenSteamworks::Native.i_steam_user_stats_get_num_achievements()}"
-  state = OpenSteamworks::Native.achievement_state("ACH_WIN_ONE_GAME")
+Steam::Session.with do
+  puts "Achievements: #{Steam::Session::Achievements.get_count()}"
+  state = Steam::Session::Achievements.get_state("ACH_WIN_ONE_GAME")
   puts "State of ACH_WIN_ONE_GAME: #{state}"
   if ENV["OPENSTEAMWORKS_EXAMPLE_APPLY"]? == "1"
     if state == 0
-      unlocked = OpenSteamworks::Native.i_steam_user_stats_set_achievement("ACH_WIN_ONE_GAME")
+      unlocked = Steam::Session::Achievements.unlock("ACH_WIN_ONE_GAME")
       puts "Unlock accepted: #{unlocked}"
       if unlocked != 0
-        submitted = OpenSteamworks::Native.i_steam_user_stats_store_stats()
+        submitted = Steam::Session::Stats.store_stats()
         puts "Store requested: #{submitted}"
         if submitted != 0
-          puts "Store confirmed: #{OpenSteamworks::Native.wait_for_stats_stored(10000)}"
+          puts "Store confirmed: #{Steam::Session::Stats.wait_for_stored(10000)}"
         end
       end
     end

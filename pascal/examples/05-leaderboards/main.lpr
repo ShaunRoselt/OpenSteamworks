@@ -1,32 +1,31 @@
 program LeaderboardsDemo;
 {$mode objfpc}{$H+}{$codepage utf8}
 
-uses SysUtils, OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+uses SysUtils, SteamAPI;
 
 var
-  Session: TSteamSession;
   lookup: UInt64;
   board: UInt64;
   upload: UInt64;
 begin
-  Session := TSteamSession.Create;
+  Steam.Session.Init();
   try
-    lookup := ISteamUserStats_FindLeaderboard('Quickest Win');
-    board := WaitForLeaderboard(lookup, 10000);
+    lookup := Steam.Session.Leaderboards.Find('Quickest Win');
+    board := Steam.Session.Leaderboards.WaitForHandle(lookup, 10000);
     if board = 0 then
     begin
-      WriteLn('Lookup failed: ', UTF8String(OpenSteamworksNative.Error()));
+      WriteLn('Lookup failed: ', Steam.Session.Error());
     end;
     if board <> 0 then
     begin
-      WriteLn('Entries: ', ISteamUserStats_GetLeaderboardEntryCount(board));
+      WriteLn('Entries: ', Steam.Session.Leaderboards.GetEntryCount(board));
       if GetEnvironmentVariable('OPENSTEAMWORKS_EXAMPLE_APPLY') = '1' then
       begin
-        upload := UploadBestScore(board, 1200);
-        WriteLn('Global rank: ', WaitForLeaderboardRank(upload, 10000));
+        upload := Steam.Session.Leaderboards.UploadBestScore(board, 1200);
+        WriteLn('Global rank: ', Steam.Session.Leaderboards.WaitForRank(upload, 10000));
       end;
     end;
   finally
-    Session.Free;
+    Steam.Session.Shutdown();
   end;
 end.

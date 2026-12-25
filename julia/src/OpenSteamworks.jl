@@ -61,4 +61,5 @@ function request(route, fields=Dict(); key="", partner=false)
     return take!(buf)
 end
 
+include("steam.jl")
 end

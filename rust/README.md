@@ -4,6 +4,8 @@ Start with three small programs. The first checks your installation. The second 
 
 The **SDK** connects a game to Steam on the same computer. The **Web API** sends requests over the internet. You can try these examples without publishing a game or getting a Web API key.
 
+Learn three starting points. Use `Steam.Session` for the desktop SDK, `Steam.Web` for HTTP requests and `Steam.Protocol` for a separate Steam connection. The examples show how to spell these in your language. See the [shared call guide](../docs/steam.md) to switch languages.
+
 ## Get ready
 
 Install current stable Rust with Cargo and the 2024 edition. The example runner selects the Cargo example and sets the path to the native build.
@@ -15,6 +17,8 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
 ## Steam Client Protocol
+
+Use `Steam.Protocol.Catalog` to find services and `Steam.Protocol.Describe` to read an operation’s fields. In a request object, put the full path in `method`. Service names such as `PublishedFile.Vote` go in `operation`.
 
 The [example](examples/14-client-protocol/) looks up the Workshop voting instructions offline. It never casts a vote. Follow the [one-time setup](../docs/client-protocol.md#try-the-anonymous-example) and run this from the repository root.
 
@@ -47,19 +51,20 @@ python3 tools/example.py rust version
 [Open the example](examples/01-version/main.rs)
 
 ```rust
+use opensteamworks::Steam;
+
 fn main() {
-    // Version takes no pointers and needs no Steam session.
-    println!("{}", unsafe { opensteamworks::Version() });
+    println!("{}", Steam.Session.Version());
 }
 ```
 
-`Version` is a direct C call. The small `unsafe` block marks the boundary where Rust relies on the native function. This call takes no input buffers.
+`Steam.Session.Version` reads the SDK version from the local library. Run this first to check that your program can find the right files.
 
 **Expected output** is `165`, which represents Steamworks SDK 1.65. This is the SDK version used for this build.
 
 ## 2. Read Steam’s clock
 
-Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. Here we use `GetServerInfo`.
+Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. The binding selects `ISteamWebAPIUtil_GetServerInfo_v1` for you.
 
 ```sh
 python3 tools/example.py rust time
@@ -68,16 +73,16 @@ python3 tools/example.py rust time
 [Open the example](examples/02-server-time/main.rs)
 
 ```rust
-use opensteamworks as steam;
+use opensteamworks::Steam;
 
 fn main() -> Result<(), String> {
-    let data = steam::request(steam::ISteamWebAPIUtil_GetServerInfo_v1, &[], "", false)?;
+    let data = Steam.Web.Utils.GetServerInfo()?;
     println!("{}", String::from_utf8_lossy(&data));
     Ok(())
 }
 ```
 
-The request returns a `Result`. The `?` passes errors back to the caller. On success the reply is a byte vector that you can display as text.
+`Steam.Web.Utils.GetServerInfo` sends a public request. The reply contains two values. Read `servertimestring` to display the time and `servertime` for calculations.
 
 **Expected output** is a short JSON reply. Look for `servertime`, a count of seconds since 1 January 1970 UTC, and `servertimestring`, a readable date.
 
@@ -94,14 +99,16 @@ python3 tools/example.py rust player --app-id 480
 [Open the example](examples/03-player-name/main.rs)
 
 ```rust
+use opensteamworks::Steam;
+
 fn main() -> Result<(), String> {
-    let session = opensteamworks::Session::new()?;
-    println!("{}", session.persona_name()?);
+    let _session = Steam.Session.Init()?;
+    println!("{}", Steam.Session.Friends.GetPersonaName());
     Ok(())
 }
 ```
 
-`Session::new()` opens the Steam client on this thread. `persona_name` copies the borrowed text into an owned string. Dropping the session calls shutdown automatically.
+`Steam.Session.Friends.GetPersonaName` reads the display name of the signed-in player. The session guard shuts Steam down when it leaves scope.
 
 **Expected output** is the display name from your Steam profile. The name can change. Use a Steam ID if your game needs a lasting player identifier.
 
@@ -115,7 +122,7 @@ These short desktop programs can wait for Steam. In a game, process [events](../
 
 ### 4. [Achievements](examples/04-achievements/main.rs)
 
-Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
+`Steam.Session.Achievements.GetState` — Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
 
 ```sh
 python3 tools/example.py rust achievements --app-id 480
@@ -125,7 +132,7 @@ python3 tools/example.py rust achievements --app-id 480
 
 ### 5. [Leaderboards](examples/05-leaderboards/main.rs)
 
-Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
+`Steam.Session.Leaderboards.Find` — Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
 
 ```sh
 python3 tools/example.py rust leaderboards --app-id 480
@@ -135,7 +142,7 @@ python3 tools/example.py rust leaderboards --app-id 480
 
 ### 6. [Steam Cloud](examples/06-steam-cloud/main.rs)
 
-Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
+`Steam.Session.Cloud.GetFileCount` — Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
 
 ```sh
 python3 tools/example.py rust cloud --app-id 480
@@ -145,7 +152,7 @@ python3 tools/example.py rust cloud --app-id 480
 
 ### 7. [Rich Presence](examples/07-rich-presence/main.rs)
 
-Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
+`Steam.Session.Friends.GetFriendRichPresenceKeyCount` — Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
 
 ```sh
 python3 tools/example.py rust presence --app-id 480
@@ -155,7 +162,7 @@ python3 tools/example.py rust presence --app-id 480
 
 ### 8. [Workshop subscriptions](examples/08-workshop/main.rs)
 
-Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
+`Steam.Session.Workshop.GetNumSubscribedItems` — Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
 
 ```sh
 python3 tools/example.py rust workshop --app-id 480
@@ -163,7 +170,7 @@ python3 tools/example.py rust workshop --app-id 480
 
 ### 9. [Friends](examples/09-friends/main.rs)
 
-Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
+`Steam.Session.Friends.GetFriendCount` — Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
 
 ```sh
 python3 tools/example.py rust friends --app-id 480
@@ -171,7 +178,7 @@ python3 tools/example.py rust friends --app-id 480
 
 ### 10. [Downloadable content](examples/10-dlc/main.rs)
 
-Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
+`Steam.Session.Apps.GetDLCCount` — Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
 
 ```sh
 python3 tools/example.py rust dlc --app-id 480
@@ -179,7 +186,7 @@ python3 tools/example.py rust dlc --app-id 480
 
 ### 11. [Game language](examples/11-language/main.rs)
 
-Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
+`Steam.Session.Apps.GetCurrentGameLanguage` — Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
 
 ```sh
 python3 tools/example.py rust language --app-id 480
@@ -187,7 +194,7 @@ python3 tools/example.py rust language --app-id 480
 
 ### 12. [Battery and Big Picture](examples/12-battery/main.rs)
 
-Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
+`Steam.Session.Utils.GetCurrentBatteryPower` — Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
 
 ```sh
 python3 tools/example.py rust battery --app-id 480
@@ -195,7 +202,7 @@ python3 tools/example.py rust battery --app-id 480
 
 ### 13. [Current players](examples/13-player-count/main.rs)
 
-Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
+`Steam.Session.Stats.GetCurrentPlayers` — Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
 
 ```sh
 python3 tools/example.py rust players --app-id 480

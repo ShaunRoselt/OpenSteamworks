@@ -1,4 +1,4 @@
-import opensteamworks as steam
+from opensteamworks import Steam
 
-with steam.Session() as session:
-    print(session.raw.ISteamFriends_GetPersonaName())
+with Steam.Session.Init():
+    print(Steam.Session.Friends.GetPersonaName())

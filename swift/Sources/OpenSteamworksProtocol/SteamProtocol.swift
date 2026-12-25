@@ -14,3 +14,16 @@ public final class SteamProtocol {
 
     deinit { osw_ProtocolClose(handle) }
 }
+
+public struct SteamClientAPI: Sendable {
+    public let `Protocol` = Operations()
+
+    public struct Operations: Sendable {
+        public func Open() -> SteamProtocol? { SteamProtocol() }
+        public func Request(_ client: SteamProtocol, _ json: String) -> String {
+            client.request(json)
+        }
+    }
+}
+
+public let Steam = SteamClientAPI()

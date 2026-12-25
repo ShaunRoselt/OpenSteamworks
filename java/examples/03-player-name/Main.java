@@ -1,7 +1,7 @@
-import org.opensteamworks.*;
+import org.opensteamworks.Steam;
 
 void main() {
-    try (var session = new Client()) {
-        IO.println(Steam.API.ISteamFriends_GetPersonaName());
+    try (var session = Steam.Session.Init()) {
+        IO.println(Steam.Session.Friends.GetPersonaName());
     }
 }

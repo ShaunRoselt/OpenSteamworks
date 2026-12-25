@@ -1,5 +1,7 @@
 # Testing with a Steam account
 
+The [shared call guide](steam.md) explains `Steam.Session`, `Steam.Web` and `Steam.Protocol`.
+
 The [offline game checks](development.md#offline-game-tests-on-linux) simulate Steam responses. A successful simulated call establishes that a program can send the request and interpret the answer. A live check also exercises the app's configuration, account permissions and Steam's response.
 
 ## Start with read access

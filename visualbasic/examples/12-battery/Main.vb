@@ -1,11 +1,10 @@
 Imports OpenSteamworks
-Imports OpenSteamworks.VisualBasic
 
 Module Program
     Sub Main()
-        Using session As New Session()
-            Console.WriteLine("Battery: " & Native.ISteamUtils_GetCurrentBatteryPower())
-            Console.WriteLine("Big Picture: " & Native.ISteamUtils_IsSteamInBigPictureMode())
+        Using session = Steam.Session.Init()
+            Console.WriteLine("Battery: " & Steam.Session.Utils.GetCurrentBatteryPower())
+            Console.WriteLine("Big Picture: " & Steam.Session.Utils.IsSteamInBigPictureMode())
         End Using
     End Sub
 End Module

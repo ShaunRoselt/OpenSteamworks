@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 	"runtime"
 )
@@ -10,17 +10,17 @@ import (
 func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		log.Fatal(native.Error())
+	if Steam.Session.Init() != 0 {
+		log.Fatal(Steam.Session.Error())
 	}
-	defer native.Shutdown()
-	count := native.ISteamApps_GetDLCCount()
+	defer Steam.Session.Shutdown()
+	count := Steam.Session.Apps.GetDLCCount()
 	fmt.Println("DLC entries:", count)
 	if count > 0 {
-		appId := native.DlcAppIdAt(0)
+		appId := Steam.Session.Apps.GetDLCAppID(0)
 		if appId != 0 {
 			fmt.Println("First DLC App ID:", appId)
-			fmt.Println("Installed:", native.ISteamApps_BIsDlcInstalled(appId))
+			fmt.Println("Installed:", Steam.Session.Apps.IsDLCInstalled(appId))
 		}
 	}
 }

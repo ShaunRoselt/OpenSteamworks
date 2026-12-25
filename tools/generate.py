@@ -353,3 +353,7 @@ extra.game_engines(events, paths)
 extra.odin_julia(events, paths)
 extra.crystal(events, paths)
 additional.generate(events, paths)
+
+# Load the new manifests after writing the raw bindings.
+from generate_steam import generate as generate_steam
+generate_steam()

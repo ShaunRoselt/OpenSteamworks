@@ -1,4 +1,4 @@
-local steam = require("opensteamworks")
-steam.withSession(function(api)
-    print(steam.text(api.ISteamFriends_GetPersonaName()))
+local Steam = require("SteamAPI")
+Steam.Session.With(function()
+    print(Steam.Session.Friends.GetPersonaName())
 end)

@@ -4,17 +4,19 @@ program GameLanguageDemo;
 uses
   System.SysUtils,
   OpenSteamworks in '../../../OpenSteamworks.pas',
+  SteamAPI in '../../../SteamAPI.pas',
   OpenSteamworksNative in '../../../OpenSteamworksNative.pas',
   OpenSteamworksWeb in '../../../OpenSteamworksWeb.pas';
 
 begin
   try
-    var Session := TSteamSession.Create;
+    Steam.Session.Init();
     try
-      WriteLn('Game language: ', UTF8String(ISteamApps_GetCurrentGameLanguage()));
-      WriteLn('Steam language: ', UTF8String(ISteamUtils_GetSteamUILanguage()));
+      var Language := Steam.Session.Apps.GetCurrentGameLanguage();
+      WriteLn('Game language: ', Language);
+      WriteLn('Steam language: ', Steam.Session.Utils.GetSteamUILanguage());
     finally
-      Session.Free;
+      Steam.Session.Shutdown();
     end;
   except
     on E: Exception do

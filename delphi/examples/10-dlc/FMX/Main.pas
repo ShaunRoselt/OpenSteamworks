@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   FMX.Forms, FMX.Controls, FMX.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -36,21 +36,21 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
-          var count := ISteamApps_GetDLCCount();
+          var count := Steam.Session.Apps.GetDLCCount();
           Report := Report + 'DLC entries: ' + (count).ToString + sLineBreak;
           if count > 0 then
           begin
-            var appId := DlcAppIdAt(0);
+            var appId := Steam.Session.Apps.GetDLCAppID(0);
             if appId <> 0 then
             begin
               Report := Report + 'First DLC App ID: ' + (appId).ToString + sLineBreak;
-              Report := Report + 'Installed: ' + (ISteamApps_BIsDlcInstalled(appId)).ToString + sLineBreak;
+              Report := Report + 'Installed: ' + (Steam.Session.Apps.IsDLCInstalled(appId)).ToString + sLineBreak;
             end;
           end;
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;

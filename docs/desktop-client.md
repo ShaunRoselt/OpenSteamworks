@@ -1,6 +1,8 @@
 # Steam in JavaScript and TypeScript desktop apps
 
-The desktop client runs in Node.js or the Electron main process. It loads the native library using Koffi. The same client is available to [JavaScript](../javascript/README.md) and [TypeScript](../typescript/README.md). All low-level methods remain available through `steam.raw`.
+The desktop client runs in Node.js or the Electron main process. It loads the native library through a foreign function interface. The same client is available to [JavaScript](../javascript/README.md) and [TypeScript](../typescript/README.md). All low-level methods remain available through `Steam.Session.Raw`.
+
+`Steam.Session.Helpers` exposes additional desktop conveniences for JavaScript and TypeScript, including asynchronous requests and managed buffers. Use the [shared groups](steam.md) for code you plan to port.
 
 ## First run
 
@@ -15,36 +17,36 @@ This read-only check verifies the signed-in player, friend count, Cloud availabi
 In a file beside the JavaScript tutorial, use the following pattern.
 
 ```js
-import { init } from './index.cjs'
+import { Steam } from './index.cjs'
 
-using steam = init(480)
-const me = steam.localplayer.getSteamId()
-console.log(steam.localplayer.getName(), steam.friends.count())
-console.log(steam.apps.currentGameLanguage())
-console.log(await steam.stats.currentPlayers())
+using session = Steam.Session.Init(480)
+const me = Steam.Session.Helpers.localplayer.getSteamId()
+console.log(Steam.Session.Friends.GetPersonaName(), Steam.Session.Friends.GetFriendCount(4))
+console.log(Steam.Session.Apps.GetCurrentGameLanguage())
+console.log(await Steam.Session.Helpers.stats.currentPlayers())
 ```
 
-`using` calls `close()` at the end of the scope. In Electron, keep the session alive for the lifetime of the application and call `close()` on quit. In an app launched through Steam, use `init()` to keep the App ID assigned by Steam. A numeric argument such as `init(480)` is equivalent to `init({ appId: 480 })`. An ID mismatch stops initialization.
+`using` calls `close()` at the end of the scope. In Electron, keep the session alive for the lifetime of the application and call `Steam.Session.Shutdown()` on quit. In an app launched through Steam, use `Steam.Session.Init()` to keep the App ID assigned by Steam. A numeric argument such as `Steam.Session.Init(480)` is equivalent to `Steam.Session.Init({ appId: 480 })`. An ID mismatch stops initialization.
 
-The client processes events every 16 ms. If your engine already has an update loop, use `init({ interval: 0 })` and keep calling `steam.poll()` every frame, including while waiting for a promise. Avoid the blocking `raw.WaitFor…` example helpers in a running event loop because they consume callbacks.
+The client processes events every 16 ms. If your engine already has an update loop, use `Steam.Session.Init({ interval: 0 })` and keep calling `Steam.Session.RunCallbacks()` every frame, including while waiting for a promise. Avoid the blocking `Steam.Session.Raw.WaitFor…` example helpers in a running event loop because they consume callbacks.
 
 IDs for players, Workshop items and leaderboard handles are `bigint`. Keep them as integers in code. Convert them to decimal strings at a JSON boundary.
 
 ## Read stats and leaderboards
 
 ```js
-const achievement = steam.achievement.get('ACH_WIN_ONE_GAME')
+const achievement = Steam.Session.Helpers.achievement.get('ACH_WIN_ONE_GAME')
 console.log(achievement?.displayName, achievement?.unlocked)
-const board = await steam.leaderboards.find('Quickest Win')
-if (board) console.log(await steam.leaderboards.scores(board.handle, 1, 5))
+const board = await Steam.Session.Helpers.leaderboards.find('Quickest Win')
+if (board) console.log(await Steam.Session.Helpers.leaderboards.scores(board.handle, 1, 5))
 ```
 
-`achievement.list()` returns the current app’s achievements. `await achievement.percentages()` retrieves global unlock percentages. Use `stats.get(name, 'int')` or `stats.get(name, 'float')` with a stat configured in Steamworks. In a test app, `stats.set(name, value, type)` stages a value and `await stats.store()` waits for Steam’s acknowledgement. `achievement.activate(name)` and `achievement.clear(name)` include the store step. `leaderboards.uploadBest(handle, score)` submits a score using the board’s keep-best policy. Only use write operations on data you intend to change.
+`Steam.Session.Helpers.achievement.list()` returns the current app’s achievements. `await achievement.percentages()` retrieves global unlock percentages. Use `Steam.Session.Helpers.stats.get(name, 'int')` or `Steam.Session.Helpers.stats.get(name, 'float')` with a stat configured in Steamworks. In a test app, `Steam.Session.Helpers.stats.set(name, value, type)` stages a value and `await stats.store()` waits for Steam’s acknowledgement. `Steam.Session.Helpers.achievement.activate(name)` and `Steam.Session.Helpers.achievement.clear(name)` include the store step. `Steam.Session.Helpers.leaderboards.uploadBest(handle, score)` submits a score using the board’s keep-best policy. Only use write operations on data you intend to change.
 
 ## Read a Cloud save
 
 ```js
-const cloud = steam.cloud
+const cloud = Steam.Session.Helpers.cloud
 if (cloud.isEnabledForAccount() && cloud.isEnabledForApp()) {
   console.log(cloud.quota())
   if (cloud.fileExists('settings.json')) {
@@ -59,7 +61,7 @@ Use `writeFile(name, text)` for UTF-8 or `writeBytes(name, bytes)` for binary sa
 ## Browse Workshop items
 
 ```js
-const workshop = steam.workshop
+const workshop = Steam.Session.Helpers.workshop
 const ids = workshop.getSubscribedItems()
 for (const id of ids) {
   const info = workshop.installInfo(id)
@@ -80,19 +82,19 @@ For public browsing, call `getAllItems(1, 0, 0, appId, appId, { searchText: 'map
 ## Events, app information and controllers
 
 ```js
-const { callback } = steam
+const { callback } = Steam.Session.Helpers
 const handler = callback.register(callback.SteamCallback.PersonaStateChange, change => {
-  if (change.steamId === steam.localplayer.getSteamId().steamId64) {
-    console.log(steam.localplayer.getName())
+  if (change.steamId === Steam.Session.Helpers.localplayer.getSteamId().steamId64) {
+    console.log(Steam.Session.Friends.GetPersonaName())
   }
 })
 // Disconnect when the view closes.
 handler.disconnect()
 ```
 
-Use `localplayer.setRichPresence(key, value)` for a game status. Remove only that key with `setRichPresence(key, null)`. `utils.isSteamRunningOnSteamDeck()` checks the SDK hardware type. `utils.showFloatingGamepadTextInput(mode, x, y, width, height)` asks Steam for a keyboard at the focused field.
+Use `Steam.Session.Helpers.localplayer.setRichPresence(key, value)` for a game status. Remove only that key with `setRichPresence(key, null)`. `Steam.Session.Helpers.utils.isSteamRunningOnSteamDeck()` checks the SDK hardware type. `Steam.Session.Helpers.utils.showFloatingGamepadTextInput(mode, x, y, width, height)` asks Steam for a keyboard at the focused field.
 
-`apps.isSubscribedApp(id)`, `apps.isAppInstalled(id)` and `apps.appInstallDir(id)` check the signed-in user’s license and local installation. The optional `apps.getAppName(id)` and `apps.getAppData(id, 'name')` helpers use the Steam client’s historical `STEAMAPPS_INTERFACE_VERSION001` interface on 64-bit machines. This name lookup is outside the current SDK’s documented method set. It can return `null` when unavailable. Keep a fallback name in your own catalogue.
+`Steam.Session.Helpers.apps.isSubscribedApp(id)`, `Steam.Session.Helpers.apps.isAppInstalled(id)` and `Steam.Session.Helpers.apps.appInstallDir(id)` check the signed-in user’s license and local installation. The optional `Steam.Session.Helpers.apps.getAppName(id)` and `Steam.Session.Helpers.apps.getAppData(id, 'name')` helpers use the Steam client’s historical `STEAMAPPS_INTERFACE_VERSION001` interface on 64-bit machines. This name lookup is outside the current SDK’s documented method set. It can return `null` when unavailable. Keep a fallback name in your own catalogue.
 
 ## Verify a player on your server
 
@@ -100,7 +102,7 @@ Use a fresh service identity supplied by your trusted backend. Send the ticket o
 
 ```js
 // Client. The application supplies identity and sendToServer.
-const ticket = await steam.auth.getAuthTicketForWebApi(identity, 10)
+const ticket = await Steam.Session.Helpers.auth.getAuthTicketForWebApi(identity, 10)
 try {
   await sendToServer(ticket.getBytes())
 } finally {
@@ -110,14 +112,14 @@ try {
 
 ```js
 // Server. The server looks up the expected identity for this sign-in attempt.
-const player = await verifyAuthTicket(ticketBytes, {
+const player = await Steam.Web.VerifyAuthTicket(ticketBytes, {
   appId: Number(process.env.GAME_APP_ID),
   identity: expectedIdentity,
   key: process.env.STEAM_PUBLISHER_KEY,
 })
 ```
 
-Import `verifyAuthTicket` from the same package. Use the returned Steam ID as the verified identity. Expire sign-in challenges after use. Never log ticket bytes, API keys or request URLs containing tickets.
+Import `Steam` from the same package. Use the returned Steam ID as the verified identity. Expire sign-in challenges after use. Never log ticket bytes, API keys or request URLs containing tickets.
 
 ## Package a game
 

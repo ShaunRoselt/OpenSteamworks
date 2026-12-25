@@ -1,14 +1,14 @@
 (load (merge-pathnames "../../protocol.lisp" *load-truename*))
 (in-package :steam-protocol)
 
-(let ((client (connect-worker)))
+(let ((client (|Steam.Protocol.Open|)))
   (when (sb-alien:null-alien client) (error "Cannot start worker"))
   (unwind-protect
        (progn
-         (write-line (request client "{\"method\":\"catalog\",\"service\":\"PublishedFile\"}"))
-         (write-line (request client "{\"method\":\"describe\",\"operation\":\"PublishedFile.Vote\"}"))
-         (write-line (request client "{\"method\":\"catalog\",\"service\":\"GameServerClient\"}"))
+         (write-line (|Steam.Protocol.Request| client "{\"method\":\"Steam.Protocol.Catalog\",\"service\":\"PublishedFile\"}"))
+         (write-line (|Steam.Protocol.Request| client "{\"method\":\"Steam.Protocol.Describe\",\"operation\":\"PublishedFile.Vote\"}"))
+         (write-line (|Steam.Protocol.Request| client "{\"method\":\"Steam.Protocol.Catalog\",\"service\":\"GameServerClient\"}"))
          (when (equal "1" (sb-ext:posix-getenv "OPENSTEAMWORKS_PROTOCOL_LIVE"))
-           (write-line (request client "{\"method\":\"connect\",\"mode\":\"anonymous\"}"))
-           (write-line (request client "{\"method\":\"app\",\"appId\":480}"))))
-    (close-worker client)))
+           (write-line (|Steam.Protocol.Request| client "{\"method\":\"Steam.Protocol.Connect\",\"mode\":\"anonymous\"}"))
+           (write-line (|Steam.Protocol.Request| client "{\"method\":\"Steam.Protocol.App\",\"appId\":480}"))))
+    (|Steam.Protocol.Close| client)))

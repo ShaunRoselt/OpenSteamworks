@@ -1,8 +1,8 @@
-(require '[opensteamworks.protocol :as steam])
-(with-open [client (steam/open)]
-  (println (steam/request client "{\"method\":\"catalog\",\"service\":\"PublishedFile\"}"))
-  (println (steam/request client "{\"method\":\"describe\",\"operation\":\"PublishedFile.Vote\"}"))
-  (println (steam/request client "{\"method\":\"catalog\",\"service\":\"GameServerClient\"}"))
+(import 'org.opensteamworks.Steam$Protocol)
+(with-open [client (Steam$Protocol/Open)]
+  (println (Steam$Protocol/Request client "{\"method\":\"Steam.Protocol.Catalog\",\"service\":\"PublishedFile\"}"))
+  (println (Steam$Protocol/Request client "{\"method\":\"Steam.Protocol.Describe\",\"operation\":\"PublishedFile.Vote\"}"))
+  (println (Steam$Protocol/Request client "{\"method\":\"Steam.Protocol.Catalog\",\"service\":\"GameServerClient\"}"))
   (when (= "1" (System/getenv "OPENSTEAMWORKS_PROTOCOL_LIVE"))
-    (println (steam/request client "{\"method\":\"connect\",\"mode\":\"anonymous\"}"))
-    (println (steam/request client "{\"method\":\"app\",\"appId\":480}"))))
+    (println (Steam$Protocol/Request client "{\"method\":\"Steam.Protocol.Connect\",\"mode\":\"anonymous\"}"))
+    (println (Steam$Protocol/Request client "{\"method\":\"Steam.Protocol.App\",\"appId\":480}"))))

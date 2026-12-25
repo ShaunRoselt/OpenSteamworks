@@ -4,6 +4,8 @@ Start with three small programs. The first checks your installation. The second 
 
 The **SDK** connects a game to Steam on the same computer. The **Web API** sends requests over the internet. You can try these examples without publishing a game or getting a Web API key.
 
+Learn three starting points. Use `Steam.Session` for the desktop SDK, `Steam.Web` for HTTP requests and `Steam.Protocol` for a separate Steam connection. The examples show how to spell these in your language. See the [shared call guide](../docs/steam.md) to switch languages.
+
 ## Get ready
 
 Use current GNU Fortran with Fortran 2023 support. Set `FC` to select a different executable. The runner compiles the module before each example.
@@ -15,6 +17,8 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
 ## Steam Client Protocol
+
+Use `Steam.Protocol.Catalog` to find services and `Steam.Protocol.Describe` to read an operation’s fields. In a request object, put the full path in `method`. Service names such as `PublishedFile.Vote` go in `operation`.
 
 The [example](examples/14-client-protocol/) looks up the Workshop voting instructions offline. It never casts a vote. Follow the [one-time setup](../docs/client-protocol.md#try-the-anonymous-example) and run this from the repository root.
 
@@ -37,19 +41,19 @@ python3 tools/example.py fortran version
 
 ```fortran
 program main
-  use opensteamworks
+  use steam
   implicit none
-  print '(i0)', Version()
+  print '(i0)', Steam_Session_Version()
 end program
 ```
 
-`use opensteamworks` makes the functions visible. `i0` prints an integer without padding.
+`Steam_Session_Version` reads the SDK version from the local library. Run this first to check that your program can find the right files.
 
 **Expected output** is `165`, which represents Steamworks SDK 1.65. This is the SDK version used for this build.
 
 ## 2. Read Steam’s clock
 
-Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. Here we use `GetServerInfo`.
+Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. The binding selects `ISteamWebAPIUtil_GetServerInfo_v1` for you.
 
 ```sh
 python3 tools/example.py fortran time
@@ -59,25 +63,25 @@ python3 tools/example.py fortran time
 
 ```fortran
 program main
-  use opensteamworks
+  use steam
   implicit none
   type(c_ptr) :: request
   integer(c_int32_t) :: status
 
-  request = WebCreate(0_c_int8_t, c_null_char)
+  request = Steam_Web_Create(0_c_int8_t, c_null_char)
   if (.not. c_associated(request)) error stop "Request failed"
-  status = WebSend(request, ISteamWebAPIUtil_GetServerInfo_v1)
+  status = Steam_Web_Utils_GetServerInfo(request)
   if (status == 200) then
-    print '(a)', steam_text(WebData(request))
+    print '(a)', steam_text(Steam_Web_Data(request))
   else
-    print '(a)', steam_text(WebError(request))
+    print '(a)', steam_text(Steam_Web_Error(request))
   end if
-  call WebFree(request)
+  call Steam_Web_Free(request)
   if (status /= 200) error stop "Request failed"
 end program
 ```
 
-`c_null_char` marks the end of text passed to C. `steam_text` copies a returned string before the request is released.
+Pass the request to `Steam_Web_Utils_GetServerInfo`. HTTP status `200` means the request succeeded. Read the reply before releasing the request.
 
 **Expected output** is a short JSON reply. Look for `servertime`, a count of seconds since 1 January 1970 UTC, and `servertimestring`, a readable date.
 
@@ -95,20 +99,20 @@ python3 tools/example.py fortran player --app-id 480
 
 ```fortran
 program main
-  use opensteamworks
+  use steam
   implicit none
 
-  if (Init() /= 0) then
-    print '(a)', steam_text(Error())
+  if (Steam_Session_Init() /= 0) then
+    print '(a)', steam_text(Steam_Session_Error())
     error stop
   end if
   print '(a,a)', "Player: ", &
-    steam_text(ISteamFriends_GetPersonaName())
-  call Shutdown()
+    steam_text(Steam_Session_Friends_GetPersonaName())
+  call Steam_Session_Shutdown()
 end program
 ```
 
-Check the return code from `Init` before reading Steam data. Call `Shutdown` once you finish.
+`Steam_Session_Friends_GetPersonaName` reads the display name of the signed-in player. Keep the session open until you have finished reading the result.
 
 **Expected output** is the display name from your Steam profile. The name can change. Use a Steam ID if your game needs a lasting player identifier.
 
@@ -122,7 +126,7 @@ These short desktop programs can wait for Steam. In a game, process [events](../
 
 ### 4. [Achievements](examples/04-achievements/main.f90)
 
-Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
+`Steam_Session_Achievements_GetState` — Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
 
 ```sh
 python3 tools/example.py fortran achievements --app-id 480
@@ -132,7 +136,7 @@ python3 tools/example.py fortran achievements --app-id 480
 
 ### 5. [Leaderboards](examples/05-leaderboards/main.f90)
 
-Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
+`Steam_Session_Leaderboards_Find` — Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
 
 ```sh
 python3 tools/example.py fortran leaderboards --app-id 480
@@ -142,7 +146,7 @@ python3 tools/example.py fortran leaderboards --app-id 480
 
 ### 6. [Steam Cloud](examples/06-steam-cloud/main.f90)
 
-Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
+`Steam_Session_Cloud_GetFileCount` — Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
 
 ```sh
 python3 tools/example.py fortran cloud --app-id 480
@@ -152,7 +156,7 @@ python3 tools/example.py fortran cloud --app-id 480
 
 ### 7. [Rich Presence](examples/07-rich-presence/main.f90)
 
-Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
+`Steam_Session_Friends_GetFriendRichPresenceKeyCount` — Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
 
 ```sh
 python3 tools/example.py fortran presence --app-id 480
@@ -162,7 +166,7 @@ python3 tools/example.py fortran presence --app-id 480
 
 ### 8. [Workshop subscriptions](examples/08-workshop/main.f90)
 
-Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
+`Steam_Session_Workshop_GetNumSubscribedItems` — Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
 
 ```sh
 python3 tools/example.py fortran workshop --app-id 480
@@ -170,7 +174,7 @@ python3 tools/example.py fortran workshop --app-id 480
 
 ### 9. [Friends](examples/09-friends/main.f90)
 
-Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
+`Steam_Session_Friends_GetFriendCount` — Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
 
 ```sh
 python3 tools/example.py fortran friends --app-id 480
@@ -178,7 +182,7 @@ python3 tools/example.py fortran friends --app-id 480
 
 ### 10. [Downloadable content](examples/10-dlc/main.f90)
 
-Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
+`Steam_Session_Apps_GetDLCCount` — Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
 
 ```sh
 python3 tools/example.py fortran dlc --app-id 480
@@ -186,7 +190,7 @@ python3 tools/example.py fortran dlc --app-id 480
 
 ### 11. [Game language](examples/11-language/main.f90)
 
-Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
+`Steam_Session_Apps_GetCurrentGameLanguage` — Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
 
 ```sh
 python3 tools/example.py fortran language --app-id 480
@@ -194,7 +198,7 @@ python3 tools/example.py fortran language --app-id 480
 
 ### 12. [Battery and Big Picture](examples/12-battery/main.f90)
 
-Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
+`Steam_Session_Utils_GetCurrentBatteryPower` — Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
 
 ```sh
 python3 tools/example.py fortran battery --app-id 480
@@ -202,7 +206,7 @@ python3 tools/example.py fortran battery --app-id 480
 
 ### 13. [Current players](examples/13-player-count/main.f90)
 
-Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
+`Steam_Session_Stats_GetCurrentPlayers` — Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
 
 ```sh
 python3 tools/example.py fortran players --app-id 480
@@ -210,7 +214,7 @@ python3 tools/example.py fortran players --app-id 480
 
 ## Use it in your game
 
-Compile `opensteamworks.f90` before your own sources. Keep Steam IDs in `integer(c_int64_t)` to preserve their bits. Fortran uses signed storage for unsigned fields. For long names, look up the C name in the module’s `bind` declaration.
+Compile `opensteamworks.f90` first, then `steam.f90` and your game. Use `integer(c_int64_t)` for IDs. The module uses underscores to separate names.
 
 ## Running in a browser
 

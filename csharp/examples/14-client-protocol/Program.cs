@@ -1,12 +1,12 @@
 using System;
 using OpenSteamworks;
 
-using var client = new SteamProtocol();
-Console.WriteLine(client.Request("""{"method":"catalog","service":"PublishedFile"}"""));
-Console.WriteLine(client.Request("""{"method":"describe","operation":"PublishedFile.Vote"}"""));
-Console.WriteLine(client.Request("""{"method":"catalog","service":"GameServerClient"}"""));
+using var client = Steam.Protocol.Open();
+Console.WriteLine(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}"""));
+Console.WriteLine(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}"""));
+Console.WriteLine(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}"""));
 if (Environment.GetEnvironmentVariable("OPENSTEAMWORKS_PROTOCOL_LIVE") == "1")
 {
-    Console.WriteLine(client.Request("""{"method":"connect","mode":"anonymous"}"""));
-    Console.WriteLine(client.Request("""{"method":"app","appId":480}"""));
+    Console.WriteLine(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Connect","mode":"anonymous"}"""));
+    Console.WriteLine(Steam.Protocol.Request(client, """{"method":"Steam.Protocol.App","appId":480}"""));
 }

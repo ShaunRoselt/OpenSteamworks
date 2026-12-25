@@ -1,8 +1,9 @@
 import Steam
+import qualified SteamAPI as Steam
 
 main :: IO ()
-main = withSteam $ do
-  result1 <- c_ISteamUtils_GetCurrentBatteryPower
+main = Steam.steam_Session_With $ do
+  result1 <- Steam.steam_Session_Utils_GetCurrentBatteryPower
   putStrLn ("Battery: " ++ show result1)
-  result2 <- c_ISteamUtils_IsSteamInBigPictureMode
+  result2 <- Steam.steam_Session_Utils_IsSteamInBigPictureMode
   putStrLn ("Big Picture: " ++ show result2)

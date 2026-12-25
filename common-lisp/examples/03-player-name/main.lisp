@@ -1,5 +1,6 @@
 (load (merge-pathnames "../../opensteamworks.lisp" *load-truename*))
+(load (merge-pathnames "../../steam.lisp" *load-truename*))
 (in-package :opensteamworks)
 
-(with-steam
-  (format t "Player: ~A~%" (|ISteamFriends_GetPersonaName|)))
+(|Steam.Session.With|
+  (format t "Player: ~A~%" (|Steam.Session.Friends.GetPersonaName|)))

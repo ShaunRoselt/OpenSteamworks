@@ -1,14 +1,14 @@
 program main
-  use opensteamworks
+  use steam
   implicit none
 
-  if (Init() /= 0) then
-    print '(a)', steam_text(Error())
+  if (Steam_Session_Init() /= 0) then
+    print '(a)', steam_text(Steam_Session_Error())
     error stop
   end if
   print '(a,i0)', "Battery: ", &
-    iand(int(ISteamUtils_GetCurrentBatteryPower()), 255)
+    iand(int(Steam_Session_Utils_GetCurrentBatteryPower()), 255)
   print '(a,i0)', "Big Picture: ", &
-    ISteamUtils_IsSteamInBigPictureMode()
-  call Shutdown()
+    Steam_Session_Utils_IsSteamInBigPictureMode()
+  call Steam_Session_Shutdown()
 end program

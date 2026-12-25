@@ -4,27 +4,27 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/ShaunRoselt/OpenSteamworks/go/protocol"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/protocol"
 )
 
 func main() {
-	client, err := protocol.Open()
+	client, err := Steam.Protocol.Open()
 	if err != nil {
 		panic(err)
 	}
-	defer client.Close()
+	defer Steam.Protocol.Close(client)
 	show := func(input map[string]any) {
-		reply, err := client.Request(input)
+		reply, err := Steam.Protocol.Request(client, input)
 		if err != nil {
 			panic(err)
 		}
 		fmt.Print(string(reply))
 	}
-	show(map[string]any{"method": "catalog", "service": "PublishedFile"})
-	show(map[string]any{"method": "describe", "operation": "PublishedFile.Vote"})
-	show(map[string]any{"method": "catalog", "service": "GameServerClient"})
+	show(map[string]any{"method": "Steam.Protocol.Catalog", "service": "PublishedFile"})
+	show(map[string]any{"method": "Steam.Protocol.Describe", "operation": "PublishedFile.Vote"})
+	show(map[string]any{"method": "Steam.Protocol.Catalog", "service": "GameServerClient"})
 	if os.Getenv("OPENSTEAMWORKS_PROTOCOL_LIVE") == "1" {
-		show(map[string]any{"method": "connect", "mode": "anonymous"})
-		show(map[string]any{"method": "app", "appId": 480})
+		show(map[string]any{"method": "Steam.Protocol.Connect", "mode": "anonymous"})
+		show(map[string]any{"method": "Steam.Protocol.App", "appId": 480})
 	}
 }

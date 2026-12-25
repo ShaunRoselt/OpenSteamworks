@@ -25,6 +25,7 @@ export type DesktopSession = Session & DesktopFeatures
 export function init(options?: number | (InitOptions & { server?: undefined })): DesktopSession
 export function init(options: InitOptions): Session
 export interface Session {
+  readonly closed: boolean
   raw: Native
   request<K extends keyof Native>(method: K, ...args: Parameters<Native[K]>): Promise<Event>
   onEvent(listener: (event: Event) => void): () => boolean
@@ -52,3 +53,4 @@ export function verifyAuthTicket(
     signal?: AbortSignal
   },
 ): Promise<{ steamId64: bigint; ownerSteamId64: bigint | null; vacBanned: boolean; publisherBanned: boolean }>
+export const Steam: import('./steam.js').SteamAPI

@@ -1,15 +1,15 @@
-import opensteamworks.native;
+import opensteamworks.steam;
 import std.stdio : writeln;
 import std.exception : enforce;
 import std.string : fromStringz;
 
 void main() {
-    enforce(Init() == 0, fromStringz(opensteamworks.native.Error()).idup);
-    scope(exit) Shutdown();
-    auto count = opensteamworks.native.ISteamFriends_GetFriendCount(4);
+    enforce(Steam.Session.Init() == 0, fromStringz(Steam.Session.Error()).idup);
+    scope(exit) Steam.Session.Shutdown();
+    auto count = Steam.Session.Friends.GetFriendCount(4);
     writeln("Friends: ", count);
     if (count > 0) {
-        auto friendId = opensteamworks.native.ISteamFriends_GetFriendByIndex(0, 4);
-        writeln("First friend: ", fromStringz(opensteamworks.native.ISteamFriends_GetFriendPersonaName(friendId)));
+        auto friendId = Steam.Session.Friends.GetFriendByIndex(0, 4);
+        writeln("First friend: ", fromStringz(Steam.Session.Friends.GetFriendPersonaName(friendId)));
     }
 }

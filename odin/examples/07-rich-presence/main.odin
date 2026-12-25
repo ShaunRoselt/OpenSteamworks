@@ -2,25 +2,25 @@ package main
 
 import "core:fmt"
 import "core:os"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    if steam.Init() != 0 {
-        fmt.println(steam.Error())
+    if Steam.Session.Init() != 0 {
+        fmt.println(Steam.Session.Error())
         return
     }
-    defer steam.Shutdown()
-    player := steam.ISteamUser_GetSteamID()
-    keys := steam.ISteamFriends_GetFriendRichPresenceKeyCount(player)
+    defer Steam.Session.Shutdown()
+    player := Steam.Session.User.GetSteamID()
+    keys := Steam.Session.Friends.GetFriendRichPresenceKeyCount(player)
     fmt.println("Active keys:", keys)
-    fmt.println("Status:", steam.ISteamFriends_GetFriendRichPresence(player, "status"))
+    fmt.println("Status:", Steam.Session.Friends.GetFriendRichPresence(player, "status"))
     if os.get_env("OPENSTEAMWORKS_EXAMPLE_APPLY", context.temp_allocator) == "1" {
         if keys == 0 {
-            published := steam.ISteamFriends_SetRichPresence("status", "Exploring level 1")
+            published := Steam.Session.Friends.SetRichPresence("status", "Exploring level 1")
             fmt.println("Published:", published)
             if published != 0 {
-                steam.PumpFor(5000)
-                fmt.println("Cleared:", steam.ISteamFriends_SetRichPresence("status", ""))
+                Steam.Session.PumpFor(5000)
+                fmt.println("Cleared:", Steam.Session.Friends.SetRichPresence("status", ""))
             }
         }
     }

@@ -172,6 +172,9 @@ function init(options = {}) {
   }
   if (interval > 0) timer = setInterval(poll, interval).unref()
   const session = {
+    get closed() {
+      return closed
+    },
     raw,
     request,
     poll,
@@ -268,3 +271,4 @@ exports.verifyAuthTicket = async function verifyAuthTicket(ticket, { appId, iden
     publisherBanned: !!result.publisherbanned,
   }
 }
+exports.Steam = require('./steam.cjs')(exports)

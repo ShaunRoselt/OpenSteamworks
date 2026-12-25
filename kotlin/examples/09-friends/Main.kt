@@ -1,11 +1,10 @@
-import org.opensteamworks.kotlin.native
-import org.opensteamworks.kotlin.withSteam
+import org.opensteamworks.Steam
 
-fun main() = withSteam {
-    val count = native.ISteamFriends_GetFriendCount(4)
+fun main() = Steam.Session.Init().use {
+    val count = Steam.Session.Friends.GetFriendCount(4)
     println("Friends: " + count)
     if (count > 0) {
-        val friendId = native.ISteamFriends_GetFriendByIndex(0, 4)
-        println("First friend: " + native.ISteamFriends_GetFriendPersonaName(friendId))
+        val friendId = Steam.Session.Friends.GetFriendByIndex(0, 4)
+        println("First friend: " + Steam.Session.Friends.GetFriendPersonaName(friendId))
     }
 }

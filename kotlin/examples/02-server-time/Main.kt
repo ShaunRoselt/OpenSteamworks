@@ -1,4 +1,3 @@
-import org.opensteamworks.Web
-import org.opensteamworks.kotlin.request
+import org.opensteamworks.Steam
 
-fun main() = println(request(Web.ISteamWebAPIUtil_GetServerInfo_v1))
+fun main() = println(Steam.Web.Utils.GetServerInfo())

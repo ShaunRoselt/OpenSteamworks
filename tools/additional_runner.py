@@ -51,8 +51,11 @@ def build_module(run, language, folder, out, lib, *, tickets=False):
     run(os.getenv("CC", "cc"), *shared, *options, folder / (name + ".c"), *flags, "-o", target, cwd=out)
     if language == "perl":
         shutil.copy2(folder / (name + ".pm"), out)
+        if not tickets:
+            shutil.copy2(folder / "Steam.pm", out)
     elif not tickets:
         shutil.copy2(folder / "steam.lua", out)
+        shutil.copy2(folder / "SteamAPI.lua", out)
     return suffix
 
 
@@ -77,6 +80,7 @@ def example(run, language, folder, src, lib, flags, out, exe):
             os.getenv("FC", "gfortran"),
             "-std=f2023",
             folder / "opensteamworks.f90",
+            folder / "steam.f90",
             src / "main.f90",
             *flags,
             "-o",

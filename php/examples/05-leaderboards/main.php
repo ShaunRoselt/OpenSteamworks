@@ -1,22 +1,21 @@
 <?php
-require_once __DIR__.'/../../OpenSteamworks.php';
-use OpenSteamworks\Library;
+require_once __DIR__.'/../../Steam.php';
+use OpenSteamworks\Steam;
 
-$steam = Library::native();
-if ($steam->Init() !== 0) throw new RuntimeException($steam->Error());
+if (Steam::$Session->Init() !== 0) throw new RuntimeException(Steam::$Session->Error());
 try {
-    $lookup = $steam->ISteamUserStats_FindLeaderboard("Quickest Win");
-    $board = $steam->WaitForLeaderboard($lookup, 10000);
+    $lookup = Steam::$Session->Leaderboards->Find("Quickest Win");
+    $board = Steam::$Session->Leaderboards->WaitForHandle($lookup, 10000);
     if ($board == 0) {
-        echo "Lookup failed: ", $steam->Error(), PHP_EOL;
+        echo "Lookup failed: ", Steam::$Session->Error(), PHP_EOL;
     }
     if ($board != 0) {
-        echo "Entries: ", $steam->ISteamUserStats_GetLeaderboardEntryCount($board), PHP_EOL;
+        echo "Entries: ", Steam::$Session->Leaderboards->GetEntryCount($board), PHP_EOL;
         if (getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") === "1") {
-            $upload = $steam->UploadBestScore($board, 1200);
-            echo "Global rank: ", $steam->WaitForLeaderboardRank($upload, 10000), PHP_EOL;
+            $upload = Steam::$Session->Leaderboards->UploadBestScore($board, 1200);
+            echo "Global rank: ", Steam::$Session->Leaderboards->WaitForRank($upload, 10000), PHP_EOL;
         }
     }
 } finally {
-    $steam->Shutdown();
+    Steam::$Session->Shutdown();
 }

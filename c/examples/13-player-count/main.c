@@ -1,12 +1,12 @@
-#include "opensteamworks.h"
+#include "../../../cpp/steam.h"
 #include <stdio.h>
 
 int main(void) {
-    if (osw_Init() != 0) {
-        puts(osw_Error());
+    if (Steam.Session.Init() != 0) {
+        puts(Steam.Session.Error());
         return 1;
     }
-    uint64_t requestId = osw_ISteamUserStats_GetNumberOfCurrentPlayers();
-    printf("Current players: %d\n", (int)osw_WaitForPlayerCount(requestId, 10000));
-    osw_Shutdown();
+    uint64_t requestId = Steam.Session.Stats.GetCurrentPlayers();
+    printf("Current players: %d\n", (int)Steam.Session.Stats.WaitForPlayerCount(requestId, 10000));
+    Steam.Session.Shutdown();
 }

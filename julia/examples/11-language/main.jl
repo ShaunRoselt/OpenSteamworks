@@ -1,6 +1,6 @@
 import OpenSteamworks as Steam
 
-Steam.withsteam() do
-    println("Game language: ", unsafe_string(Steam.ISteamApps_GetCurrentGameLanguage()))
-    println("Steam language: ", unsafe_string(Steam.ISteamUtils_GetSteamUILanguage()))
+Steam.Session.With() do
+    println("Game language: ", Steam.Session.Apps.GetCurrentGameLanguage())
+    println("Steam language: ", Steam.Session.Utils.GetSteamUILanguage())
 end

@@ -2,6 +2,5 @@
 #r "../../bin/Release/net10.0/OpenSteamworks.FSharp.dll"
 
 open OpenSteamworks
-open OpenSteamworks.FSharp
 
-printfn "%d" (Native.Version())
+printfn "%d" (Steam.Session.Version())

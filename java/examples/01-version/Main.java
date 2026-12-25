@@ -1,5 +1,5 @@
-import org.opensteamworks.*;
+import org.opensteamworks.Steam;
 
 void main() {
-    IO.println(Steam.API.Version());
+    IO.println(Steam.Session.Version());
 }

@@ -1,14 +1,13 @@
-import org.opensteamworks.kotlin.native
-import org.opensteamworks.kotlin.withSteam
+import org.opensteamworks.Steam
 
-fun main() = withSteam {
-    val count = native.ISteamUGC_GetNumSubscribedItems(0)
+fun main() = Steam.Session.Init().use {
+    val count = Steam.Session.Workshop.GetNumSubscribedItems(0)
     println("Subscriptions: " + count)
     if (count > 0) {
-        val item = native.FirstSubscribedItem()
+        val item = Steam.Session.Workshop.FirstSubscribedItem()
         if (item != 0L) {
             println("Published file ID: " + item)
-            println("State flags: " + native.ISteamUGC_GetItemState(item))
+            println("State flags: " + Steam.Session.Workshop.GetItemState(item))
         }
     }
 }

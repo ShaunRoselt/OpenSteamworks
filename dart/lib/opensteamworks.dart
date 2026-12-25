@@ -3,9 +3,11 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:ffi/ffi.dart';
 import 'src/bindings.dart';
+import 'protocol.dart';
 
 export 'src/bindings.dart';
 export 'protocol.dart';
+part 'src/steam.dart';
 
 DynamicLibrary _load(String name, String? path) {
   final file = Platform.isWindows

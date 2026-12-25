@@ -1,13 +1,14 @@
-local steam <close> = require("steam").start()
-local lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win")
-local board = steam.WaitForLeaderboard(lookup, 10000)
+local Steam = require("SteamAPI")
+local session <close> = Steam.Session.Open()
+local lookup = Steam.Session.Leaderboards.Find("Quickest Win")
+local board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
 if board == 0 then
-  print("Lookup failed:", steam.Error())
+  print("Lookup failed:", Steam.Session.Error())
 end
 if board ~= 0 then
-  print("Entries:", steam.ISteamUserStats_GetLeaderboardEntryCount(board))
+  print("Entries:", Steam.Session.Leaderboards.GetEntryCount(board))
   if os.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1" then
-    local upload = steam.UploadBestScore(board, 1200)
-    print("Global rank:", steam.WaitForLeaderboardRank(upload, 10000))
+    local upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200)
+    print("Global rank:", Steam.Session.Leaderboards.WaitForRank(upload, 10000))
   end
 end

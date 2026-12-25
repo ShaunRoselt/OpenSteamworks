@@ -1,6 +1,7 @@
 (load (merge-pathnames "../../opensteamworks.lisp" *load-truename*))
+(load (merge-pathnames "../../steam.lisp" *load-truename*))
 (in-package :opensteamworks)
 
-(with-steam
-  (format t "Game language: ~A~%" (|ISteamApps_GetCurrentGameLanguage|))
-  (format t "Steam language: ~A~%" (|ISteamUtils_GetSteamUILanguage|)))
+(|Steam.Session.With|
+  (format t "Game language: ~A~%" (|Steam.Session.Apps.GetCurrentGameLanguage|))
+  (format t "Steam language: ~A~%" (|Steam.Session.Utils.GetSteamUILanguage|)))

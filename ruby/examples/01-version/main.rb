@@ -1,3 +1,3 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-puts OpenSteamworks.native.Version
+puts Steam.Session.Version()

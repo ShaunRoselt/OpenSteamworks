@@ -1,6 +1,6 @@
-#include "opensteamworks.h"
+#include "../../../cpp/steam.h"
 #include <stdio.h>
 
 int main(void) {
-    printf("%u\n", osw_Version());
+    printf("%u\n", Steam.Session.Version());
 }

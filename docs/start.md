@@ -1,5 +1,7 @@
 # Build OpenSteamworks for your first game
 
+The [shared call guide](steam.md) explains `Steam.Session`, `Steam.Web` and `Steam.Protocol`.
+
 Choose a [language tutorial](languages.md) first. You only need the desktop build once for a given operating system and CPU. The examples are short programs that you run separately.
 
 ## Try the Web API first

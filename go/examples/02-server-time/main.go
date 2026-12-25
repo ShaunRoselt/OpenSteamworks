@@ -2,12 +2,12 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/web"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 )
 
 func main() {
-	data, err := web.Request(web.ISteamWebAPIUtil_GetServerInfo_v1, nil, "", false)
+	data, err := Steam.Web.Utils.GetServerInfo()
 	if err != nil {
 		log.Fatal(err)
 	}

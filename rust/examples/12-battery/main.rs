@@ -1,9 +1,8 @@
+use opensteamworks::Steam;
+
 fn main() -> Result<(), String> {
-    let _session = opensteamworks::Session::new()?;
-    // The SDK is initialized and all borrowed strings are copied before shutdown.
-    unsafe {
-        println!("Battery: {}", opensteamworks::ISteamUtils_GetCurrentBatteryPower());
-        println!("Big Picture: {}", opensteamworks::ISteamUtils_IsSteamInBigPictureMode());
-    }
+    let _session = Steam.Session.Init()?;
+    println!("Battery: {}", Steam.Session.Utils.GetCurrentBatteryPower());
+    println!("Big Picture: {}", Steam.Session.Utils.IsSteamInBigPictureMode());
     Ok(())
 }

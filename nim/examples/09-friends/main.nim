@@ -1,12 +1,12 @@
-import oswNative
+import steam_api
 
 proc main() =
-  if Init() != 0: raise newException(IOError, $Error())
-  defer: Shutdown()
-  let count = ISteamFriends_GetFriendCount(4)
+  if Steam.Session.Init() != 0: raise newException(IOError, $Steam.Session.Error())
+  defer: Steam.Session.Shutdown()
+  let count = Steam.Session.Friends.GetFriendCount(4)
   echo "Friends: ", count
   if count > 0:
-    let friendId = ISteamFriends_GetFriendByIndex(0, 4)
-    echo "First friend: ", ISteamFriends_GetFriendPersonaName(friendId)
+    let friendId = Steam.Session.Friends.GetFriendByIndex(0, 4)
+    echo "First friend: ", Steam.Session.Friends.GetFriendPersonaName(friendId)
 
 main()

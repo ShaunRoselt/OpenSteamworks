@@ -1,9 +1,9 @@
-import oswNative
+import steam_api
 
 proc main() =
-  if Init() != 0: raise newException(IOError, $Error())
-  defer: Shutdown()
-  let requestId = ISteamUserStats_GetNumberOfCurrentPlayers()
-  echo "Current players: ", WaitForPlayerCount(requestId, 10000)
+  if Steam.Session.Init() != 0: raise newException(IOError, $Steam.Session.Error())
+  defer: Steam.Session.Shutdown()
+  let requestId = Steam.Session.Stats.GetCurrentPlayers()
+  echo "Current players: ", Steam.Session.Stats.WaitForPlayerCount(requestId, 10000)
 
 main()

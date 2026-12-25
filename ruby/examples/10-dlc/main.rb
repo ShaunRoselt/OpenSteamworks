@@ -1,17 +1,16 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-steam = OpenSteamworks.native
-raise steam.Error unless steam.Init.zero?
+raise Steam.Session.Error unless Steam.Session.Init.zero?
 begin
-  count = steam.ISteamApps_GetDLCCount()
+  count = Steam.Session.Apps.GetDLCCount()
   puts "DLC entries: #{count}"
   if count > 0
-    app_id = steam.DlcAppIdAt(0)
+    app_id = Steam.Session.Apps.GetDLCAppID(0)
     if app_id != 0
       puts "First DLC App ID: #{app_id}"
-      puts "Installed: #{steam.ISteamApps_BIsDlcInstalled(app_id)}"
+      puts "Installed: #{Steam.Session.Apps.IsDLCInstalled(app_id)}"
     end
   end
 ensure
-  steam.Shutdown
+  Steam.Session.Shutdown
 end

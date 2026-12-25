@@ -7,3 +7,9 @@ pub const Client = opaque {
     pub const request = osw_ProtocolRequest;
     pub const close = osw_ProtocolClose;
 };
+
+pub const Protocol = struct {
+    pub const Open = Client.open;
+    pub const Request = Client.request;
+    pub const Close = Client.close;
+};

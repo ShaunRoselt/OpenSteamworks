@@ -1,14 +1,14 @@
 package main
 
 import "core:fmt"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    if steam.Init() != 0 {
-        fmt.println(steam.Error())
+    if Steam.Session.Init() != 0 {
+        fmt.println(Steam.Session.Error())
         return
     }
-    defer steam.Shutdown()
-    fmt.println("Battery:", steam.ISteamUtils_GetCurrentBatteryPower())
-    fmt.println("Big Picture:", steam.ISteamUtils_IsSteamInBigPictureMode())
+    defer Steam.Session.Shutdown()
+    fmt.println("Battery:", Steam.Session.Utils.GetCurrentBatteryPower())
+    fmt.println("Big Picture:", Steam.Session.Utils.IsSteamInBigPictureMode())
 }

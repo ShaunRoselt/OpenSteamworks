@@ -1,25 +1,25 @@
 #include <stdlib.h>
 #include <string.h>
-#include "opensteamworks.h"
+#include "../../../cpp/steam.h"
 #include <stdio.h>
 
 static const char* safeText(const char* text) { return text ? text : ""; }
 
 int main(void) {
-    if (osw_Init() != 0) {
-        puts(osw_Error());
+    if (Steam.Session.Init() != 0) {
+        puts(Steam.Session.Error());
         return 1;
     }
-    printf("Enabled for account: %llu\n", (unsigned long long)osw_ISteamRemoteStorage_IsCloudEnabledForAccount());
-    printf("Enabled for game: %llu\n", (unsigned long long)osw_ISteamRemoteStorage_IsCloudEnabledForApp());
-    printf("Files: %d\n", (int)osw_ISteamRemoteStorage_GetFileCount());
+    printf("Enabled for account: %llu\n", (unsigned long long)Steam.Session.Cloud.IsCloudEnabledForAccount());
+    printf("Enabled for game: %llu\n", (unsigned long long)Steam.Session.Cloud.IsCloudEnabledForApp());
+    printf("Files: %d\n", (int)Steam.Session.Cloud.GetFileCount());
     if (getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") && strcmp(getenv("OPENSTEAMWORKS_EXAMPLE_APPLY"), "1") == 0) {
-        printf("New save created: %llu\n", (unsigned long long)osw_CloudWriteNewText("opensteamworks-lesson.txt", "level=3"));
+        printf("New save created: %llu\n", (unsigned long long)Steam.Session.Cloud.WriteNewText("opensteamworks-lesson.txt", "level=3"));
     }
-    uint8_t exists = osw_ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt");
+    uint8_t exists = Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt");
     printf("Example save exists: %llu\n", (unsigned long long)exists);
     if (exists != 0) {
-        printf("Save: %s\n", safeText(osw_CloudReadText("opensteamworks-lesson.txt")));
+        printf("Save: %s\n", safeText(Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt")));
     }
-    osw_Shutdown();
+    Steam.Session.Shutdown();
 }

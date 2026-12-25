@@ -4,6 +4,18 @@ Use the Steamworks SDK and Steam Web API from 38 language folders. Each tutorial
 
 [Desktop client for JavaScript and TypeScript](docs/desktop-client.md) · [Framework examples](docs/frameworks.md) · [Game examples](docs/game-examples.md) · [Testing with Steam](docs/live-testing.md) · [Language versions before and after](docs/versions.md) · [Desktop setup](docs/start.md) · [All tutorials and example files](docs/languages.md) · [SDK methods](docs/sdk.md) · [Web API routes](docs/web.md) · [Using Steam events](docs/guide.md)
 
+## Start with Steam
+
+Use the same three paths in each [language tutorial](docs/languages.md). The [call guide](docs/steam.md) explains syntax and cleanup when switching languages.
+
+| Task | Call |
+| --- | --- |
+| Read the local player’s name during a game | `Steam.Session.Friends.GetPersonaName()` |
+| Ask Steam for the time | `Steam.Web.Utils.GetServerInfo()` |
+| Inspect a Workshop operation offline | `Steam.Protocol.Describe("PublishedFile.Vote")` |
+
+The table uses JavaScript syntax. Each tutorial shows a runnable version, including any request handles and the optional client’s JSON messages.
+
 ## Connect without the Steam desktop app
 
 The [Steam Client Protocol](docs/client-protocol.md) is part of each of the 38 bindings. The shared runtime is optional. Connect anonymously to look up a game or approve a separate account in Steam Guard to read your library, see friends and use direct chat. The SDK and Web API have no dependency on this module.

@@ -15,4 +15,4 @@ function resolveProtocol() {
     throw Error('Install the optional OpenSteamworks client protocol package alongside opensteamworks.')
   }
 }
-export const { createProtocol, methods, notifications } = require(resolveProtocol())
+export const { Steam, createProtocol, methods, notifications } = require(resolveProtocol())

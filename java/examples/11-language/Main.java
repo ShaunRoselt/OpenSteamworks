@@ -1,8 +1,8 @@
-import org.opensteamworks.*;
+import org.opensteamworks.Steam;
 
 void main() {
-    try (var session = new Client()) {
-        IO.println("Game language: " + Steam.API.ISteamApps_GetCurrentGameLanguage());
-        IO.println("Steam language: " + Steam.API.ISteamUtils_GetSteamUILanguage());
+    try (var session = Steam.Session.Init()) {
+        IO.println("Game language: " + Steam.Session.Apps.GetCurrentGameLanguage());
+        IO.println("Steam language: " + Steam.Session.Utils.GetSteamUILanguage());
     }
 }

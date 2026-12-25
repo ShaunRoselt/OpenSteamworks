@@ -1,22 +1,22 @@
 import std.process : environment;
-import opensteamworks.native;
+import opensteamworks.steam;
 import std.stdio : writeln;
 import std.exception : enforce;
 import std.string : fromStringz;
 
 void main() {
-    enforce(Init() == 0, fromStringz(opensteamworks.native.Error()).idup);
-    scope(exit) Shutdown();
-    auto lookup = opensteamworks.native.ISteamUserStats_FindLeaderboard("Quickest Win");
-    auto board = opensteamworks.native.WaitForLeaderboard(lookup, 10000);
+    enforce(Steam.Session.Init() == 0, fromStringz(Steam.Session.Error()).idup);
+    scope(exit) Steam.Session.Shutdown();
+    auto lookup = Steam.Session.Leaderboards.Find("Quickest Win");
+    auto board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000);
     if (board == 0) {
-        writeln("Lookup failed: ", fromStringz(opensteamworks.native.Error()));
+        writeln("Lookup failed: ", fromStringz(Steam.Session.Error()));
     }
     if (board != 0) {
-        writeln("Entries: ", opensteamworks.native.ISteamUserStats_GetLeaderboardEntryCount(board));
+        writeln("Entries: ", Steam.Session.Leaderboards.GetEntryCount(board));
         if (environment.get("OPENSTEAMWORKS_EXAMPLE_APPLY", "") == "1") {
-            auto upload = opensteamworks.native.UploadBestScore(board, 1200);
-            writeln("Global rank: ", opensteamworks.native.WaitForLeaderboardRank(upload, 10000));
+            auto upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200);
+            writeln("Global rank: ", Steam.Session.Leaderboards.WaitForRank(upload, 10000));
         }
     }
 }

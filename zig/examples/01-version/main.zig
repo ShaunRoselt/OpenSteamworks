@@ -1,6 +1,6 @@
-const steam = @import("opensteamworks");
+const Steam = @import("opensteamworks");
 const std = @import("std");
 
 pub fn main() !void {
-    std.debug.print("{d}\n", .{steam.Version()});
+    std.debug.print("{d}\n", .{Steam.Session.Version()});
 }

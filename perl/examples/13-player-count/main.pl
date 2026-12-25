@@ -1,7 +1,7 @@
 use v5.40;
 use open qw(:std :encoding(UTF-8));
-use OpenSteamworks;
+use Steam;
 
-my $session = OpenSteamworks::session();
-my $requestId = OpenSteamworks::ISteamUserStats_GetNumberOfCurrentPlayers();
-say "Current players: ", OpenSteamworks::WaitForPlayerCount($requestId, 10000);
+my $session = Steam::Session::Open();
+my $requestId = Steam::Session::Stats::GetCurrentPlayers();
+say "Current players: ", Steam::Session::Stats::WaitForPlayerCount($requestId, 10000);

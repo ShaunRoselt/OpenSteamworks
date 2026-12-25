@@ -1,8 +1,8 @@
 program SDKVersion;
 {$mode objfpc}{$H+}{$codepage utf8}
 
-uses OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+uses SteamAPI;
 
 begin
-  WriteLn(OpenSteamworksNative.Version());
+  WriteLn(Steam.Session.Version());
 end.

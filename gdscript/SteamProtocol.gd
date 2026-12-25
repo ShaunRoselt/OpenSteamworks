@@ -1,5 +1,14 @@
 extends RefCounted
 
+static func Open():
+    return load("res://SteamProtocol.gd").new()
+
+static func Request(client, command: Dictionary) -> Dictionary:
+    return client.request(command)
+
+static func Close(client):
+    client.close()
+
 var _pipes: Dictionary
 
 func _init():

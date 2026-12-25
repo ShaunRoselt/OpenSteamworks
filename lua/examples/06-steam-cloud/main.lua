@@ -1,14 +1,14 @@
-local steam = require("opensteamworks")
-steam.withSession(function(api)
-    print("Enabled for account:", api.ISteamRemoteStorage_IsCloudEnabledForAccount())
-    print("Enabled for game:", api.ISteamRemoteStorage_IsCloudEnabledForApp())
-    print("Files:", api.ISteamRemoteStorage_GetFileCount())
+local Steam = require("SteamAPI")
+Steam.Session.With(function()
+    print("Enabled for account:", Steam.Session.Cloud.IsCloudEnabledForAccount())
+    print("Enabled for game:", Steam.Session.Cloud.IsCloudEnabledForApp())
+    print("Files:", Steam.Session.Cloud.GetFileCount())
     if os.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1" then
-        print("New save created:", api.CloudWriteNewText("opensteamworks-lesson.txt", "level=3"))
+        print("New save created:", Steam.Session.Cloud.WriteNewText("opensteamworks-lesson.txt", "level=3"))
     end
-    local exists = api.ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt")
+    local exists = Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt")
     print("Example save exists:", exists)
     if exists ~= 0 then
-        print("Save:", steam.text(api.CloudReadText("opensteamworks-lesson.txt")))
+        print("Save:", Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt"))
     end
 end)

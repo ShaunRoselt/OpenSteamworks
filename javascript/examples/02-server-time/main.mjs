@@ -1,4 +1,4 @@
-import { routes, web } from '../../index.cjs'
+import { Steam } from '../../index.cjs'
 
-const info = await web(routes.ISteamWebAPIUtil_GetServerInfo_v1)
+const info = await Steam.Web.Utils.GetServerInfo()
 console.log(info.servertimestring)

@@ -1,10 +1,9 @@
 extends SceneTree
 
-const Steam = preload("res://Steam.gd")
+const Steam = preload("res://SteamAPI.gd")
 
 func _initialize():
-    var steam = Steam.Bridge.new()
-    var reply = steam.Request(Steam.ISteamWebAPIUtil_GetServerInfo_v1, {})
+    var reply = Steam.Web.Utils.GetServerInfo()
     if not reply.ok:
         push_error(reply.error)
         quit(1)

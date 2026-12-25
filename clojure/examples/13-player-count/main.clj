@@ -1,5 +1,4 @@
-(require '[opensteamworks.core :as steam])
-
-(steam/with-steam [session]
-  (let [requestId (.ISteamUserStats_GetNumberOfCurrentPlayers (steam/native))]
-    (println "Current players:" (.WaitForPlayerCount (steam/native) requestId 10000))))
+(import '(org.opensteamworks Steam$Session Steam$Session$Stats))
+(with-open [session (Steam$Session/Init)]
+  (let [requestId (Steam$Session$Stats/GetCurrentPlayers)]
+    (println "Current players:" (Steam$Session$Stats/WaitForPlayerCount requestId 10000))))

@@ -1,4 +1,4 @@
-import { init } from '../../index.cjs'
+import { Steam } from '../../index.cjs'
 
-using session = init()
-console.log(session.raw.ISteamFriends_GetPersonaName())
+using session = Steam.Session.Init()
+console.log(Steam.Session.Friends.GetPersonaName())

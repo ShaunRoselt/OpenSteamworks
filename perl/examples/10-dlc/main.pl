@@ -1,14 +1,14 @@
 use v5.40;
 use open qw(:std :encoding(UTF-8));
-use OpenSteamworks;
+use Steam;
 
-my $session = OpenSteamworks::session();
-my $count = OpenSteamworks::ISteamApps_GetDLCCount();
+my $session = Steam::Session::Open();
+my $count = Steam::Session::Apps::GetDLCCount();
 say "DLC entries: ", $count;
 if ($count > 0) {
-  my $appId = OpenSteamworks::DlcAppIdAt(0);
+  my $appId = Steam::Session::Apps::GetDLCAppID(0);
   if ($appId != 0) {
     say "First DLC App ID: ", $appId;
-    say "Installed: ", OpenSteamworks::ISteamApps_BIsDlcInstalled($appId);
+    say "Installed: ", Steam::Session::Apps::IsDLCInstalled($appId);
   }
 }

@@ -1,12 +1,11 @@
 <?php
-require_once __DIR__.'/../../OpenSteamworks.php';
-use OpenSteamworks\Library;
+require_once __DIR__.'/../../Steam.php';
+use OpenSteamworks\Steam;
 
-$steam = Library::native();
-if ($steam->Init() !== 0) throw new RuntimeException($steam->Error());
+if (Steam::$Session->Init() !== 0) throw new RuntimeException(Steam::$Session->Error());
 try {
-    echo "Battery: ", $steam->ISteamUtils_GetCurrentBatteryPower(), PHP_EOL;
-    echo "Big Picture: ", $steam->ISteamUtils_IsSteamInBigPictureMode(), PHP_EOL;
+    echo "Battery: ", Steam::$Session->Utils->GetCurrentBatteryPower(), PHP_EOL;
+    echo "Big Picture: ", Steam::$Session->Utils->IsSteamInBigPictureMode(), PHP_EOL;
 } finally {
-    $steam->Shutdown();
+    Steam::$Session->Shutdown();
 }

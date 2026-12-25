@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__.'/../../OpenSteamworks.php';
-use OpenSteamworks\{Library, Signatures};
+require_once __DIR__.'/../../Steam.php';
+use OpenSteamworks\Steam;
 
-echo Library::web()->request(Signatures::ISteamWebAPIUtil_GetServerInfo_v1), PHP_EOL;
+echo Steam::$Web->Utils->GetServerInfo(), PHP_EOL;

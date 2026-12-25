@@ -1,10 +1,10 @@
 import OpenSteamworks
 
-try withSteam {
-    let count = osw_ISteamFriends_GetFriendCount(4)
+try Steam.Session.With {
+    let count = Steam.Session.Friends.GetFriendCount(4)
     print("Friends:", count)
     if count > 0 {
-        let friendId = osw_ISteamFriends_GetFriendByIndex(0, 4)
-        print("First friend:", osw_ISteamFriends_GetFriendPersonaName(friendId).map { String(cString: $0) } ?? "")
+        let friendId = Steam.Session.Friends.GetFriendByIndex(0, 4)
+        print("First friend:", Steam.Session.Friends.GetFriendPersonaName(friendId))
     }
 }

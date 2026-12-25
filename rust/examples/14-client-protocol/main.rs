@@ -1,29 +1,25 @@
-#[cfg(feature = "protocol")]
-use opensteamworks::protocol as client;
-#[cfg(not(feature = "protocol"))]
-#[path = "../../src/protocol.rs"]
-mod client;
+use opensteamworks::Steam;
 
 fn main() -> std::io::Result<()> {
-    let mut client = client::Client::open()?;
+    let mut client = Steam.Protocol.Open()?;
     println!(
         "{}",
-        client.request(r#"{"method":"catalog","service":"PublishedFile"}"#)?
+        Steam.Protocol.Request(&mut client, r#"{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}"#)?
     );
     println!(
         "{}",
-        client.request(r#"{"method":"describe","operation":"PublishedFile.Vote"}"#)?
+        Steam.Protocol.Request(&mut client, r#"{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}"#)?
     );
     println!(
         "{}",
-        client.request(r#"{"method":"catalog","service":"GameServerClient"}"#)?
+        Steam.Protocol.Request(&mut client, r#"{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}"#)?
     );
     if std::env::var("OPENSTEAMWORKS_PROTOCOL_LIVE").as_deref() == Ok("1") {
         println!(
             "{}",
-            client.request(r#"{"method":"connect","mode":"anonymous"}"#)?
+            Steam.Protocol.Request(&mut client, r#"{"method":"Steam.Protocol.Connect","mode":"anonymous"}"#)?
         );
-        println!("{}", client.request(r#"{"method":"app","appId":480}"#)?);
+        println!("{}", Steam.Protocol.Request(&mut client, r#"{"method":"Steam.Protocol.App","appId":480}"#)?);
     }
     Ok(())
 }

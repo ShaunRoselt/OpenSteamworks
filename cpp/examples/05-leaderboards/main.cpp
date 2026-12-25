@@ -1,23 +1,23 @@
 #include <cstdlib>
 #include <string_view>
-#include "opensteamworks.hpp"
+#include "../../steam.h"
 #include <iostream>
 #include <cstdio>
 
 static const char* safeText(const char* text) { return text ? text : ""; }
 
 int main() try {
-    opensteamworks::Session session;
-    const auto lookup = osw_ISteamUserStats_FindLeaderboard("Quickest Win");
-    const auto board = osw_WaitForLeaderboard(lookup, 10000);
+    auto session = Steam.Session.Open();
+    const auto lookup = Steam.Session.Leaderboards.Find("Quickest Win");
+    const auto board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000);
     if (board == 0) {
-        printf("Lookup failed: %s\n", safeText(osw_Error()));
+        printf("Lookup failed: %s\n", safeText(Steam.Session.Error()));
     }
     if (board != 0) {
-        printf("Entries: %d\n", (int)osw_ISteamUserStats_GetLeaderboardEntryCount(board));
+        printf("Entries: %d\n", (int)Steam.Session.Leaderboards.GetEntryCount(board));
         if (std::getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") && std::string_view(std::getenv("OPENSTEAMWORKS_EXAMPLE_APPLY")) == "1") {
-            const auto upload = osw_UploadBestScore(board, 1200);
-            printf("Global rank: %d\n", (int)osw_WaitForLeaderboardRank(upload, 10000));
+            const auto upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200);
+            printf("Global rank: %d\n", (int)Steam.Session.Leaderboards.WaitForRank(upload, 10000));
         }
     }
 } catch (const std::exception& error) {

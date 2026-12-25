@@ -151,7 +151,7 @@ def example(language, lesson, lib, framework=None):
     elif language == "lua":
         run("luajit", src / "main.lua", cwd=folder)
     elif language == "haxe":
-        run("haxe", "-cp", folder, "-cp", src, "-main", "Main", "-js", out / "main.cjs")
+        run("haxe", "-D", "osw_example", "-cp", folder, "-cp", src, "-main", "Main", "-js", out / "main.cjs")
         run("node", out / "main.cjs")
     elif language == "gdscript":
         run("dotnet", "build", folder / "OpenSteamworksGodot.csproj", "-v:q")

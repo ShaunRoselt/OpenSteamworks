@@ -1,12 +1,12 @@
-#import "../../OpenSteamworks.h"
+#include "../../../cpp/steam.h"
 #include <stdio.h>
 
 int main(void) {
-    void *request = osw_WebCreate(0, "");
+    void *request = Steam.Web.Create(0, "");
     if (!request) return 1;
-    int status = osw_WebSend(request, WEB_ISteamWebAPIUtil_GetServerInfo_v1);
-    if (status == 200) fwrite(osw_WebData(request), 1, osw_WebSize(request), stdout);
-    else fprintf(stderr, "HTTP %d %s\n", status, osw_WebError(request));
-    osw_WebFree(request);
+    int status = Steam.Web.Utils.GetServerInfo(request);
+    if (status == 200) fwrite(Steam.Web.Data(request), 1, Steam.Web.Size(request), stdout);
+    else fprintf(stderr, "HTTP %d %s\n", status, Steam.Web.Error(request));
+    Steam.Web.Free(request);
     return status != 200;
 }

@@ -1,11 +1,11 @@
-import opensteamworks.native;
+import opensteamworks.steam;
 import std.stdio : writeln;
 import std.exception : enforce;
 import std.string : fromStringz;
 
 void main() {
-    enforce(Init() == 0, fromStringz(opensteamworks.native.Error()).idup);
-    scope(exit) Shutdown();
-    writeln("Battery: ", opensteamworks.native.ISteamUtils_GetCurrentBatteryPower());
-    writeln("Big Picture: ", opensteamworks.native.ISteamUtils_IsSteamInBigPictureMode());
+    enforce(Steam.Session.Init() == 0, fromStringz(Steam.Session.Error()).idup);
+    scope(exit) Steam.Session.Shutdown();
+    writeln("Battery: ", Steam.Session.Utils.GetCurrentBatteryPower());
+    writeln("Big Picture: ", Steam.Session.Utils.IsSteamInBigPictureMode());
 }

@@ -1,18 +1,18 @@
-import org.opensteamworks.scalaapi.OpenSteamworks._
+import org.opensteamworks.Steam
 
 object Main {
   def main(args: Array[String]): Unit = {
-    withSteam { _ =>
-      val lookup = native.ISteamUserStats_FindLeaderboard("Quickest Win")
-      val board = native.WaitForLeaderboard(lookup, 10000)
+    scala.util.Using.resource(Steam.Session.Init()) { _ =>
+      val lookup = Steam.Session.Leaderboards.Find("Quickest Win")
+      val board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
       if (board == 0) {
-        println("Lookup failed: " + native.Error())
+        println("Lookup failed: " + Steam.Session.Error())
       }
       if (board != 0) {
-        println("Entries: " + native.ISteamUserStats_GetLeaderboardEntryCount(board))
+        println("Entries: " + Steam.Session.Leaderboards.GetEntryCount(board))
         if (sys.env.get("OPENSTEAMWORKS_EXAMPLE_APPLY").contains("1")) {
-          val upload = native.UploadBestScore(board, 1200)
-          println("Global rank: " + native.WaitForLeaderboardRank(upload, 10000))
+          val upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200)
+          println("Global rank: " + Steam.Session.Leaderboards.WaitForRank(upload, 10000))
         }
       }
     }

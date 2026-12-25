@@ -1,10 +1,9 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-steam = OpenSteamworks.native
-raise steam.Error unless steam.Init.zero?
+raise Steam.Session.Error unless Steam.Session.Init.zero?
 begin
-  puts "Game language: #{steam.ISteamApps_GetCurrentGameLanguage()}"
-  puts "Steam language: #{steam.ISteamUtils_GetSteamUILanguage()}"
+  puts "Game language: #{Steam.Session.Apps.GetCurrentGameLanguage()}"
+  puts "Steam language: #{Steam.Session.Utils.GetSteamUILanguage()}"
 ensure
-  steam.Shutdown
+  Steam.Session.Shutdown
 end

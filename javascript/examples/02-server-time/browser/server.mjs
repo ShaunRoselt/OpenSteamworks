@@ -1,6 +1,6 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { routes, web } from '../../../index.cjs'
+import { Steam } from '../../../index.cjs'
 
 const page = await readFile(new URL('./index.html', import.meta.url))
 
@@ -13,7 +13,7 @@ export const server = createServer(async (request, response) => {
   if (request.url !== '/time') return response.writeHead(404).end()
 
   try {
-    const info = await web(routes.ISteamWebAPIUtil_GetServerInfo_v1)
+    const info = await Steam.Web.Utils.GetServerInfo()
     response.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
     response.end(JSON.stringify({ seconds: info.servertime }))
   } catch {

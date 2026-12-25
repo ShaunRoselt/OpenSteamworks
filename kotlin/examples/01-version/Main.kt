@@ -1,3 +1,3 @@
-import org.opensteamworks.kotlin.native
+import org.opensteamworks.Steam
 
-fun main() = println(native.Version())
+fun main() = println(Steam.Session.Version())

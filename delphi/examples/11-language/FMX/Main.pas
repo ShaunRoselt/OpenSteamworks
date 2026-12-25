@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   FMX.Forms, FMX.Controls, FMX.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -36,12 +36,12 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
-          Report := Report + 'Game language: ' + string(UTF8String(ISteamApps_GetCurrentGameLanguage())) + sLineBreak;
-          Report := Report + 'Steam language: ' + string(UTF8String(ISteamUtils_GetSteamUILanguage())) + sLineBreak;
+          Report := Report + 'Game language: ' + Steam.Session.Apps.GetCurrentGameLanguage() + sLineBreak;
+          Report := Report + 'Steam language: ' + Steam.Session.Utils.GetSteamUILanguage() + sLineBreak;
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;

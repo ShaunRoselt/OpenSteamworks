@@ -1,3 +1,4 @@
-local steam <close> = require("steam").start()
-local requestId = steam.ISteamUserStats_GetNumberOfCurrentPlayers()
-print("Current players:", steam.WaitForPlayerCount(requestId, 10000))
+local Steam = require("SteamAPI")
+local session <close> = Steam.Session.Open()
+local requestId = Steam.Session.Stats.GetCurrentPlayers()
+print("Current players:", Steam.Session.Stats.WaitForPlayerCount(requestId, 10000))

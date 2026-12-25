@@ -7,3 +7,9 @@ foreign library {
     Request :: proc(client: rawptr, json: cstring) -> cstring ---
     Close :: proc(client: rawptr) ---
 }
+
+Protocol := struct {
+    Open: type_of(Open),
+    Request: type_of(Request),
+    Close: type_of(Close),
+}{Open, Request, Close}

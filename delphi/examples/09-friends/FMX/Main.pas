@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   FMX.Forms, FMX.Controls, FMX.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -36,17 +36,17 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
-          var count := ISteamFriends_GetFriendCount(4);
+          var count := Steam.Session.Friends.GetFriendCount(4);
           Report := Report + 'Friends: ' + (count).ToString + sLineBreak;
           if count > 0 then
           begin
-            var friendId := ISteamFriends_GetFriendByIndex(0, 4);
-            Report := Report + 'First friend: ' + string(UTF8String(ISteamFriends_GetFriendPersonaName(friendId))) + sLineBreak;
+            var friendId := Steam.Session.Friends.GetFriendByIndex(0, 4);
+            Report := Report + 'First friend: ' + Steam.Session.Friends.GetFriendPersonaName(friendId) + sLineBreak;
           end;
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;

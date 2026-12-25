@@ -1,5 +1,5 @@
-import { init } from '../../index.cjs'
+import { Steam } from '../../index.cjs'
 
-using session = init({ interval: 0 })
-const requestId = session.raw.ISteamUserStats_GetNumberOfCurrentPlayers()
-console.log("Current players:", session.raw.WaitForPlayerCount(requestId, 10000))
+using session = Steam.Session.Init({ interval: 0 })
+const requestId = Steam.Session.Stats.GetCurrentPlayers()
+console.log("Current players:", Steam.Session.Stats.WaitForPlayerCount(requestId, 10000))

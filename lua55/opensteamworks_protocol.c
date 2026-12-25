@@ -43,5 +43,11 @@ int luaopen_steamprotocol(lua_State *L) {
     lua_newtable(L);
     lua_pushcfunction(L, start);
     lua_setfield(L, -2, "open");
+    lua_pushcfunction(L, start);
+    lua_setfield(L, -2, "Open");
+    lua_pushcfunction(L, request);
+    lua_setfield(L, -2, "Request");
+    lua_pushcfunction(L, finish);
+    lua_setfield(L, -2, "Close");
     return 1;
 }

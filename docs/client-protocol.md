@@ -23,7 +23,7 @@ Use `py` instead of `python3` on Windows if needed. Replace `javascript` with th
 | --- | --- |
 | JavaScript, TypeScript, Haxe targeting Node.js | Import the module in a trusted Node.js process. See the [package tutorial](../protocol/README.md). |
 | C#, F#, Visual Basic | Reference the same [OpenSteamworks .NET project](../csharp/OpenSteamworks.csproj). |
-| Java, Kotlin, Scala, Groovy, Clojure | Compile the [Java client](../java/src/main/java/org/opensteamworks/SteamProtocol.java) with the language adapter. |
+| Java, Kotlin, Scala, Groovy, Clojure | Compile the [Java sources](../java/src/main/java/org/opensteamworks/) with the language adapter. |
 | Python, Ruby, PHP, Perl, Rust, Go, Dart, GDScript, Haskell, OCaml | Use the language's process interface. The examples launch a private worker. |
 | Ada, C, C++, Common Lisp, Crystal, D, Delphi, Fortran, Free Pascal, Julia, LuaJIT, Lua 5.5, Nim, Objective-C, Odin, Swift, Zig | Build the shared library below. It starts the same worker through private pipes. |
 
@@ -54,9 +54,9 @@ Click **Show my sign-in code**. Scan the QR image in Steam Guard on your own pho
 
 ### Build your own sign-in screen
 
-1. Send `{"method":"connect","account":"home","mode":"qr"}`. Show `result.qrImage` as a PNG data URL in your own local window. Never log it or send it to someone else.
-2. Ask for `{"method":"status","account":"home"}` about once a second. Remove the image when the state leaves `approval`. A successful connection moves through `connecting` to `online`. If the code expires, start again.
-3. Send `{"method":"library","account":"home","limit":10}` to see ten games. Wait for `friendsReady` before requesting friends or using chat.
+1. Send `{"method":"Steam.Protocol.Connect","account":"home","mode":"qr"}`. Show `result.qrImage` as a PNG data URL in your own local window. Never log it or send it to someone else.
+2. Ask for `{"method":"Steam.Protocol.Status","account":"home"}` about once a second. Remove the image when the state leaves `approval`. A successful connection moves through `connecting` to `online`. If the code expires, start again.
+3. Send `{"method":"Steam.Protocol.Library","account":"home","limit":10}` to see ten games. Wait for `friendsReady` before requesting friends or using chat.
 4. To add a second account, repeat approval under another local label. Include the matching label on every call. Each label has its own connection and event queue. The default label is `default`.
 5. Call `disconnect` when done, including when the user cancels approval. Close the entire client on application exit.
 
@@ -64,16 +64,20 @@ No password, Steam Guard code, browser cookie or saved token is required as inpu
 
 ## Use a named operation
 
+Start each call with `Steam.Protocol`. In the JSON interface this is part of the `method` value. Keep service IDs in `operation` and event names unchanged. The original unqualified method names remain supported.
+
+In JavaScript and TypeScript, import `Steam` from `opensteamworks`. Use `using client = Steam.Protocol.Open()` to own the connection. In Python, use `with Steam.Protocol.Open():`. The snippets below assume that the client is open. Each client is for one owner. For multiple owners create isolated clients with the low-level factory.
+
 Each language can send the same request. The [operation index](client-operations.md) covers the client services, older messages and incoming notifications. The [coverage table](client-operations.md#coverage) distinguishes calls, incoming messages, provider-managed sign-in and restricted signatures.
 
 Try these two offline commands in any binding. The first lists Steam Workshop methods and the second describes the fields of one of them. Neither sends a vote.
 
 ```json
-{"method":"catalog","service":"PublishedFile"}
+{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}
 ```
 
 ```json
-{"method":"describe","operation":"PublishedFile.Vote"}
+{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}
 ```
 
 The reply contains `input`, the name of the request type, and `types`, its field definitions. For example, `publishedfileid` is a 64-bit integer and `vote_up` is a Boolean. Use a decimal string for that ID to preserve every digit.
@@ -81,17 +85,16 @@ The reply contains `input`, the name of the request type, and `types`, its field
 After approving your own account, read its equipped avatar frame. Replace the example ID with `status.steamId` from the online account. Pass service fields inside `params`. The labels, operation name and any confirmation stay outside.
 
 ```json
-{"account":"home","method":"Player.GetAvatarFrame","params":{"steamid":"76561198000000001","language":"english"}}
+{"account":"home","method":"Steam.Protocol.Player.GetAvatarFrame","params":{"steamid":"76561198000000001","language":"english"}}
 ```
 
 Here is the same call in JavaScript after your `home` account is online.
 
 ```js
-const current = await client.request({ method: 'status', account: 'home' })
+const current = await Steam.Protocol.Account('home').Status()
 if (current.ok && current.result.steamId) {
-  const response = await client.request({
-    method: 'Player.GetAvatarFrame', account: 'home',
-    params: { steamid: current.result.steamId, language: 'english' }
+  const response = await Steam.Protocol.Account('home').Player.GetAvatarFrame({
+    steamid: current.result.steamId, language: 'english'
   })
   if (response.ok) console.log(response.result.avatar_frame?.name ?? 'No frame equipped')
   else console.warn(response.error.message)
@@ -101,7 +104,7 @@ if (current.ok && current.result.steamId) {
 For a connection called `home`, use the following to start receiving Workshop subscription events. Each `listen` replaces the previous selection. An empty list clears it. To receive initial notifications, provide `notifications` with the same list on `connect`. You can inspect an incoming message with `describe` and `"event":true`.
 
 ```json
-{"method":"listen","account":"home","names":["PublishedFileClient.NotifyFileSubscribed","PublishedFileClient.NotifyFileUnsubscribed"]}
+{"method":"Steam.Protocol.Listen","account":"home","names":["PublishedFileClient.NotifyFileSubscribed","PublishedFileClient.NotifyFileUnsubscribed"]}
 ```
 
 Call `events` to drain the queue. A one-way service event has `type` equal to `notification`, a `name` and decoded `data`. If Steam sends data the binding cannot decode, you receive `notificationError` with its name.
@@ -111,24 +114,24 @@ Call `events` to drain the queue. A one-way service event has `type` equal to `n
 Some messages require an answer from your app. The third result of the example shows `GameServerClient.QueryServerData` in `incomingRequests`. Inspect it offline to see what Steam asks for and which fields can go in your reply.
 
 ```json
-{"method":"describe","operation":"GameServerClient.QueryServerData","event":true}
+{"method":"Steam.Protocol.Describe","operation":"GameServerClient.QueryServerData","event":true}
 ```
 
 An authorized server can subscribe with `listen` and read the queue with `events`. Steam decides whether to send a request. Subscribing by itself will not create a server or trigger a query.
 
 ```json
-{"method":"listen","account":"server","names":["GameServerClient.QueryServerData"]}
+{"method":"Steam.Protocol.Listen","account":"server","names":["GameServerClient.QueryServerData"]}
 ```
 
 An event with `type` equal to `incoming` gives you a `name`, decoded `data` and a local `requestId`. Copy its name into `operation`. Use the same account label and the actual request ID from the event. For example, a server could return its current name and player count like this.
 
 ```js
-const page = await client.request({ method: 'events', account: 'server' })
+const page = await Steam.Protocol.Request({ method: 'Steam.Protocol.Events', account: 'server' })
 if (page.ok) {
   for (const item of page.result.events) {
     if (item.type !== 'incoming' || item.name !== 'GameServerClient.QueryServerData') continue
-    const reply = await client.request({
-      method: 'reply', account: 'server', operation: item.name,
+    const reply = await Steam.Protocol.Request({
+      method: 'Steam.Protocol.Reply', account: 'server', operation: item.name,
       requestId: item.requestId,
       params: { ping_data: { server_name: server.name, num_players: server.playerCount } }
     })
@@ -151,7 +154,7 @@ For a supported operation, `describe` reports `ownerOnly` when the client suppli
 - Remote device packet events show who sent a packet. The paired-device transport owns its contents. Site and broadcast operations omit private connection keys and reusable streaming credentials. Build and manifest operations omit depot keys and branch passwords.
 - Moderation requests use Steam's normal locking behavior. Steam still checks whether the signed-in account can act for the app, partner or community.
 
-To start QR approval with the service name, send `{"method":"Authentication.BeginAuthSessionViaQR","account":"home"}`. Use `Authentication.PollAuthSessionStatus` with the same account to read the local approval state. The provider polls Steam. Both names follow the [personal account instructions](#build-your-own-sign-in-screen).
+To start QR approval with the service name, send `{"method":"Steam.Protocol.Authentication.BeginAuthSessionViaQR","account":"home"}`. Use `Authentication.PollAuthSessionStatus` with the same account to read the local approval state. The provider polls Steam. Both names follow the [personal account instructions](#build-your-own-sign-in-screen).
 
 
 ### Values, permissions and actions
@@ -205,7 +208,7 @@ Only invoke actions such as invitations, presence changes and messages after a d
 
 ### Receive events
 
-Send `{"method":"events","limit":50}` regularly. Each reply includes `events` and `dropped`. Each account retains up to 256 entries or 6 MiB, whichever comes first. If older entries were dropped, refresh the relevant list or message history. Handle `state`, `friendsReady`, `persona`, `relationship`, `inventory` and `message`. A message includes the friend's ID, text, direction, timestamp and ordinal. Render untrusted names and chat as text. After an unexpected disconnect, check `status` and start a new connection if the owner requests one.
+Send `{"method":"Steam.Protocol.Events","limit":50}` regularly. Each reply includes `events` and `dropped`. Each account retains up to 256 entries or 6 MiB, whichever comes first. If older entries were dropped, refresh the relevant list or message history. Handle `state`, `friendsReady`, `persona`, `relationship`, `inventory` and `message`. A message includes the friend's ID, text, direction, timestamp and ordinal. Render untrusted names and chat as text. After an unexpected disconnect, check `status` and start a new connection if the owner requests one.
 
 ### Use a browser
 
@@ -215,7 +218,7 @@ For a hosted service, run the worker in a trusted backend. Authenticate each vis
 
 ### Package and test
 
-The example runner sets `OPENSTEAMWORKS_NODE` and `OPENSTEAMWORKS_PROTOCOL_WORKER`. In a packaged application set both to trusted absolute paths for your installed Node.js executable and [worker.mjs](../protocol/worker.mjs). The checkout defaults are `node` and `protocol/worker.mjs` relative to the working directory. For Node.js and Electron use `createProtocol` from the main `opensteamworks` package with the optional runtime installed, or import the [standalone runtime](../protocol/) directly.
+The example runner sets `OPENSTEAMWORKS_NODE` and `OPENSTEAMWORKS_PROTOCOL_WORKER`. In a packaged application set both to trusted absolute paths for your installed Node.js executable and [worker.mjs](../protocol/worker.mjs). The checkout defaults are `node` and `protocol/worker.mjs` relative to the working directory. For Node.js and Electron use `Steam.Protocol.Open()` from the main `opensteamworks` package with the optional runtime installed, or import the [standalone runtime](../protocol/) directly.
 
 `npm test --prefix protocol` exercises offline sign-in state transitions, profile data, friends, messages, the stats codec, the private worker and browser restrictions. `npm run --prefix protocol live` checks a real anonymous connection. Add `-- --qr` to request and cancel a real QR challenge without displaying the code or signing in. An offline pass does not verify permissions or live account actions.
 

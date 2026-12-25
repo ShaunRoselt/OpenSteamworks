@@ -1,3 +1,3 @@
-require "../../src/opensteamworks"
+require "../../src/steam"
 
-puts OpenSteamworks::Native.version
+puts Steam::Session.version

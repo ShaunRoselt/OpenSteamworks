@@ -4,6 +4,8 @@ Start with three small programs. The first checks your installation. The second 
 
 The **SDK** connects a game to Steam on the same computer. The **Web API** sends requests over the internet. You can try these examples without publishing a game or getting a Web API key.
 
+Learn three starting points. Use `Steam.Session` for the desktop SDK, `Steam.Web` for HTTP requests and `Steam.Protocol` for a separate Steam connection. The examples show how to spell these in your language. See the [shared call guide](../docs/steam.md) to switch languages.
+
 ## Get ready
 
 Install current Go (1.26 or newer) and a C compiler for your platform. The runner enables native calls and starts the relevant example inside the Go module.
@@ -15,6 +17,8 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
 ## Steam Client Protocol
+
+Use `Steam.Protocol.Catalog` to find services and `Steam.Protocol.Describe` to read an operation’s fields. In a request object, put the full path in `method`. Service names such as `PublishedFile.Vote` go in `operation`.
 
 The [example](examples/14-client-protocol/) looks up the Workshop voting instructions offline. It never casts a vote. Follow the [one-time setup](../docs/client-protocol.md#try-the-anonymous-example) and run this from the repository root.
 
@@ -49,21 +53,21 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 )
 
 func main() {
-	fmt.Println(native.Version())
+	fmt.Println(Steam.Session.Version())
 }
 ```
 
-The `native` package exposes the SDK. `fmt.Println` prints the value that `Version` returns.
+`Steam.Session.Version` reads the SDK version from the local library. Run this first to check that your program can find the right files.
 
 **Expected output** is `165`, which represents Steamworks SDK 1.65. This is the SDK version used for this build.
 
 ## 2. Read Steam’s clock
 
-Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. Here we use `GetServerInfo`.
+Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. The binding selects `ISteamWebAPIUtil_GetServerInfo_v1` for you.
 
 ```sh
 python3 tools/example.py go time
@@ -76,12 +80,12 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/web"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 )
 
 func main() {
-	data, err := web.Request(web.ISteamWebAPIUtil_GetServerInfo_v1, nil, "", false)
+	data, err := Steam.Web.Utils.GetServerInfo()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -89,7 +93,7 @@ func main() {
 }
 ```
 
-`web.Request` returns two values, the reply bytes and an error. Check the error before converting the bytes to a string. `nil` means no extra form fields.
+`Steam.Web.Utils.GetServerInfo` sends a public request. The reply contains two values. Read `servertimestring` to display the time and `servertime` for calculations.
 
 **Expected output** is a short JSON reply. Look for `servertime`, a count of seconds since 1 January 1970 UTC, and `servertimestring`, a readable date.
 
@@ -110,7 +114,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 	"runtime"
 )
@@ -118,15 +122,15 @@ import (
 func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		log.Fatal(native.Error())
+	if Steam.Session.Init() != 0 {
+		log.Fatal(Steam.Session.Error())
 	}
-	defer native.Shutdown()
-	fmt.Println(native.ISteamFriends_GetPersonaName())
+	defer Steam.Session.Shutdown()
+	fmt.Println(Steam.Session.Friends.GetPersonaName())
 }
 ```
 
-Keep the Steam calls on the same operating system thread. `defer` runs cleanup in reverse order, so Steam closes before the thread is released.
+`Steam.Session.Friends.GetPersonaName` reads the display name of the signed-in player. The deferred calls shut down Steam before releasing the thread.
 
 **Expected output** is the display name from your Steam profile. The name can change. Use a Steam ID if your game needs a lasting player identifier.
 
@@ -140,7 +144,7 @@ These short desktop programs can wait for Steam. In a game, process [events](../
 
 ### 4. [Achievements](examples/04-achievements/main.go)
 
-Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
+`Steam.Session.Achievements.GetState` — Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
 
 ```sh
 python3 tools/example.py go achievements --app-id 480
@@ -150,7 +154,7 @@ python3 tools/example.py go achievements --app-id 480
 
 ### 5. [Leaderboards](examples/05-leaderboards/main.go)
 
-Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
+`Steam.Session.Leaderboards.Find` — Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
 
 ```sh
 python3 tools/example.py go leaderboards --app-id 480
@@ -160,7 +164,7 @@ python3 tools/example.py go leaderboards --app-id 480
 
 ### 6. [Steam Cloud](examples/06-steam-cloud/main.go)
 
-Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
+`Steam.Session.Cloud.GetFileCount` — Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
 
 ```sh
 python3 tools/example.py go cloud --app-id 480
@@ -170,7 +174,7 @@ python3 tools/example.py go cloud --app-id 480
 
 ### 7. [Rich Presence](examples/07-rich-presence/main.go)
 
-Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
+`Steam.Session.Friends.GetFriendRichPresenceKeyCount` — Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
 
 ```sh
 python3 tools/example.py go presence --app-id 480
@@ -180,7 +184,7 @@ python3 tools/example.py go presence --app-id 480
 
 ### 8. [Workshop subscriptions](examples/08-workshop/main.go)
 
-Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
+`Steam.Session.Workshop.GetNumSubscribedItems` — Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
 
 ```sh
 python3 tools/example.py go workshop --app-id 480
@@ -188,7 +192,7 @@ python3 tools/example.py go workshop --app-id 480
 
 ### 9. [Friends](examples/09-friends/main.go)
 
-Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
+`Steam.Session.Friends.GetFriendCount` — Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
 
 ```sh
 python3 tools/example.py go friends --app-id 480
@@ -196,7 +200,7 @@ python3 tools/example.py go friends --app-id 480
 
 ### 10. [Downloadable content](examples/10-dlc/main.go)
 
-Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
+`Steam.Session.Apps.GetDLCCount` — Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
 
 ```sh
 python3 tools/example.py go dlc --app-id 480
@@ -204,7 +208,7 @@ python3 tools/example.py go dlc --app-id 480
 
 ### 11. [Game language](examples/11-language/main.go)
 
-Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
+`Steam.Session.Apps.GetCurrentGameLanguage` — Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
 
 ```sh
 python3 tools/example.py go language --app-id 480
@@ -212,7 +216,7 @@ python3 tools/example.py go language --app-id 480
 
 ### 12. [Battery and Big Picture](examples/12-battery/main.go)
 
-Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
+`Steam.Session.Utils.GetCurrentBatteryPower` — Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
 
 ```sh
 python3 tools/example.py go battery --app-id 480
@@ -220,7 +224,7 @@ python3 tools/example.py go battery --app-id 480
 
 ### 13. [Current players](examples/13-player-count/main.go)
 
-Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
+`Steam.Session.Stats.GetCurrentPlayers` — Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
 
 ```sh
 python3 tools/example.py go players --app-id 480
@@ -228,7 +232,7 @@ python3 tools/example.py go players --app-id 480
 
 ## Use it in your game
 
-Import the `native` and `web` packages under `github.com/ShaunRoselt/OpenSteamworks/go`. Set `CGO_LDFLAGS` to point at your build directory. Call `native.Pump` each tick on the owning thread.
+Import `github.com/ShaunRoselt/OpenSteamworks/go/steam` as `Steam`. Lock the goroutine to its operating system thread before starting the SDK. Defer shutdown before you enter the game loop.
 
 ## Running in a browser
 

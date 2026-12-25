@@ -1,13 +1,14 @@
 import Control.Monad (when)
 import Steam
+import qualified SteamAPI as Steam
 
 main :: IO ()
-main = withSteam $ do
-  count <- c_ISteamUGC_GetNumSubscribedItems 0
+main = Steam.steam_Session_With $ do
+  count <- Steam.steam_Session_Workshop_GetNumSubscribedItems 0
   putStrLn ("Subscriptions: " ++ show count)
   when (count > 0) $ do
-    item <- c_FirstSubscribedItem
+    item <- Steam.steam_Session_Workshop_FirstSubscribedItem
     when (item /= 0) $ do
       putStrLn ("Published file ID: " ++ show item)
-      result1 <- c_ISteamUGC_GetItemState item
+      result1 <- Steam.steam_Session_Workshop_GetItemState item
       putStrLn ("State flags: " ++ show result1)

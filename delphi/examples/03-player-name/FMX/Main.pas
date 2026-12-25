@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes,
   FMX.Forms, FMX.Controls, FMX.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -23,12 +23,12 @@ implementation
 
 procedure TMainForm.ReadButtonClick(Sender: TObject);
 begin
-  var Session := TSteamSession.Create;
+  Steam.Session.Init();
   try
-    var Name := string(UTF8String(ISteamFriends_GetPersonaName()));
+    var Name := Steam.Session.Friends.GetPersonaName();
     Output.Text := Name;
   finally
-    Session.Free;
+    Steam.Session.Shutdown();
   end;
 end;
 

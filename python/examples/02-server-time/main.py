@@ -1,4 +1,4 @@
-import opensteamworks as steam
+from opensteamworks import Steam
 
-info = steam.web(steam.routes["ISteamWebAPIUtil_GetServerInfo_v1"])
+info = Steam.Web.Utils.GetServerInfo()
 print(info["servertimestring"])

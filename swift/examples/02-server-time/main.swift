@@ -1,4 +1,4 @@
 import OpenSteamworks
 
-let bytes = try request(WEB_ISteamWebAPIUtil_GetServerInfo_v1)
+let bytes = try Steam.Web.Utils.GetServerInfo()
 print(String(decoding: bytes, as: UTF8.self))

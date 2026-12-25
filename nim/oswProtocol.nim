@@ -12,3 +12,5 @@ proc closeWorker*(client: pointer) {.importc: "osw_ProtocolClose".}
 {.pop.}
 
 proc request*(client: pointer, json: string): string = $send(client, json.cstring)
+
+let Steam* = (Protocol: (Open: startWorker, Request: request, Close: closeWorker),)

@@ -1,10 +1,10 @@
 import OpenSteamworks as Steam
 
-Steam.withsteam() do
-    count = Steam.ISteamFriends_GetFriendCount(4)
+Steam.Session.With() do
+    count = Steam.Session.Friends.GetFriendCount(4)
     println("Friends: ", count)
     if count > 0
-        friendId = Steam.ISteamFriends_GetFriendByIndex(0, 4)
-        println("First friend: ", unsafe_string(Steam.ISteamFriends_GetFriendPersonaName(friendId)))
+        friendId = Steam.Session.Friends.GetFriendByIndex(0, 4)
+        println("First friend: ", Steam.Session.Friends.GetFriendPersonaName(friendId))
     end
 end

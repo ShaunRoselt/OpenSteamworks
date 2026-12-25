@@ -1,28 +1,27 @@
 program SteamCloudDemo;
 {$mode objfpc}{$H+}{$codepage utf8}
 
-uses SysUtils, OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+uses SysUtils, SteamAPI;
 
 var
-  Session: TSteamSession;
   exists: Byte;
 begin
-  Session := TSteamSession.Create;
+  Steam.Session.Init();
   try
-    WriteLn('Enabled for account: ', ISteamRemoteStorage_IsCloudEnabledForAccount());
-    WriteLn('Enabled for game: ', ISteamRemoteStorage_IsCloudEnabledForApp());
-    WriteLn('Files: ', ISteamRemoteStorage_GetFileCount());
+    WriteLn('Enabled for account: ', Steam.Session.Cloud.IsCloudEnabledForAccount());
+    WriteLn('Enabled for game: ', Steam.Session.Cloud.IsCloudEnabledForApp());
+    WriteLn('Files: ', Steam.Session.Cloud.GetFileCount());
     if GetEnvironmentVariable('OPENSTEAMWORKS_EXAMPLE_APPLY') = '1' then
     begin
-      WriteLn('New save created: ', CloudWriteNewText('opensteamworks-lesson.txt', 'level=3'));
+      WriteLn('New save created: ', Steam.Session.Cloud.WriteNewText('opensteamworks-lesson.txt', 'level=3'));
     end;
-    exists := ISteamRemoteStorage_FileExists('opensteamworks-lesson.txt');
+    exists := Steam.Session.Cloud.FileExists('opensteamworks-lesson.txt');
     WriteLn('Example save exists: ', exists);
     if exists <> 0 then
     begin
-      WriteLn('Save: ', UTF8String(CloudReadText('opensteamworks-lesson.txt')));
+      WriteLn('Save: ', Steam.Session.Cloud.ReadText('opensteamworks-lesson.txt'));
     end;
   finally
-    Session.Free;
+    Steam.Session.Shutdown();
   end;
 end.

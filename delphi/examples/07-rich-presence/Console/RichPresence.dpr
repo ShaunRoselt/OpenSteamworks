@@ -4,32 +4,33 @@ program RichPresenceDemo;
 uses
   System.SysUtils,
   OpenSteamworks in '../../../OpenSteamworks.pas',
+  SteamAPI in '../../../SteamAPI.pas',
   OpenSteamworksNative in '../../../OpenSteamworksNative.pas',
   OpenSteamworksWeb in '../../../OpenSteamworksWeb.pas';
 
 begin
   try
-    var Session := TSteamSession.Create;
+    Steam.Session.Init();
     try
-      var player := ISteamUser_GetSteamID();
-      var keys := ISteamFriends_GetFriendRichPresenceKeyCount(player);
+      var player := Steam.Session.User.GetSteamID();
+      var keys := Steam.Session.Friends.GetFriendRichPresenceKeyCount(player);
       WriteLn('Active keys: ', keys);
-      WriteLn('Status: ', UTF8String(ISteamFriends_GetFriendRichPresence(player, PAnsiChar(UTF8String('status')))));
+      WriteLn('Status: ', Steam.Session.Friends.GetFriendRichPresence(player, 'status'));
       if GetEnvironmentVariable('OPENSTEAMWORKS_EXAMPLE_APPLY') = '1' then
       begin
         if keys = 0 then
         begin
-          var statusSet := ISteamFriends_SetRichPresence(PAnsiChar(UTF8String('status')), PAnsiChar(UTF8String('Exploring level 1')));
+          var statusSet := Steam.Session.Friends.SetRichPresence('status', 'Exploring level 1');
           WriteLn('Published: ', statusSet);
           if statusSet <> 0 then
           begin
-            PumpFor(5000);
-            WriteLn('Cleared: ', ISteamFriends_SetRichPresence(PAnsiChar(UTF8String('status')), PAnsiChar(UTF8String(''))));
+            Steam.Session.PumpFor(5000);
+            WriteLn('Cleared: ', Steam.Session.Friends.SetRichPresence('status', ''));
           end;
         end;
       end;
     finally
-      Session.Free;
+      Steam.Session.Shutdown();
     end;
   except
     on E: Exception do

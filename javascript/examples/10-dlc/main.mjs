@@ -1,12 +1,12 @@
-import { init } from '../../index.cjs'
+import { Steam } from '../../index.cjs'
 
-using session = init({ interval: 0 })
-const count = session.raw.ISteamApps_GetDLCCount()
+using session = Steam.Session.Init({ interval: 0 })
+const count = Steam.Session.Apps.GetDLCCount()
 console.log("DLC entries:", count)
 if (count > 0) {
-  const appId = session.raw.DlcAppIdAt(0)
+  const appId = Steam.Session.Apps.GetDLCAppID(0)
   if (appId !== 0) {
     console.log("First DLC App ID:", appId)
-    console.log("Installed:", session.raw.ISteamApps_BIsDlcInstalled(appId))
+    console.log("Installed:", Steam.Session.Apps.IsDLCInstalled(appId))
   }
 }

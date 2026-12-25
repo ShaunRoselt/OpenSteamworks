@@ -16,12 +16,12 @@ begin
    if Client = System.Null_Address then
       raise Program_Error with "Cannot start worker";
    end if;
-   Show ("{""method"":""catalog"",""service"":""PublishedFile""}");
-   Show ("{""method"":""describe"",""operation"":""PublishedFile.Vote""}");
-   Show ("{""method"":""catalog"",""service"":""GameServerClient""}");
+   Show ("{""method"":""Steam.Protocol.Catalog"",""service"":""PublishedFile""}");
+   Show ("{""method"":""Steam.Protocol.Describe"",""operation"":""PublishedFile.Vote""}");
+   Show ("{""method"":""Steam.Protocol.Catalog"",""service"":""GameServerClient""}");
    if Ada.Environment_Variables.Value ("OPENSTEAMWORKS_PROTOCOL_LIVE", "") = "1" then
-      Show ("{""method"":""connect"",""mode"":""anonymous""}");
-      Show ("{""method"":""app"",""appId"":480}");
+      Show ("{""method"":""Steam.Protocol.Connect"",""mode"":""anonymous""}");
+      Show ("{""method"":""Steam.Protocol.App"",""appId"":480}");
    end if;
    Steam_Protocol.Close (Client);
 exception

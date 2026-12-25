@@ -17,4 +17,6 @@ function request(client, json)
     unsafe_string(result)
 end
 
+
+const Protocol = (With = withclient, Request = request)
 end

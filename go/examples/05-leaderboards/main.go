@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 	"os"
 	"runtime"
@@ -11,20 +11,20 @@ import (
 func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		log.Fatal(native.Error())
+	if Steam.Session.Init() != 0 {
+		log.Fatal(Steam.Session.Error())
 	}
-	defer native.Shutdown()
-	lookup := native.ISteamUserStats_FindLeaderboard("Quickest Win")
-	board := native.WaitForLeaderboard(lookup, 10000)
+	defer Steam.Session.Shutdown()
+	lookup := Steam.Session.Leaderboards.Find("Quickest Win")
+	board := Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
 	if board == 0 {
-		fmt.Println("Lookup failed:", native.Error())
+		fmt.Println("Lookup failed:", Steam.Session.Error())
 	}
 	if board != 0 {
-		fmt.Println("Entries:", native.ISteamUserStats_GetLeaderboardEntryCount(board))
+		fmt.Println("Entries:", Steam.Session.Leaderboards.GetEntryCount(board))
 		if os.Getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1" {
-			upload := native.UploadBestScore(board, 1200)
-			fmt.Println("Global rank:", native.WaitForLeaderboardRank(upload, 10000))
+			upload := Steam.Session.Leaderboards.UploadBestScore(board, 1200)
+			fmt.Println("Global rank:", Steam.Session.Leaderboards.WaitForRank(upload, 10000))
 		}
 	}
 }

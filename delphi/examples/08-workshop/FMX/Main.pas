@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   FMX.Forms, FMX.Controls, FMX.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -36,21 +36,21 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
-          var count := ISteamUGC_GetNumSubscribedItems(0);
+          var count := Steam.Session.Workshop.GetNumSubscribedItems(0);
           Report := Report + 'Subscriptions: ' + (count).ToString + sLineBreak;
           if count > 0 then
           begin
-            var item := FirstSubscribedItem();
+            var item := Steam.Session.Workshop.FirstSubscribedItem();
             if item <> 0 then
             begin
               Report := Report + 'Published file ID: ' + (item).ToString + sLineBreak;
-              Report := Report + 'State flags: ' + (ISteamUGC_GetItemState(item)).ToString + sLineBreak;
+              Report := Report + 'State flags: ' + (Steam.Session.Workshop.GetItemState(item)).ToString + sLineBreak;
             end;
           end;
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;

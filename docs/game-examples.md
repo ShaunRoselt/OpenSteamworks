@@ -1,5 +1,7 @@
 # Add Steam features to a game
 
+The [shared call guide](steam.md) explains `Steam.Session`, `Steam.Web` and `Steam.Protocol`.
+
 Pick a language in the [example index](languages.md). Each tutorial gives you the same 13 programs, with the source and the command for each one. Lessons 4–13 use the desktop Steam client. You can run the clock lesson in a [browser](../javascript/examples/02-server-time/browser/) through the example server.
 
 ## First run

@@ -1,6 +1,6 @@
-import opensteamworks.native;
+import opensteamworks.steam;
 import std.stdio : writeln;
 
 void main() {
-    writeln(Version());
+    writeln(Steam.Session.Version());
 }

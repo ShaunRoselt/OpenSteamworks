@@ -1,3 +1,3 @@
-import opensteamworks as steam
+from opensteamworks import Steam
 
-print(steam.load().Version())
+print(Steam.Session.Version())

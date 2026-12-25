@@ -1,104 +1,101 @@
 import 'dart:convert';
-import 'package:ffi/ffi.dart';
 import 'package:opensteamworks/opensteamworks.dart';
 
 String runLesson(String name) {
-  if (name == "version") return native().Version().toString();
-  if (name == "time") return utf8.decode(web().request(Web.ISteamWebAPIUtil_GetServerInfo_v1));
+  if (name == "version") return Steam.Session.Version().toString();
+  if (name == "time") return utf8.decode(Steam.Web.Utils.GetServerInfo());
   final lines = <String>[];
-  withSteam((steam) {
-    using((arena) {
-      switch (name) {
+  Steam.Session.With((_) {
+    switch (name) {
         case "player": {
-          lines.add("Player: ${steam.ISteamFriends_GetPersonaName().toDartString()}");
+          lines.add("Player: ${Steam.Session.Friends.GetPersonaName()}");
           break;
         }
         case "achievements": {
-          lines.add("Achievements: ${steam.ISteamUserStats_GetNumAchievements()}");
-          final state = steam.AchievementState("ACH_WIN_ONE_GAME".toNativeUtf8(allocator: arena));
+          lines.add("Achievements: ${Steam.Session.Achievements.GetCount()}");
+          final state = Steam.Session.Achievements.GetState("ACH_WIN_ONE_GAME");
           lines.add("State of ACH_WIN_ONE_GAME: ${state}");
           break;
         }
         case "leaderboards": {
-          final lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win".toNativeUtf8(allocator: arena));
-          final board = steam.WaitForLeaderboard(lookup, 10000);
+          final lookup = Steam.Session.Leaderboards.Find("Quickest Win");
+          final board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000);
           if (board == 0) {
-            lines.add("Lookup failed: ${steam.Error().toDartString()}");
+            lines.add("Lookup failed: ${Steam.Session.Error()}");
           }
           if (board != 0) {
-            lines.add("Entries: ${steam.ISteamUserStats_GetLeaderboardEntryCount(board)}");
+            lines.add("Entries: ${Steam.Session.Leaderboards.GetEntryCount(board)}");
           }
           break;
         }
         case "cloud": {
-          lines.add("Enabled for account: ${steam.ISteamRemoteStorage_IsCloudEnabledForAccount()}");
-          lines.add("Enabled for game: ${steam.ISteamRemoteStorage_IsCloudEnabledForApp()}");
-          lines.add("Files: ${steam.ISteamRemoteStorage_GetFileCount()}");
-          final exists = steam.ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt".toNativeUtf8(allocator: arena));
+          lines.add("Enabled for account: ${Steam.Session.Cloud.IsCloudEnabledForAccount()}");
+          lines.add("Enabled for game: ${Steam.Session.Cloud.IsCloudEnabledForApp()}");
+          lines.add("Files: ${Steam.Session.Cloud.GetFileCount()}");
+          final exists = Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt");
           lines.add("Example save exists: ${exists}");
           if (exists != 0) {
-            lines.add("Save: ${steam.CloudReadText("opensteamworks-lesson.txt".toNativeUtf8(allocator: arena)).toDartString()}");
+            lines.add("Save: ${Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt")}");
           }
           break;
         }
         case "presence": {
-          final player = steam.ISteamUser_GetSteamID();
-          final keys = steam.ISteamFriends_GetFriendRichPresenceKeyCount(player);
+          final player = Steam.Session.User.GetSteamID();
+          final keys = Steam.Session.Friends.GetFriendRichPresenceKeyCount(player);
           lines.add("Active keys: ${keys}");
-          lines.add("Status: ${steam.ISteamFriends_GetFriendRichPresence(player, "status".toNativeUtf8(allocator: arena)).toDartString()}");
+          lines.add("Status: ${Steam.Session.Friends.GetFriendRichPresence(player, "status")}");
           break;
         }
         case "workshop": {
-          final count = steam.ISteamUGC_GetNumSubscribedItems(0);
+          final count = Steam.Session.Workshop.GetNumSubscribedItems(0);
           lines.add("Subscriptions: ${count}");
           if (count > 0) {
-            final item = steam.FirstSubscribedItem();
+            final item = Steam.Session.Workshop.FirstSubscribedItem();
             if (item != 0) {
               lines.add("Published file ID: ${item}");
-              lines.add("State flags: ${steam.ISteamUGC_GetItemState(item)}");
+              lines.add("State flags: ${Steam.Session.Workshop.GetItemState(item)}");
             }
           }
           break;
         }
         case "friends": {
-          final count = steam.ISteamFriends_GetFriendCount(4);
+          final count = Steam.Session.Friends.GetFriendCount(4);
           lines.add("Friends: ${count}");
           if (count > 0) {
-            final friendId = steam.ISteamFriends_GetFriendByIndex(0, 4);
-            lines.add("First friend: ${steam.ISteamFriends_GetFriendPersonaName(friendId).toDartString()}");
+            final friendId = Steam.Session.Friends.GetFriendByIndex(0, 4);
+            lines.add("First friend: ${Steam.Session.Friends.GetFriendPersonaName(friendId)}");
           }
           break;
         }
         case "dlc": {
-          final count = steam.ISteamApps_GetDLCCount();
+          final count = Steam.Session.Apps.GetDLCCount();
           lines.add("DLC entries: ${count}");
           if (count > 0) {
-            final appId = steam.DlcAppIdAt(0);
+            final appId = Steam.Session.Apps.GetDLCAppID(0);
             if (appId != 0) {
               lines.add("First DLC App ID: ${appId}");
-              lines.add("Installed: ${steam.ISteamApps_BIsDlcInstalled(appId)}");
+              lines.add("Installed: ${Steam.Session.Apps.IsDLCInstalled(appId)}");
             }
           }
           break;
         }
         case "language": {
-          lines.add("Game language: ${steam.ISteamApps_GetCurrentGameLanguage().toDartString()}");
-          lines.add("Steam language: ${steam.ISteamUtils_GetSteamUILanguage().toDartString()}");
+          lines.add("Game language: ${Steam.Session.Apps.GetCurrentGameLanguage()}");
+          lines.add("Steam language: ${Steam.Session.Utils.GetSteamUILanguage()}");
           break;
         }
         case "battery": {
-          lines.add("Battery: ${steam.ISteamUtils_GetCurrentBatteryPower()}");
-          lines.add("Big Picture: ${steam.ISteamUtils_IsSteamInBigPictureMode()}");
+          lines.add("Battery: ${Steam.Session.Utils.GetCurrentBatteryPower()}");
+          lines.add("Big Picture: ${Steam.Session.Utils.IsSteamInBigPictureMode()}");
           break;
         }
         case "players": {
-          final requestId = steam.ISteamUserStats_GetNumberOfCurrentPlayers();
-          lines.add("Current players: ${steam.WaitForPlayerCount(requestId, 10000)}");
+          final requestId = Steam.Session.Stats.GetCurrentPlayers();
+          lines.add("Current players: ${Steam.Session.Stats.WaitForPlayerCount(requestId, 10000)}");
           break;
         }
-        default: throw ArgumentError("Unknown lesson");
-      }
-    });
+      default: throw ArgumentError("Unknown lesson");
+    }
   });
   return lines.join("\n");
 }

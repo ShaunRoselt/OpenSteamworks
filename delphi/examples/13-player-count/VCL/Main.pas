@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -36,12 +36,12 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
-          var requestId := ISteamUserStats_GetNumberOfCurrentPlayers();
-          Report := Report + 'Current players: ' + (WaitForPlayerCount(requestId, 10000)).ToString + sLineBreak;
+          var requestId := Steam.Session.Stats.GetCurrentPlayers();
+          Report := Report + 'Current players: ' + (Steam.Session.Stats.WaitForPlayerCount(requestId, 10000)).ToString + sLineBreak;
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;

@@ -1,6 +1,6 @@
-import org.opensteamworks.groovy.OpenSteamworks as Steam
+import org.opensteamworks.Steam
 
-Steam.withSteam {
-    def requestId = Steam.nativeApi.ISteamUserStats_GetNumberOfCurrentPlayers()
-    println("Current players: " + Steam.nativeApi.WaitForPlayerCount(requestId, 10000))
+Steam.Session.Init().withCloseable {
+    def requestId = Steam.Session.Stats.GetCurrentPlayers()
+    println("Current players: " + Steam.Session.Stats.WaitForPlayerCount(requestId, 10000))
 }

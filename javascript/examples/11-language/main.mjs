@@ -1,5 +1,5 @@
-import { init } from '../../index.cjs'
+import { Steam } from '../../index.cjs'
 
-using session = init({ interval: 0 })
-console.log("Game language:", session.raw.ISteamApps_GetCurrentGameLanguage())
-console.log("Steam language:", session.raw.ISteamUtils_GetSteamUILanguage())
+using session = Steam.Session.Init({ interval: 0 })
+console.log("Game language:", Steam.Session.Apps.GetCurrentGameLanguage())
+console.log("Steam language:", Steam.Session.Utils.GetSteamUILanguage())

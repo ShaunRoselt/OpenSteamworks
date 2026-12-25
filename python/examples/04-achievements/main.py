@@ -1,16 +1,16 @@
 import os
-import opensteamworks as steam
+from opensteamworks import Steam
 
-with steam.Session() as session:
-    print("Achievements:", session.raw.ISteamUserStats_GetNumAchievements())
-    state = session.raw.AchievementState("ACH_WIN_ONE_GAME")
+with Steam.Session.Init():
+    print("Achievements:", Steam.Session.Achievements.GetCount())
+    state = Steam.Session.Achievements.GetState("ACH_WIN_ONE_GAME")
     print("State of ACH_WIN_ONE_GAME:", state)
     if os.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1":
         if state == 0:
-            unlocked = session.raw.ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME")
+            unlocked = Steam.Session.Achievements.Unlock("ACH_WIN_ONE_GAME")
             print("Unlock accepted:", unlocked)
             if unlocked != 0:
-                submitted = session.raw.ISteamUserStats_StoreStats()
+                submitted = Steam.Session.Stats.StoreStats()
                 print("Store requested:", submitted)
                 if submitted != 0:
-                    print("Store confirmed:", session.raw.WaitForStatsStored(10000))
+                    print("Store confirmed:", Steam.Session.Stats.WaitForStored(10000))

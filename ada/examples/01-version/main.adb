@@ -1,8 +1,8 @@
 with Ada.Text_IO; use Ada.Text_IO;
 with Interfaces.C; use Interfaces.C;
 with Interfaces.C.Strings;
-with OpenSteamworks; use OpenSteamworks;
+with Steam;
 procedure Main is
 begin
-   Put_Line (Version'Image);
+   Put_Line (Steam.Session.Version'Image);
 end Main;

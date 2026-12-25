@@ -1,5 +1,5 @@
 program main
-  use opensteamworks
+  use steam
   implicit none
-  print '(i0)', Version()
+  print '(i0)', Steam_Session_Version()
 end program

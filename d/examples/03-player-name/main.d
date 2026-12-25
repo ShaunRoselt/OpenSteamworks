@@ -1,10 +1,10 @@
-import opensteamworks.native;
+import opensteamworks.steam;
 import std.stdio : writeln;
 import std.exception : enforce;
 import std.string : fromStringz;
 
 void main() {
-    enforce(Init() == 0, fromStringz(opensteamworks.native.Error()).idup);
-    scope(exit) Shutdown();
-    writeln(fromStringz(ISteamFriends_GetPersonaName()));
+    enforce(Steam.Session.Init() == 0, fromStringz(Steam.Session.Error()).idup);
+    scope(exit) Steam.Session.Shutdown();
+    writeln(fromStringz(Steam.Session.Friends.GetPersonaName()));
 }

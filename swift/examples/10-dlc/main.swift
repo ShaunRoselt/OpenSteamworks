@@ -1,13 +1,13 @@
 import OpenSteamworks
 
-try withSteam {
-    let count = osw_ISteamApps_GetDLCCount()
+try Steam.Session.With {
+    let count = Steam.Session.Apps.GetDLCCount()
     print("DLC entries:", count)
     if count > 0 {
-        let appId = osw_DlcAppIdAt(0)
+        let appId = Steam.Session.Apps.GetDLCAppID(0)
         if appId != 0 {
             print("First DLC App ID:", appId)
-            print("Installed:", osw_ISteamApps_BIsDlcInstalled(appId))
+            print("Installed:", Steam.Session.Apps.IsDLCInstalled(appId))
         }
     }
 }

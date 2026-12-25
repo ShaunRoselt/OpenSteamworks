@@ -1,11 +1,11 @@
-import opensteamworks.native;
+import opensteamworks.steam;
 import std.stdio : writeln;
 import std.exception : enforce;
 import std.string : fromStringz;
 
 void main() {
-    enforce(Init() == 0, fromStringz(opensteamworks.native.Error()).idup);
-    scope(exit) Shutdown();
-    auto requestId = opensteamworks.native.ISteamUserStats_GetNumberOfCurrentPlayers();
-    writeln("Current players: ", opensteamworks.native.WaitForPlayerCount(requestId, 10000));
+    enforce(Steam.Session.Init() == 0, fromStringz(Steam.Session.Error()).idup);
+    scope(exit) Steam.Session.Shutdown();
+    auto requestId = Steam.Session.Stats.GetCurrentPlayers();
+    writeln("Current players: ", Steam.Session.Stats.WaitForPlayerCount(requestId, 10000));
 }

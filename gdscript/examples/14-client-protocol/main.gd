@@ -1,13 +1,13 @@
 extends SceneTree
-const Client = preload("res://SteamProtocol.gd")
+const Steam = preload("res://SteamAPI.gd")
 
 func _initialize():
-    var client = Client.new()
-    print(JSON.stringify(client.request({"method":"catalog","service":"PublishedFile"})))
-    print(JSON.stringify(client.request({"method":"describe","operation":"PublishedFile.Vote"})))
-    print(JSON.stringify(client.request({"method":"catalog","service":"GameServerClient"})))
+    var client = Steam.Protocol.Open()
+    print(JSON.stringify(Steam.Protocol.Request(client, {"method":"Steam.Protocol.Catalog","service":"PublishedFile"})))
+    print(JSON.stringify(Steam.Protocol.Request(client, {"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"})))
+    print(JSON.stringify(Steam.Protocol.Request(client, {"method":"Steam.Protocol.Catalog","service":"GameServerClient"})))
     if OS.get_environment("OPENSTEAMWORKS_PROTOCOL_LIVE") == "1":
-        print(JSON.stringify(client.request({"method":"connect", "mode":"anonymous"})))
-        print(JSON.stringify(client.request({"method":"app", "appId":480})))
-    client.close()
+        print(JSON.stringify(Steam.Protocol.Request(client, {"method":"Steam.Protocol.Connect", "mode":"anonymous"})))
+        print(JSON.stringify(Steam.Protocol.Request(client, {"method":"Steam.Protocol.App", "appId":480})))
+    Steam.Protocol.Close(client)
     quit()

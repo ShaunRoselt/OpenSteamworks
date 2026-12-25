@@ -2,9 +2,9 @@
 #r "../../bin/Release/net10.0/OpenSteamworks.FSharp.dll"
 
 open OpenSteamworks
-open OpenSteamworks.FSharp
 
-Steam.withSteam (fun _ ->
-    let requestId = Native.ISteamUserStats_GetNumberOfCurrentPlayers()
-    printfn "Current players: %O" (Native.WaitForPlayerCount(requestId, 10000u))
-)
+let run () =
+    use session = Steam.Session.Init()
+    let requestId = Steam.Session.Stats.GetCurrentPlayers()
+    printfn "Current players: %O" (Steam.Session.Stats.WaitForPlayerCount(requestId, 10000u))
+run ()

@@ -3105,7 +3105,7 @@ export type ProtocolEvent =
   | { type: 'inventory'; count: number }
   | ({ type: 'message'; steamId: string; outgoing: boolean; message: string } & Receipt)
 export type Page = { offset?: number; limit?: number }
-export type Request = { account?: string } & (
+type Operation = { account?: string } & (
   | ServiceRequest
   | ReplyRequest
   | { method: 'Authentication.BeginAuthSessionViaQR'; notifications?: (keyof Notifications)[] }
@@ -3134,7 +3134,7 @@ export type Request = { account?: string } & (
   | { method: 'sendMessage'; steamId: string; message: string }
   | { method: 'markRead'; steamId: string; timestamp: number }
 )
-export type Results = ServiceResults & {
+type Responses = ServiceResults & {
   'Authentication.BeginAuthSessionViaQR': AccountState & { qrImage?: string }
   'Authentication.PollAuthSessionStatus': AccountState
   reply: { sent: true }
@@ -3146,7 +3146,7 @@ export type Results = ServiceResults & {
   productChanges: { current: number; apps: number[]; packages: number[] }
   package: { packageId: number; apps: number[]; depots: number[] }
   ownedPackages: { packages: number[] }
-  appDetails: Results['app'] & {
+  appDetails: Responses['app'] & {
     developer: string | null
     publisher: string | null
     releaseDate: number | null
@@ -3186,10 +3186,54 @@ export type Results = ServiceResults & {
   sendMessage: Receipt
   markRead: { requested: true }
 }
+type Qualified<T> = T extends { method: infer M extends string }
+  ? Omit<T, 'method'> & { method: `Steam.Protocol.${Capitalize<M>}` }
+  : never
+export type Request =
+  | Operation
+  | Qualified<Operation>
+  | {
+      method: 'Steam.Protocol.Friends.GetFriends'
+      account?: string
+      params: ServiceInputs['FriendsList.GetFriendsList']
+    }
+export type Results = Responses & {
+  [K in keyof Responses as `Steam.Protocol.${Capitalize<K>}`]: Responses[K]
+} & { 'Steam.Protocol.Friends.GetFriends': Responses['FriendsList.GetFriendsList'] }
 export type Reply<T = unknown> = { ok: true; result: T } | { ok: false; error: SteamError }
-export const methods: readonly Request['method'][]
+export const methods: readonly Operation['method'][]
 export interface Client extends Disposable {
   request<T extends Request>(input: T): Promise<Reply<Results[T['method']]>>
+  readonly closed: boolean
   close(): void
 }
 export function createProtocol(): Client
+
+type Call<K extends keyof ServiceInputs> = K extends Confirmed
+  ? (params: ServiceInputs[K], options: { confirm: true }) => Promise<Reply<ServiceResults[K]>>
+  : (params?: ServiceInputs[K]) => Promise<Reply<ServiceResults[K]>>
+type Connection = {
+  [Group in keyof ServiceInputs as Group extends `${infer Name}.${string}` ? Name : never]: {
+    [
+      Key in keyof ServiceInputs as Key extends `${Group extends `${infer Name}.${string}` ? Name : never}.${infer Op}`
+        ? Op
+        : never
+    ]: Call<Key>
+  }
+} & {
+  readonly Friends: { GetFriends: Call<'FriendsList.GetFriendsList'> }
+  Request: Client['request']
+  Connect(mode?: 'anonymous' | 'qr'): Promise<Reply<Results['connect']>>
+  Catalog(service?: string): Promise<Reply<Catalog>>
+  Describe(operation: Extract<Operation, { method: 'describe' }>['operation']): Promise<Reply<Description>>
+  App(appId: number): Promise<Reply<Results['app']>>
+  Status(): Promise<Reply<AccountState>>
+  Disconnect(): Promise<Reply<Results['disconnect']>>
+}
+export const Steam: {
+  readonly Protocol: Connection & {
+    Open(): Client
+    Account(name: string): Connection
+    Close(): void
+  }
+}

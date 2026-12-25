@@ -1,14 +1,14 @@
 program main
-  use opensteamworks
+  use steam
   implicit none
 
-  if (Init() /= 0) then
-    print '(a)', steam_text(Error())
+  if (Steam_Session_Init() /= 0) then
+    print '(a)', steam_text(Steam_Session_Error())
     error stop
   end if
   print '(a,a)', "Game language: ", &
-    steam_text(ISteamApps_GetCurrentGameLanguage())
+    steam_text(Steam_Session_Apps_GetCurrentGameLanguage())
   print '(a,a)', "Steam language: ", &
-    steam_text(ISteamUtils_GetSteamUILanguage())
-  call Shutdown()
+    steam_text(Steam_Session_Utils_GetSteamUILanguage())
+  call Steam_Session_Shutdown()
 end program

@@ -1,12 +1,12 @@
-#import "../../OpenSteamworks.h"
+#include "../../../cpp/steam.h"
 #include <stdio.h>
 
 int main(void) {
-    if ([OSWClient start] != 0) {
-        puts(osw_Error());
+    if (Steam.Session.Init() != 0) {
+        puts(Steam.Session.Error());
         return 1;
     }
-    printf("Battery: %llu\n", (unsigned long long)osw_ISteamUtils_GetCurrentBatteryPower());
-    printf("Big Picture: %llu\n", (unsigned long long)osw_ISteamUtils_IsSteamInBigPictureMode());
-    [OSWClient shutdown];
+    printf("Battery: %llu\n", (unsigned long long)Steam.Session.Utils.GetCurrentBatteryPower());
+    printf("Big Picture: %llu\n", (unsigned long long)Steam.Session.Utils.IsSteamInBigPictureMode());
+    Steam.Session.Shutdown();
 }

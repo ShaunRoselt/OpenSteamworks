@@ -1,16 +1,16 @@
-#include "opensteamworks.hpp"
+#include "../../steam.h"
 #include <iostream>
 #include <cstdio>
 
 int main() try {
-    opensteamworks::Session session;
-    const auto count = osw_ISteamUGC_GetNumSubscribedItems(0);
+    auto session = Steam.Session.Open();
+    const auto count = Steam.Session.Workshop.GetNumSubscribedItems(0);
     printf("Subscriptions: %llu\n", (unsigned long long)count);
     if (count > 0) {
-        const auto item = osw_FirstSubscribedItem();
+        const auto item = Steam.Session.Workshop.FirstSubscribedItem();
         if (item != 0) {
             printf("Published file ID: %llu\n", (unsigned long long)item);
-            printf("State flags: %llu\n", (unsigned long long)osw_ISteamUGC_GetItemState(item));
+            printf("State flags: %llu\n", (unsigned long long)Steam.Session.Workshop.GetItemState(item));
         }
     }
 } catch (const std::exception& error) {

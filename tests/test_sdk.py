@@ -5,10 +5,56 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch, Mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
 import opensteamworks as sdk
+
+
+class SteamAPI(unittest.TestCase):
+    def test_entry_point(self):
+        raw = Mock()
+        raw.Init.return_value = 0
+        raw.ISteamFriends_GetPersonaName.return_value = "Zoë"
+        raw.ISteamFriends_GetFriendCount.return_value = 2
+        raw.Poll.return_value = 0
+        with patch.object(sdk, "load", return_value=raw), patch.dict(os.environ):
+            os.environ.pop("SteamAppId", None)
+            steam = sdk.Steam
+            with steam.Session.Init(480):
+                self.assertEqual(os.environ["SteamAppId"], "480")
+                self.assertIs(steam.Session.Raw, raw)
+                self.assertEqual(steam.Session.Friends.GetPersonaName(), "Zoë")
+                self.assertEqual(steam.Session.Friends.GetFriendCount(), 2)
+                raw.ISteamFriends_GetFriendCount.assert_called_once_with(4)
+                self.assertEqual(steam.Session.RunCallbacks(), [])
+                with self.assertRaises(RuntimeError):
+                    steam.Session.Init()
+            self.assertNotIn("SteamAppId", os.environ)
+            with self.assertRaises(RuntimeError):
+                steam.Session.Friends.GetPersonaName()
+            steam.Session.Shutdown()
+            raw.Shutdown.assert_called_once()
+            raw.Init.return_value = 1
+            with self.assertRaises(RuntimeError):
+                steam.Session.Init(481)
+            self.assertNotIn("SteamAppId", os.environ)
+
+    def test_independent_calls(self):
+        with patch("opensteamworks.steam.web") as web:
+            sdk.Steam.Web.Utils.GetServerInfo()
+            web.assert_called_once_with(sdk.routes["ISteamWebAPIUtil_GetServerInfo_v1"])
+        with patch.object(sdk.Steam.Protocol, "Open") as worker:
+            sdk.Steam.Protocol.Account("home").Player.GetAvatarFrame({"language": "english"})
+            worker.return_value.request.assert_called_once_with(
+                {
+                    "account": "home",
+                    "method": "Player.GetAvatarFrame",
+                    "params": {"language": "english"},
+                    "confirm": False,
+                }
+            )
 
 
 class SDK(unittest.TestCase):

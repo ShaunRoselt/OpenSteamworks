@@ -1,4 +1,2 @@
-(require '[opensteamworks.core :as steam])
-(import '[org.opensteamworks Web])
-
-(println (steam/request Web/ISteamWebAPIUtil_GetServerInfo_v1))
+(import '(org.opensteamworks Steam$Web$Utils))
+(println (Steam$Web$Utils/GetServerInfo))

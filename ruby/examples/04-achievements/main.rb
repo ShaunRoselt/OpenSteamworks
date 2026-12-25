@@ -1,24 +1,23 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-steam = OpenSteamworks.native
-raise steam.Error unless steam.Init.zero?
+raise Steam.Session.Error unless Steam.Session.Init.zero?
 begin
-  puts "Achievements: #{steam.ISteamUserStats_GetNumAchievements()}"
-  state = steam.AchievementState("ACH_WIN_ONE_GAME")
+  puts "Achievements: #{Steam.Session.Achievements.GetCount()}"
+  state = Steam.Session.Achievements.GetState("ACH_WIN_ONE_GAME")
   puts "State of ACH_WIN_ONE_GAME: #{state}"
   if ENV["OPENSTEAMWORKS_EXAMPLE_APPLY"] == "1"
     if state == 0
-      unlocked = steam.ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME")
+      unlocked = Steam.Session.Achievements.Unlock("ACH_WIN_ONE_GAME")
       puts "Unlock accepted: #{unlocked}"
       if unlocked != 0
-        submitted = steam.ISteamUserStats_StoreStats()
+        submitted = Steam.Session.Stats.StoreStats()
         puts "Store requested: #{submitted}"
         if submitted != 0
-          puts "Store confirmed: #{steam.WaitForStatsStored(10000)}"
+          puts "Store confirmed: #{Steam.Session.Stats.WaitForStored(10000)}"
         end
       end
     end
   end
 ensure
-  steam.Shutdown
+  Steam.Session.Shutdown
 end

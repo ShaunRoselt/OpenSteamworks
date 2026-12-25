@@ -1,76 +1,75 @@
 extends RefCounted
 
-const Steam = preload("res://Steam.gd")
+const Steam = preload("res://SteamAPI.gd")
 
 static func run(lesson: String) -> String:
-    var steam = Steam.Bridge.new()
     if lesson == "" or lesson == "version":
-        return str(steam.Version())
+        return str(Steam.Session.Version())
     if lesson == "time":
-        var reply = steam.Request(Steam.ISteamWebAPIUtil_GetServerInfo_v1, {})
+        var reply = Steam.Web.Utils.GetServerInfo()
         return str(reply.body if reply.ok else reply.error)
-    if steam.Init() != 0:
-        return steam.Error()
+    if Steam.Session.Init() != 0:
+        return Steam.Session.Error()
     var lines: Array[String] = []
     match lesson:
         "player":
-            lines.append("Player: " + str(steam.ISteamFriends_GetPersonaName()))
+            lines.append("Player: " + str(Steam.Session.Friends.GetPersonaName()))
         "achievements":
-            lines.append("Achievements: " + str(steam.ISteamUserStats_GetNumAchievements()))
-            var state = steam.AchievementState("ACH_WIN_ONE_GAME")
+            lines.append("Achievements: " + str(Steam.Session.Achievements.GetCount()))
+            var state = Steam.Session.Achievements.GetState("ACH_WIN_ONE_GAME")
             lines.append("State of ACH_WIN_ONE_GAME: " + str(state))
         "leaderboards":
-            var lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win")
-            var board = steam.WaitForLeaderboard(lookup, 10000)
+            var lookup = Steam.Session.Leaderboards.Find("Quickest Win")
+            var board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
             if board == 0:
-                lines.append("Lookup failed: " + str(steam.Error()))
+                lines.append("Lookup failed: " + str(Steam.Session.Error()))
             if board != 0:
-                lines.append("Entries: " + str(steam.ISteamUserStats_GetLeaderboardEntryCount(board)))
+                lines.append("Entries: " + str(Steam.Session.Leaderboards.GetEntryCount(board)))
         "cloud":
-            lines.append("Enabled for account: " + str(steam.ISteamRemoteStorage_IsCloudEnabledForAccount()))
-            lines.append("Enabled for game: " + str(steam.ISteamRemoteStorage_IsCloudEnabledForApp()))
-            lines.append("Files: " + str(steam.ISteamRemoteStorage_GetFileCount()))
-            var exists = steam.ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt")
+            lines.append("Enabled for account: " + str(Steam.Session.Cloud.IsCloudEnabledForAccount()))
+            lines.append("Enabled for game: " + str(Steam.Session.Cloud.IsCloudEnabledForApp()))
+            lines.append("Files: " + str(Steam.Session.Cloud.GetFileCount()))
+            var exists = Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt")
             lines.append("Example save exists: " + str(exists))
             if exists != 0:
-                lines.append("Save: " + str(steam.CloudReadText("opensteamworks-lesson.txt")))
+                lines.append("Save: " + str(Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt")))
         "presence":
-            var player = steam.ISteamUser_GetSteamID()
-            var keys = steam.ISteamFriends_GetFriendRichPresenceKeyCount(player)
+            var player = Steam.Session.User.GetSteamID()
+            var keys = Steam.Session.Friends.GetFriendRichPresenceKeyCount(player)
             lines.append("Active keys: " + str(keys))
-            lines.append("Status: " + str(steam.ISteamFriends_GetFriendRichPresence(player, "status")))
+            lines.append("Status: " + str(Steam.Session.Friends.GetFriendRichPresence(player, "status")))
         "workshop":
-            var count = steam.ISteamUGC_GetNumSubscribedItems(0)
+            var count = Steam.Session.Workshop.GetNumSubscribedItems(0)
             lines.append("Subscriptions: " + str(count))
             if count > 0:
-                var item = steam.FirstSubscribedItem()
+                var item = Steam.Session.Workshop.FirstSubscribedItem()
                 if item != 0:
                     lines.append("Published file ID: " + str(item))
-                    lines.append("State flags: " + str(steam.ISteamUGC_GetItemState(item)))
+                    lines.append("State flags: " + str(Steam.Session.Workshop.GetItemState(item)))
         "friends":
-            var count = steam.ISteamFriends_GetFriendCount(4)
+            var count = Steam.Session.Friends.GetFriendCount(4)
             lines.append("Friends: " + str(count))
             if count > 0:
-                var friend_id = steam.ISteamFriends_GetFriendByIndex(0, 4)
-                lines.append("First friend: " + str(steam.ISteamFriends_GetFriendPersonaName(friend_id)))
+                var friend_id = Steam.Session.Friends.GetFriendByIndex(0, 4)
+                lines.append("First friend: " + str(Steam.Session.Friends.GetFriendPersonaName(friend_id)))
         "dlc":
-            var count = steam.ISteamApps_GetDLCCount()
+            var count = Steam.Session.Apps.GetDLCCount()
             lines.append("DLC entries: " + str(count))
             if count > 0:
-                var app_id = steam.DlcAppIdAt(0)
+                var app_id = Steam.Session.Apps.GetDLCAppID(0)
                 if app_id != 0:
                     lines.append("First DLC App ID: " + str(app_id))
-                    lines.append("Installed: " + str(steam.ISteamApps_BIsDlcInstalled(app_id)))
+                    lines.append("Installed: " + str(Steam.Session.Apps.IsDLCInstalled(app_id)))
         "language":
-            lines.append("Game language: " + str(steam.ISteamApps_GetCurrentGameLanguage()))
-            lines.append("Steam language: " + str(steam.ISteamUtils_GetSteamUILanguage()))
+            lines.append("Game language: " + str(Steam.Session.Apps.GetCurrentGameLanguage()))
+            lines.append("Steam language: " + str(Steam.Session.Utils.GetSteamUILanguage()))
         "battery":
-            lines.append("Battery: " + str(steam.ISteamUtils_GetCurrentBatteryPower()))
-            lines.append("Big Picture: " + str(steam.ISteamUtils_IsSteamInBigPictureMode()))
+            lines.append("Battery: " + str(Steam.Session.Utils.GetCurrentBatteryPower()))
+            lines.append("Big Picture: " + str(Steam.Session.Utils.IsSteamInBigPictureMode()))
         "players":
-            var request_id = steam.ISteamUserStats_GetNumberOfCurrentPlayers()
-            lines.append("Current players: " + str(steam.WaitForPlayerCount(request_id, 10000)))
+            var request_id = Steam.Session.Stats.GetCurrentPlayers()
+            lines.append("Current players: " + str(Steam.Session.Stats.WaitForPlayerCount(request_id, 10000)))
         _:
             lines.append("Unknown lesson")
-    steam.Shutdown()
+    Steam.Session.Shutdown()
     return "\n".join(lines)

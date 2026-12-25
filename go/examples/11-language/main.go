@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 	"runtime"
 )
@@ -10,10 +10,10 @@ import (
 func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		log.Fatal(native.Error())
+	if Steam.Session.Init() != 0 {
+		log.Fatal(Steam.Session.Error())
 	}
-	defer native.Shutdown()
-	fmt.Println("Game language:", native.ISteamApps_GetCurrentGameLanguage())
-	fmt.Println("Steam language:", native.ISteamUtils_GetSteamUILanguage())
+	defer Steam.Session.Shutdown()
+	fmt.Println("Game language:", Steam.Session.Apps.GetCurrentGameLanguage())
+	fmt.Println("Steam language:", Steam.Session.Utils.GetSteamUILanguage())
 }

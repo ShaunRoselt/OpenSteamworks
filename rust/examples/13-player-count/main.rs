@@ -1,9 +1,8 @@
+use opensteamworks::Steam;
+
 fn main() -> Result<(), String> {
-    let _session = opensteamworks::Session::new()?;
-    // The SDK is initialized and all borrowed strings are copied before shutdown.
-    unsafe {
-        let request_id = opensteamworks::ISteamUserStats_GetNumberOfCurrentPlayers();
-        println!("Current players: {}", opensteamworks::WaitForPlayerCount(request_id, 10000));
-    }
+    let _session = Steam.Session.Init()?;
+    let request_id = Steam.Session.Stats.GetCurrentPlayers();
+    println!("Current players: {}", Steam.Session.Stats.WaitForPlayerCount(request_id, 10000));
     Ok(())
 }

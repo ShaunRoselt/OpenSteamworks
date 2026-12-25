@@ -4,13 +4,15 @@
 
 Choose a [language tutorial](languages.md) to get the example source, setup commands and an explanation of the three starting tasks. The [desktop guide](start.md) covers building and loading the OpenSteamworks files. In a game engine, package the native files for each target architecture.
 
+Start with [Steam](steam.md). `Steam.Session` owns the desktop SDK, `Steam.Web` sends HTTP requests and `Steam.Protocol` opens an optional separate connection.
+
 ## Lifecycle
 
 1. Launch from Steam or configure your development App ID in the working directory using Steam’s documented `steam_appid.txt` workflow. Keep that file out of releases. Check `RestartAppIfNecessary` before initialization if the application requires a Steam launch.
-2. Initialize once per process using `Init()` for a user or `InitServer(ip, gamePort, queryPort, mode, version)` for a dedicated server. Zero means success. On failure read `Error()`. Keep the session, native calls, and dispatch loop on one owning thread. Go applications should lock that goroutine to its OS thread.
+2. Initialize once per process using `Steam.Session.Init()` for a user or `Steam.Session.InitServer(ip, gamePort, queryPort, mode, version)` for a dedicated server. Zero means success. On failure read `Error()`. Keep the session, native calls, and dispatch loop on one owning thread. Go applications should lock that goroutine to its OS thread.
 3. Call methods using their names in the [SDK index](sdk.md). The library chooses the client or server interface. Calls on unsupported interfaces set `Error()` and return a zero value. SDK-level error codes still need checking.
-4. Call `RunFrame()` once per tick. Then call `Poll()` until it returns zero. Each positive ID has an `EventData()` pointer and `EventSize()` in bytes. `EventCall()` identifies the original async handle, or zero for broadcasts. Check `EventFailed()` and the expected callback ID before reading an async result. Also check the event’s own status fields. Some events contain external pointers. Copy pointed-to data before the next poll, frame or shutdown.
-5. Release requests, queries, retained buffers and other SDK resources according to the method’s ownership rules. Call `Shutdown()` exactly once. Session helpers perform shutdown on close. Use a single dispatch loop per process.
+4. For manual callback handling, call `Steam.Session.Raw.RunFrame()` once per tick. If your language provides a session pump, use that alone to handle callbacks. Then call `Poll()` until it returns zero. Each positive ID has an `EventData()` pointer and `EventSize()` in bytes. `EventCall()` identifies the original async handle, or zero for broadcasts. Check `EventFailed()` and the expected callback ID before reading an async result. Also check the event’s own status fields. Some events contain external pointers. Copy pointed-to data before the next poll, frame or shutdown.
+5. Release requests, queries, retained buffers and other SDK resources according to the method’s ownership rules. Call `Steam.Session.Shutdown()` exactly once. Session helpers perform shutdown on close. Use a single dispatch loop per process.
 
 ## Values, callbacks and memory
 
@@ -38,7 +40,7 @@ Cancel or release the corresponding Steam request before `ResponsesFree(sink)`. 
 
 The [Web index](web.md) gives the versioned names and field types. The local route registry in [routes.json](../web/routes.json) contains the HTTP method, source host and parameter metadata. A route identifier resolves to text such as `GET ISteamNews/GetNewsForApp/v2`. You can also supply route text directly for methods available to your account. Use the documented version, method, permissions and exact field names. Pass bracketed array names such as `publishedfileids[0]` and a string containing JSON for `input_json` where required.
 
-Native Web calls use a one-shot request. Create the request with `WebCreate(partner, key)`, call `WebAdd(request, name, value)` for each UTF-8 field and check for a nonzero return, then call `WebSend(request, route)`. Check the HTTP status and read exactly `WebSize(request)` bytes from `WebData(request)`. On transport error use `WebError(request)`. Always call `WebFree(request)`. Native requests block for up to 30 seconds and responses are capped at 64 MiB. Move HTTP work off the game’s frame thread. Interpret errors in the response body even on HTTP success.
+Native Web calls use a one-shot request. Create the request with `Steam.Web.Create(partner, key)`, call `Steam.Web.Add(request, name, value)` for each UTF-8 field and check for a nonzero return, then call the selected operation, such as `Steam.Web.Utils.GetServerInfo(request)`. Check the HTTP status and read exactly `Steam.Web.Size(request)` bytes from `Steam.Web.Data(request)`. On transport error use `Steam.Web.Error(request)`. Always call `Steam.Web.Free(request)`. Native requests block for up to 30 seconds and responses are capped at 64 MiB. Move HTTP work off the game’s frame thread. Interpret errors in the response body even on HTTP success.
 
 The default host is api.steampowered.com. The partner flag selects partner.steam-api.com. The separate key argument is sent in the x-webapi-key header. Use publisher keys only from a trusted backend. Steam login alone does not authorize every Web method. Do not automatically retry transactions or mutations.
 

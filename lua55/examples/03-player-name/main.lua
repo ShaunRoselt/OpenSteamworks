@@ -1,2 +1,3 @@
-local steam <close> = require("steam").start()
-print("Player:", steam.ISteamFriends_GetPersonaName())
+local Steam = require("SteamAPI")
+local session <close> = Steam.Session.Open()
+print("Player:", Steam.Session.Friends.GetPersonaName())

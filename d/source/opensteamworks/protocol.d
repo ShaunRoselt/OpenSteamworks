@@ -11,3 +11,11 @@ extern(C) {
 string request(void* client, string json) {
     return fromStringz(osw_ProtocolRequest(client, json.toStringz)).idup;
 }
+
+struct Steam {
+    struct Protocol {
+        alias Open = osw_ProtocolOpen;
+        alias Request = opensteamworks.protocol.request;
+        alias Close = osw_ProtocolClose;
+    }
+}

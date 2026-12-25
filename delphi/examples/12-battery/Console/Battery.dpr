@@ -4,17 +4,19 @@ program BatteryDemo;
 uses
   System.SysUtils,
   OpenSteamworks in '../../../OpenSteamworks.pas',
+  SteamAPI in '../../../SteamAPI.pas',
   OpenSteamworksNative in '../../../OpenSteamworksNative.pas',
   OpenSteamworksWeb in '../../../OpenSteamworksWeb.pas';
 
 begin
   try
-    var Session := TSteamSession.Create;
+    Steam.Session.Init();
     try
-      WriteLn('Battery: ', ISteamUtils_GetCurrentBatteryPower());
-      WriteLn('Big Picture: ', ISteamUtils_IsSteamInBigPictureMode());
+      var Battery := Steam.Session.Utils.GetCurrentBatteryPower();
+      WriteLn('Battery: ', Battery);
+      WriteLn('Big Picture: ', Steam.Session.Utils.IsSteamInBigPictureMode());
     finally
-      Session.Free;
+      Steam.Session.Shutdown();
     end;
   except
     on E: Exception do

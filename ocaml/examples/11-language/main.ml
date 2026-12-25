@@ -1,6 +1,6 @@
 open Steam
 
-let () = with_steam (fun () ->
-  Printf.printf "Game language: %s\n" (osw_ISteamApps_GetCurrentGameLanguage ());
-  Printf.printf "Steam language: %s\n" (osw_ISteamUtils_GetSteamUILanguage ());
+let () = Steam.Session.withSession (fun () ->
+  Printf.printf "Game language: %s\n" (Steam.Session.Apps.getCurrentGameLanguage ());
+  Printf.printf "Steam language: %s\n" (Steam.Session.Utils.getSteamUILanguage ());
   ())

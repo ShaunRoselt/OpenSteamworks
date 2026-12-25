@@ -1,7 +1,6 @@
-import org.opensteamworks.kotlin.native
-import org.opensteamworks.kotlin.withSteam
+import org.opensteamworks.Steam
 
-fun main() = withSteam {
-    val requestId = native.ISteamUserStats_GetNumberOfCurrentPlayers()
-    println("Current players: " + native.WaitForPlayerCount(requestId, 10000))
+fun main() = Steam.Session.Init().use {
+    val requestId = Steam.Session.Stats.GetCurrentPlayers()
+    println("Current players: " + Steam.Session.Stats.WaitForPlayerCount(requestId, 10000))
 }

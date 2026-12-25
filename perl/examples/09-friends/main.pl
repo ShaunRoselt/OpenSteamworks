@@ -1,11 +1,11 @@
 use v5.40;
 use open qw(:std :encoding(UTF-8));
-use OpenSteamworks;
+use Steam;
 
-my $session = OpenSteamworks::session();
-my $count = OpenSteamworks::ISteamFriends_GetFriendCount(4);
+my $session = Steam::Session::Open();
+my $count = Steam::Session::Friends::GetFriendCount(4);
 say "Friends: ", $count;
 if ($count > 0) {
-  my $friendId = OpenSteamworks::ISteamFriends_GetFriendByIndex(0, 4);
-  say "First friend: ", OpenSteamworks::ISteamFriends_GetFriendPersonaName($friendId);
+  my $friendId = Steam::Session::Friends::GetFriendByIndex(0, 4);
+  say "First friend: ", Steam::Session::Friends::GetFriendPersonaName($friendId);
 }

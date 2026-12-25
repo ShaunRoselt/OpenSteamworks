@@ -4,22 +4,23 @@ program FriendsDemo;
 uses
   System.SysUtils,
   OpenSteamworks in '../../../OpenSteamworks.pas',
+  SteamAPI in '../../../SteamAPI.pas',
   OpenSteamworksNative in '../../../OpenSteamworksNative.pas',
   OpenSteamworksWeb in '../../../OpenSteamworksWeb.pas';
 
 begin
   try
-    var Session := TSteamSession.Create;
+    Steam.Session.Init();
     try
-      var count := ISteamFriends_GetFriendCount(4);
+      var count := Steam.Session.Friends.GetFriendCount(4);
       WriteLn('Friends: ', count);
       if count > 0 then
       begin
-        var friendId := ISteamFriends_GetFriendByIndex(0, 4);
-        WriteLn('First friend: ', UTF8String(ISteamFriends_GetFriendPersonaName(friendId)));
+        var friendId := Steam.Session.Friends.GetFriendByIndex(0, 4);
+        WriteLn('First friend: ', Steam.Session.Friends.GetFriendPersonaName(friendId));
       end;
     finally
-      Session.Free;
+      Steam.Session.Shutdown();
     end;
   except
     on E: Exception do

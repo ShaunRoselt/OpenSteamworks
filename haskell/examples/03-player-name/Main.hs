@@ -1,6 +1,7 @@
 import Steam
+import qualified SteamAPI as Steam
 
 main :: IO ()
-main = withSteam $ do
-  result1 <- c_ISteamFriends_GetPersonaName >>= text
+main = Steam.steam_Session_With $ do
+  result1 <- Steam.steam_Session_Friends_GetPersonaName >>= text
   putStrLn ("Player: " ++ result1)

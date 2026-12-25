@@ -1,14 +1,14 @@
 package main
 
 import "core:fmt"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    if steam.Init() != 0 {
-        fmt.println(steam.Error())
+    if Steam.Session.Init() != 0 {
+        fmt.println(Steam.Session.Error())
         return
     }
-    defer steam.Shutdown()
-    fmt.println("Game language:", steam.ISteamApps_GetCurrentGameLanguage())
-    fmt.println("Steam language:", steam.ISteamUtils_GetSteamUILanguage())
+    defer Steam.Session.Shutdown()
+    fmt.println("Game language:", Steam.Session.Apps.GetCurrentGameLanguage())
+    fmt.println("Steam language:", Steam.Session.Utils.GetSteamUILanguage())
 }

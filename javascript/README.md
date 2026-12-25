@@ -4,6 +4,8 @@ Start with three small programs. The first checks your installation. The second 
 
 The **SDK** connects a game to Steam on the same computer. The **Web API** sends requests over the internet. You can try these examples without publishing a game or getting a Web API key.
 
+Learn three starting points. Use `Steam.Session` for the desktop SDK, `Steam.Web` for HTTP requests and `Steam.Protocol` for a separate Steam connection. The examples show how to spell these in your language. See the [shared call guide](../docs/steam.md) to switch languages.
+
 ## Get ready
 
 Use a current Node.js release with `using` support, such as Node.js 26. Run `npm ci --prefix javascript` once from the repository root for the desktop examples.
@@ -17,6 +19,8 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
 ## Steam Client Protocol
+
+Use `Steam.Protocol.Catalog` to find services and `Steam.Protocol.Describe` to read an operation’s fields. In a request object, put the full path in `method`. Service names such as `PublishedFile.Vote` go in `operation`.
 
 The [example](examples/14-client-protocol/) looks up the Workshop voting instructions offline. It never casts a vote. Follow the [one-time setup](../docs/client-protocol.md#try-the-anonymous-example) and run this from the repository root.
 
@@ -44,17 +48,17 @@ After [setting up your framework](../docs/frameworks.md), try the version check 
 After desktop setup, create a file next to this README. Start Steam and run the file with the Node.js version from this tutorial. This example reads a Spacewar achievement and leaderboard. The session closes at the end of the file.
 
 ```js
-import { init } from './index.cjs'
+import { Steam } from './index.cjs'
 
-using steam = init(480)
-console.log(steam.localplayer.getName())
-console.log(steam.achievement.get('ACH_WIN_ONE_GAME')?.unlocked)
-console.log((await steam.leaderboards.find('Quickest Win'))?.entries)
+using session = Steam.Session.Init(480)
+console.log(Steam.Session.Friends.GetPersonaName())
+console.log(Steam.Session.Achievements.GetState('ACH_WIN_ONE_GAME'))
+console.log((await Steam.Session.Helpers.leaderboards.find('Quickest Win'))?.entries)
 ```
 
 Save this as `desktop.mjs` and run `node javascript/desktop.mjs` from the repository root.
 
-The [desktop client guide](../docs/desktop-client.md) covers Cloud files, Workshop items, account sign-in, callbacks and Electron. Use `init()` in a game launched by Steam. The client reads the current App ID.
+The [desktop client guide](../docs/desktop-client.md) covers Cloud files, Workshop items, account sign-in, callbacks and Electron. Use `Steam.Session.Init()` in a game launched by Steam. The client reads the current App ID.
 
 ## 1. Check your SDK version
 
@@ -67,19 +71,18 @@ python3 tools/example.py javascript version
 [Open the example](examples/01-version/main.mjs)
 
 ```js
-import { load } from '../../index.cjs'
+import { Steam } from '../../index.cjs'
 
-const steam = load()
-console.log(steam.Version())
+console.log(Steam.Session.Version())
 ```
 
-`load()` opens the local OpenSteamworks file. It does not sign you in. The variable `steam` gives you access to the SDK functions.
+`Steam.Session.Version` reads the SDK version from the local library. Run this first to check that your program can find the right files.
 
 **Expected output** is `165`, which represents Steamworks SDK 1.65. This is the SDK version used for this build.
 
 ## 2. Read Steam’s clock
 
-Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. Here we use `GetServerInfo`.
+Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. The binding selects `ISteamWebAPIUtil_GetServerInfo_v1` for you.
 
 ```sh
 python3 tools/example.py javascript time
@@ -88,13 +91,13 @@ python3 tools/example.py javascript time
 [Open the example](examples/02-server-time/main.mjs)
 
 ```js
-import { routes, web } from '../../index.cjs'
+import { Steam } from '../../index.cjs'
 
-const info = await web(routes.ISteamWebAPIUtil_GetServerInfo_v1)
+const info = await Steam.Web.Utils.GetServerInfo()
 console.log(info.servertimestring)
 ```
 
-`routes` holds the names of the Web calls. `await` pauses this function until Steam responds. `web` reads the JSON for you and `servertimestring` holds the human-readable time.
+`Steam.Web.Utils.GetServerInfo` requests the time and decodes the reply. Read `servertimestring` to display a human-readable date.
 
 **Expected output** is a date and time from Steam. The value changes on each request.
 
@@ -111,13 +114,13 @@ python3 tools/example.py javascript player --app-id 480
 [Open the example](examples/03-player-name/main.mjs)
 
 ```js
-import { init } from '../../index.cjs'
+import { Steam } from '../../index.cjs'
 
-using session = init()
-console.log(session.raw.ISteamFriends_GetPersonaName())
+using session = Steam.Session.Init()
+console.log(Steam.Session.Friends.GetPersonaName())
 ```
 
-`init()` starts a Steam session. `session.raw` exposes the SDK methods. The `using` declaration automatically closes the session at the end of the module.
+`Steam.Session.Friends.GetPersonaName` reads the display name of the signed-in player. The `using` declaration closes the session when this module finishes.
 
 **Expected output** is the display name from your Steam profile. The name can change. Use a Steam ID if your game needs a lasting player identifier.
 
@@ -131,7 +134,7 @@ These short desktop programs can wait for Steam. In a game, process [events](../
 
 ### 4. [Achievements](examples/04-achievements/main.mjs)
 
-Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
+`Steam.Session.Achievements.GetState` — Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
 
 ```sh
 python3 tools/example.py javascript achievements --app-id 480
@@ -141,7 +144,7 @@ python3 tools/example.py javascript achievements --app-id 480
 
 ### 5. [Leaderboards](examples/05-leaderboards/main.mjs)
 
-Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
+`Steam.Session.Leaderboards.Find` — Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
 
 ```sh
 python3 tools/example.py javascript leaderboards --app-id 480
@@ -151,7 +154,7 @@ python3 tools/example.py javascript leaderboards --app-id 480
 
 ### 6. [Steam Cloud](examples/06-steam-cloud/main.mjs)
 
-Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
+`Steam.Session.Cloud.GetFileCount` — Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
 
 ```sh
 python3 tools/example.py javascript cloud --app-id 480
@@ -161,7 +164,7 @@ python3 tools/example.py javascript cloud --app-id 480
 
 ### 7. [Rich Presence](examples/07-rich-presence/main.mjs)
 
-Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
+`Steam.Session.Friends.GetFriendRichPresenceKeyCount` — Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
 
 ```sh
 python3 tools/example.py javascript presence --app-id 480
@@ -171,7 +174,7 @@ python3 tools/example.py javascript presence --app-id 480
 
 ### 8. [Workshop subscriptions](examples/08-workshop/main.mjs)
 
-Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
+`Steam.Session.Workshop.GetNumSubscribedItems` — Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
 
 ```sh
 python3 tools/example.py javascript workshop --app-id 480
@@ -179,7 +182,7 @@ python3 tools/example.py javascript workshop --app-id 480
 
 ### 9. [Friends](examples/09-friends/main.mjs)
 
-Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
+`Steam.Session.Friends.GetFriendCount` — Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
 
 ```sh
 python3 tools/example.py javascript friends --app-id 480
@@ -187,7 +190,7 @@ python3 tools/example.py javascript friends --app-id 480
 
 ### 10. [Downloadable content](examples/10-dlc/main.mjs)
 
-Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
+`Steam.Session.Apps.GetDLCCount` — Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
 
 ```sh
 python3 tools/example.py javascript dlc --app-id 480
@@ -195,7 +198,7 @@ python3 tools/example.py javascript dlc --app-id 480
 
 ### 11. [Game language](examples/11-language/main.mjs)
 
-Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
+`Steam.Session.Apps.GetCurrentGameLanguage` — Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
 
 ```sh
 python3 tools/example.py javascript language --app-id 480
@@ -203,7 +206,7 @@ python3 tools/example.py javascript language --app-id 480
 
 ### 12. [Battery and Big Picture](examples/12-battery/main.mjs)
 
-Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
+`Steam.Session.Utils.GetCurrentBatteryPower` — Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
 
 ```sh
 python3 tools/example.py javascript battery --app-id 480
@@ -211,7 +214,7 @@ python3 tools/example.py javascript battery --app-id 480
 
 ### 13. [Current players](examples/13-player-count/main.mjs)
 
-Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
+`Steam.Session.Stats.GetCurrentPlayers` — Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
 
 ```sh
 python3 tools/example.py javascript players --app-id 480
@@ -223,11 +226,11 @@ Install from this checkout with `npm install /path/to/OpenSteamworks/javascript`
 
 ### How the desktop and Web calls work
 
-In Node.js or the Electron main process, `init()` loads the OpenSteamworks native file through a foreign function interface (FFI). The FFI translates JavaScript values to the types in the generated function signatures. Calling `session.raw.ISteamFriends_GetPersonaName()` invokes the C export `osw_ISteamFriends_GetPersonaName`. The bridge calls the Steamworks SDK on this computer. The process, bridge and Steam runtime need matching CPU architectures.
+In Node.js or the Electron main process, `Steam.Session.Init()` loads the OpenSteamworks native file through a foreign function interface (FFI). The FFI translates JavaScript values to the types in the generated function signatures. Calling `Steam.Session.Friends.GetPersonaName()` invokes the C export `osw_ISteamFriends_GetPersonaName`. The bridge calls the Steamworks SDK on this computer. The process, bridge and Steam runtime need matching CPU architectures.
 
-The `web()` function uses `fetch` over HTTPS. You can run the public clock example with Steam closed. For Electron, keep SDK access in the main process and expose individual actions to the window. For a browser, use your backend for protected calls.
+The `Steam.Web` group uses `fetch` over HTTPS. You can run the public clock example with Steam closed. For Electron, keep SDK access in the main process and expose individual actions to the window. For a browser, use your backend for protected calls.
 
-For a live game, create the session once when your game starts. An automatic timer checks for events every 16 ms. If your game already has an update loop, choose `init({ interval: 0 })` and call `session.poll()` each frame. Use `session.request` for an asynchronous Steam call. Keep 64-bit IDs as `bigint` values.
+For a live game, create the session once when your game starts. An automatic timer checks for events every 16 ms. If your game already has an update loop, choose `Steam.Session.Init({ interval: 0 })` and call `Steam.Session.RunCallbacks()` each frame. Use `Steam.Session.Request` for an asynchronous Steam call. Keep 64-bit IDs as `bigint` values.
 
 ## Running in a browser
 

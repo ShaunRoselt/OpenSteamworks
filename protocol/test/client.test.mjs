@@ -436,3 +436,42 @@ test('incoming requests are bounded, expire and cannot survive reconnect', async
   await approve()
   assert.equal((await reply(next.requestId)).error.code, 'expired')
 })
+
+test('qualified operations preserve account, confirmation and restricted-operation checks', async (t) => {
+  const { approve, ok, call } = fixture(t)
+  const catalog = await ok('Steam.Protocol.Catalog')
+  assert.deepEqual(catalog, await ok('catalog'))
+  for (const operation of catalog.operations) {
+    const description = await ok('Steam.Protocol.Describe', { operation: 'Steam.Protocol.' + operation })
+    assert.equal(description.operation, operation)
+  }
+  for (const operation of catalog.restricted) {
+    assert.equal((await call('Steam.Protocol.' + operation)).error.code, 'restricted')
+  }
+  await approve('home')
+  assert.equal((await ok('Steam.Protocol.Status', { account: 'home' })).state, 'online')
+  const blocked = await call('Steam.Protocol.PublishedFile.Delete', {
+    account: 'home',
+    params: { publishedfileid: '4' },
+  })
+  assert.equal(blocked.error.code, 'confirmation')
+})
+
+test('Steam.Protocol exposes the service catalog and reopens after disposal', async () => {
+  const { Steam } = await import('../index.mjs')
+  const first = Steam.Protocol.Open()
+  try {
+    const catalog = await Steam.Protocol.Catalog()
+    for (const name of catalog.result.operations) {
+      const [service, method] = name.split('.')
+      assert.equal(typeof Steam.Protocol[service][method], 'function', name)
+    }
+    assert.throws(() => Steam.Protocol.Account(''), /Invalid account/)
+    assert.equal((await Steam.Protocol.Describe('PublishedFile.Vote')).result.operation, 'PublishedFile.Vote')
+    first.close()
+    assert.notEqual(first, Steam.Protocol.Open())
+    assert.equal((await Steam.Protocol.Account('home').Status()).error.code, 'missing')
+  } finally {
+    Steam.Protocol.Close()
+  }
+})

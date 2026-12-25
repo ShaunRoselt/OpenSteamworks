@@ -1,9 +1,9 @@
 open Steam
 
 let () =
-  let request = osw_WebCreate 0 "" in
+  let request = Steam.Web.create 0 "" in
   if request = Nativeint.zero then failwith "Request failed";
-  Fun.protect ~finally:(fun () -> osw_WebFree request) (fun () ->
-    if osw_WebSend request osw_ISteamWebAPIUtil_GetServerInfo_v1 <> 200l then
-      failwith (osw_WebError request);
-    print_endline (osw_WebData request))
+  Fun.protect ~finally:(fun () -> Steam.Web.free request) (fun () ->
+    if Steam.Web.Utils.getServerInfo request <> 200l then
+      failwith (Steam.Web.error request);
+    print_endline (Steam.Web.data request))

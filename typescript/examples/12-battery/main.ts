@@ -1,5 +1,5 @@
-import { init } from '../../index.ts'
+import { Steam } from '../../index.ts'
 
-using session = init({ interval: 0 })
-console.log("Battery:", session.raw.ISteamUtils_GetCurrentBatteryPower())
-console.log("Big Picture:", session.raw.ISteamUtils_IsSteamInBigPictureMode())
+using session = Steam.Session.Init({ interval: 0 })
+console.log("Battery:", Steam.Session.Utils.GetCurrentBatteryPower())
+console.log("Big Picture:", Steam.Session.Utils.IsSteamInBigPictureMode())

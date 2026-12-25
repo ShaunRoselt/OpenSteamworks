@@ -1,10 +1,10 @@
-import opensteamworks as steam
+from opensteamworks import Steam
 
-with steam.Session() as session:
-    count = session.raw.ISteamApps_GetDLCCount()
+with Steam.Session.Init():
+    count = Steam.Session.Apps.GetDLCCount()
     print("DLC entries:", count)
     if count > 0:
-        app_id = session.raw.DlcAppIdAt(0)
+        app_id = Steam.Session.Apps.GetDLCAppID(0)
         if app_id != 0:
             print("First DLC App ID:", app_id)
-            print("Installed:", session.raw.ISteamApps_BIsDlcInstalled(app_id))
+            print("Installed:", Steam.Session.Apps.IsDLCInstalled(app_id))

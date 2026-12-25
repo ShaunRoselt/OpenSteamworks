@@ -24,4 +24,7 @@ sub DESTROY {
     close $self->{out};
     waitpid($self->{pid}, 0);
 }
+package Steam::Protocol;
+sub Open { OpenSteamworksProtocol->new() }
+sub Request { my ($client, $input) = @_; return $client->request($input) }
 1;

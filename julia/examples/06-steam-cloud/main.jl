@@ -1,15 +1,15 @@
 import OpenSteamworks as Steam
 
-Steam.withsteam() do
-    println("Enabled for account: ", Steam.ISteamRemoteStorage_IsCloudEnabledForAccount())
-    println("Enabled for game: ", Steam.ISteamRemoteStorage_IsCloudEnabledForApp())
-    println("Files: ", Steam.ISteamRemoteStorage_GetFileCount())
+Steam.Session.With() do
+    println("Enabled for account: ", Steam.Session.Cloud.IsCloudEnabledForAccount())
+    println("Enabled for game: ", Steam.Session.Cloud.IsCloudEnabledForApp())
+    println("Files: ", Steam.Session.Cloud.GetFileCount())
     if get(ENV, "OPENSTEAMWORKS_EXAMPLE_APPLY", "") == "1"
-        println("New save created: ", Steam.CloudWriteNewText("opensteamworks-lesson.txt", "level=3"))
+        println("New save created: ", Steam.Session.Cloud.WriteNewText("opensteamworks-lesson.txt", "level=3"))
     end
-    exists = Steam.ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt")
+    exists = Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt")
     println("Example save exists: ", exists)
     if exists != 0
-        println("Save: ", unsafe_string(Steam.CloudReadText("opensteamworks-lesson.txt")))
+        println("Save: ", Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt"))
     end
 end

@@ -25,8 +25,6 @@ class Display(Writer):
         if lang == "ruby":
             return super().output(label, value).replace("puts ", "lines << ", 1)
         if lang == "julia":
-            if t == "str":
-                expr = f"copy_text({expr})"
             return f'push!(lines, string("{label}: ", {expr}))'
         if lang == "c":
             if t == "str":
@@ -35,17 +33,13 @@ class Display(Writer):
                 return f'line("{label}: %d\\n", (int){expr});'
             return f'line("{label}: %llu\\n", (unsigned long long){expr});'
         if lang == "pascal":
-            v = f"UTF8String({expr})" if t == "str" else f"IntToStr({expr})"
+            v = expr if t == "str" else f"IntToStr({expr})"
             return f"Result := Result + '{label}: ' + {v} + LineEnding;"
         if lang == "gdscript":
             return f'lines.append("{label}: " + str({expr}))'
         if lang == "swift":
-            if t == "str":
-                expr = f'({expr}.map {{ String(cString: $0) }} ?? "")'
             return f'lines.append("{label}: " + String(describing: {expr}))'
         if lang == "lua":
-            if t == "str":
-                expr = f"steam.text({expr})"
             return f'lines[#lines+1] = "{label}: " .. tostring({expr})'
         if lang == "python":
             return f'lines.append("{label}: " + str({expr}))'
@@ -54,8 +48,6 @@ class Display(Writer):
         if lang == "go":
             return f'fmt.Fprintln(&lines, "{label}:", {expr})'
         if lang == "rust":
-            if t == "str":
-                expr = f"copy_text({expr})"
             return f'lines.push(format!("{label}: {{}}", {expr}));'
         if lang == "dart":
             return super().output(label, value).replace("print(", "lines.add(")
@@ -92,13 +84,12 @@ def sources():
         ruby.append(f'when "{name}"\n' + indent(body, "  "))
     yield (
         "ruby/lessons.rb",
-        """require_relative '../../opensteamworks'
+        """require_relative '../../steam'
 
 def steam_lesson(name = ENV.fetch('OPENSTEAMWORKS_LESSON', 'version'))
-  return OpenSteamworks.native.Version.to_s if name == 'version'
-  return OpenSteamworks.request(OpenSteamworks::ISteamWebAPIUtil_GetServerInfo_v1) if name == 'time'
-  steam = OpenSteamworks.native
-  raise steam.Error unless steam.Init.zero?
+  return Steam.Session.Version.to_s if name == 'version'
+  return Steam.Web.Utils.GetServerInfo() if name == 'time'
+  raise Steam.Session.Error unless Steam.Session.Init.zero?
   begin
     lines = []
     case name
@@ -110,7 +101,7 @@ def steam_lesson(name = ENV.fetch('OPENSTEAMWORKS_LESSON', 'version'))
     end
     lines.join("\n")
   ensure
-    steam.Shutdown
+    Steam.Session.Shutdown
   end
 rescue StandardError => error
   error.message
@@ -124,13 +115,11 @@ end
         "julia/lessons.jl",
         """import OpenSteamworks as Steam
 
-copy_text(value) = value == C_NULL ? "" : unsafe_string(value)
-
 function steam_lesson(name = get(ENV, "OPENSTEAMWORKS_LESSON", "version"))
     try
-        name == "version" && return string(Steam.Version())
-        name == "time" && return String(Steam.request(Steam.ISteamWebAPIUtil_GetServerInfo_v1))
-        Steam.withsteam() do
+        name == "version" && return string(Steam.Session.Version())
+        name == "time" && return String(Steam.Web.Utils.GetServerInfo())
+        Steam.Session.With() do
             lines = String[]
 """
         + indent("\n".join(julia), "            ")
@@ -149,16 +138,16 @@ end
 
     yield (
         "python/lessons.py",
-        """import opensteamworks as steam
+        """from opensteamworks import Steam
 
 
 def run(lesson="version"):
     if lesson == "version":
-        return str(steam.load().Version())
+        return str(Steam.Session.Version())
     if lesson == "time":
-        return steam.web(steam.routes["ISteamWebAPIUtil_GetServerInfo_v1"])["servertimestring"]
+        return Steam.Web.Utils.GetServerInfo()["servertimestring"]
     lines = []
-    with steam.Session() as session:
+    with Steam.Session.Init():
         match lesson:
 """
         + indent(dispatch("python", lambda n, b: f'case "{n}":\n' + indent(b, "    ")), "            ")
@@ -172,14 +161,14 @@ def run(lesson="version"):
         yield (
             f"{lang}/lessons.{suffix}",
             (
-                "import { init, load, routes, web } from '../../index."
+                "import { Steam } from '../../index."
                 + ("ts" if lang == "typescript" else "cjs")
                 + "'\n"
                 + """
 export async function run(lesson = 'version') {
-  if (lesson === 'version') return String(load().Version())
-  if (lesson === 'time') return (await web(routes.ISteamWebAPIUtil_GetServerInfo_v1)).servertimestring
-  const session = init({ interval: 0 })
+  if (lesson === 'version') return String(Steam.Session.Version())
+  if (lesson === 'time') return (await Steam.Web.Utils.GetServerInfo()).servertimestring
+  Steam.Session.Init({ interval: 0 })
   const lines = []
   try {
     switch (lesson) {
@@ -190,7 +179,7 @@ export async function run(lesson = 'version') {
     }
     return lines.join('\\n')
   } finally {
-    session.close()
+    Steam.Session.Shutdown()
   }
 }
 """
@@ -206,9 +195,9 @@ public static class Lessons
 {
     public static string Run(string lesson)
     {
-        if (lesson == "version") return Native.Version().ToString();
-        if (lesson == "time") return Web.Request(Web.ISteamWebAPIUtil_GetServerInfo_v1);
-        using var session = new Session();
+        if (lesson == "version") return Steam.Session.Version().ToString();
+        if (lesson == "time") return Steam.Web.Utils.GetServerInfo();
+        using var session = Steam.Session.Init();
         var lines = new List<string>();
         switch (lesson)
         {
@@ -240,10 +229,10 @@ public final class Lessons {
     }
 
     public static String run(String lesson) {
-        if (lesson.equals("version")) return "" + Steam.API.Version();
-        if (lesson.equals("time")) return Client.request(Web.ISteamWebAPIUtil_GetServerInfo_v1, Map.of(), "", false);
+        if (lesson.equals("version")) return "" + Steam.Session.Version();
+        if (lesson.equals("time")) return Steam.Web.Utils.GetServerInfo();
         var lines = new ArrayList<String>();
-        try (var session = new Client()) {
+        try (var session = Steam.Session.Init()) {
             switch (lesson) {
 """
         + indent(dispatch("java", braces), "                ")
@@ -259,8 +248,7 @@ public final class Lessons {
     yield (
         "c/lessons.h",
         r"""#pragma once
-#include "../../../cpp/opensteamworks.h"
-#include "../../../cpp/web.h"
+#include "../../../cpp/steam.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -281,26 +269,26 @@ static void steam_lesson(const char *name, char *out, size_t capacity) {
     out[0] = 0;
     if (!name) name = "version";
     if (!strcmp(name,"version")) {
-        lesson_line(out, capacity, "%u", (unsigned)osw_Version());
+        lesson_line(out, capacity, "%u", (unsigned)Steam.Session.Version());
         return;
     }
     if (!strcmp(name,"time")) {
-        void *request = osw_WebCreate(0,"");
+        void *request = Steam.Web.Create(0,"");
         if (!request) { lesson_line(out, capacity, "Request failed"); return; }
-        int ok = osw_WebSend(request, WEB_ISteamWebAPIUtil_GetServerInfo_v1) == 200;
+        int ok = Steam.Web.Utils.GetServerInfo(request) == 200;
         if (ok) {
-            size_t length = osw_WebSize(request);
+            size_t length = Steam.Web.Size(request);
             if (length >= capacity) length = capacity - 1;
-            if (length) memcpy(out, osw_WebData(request), length);
+            if (length) memcpy(out, Steam.Web.Data(request), length);
             out[length] = 0;
         } else {
-            lesson_line(out, capacity, "%s", display_text(osw_WebError(request)));
+            lesson_line(out, capacity, "%s", display_text(Steam.Web.Error(request)));
         }
-        osw_WebFree(request);
+        Steam.Web.Free(request);
         return;
     }
-    if (osw_Init() != 0) {
-        lesson_line(out, capacity, "%s", display_text(osw_Error()));
+    if (Steam.Session.Init() != 0) {
+        lesson_line(out, capacity, "%s", display_text(Steam.Session.Error()));
         return;
     }
 """
@@ -316,7 +304,7 @@ static void steam_lesson(const char *name, char *out, size_t capacity) {
         + """ else {
         lesson_line(out, capacity, "Unknown lesson");
     }
-    osw_Shutdown();
+    Steam.Session.Shutdown();
 }
 """,
     )
@@ -330,17 +318,16 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
-	"github.com/ShaunRoselt/OpenSteamworks/go/web"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 )
 
 func Selected() string {
 	name := os.Getenv("OPENSTEAMWORKS_LESSON")
 	if name == "" || name == "version" {
-		return fmt.Sprint(native.Version())
+		return fmt.Sprint(Steam.Session.Version())
 	}
 	if name == "time" {
-		data, err := web.Request(web.ISteamWebAPIUtil_GetServerInfo_v1, nil, "", false)
+		data, err := Steam.Web.Utils.GetServerInfo()
 		if err != nil {
 			return err.Error()
 		}
@@ -348,10 +335,10 @@ func Selected() string {
 	}
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		return native.Error()
+	if Steam.Session.Init() != 0 {
+		return Steam.Session.Error()
 	}
-	defer native.Shutdown()
+	defer Steam.Session.Shutdown()
 	var lines strings.Builder
 	switch name {
 """
@@ -366,12 +353,7 @@ func Selected() string {
     )
     yield (
         "rust/lessons.rs",
-        r"""use std::ffi::{CStr, c_char};
-
-unsafe fn copy_text(ptr: *const c_char) -> String {
-    if ptr.is_null() { return String::new(); }
-    unsafe { CStr::from_ptr(ptr) }.to_string_lossy().into_owned()
-}
+        r"""use opensteamworks::Steam;
 
 pub fn selected() -> String {
     let name = std::env::var("OPENSTEAMWORKS_LESSON").unwrap_or_else(|_| "version".into());
@@ -379,21 +361,19 @@ pub fn selected() -> String {
 }
 
 pub fn run(name: &str) -> Result<String, String> {
-    if name == "version" { return Ok(unsafe { opensteamworks::Version() }.to_string()); }
+    if name == "version" { return Ok(Steam.Session.Version().to_string()); }
     if name == "time" {
-        let data = opensteamworks::request(opensteamworks::ISteamWebAPIUtil_GetServerInfo_v1, &[], "", false)?;
+        let data = Steam.Web.Utils.GetServerInfo()?;
         return Ok(String::from_utf8_lossy(&data).into_owned());
     }
-    let _session = opensteamworks::Session::new()?;
+    let _session = Steam.Session.Init()?;
     let mut lines = Vec::new();
     // All returned text is copied before the session is dropped.
-    unsafe {
-        match name {
+    match name {
 """
-        + indent(dispatch("rust", lambda n, b: f'"{n}" => {{\n' + indent(b, "    ") + "\n}"), "            ")
+        + indent(dispatch("rust", lambda n, b: f'"{n}" => {{\n' + indent(b, "    ") + "\n}"), "        ")
         + r"""
-            _ => return Err("Unknown lesson".into()),
-        }
+        _ => return Err("Unknown lesson".into()),
     }
     Ok(lines.join("\n"))
 }
@@ -403,17 +383,16 @@ pub fn run(name: &str) -> Result<String, String> {
         "gdscript/Lessons.gd",
         """extends RefCounted
 
-const Steam = preload("res://Steam.gd")
+const Steam = preload("res://SteamAPI.gd")
 
 static func run(lesson: String) -> String:
-    var steam = Steam.Bridge.new()
     if lesson == "" or lesson == "version":
-        return str(steam.Version())
+        return str(Steam.Session.Version())
     if lesson == "time":
-        var reply = steam.Request(Steam.ISteamWebAPIUtil_GetServerInfo_v1, {})
+        var reply = Steam.Web.Utils.GetServerInfo()
         return str(reply.body if reply.ok else reply.error)
-    if steam.Init() != 0:
-        return steam.Error()
+    if Steam.Session.Init() != 0:
+        return Steam.Session.Error()
     var lines: Array[String] = []
     match lesson:
 """
@@ -421,19 +400,18 @@ static func run(lesson: String) -> String:
         + """
         _:
             lines.append("Unknown lesson")
-    steam.Shutdown()
+    Steam.Session.Shutdown()
     return "\\n".join(lines)
 """,
     )
     yield (
         "lua/lessons.lua",
-        """local steam = require("opensteamworks")
-local web = require("web")
+        """local Steam = require("SteamAPI")
 
 return function(lesson)
-    if lesson == "version" then return tostring(require("native").Version()) end
-    if lesson == "time" then return steam.request(web.ISteamWebAPIUtil_GetServerInfo_v1) end
-    return steam.withSession(function(api)
+    if lesson == "version" then return tostring(Steam.Session.Version()) end
+    if lesson == "time" then return Steam.Web.Utils.GetServerInfo() end
+    return Steam.Session.With(function()
         local lines = {}
 """
         + indent(
@@ -457,13 +435,13 @@ end
         """import OpenSteamworks
 
 func runLesson(_ name: String) throws -> String {
-    if name == "version" { return String(osw_Version()) }
+    if name == "version" { return String(Steam.Session.Version()) }
     if name == "time" {
-        let data = try request(WEB_ISteamWebAPIUtil_GetServerInfo_v1)
+        let data = try Steam.Web.Utils.GetServerInfo()
         return String(decoding: data, as: UTF8.self)
     }
     var lines: [String] = []
-    try withSteam {
+    try Steam.Session.With {
         switch name {
 """
         + indent(dispatch("swift", lambda n, b: f'case "{n}":\n' + indent(b, "    ")), "        ")
@@ -478,22 +456,19 @@ func runLesson(_ name: String) throws -> String {
     yield (
         "dart/lessons.dart",
         """import 'dart:convert';
-import 'package:ffi/ffi.dart';
 import 'package:opensteamworks/opensteamworks.dart';
 
 String runLesson(String name) {
-  if (name == "version") return native().Version().toString();
-  if (name == "time") return utf8.decode(web().request(Web.ISteamWebAPIUtil_GetServerInfo_v1));
+  if (name == "version") return Steam.Session.Version().toString();
+  if (name == "time") return utf8.decode(Steam.Web.Utils.GetServerInfo());
   final lines = <String>[];
-  withSteam((steam) {
-    using((arena) {
-      switch (name) {
+  Steam.Session.With((_) {
+    switch (name) {
 """
         + indent(dispatch("dart", braces), "        ")
         + """
-        default: throw ArgumentError("Unknown lesson");
-      }
-    });
+      default: throw ArgumentError("Unknown lesson");
+    }
   });
   return lines.join("\\n");
 }
@@ -518,18 +493,17 @@ interface
 function RunLesson(const Name: string): UTF8String;
 
 implementation
-uses SysUtils, OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+uses SysUtils, SteamAPI;
 
 """
         + "\n\n".join(parts)
         + """
 
 function RunLesson(const Name: string): UTF8String;
-var Session: TSteamSession;
 begin
-  if (Name = '') or (Name = 'version') then Exit(IntToStr(OpenSteamworksNative.Version()));
-  if Name = 'time' then Exit(WebRequest(ISteamWebAPIUtil_GetServerInfo_v1));
-  Session := TSteamSession.Create;
+  if (Name = '') or (Name = 'version') then Exit(IntToStr(Steam.Session.Version()));
+  if Name = 'time' then Exit(Steam.Web.Utils.GetServerInfo());
+  Steam.Session.Init();
   try
     case Name of
 """
@@ -538,7 +512,7 @@ begin
       else raise Exception.Create('Unknown lesson');
     end;
   finally
-    Session.Free;
+    Steam.Session.Shutdown();
   end;
 end;
 end.

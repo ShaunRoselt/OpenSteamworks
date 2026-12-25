@@ -8,5 +8,5 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["index.ts", "examples/**/*.ts"]
+  "include": ["index.ts", "steam.test.ts", "examples/**/*.ts"]
 }

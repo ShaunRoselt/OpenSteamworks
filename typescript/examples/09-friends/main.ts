@@ -1,9 +1,9 @@
-import { init } from '../../index.ts'
+import { Steam } from '../../index.ts'
 
-using session = init({ interval: 0 })
-const count = session.raw.ISteamFriends_GetFriendCount(4)
+using session = Steam.Session.Init({ interval: 0 })
+const count = Steam.Session.Friends.GetFriendCount(4)
 console.log("Friends:", count)
 if (count > 0) {
-  const friendId = session.raw.ISteamFriends_GetFriendByIndex(0, 4)
-  console.log("First friend:", session.raw.ISteamFriends_GetFriendPersonaName(friendId))
+  const friendId = Steam.Session.Friends.GetFriendByIndex(0, 4)
+  console.log("First friend:", Steam.Session.Friends.GetFriendPersonaName(friendId))
 }

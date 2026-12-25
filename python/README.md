@@ -4,6 +4,8 @@ Start with three small programs. The first checks your installation. The second 
 
 The **SDK** connects a game to Steam on the same computer. The **Web API** sends requests over the internet. You can try these examples without publishing a game or getting a Web API key.
 
+Learn three starting points. Use `Steam.Session` for the desktop SDK, `Steam.Web` for HTTP requests and `Steam.Protocol` for a separate Steam connection. The examples show how to spell these in your language. See the [shared call guide](../docs/steam.md) to switch languages.
+
 ## Get ready
 
 Use a current Python release, version 3.14 or newer. The runner adds the local package to the import path for the example.
@@ -17,6 +19,8 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
 ## Steam Client Protocol
+
+Use `Steam.Protocol.Catalog` to find services and `Steam.Protocol.Describe` to read an operation’s fields. In a request object, put the full path in `method`. Service names such as `PublishedFile.Vote` go in `operation`.
 
 The [example](examples/14-client-protocol/) looks up the Workshop voting instructions offline. It never casts a vote. Follow the [one-time setup](../docs/client-protocol.md#try-the-anonymous-example) and run this from the repository root.
 
@@ -53,18 +57,18 @@ python3 tools/example.py python version
 [Open the example](examples/01-version/main.py)
 
 ```python
-import opensteamworks as steam
+from opensteamworks import Steam
 
-print(steam.load().Version())
+print(Steam.Session.Version())
 ```
 
-`import ... as steam` gives the module a short name. `load()` opens the desktop bridge. The second pair of parentheses calls `Version`.
+`Steam.Session.Version` reads the SDK version from the local library. Run this first to check that your program can find the right files.
 
 **Expected output** is `165`, which represents Steamworks SDK 1.65. This is the SDK version used for this build.
 
 ## 2. Read Steam’s clock
 
-Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. Here we use `GetServerInfo`.
+Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. The binding selects `ISteamWebAPIUtil_GetServerInfo_v1` for you.
 
 ```sh
 python3 tools/example.py python time
@@ -73,13 +77,13 @@ python3 tools/example.py python time
 [Open the example](examples/02-server-time/main.py)
 
 ```python
-import opensteamworks as steam
+from opensteamworks import Steam
 
-info = steam.web(steam.routes["ISteamWebAPIUtil_GetServerInfo_v1"])
+info = Steam.Web.Utils.GetServerInfo()
 print(info["servertimestring"])
 ```
 
-`steam.routes` is a dictionary of Web calls. `steam.web` sends a request and turns the response into Python values. Use square brackets to read the time field.
+`Steam.Web.Utils.GetServerInfo` requests the time and decodes the reply. Read `servertimestring` to display a human-readable date.
 
 **Expected output** is a date and time from Steam. The value changes on each request.
 
@@ -96,13 +100,13 @@ python3 tools/example.py python player --app-id 480
 [Open the example](examples/03-player-name/main.py)
 
 ```python
-import opensteamworks as steam
+from opensteamworks import Steam
 
-with steam.Session() as session:
-    print(session.raw.ISteamFriends_GetPersonaName())
+with Steam.Session.Init():
+    print(Steam.Session.Friends.GetPersonaName())
 ```
 
-`with steam.Session()` opens a session and closes it automatically on exit. `session.raw` lets you call all the SDK methods.
+`Steam.Session.Friends.GetPersonaName` reads the display name of the signed-in player. The `with` block closes the session for you.
 
 **Expected output** is the display name from your Steam profile. The name can change. Use a Steam ID if your game needs a lasting player identifier.
 
@@ -116,7 +120,7 @@ These short desktop programs can wait for Steam. In a game, process [events](../
 
 ### 4. [Achievements](examples/04-achievements/main.py)
 
-Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
+`Steam.Session.Achievements.GetState` — Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
 
 ```sh
 python3 tools/example.py python achievements --app-id 480
@@ -126,7 +130,7 @@ python3 tools/example.py python achievements --app-id 480
 
 ### 5. [Leaderboards](examples/05-leaderboards/main.py)
 
-Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
+`Steam.Session.Leaderboards.Find` — Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
 
 ```sh
 python3 tools/example.py python leaderboards --app-id 480
@@ -136,7 +140,7 @@ python3 tools/example.py python leaderboards --app-id 480
 
 ### 6. [Steam Cloud](examples/06-steam-cloud/main.py)
 
-Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
+`Steam.Session.Cloud.GetFileCount` — Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
 
 ```sh
 python3 tools/example.py python cloud --app-id 480
@@ -146,7 +150,7 @@ python3 tools/example.py python cloud --app-id 480
 
 ### 7. [Rich Presence](examples/07-rich-presence/main.py)
 
-Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
+`Steam.Session.Friends.GetFriendRichPresenceKeyCount` — Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
 
 ```sh
 python3 tools/example.py python presence --app-id 480
@@ -156,7 +160,7 @@ python3 tools/example.py python presence --app-id 480
 
 ### 8. [Workshop subscriptions](examples/08-workshop/main.py)
 
-Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
+`Steam.Session.Workshop.GetNumSubscribedItems` — Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
 
 ```sh
 python3 tools/example.py python workshop --app-id 480
@@ -164,7 +168,7 @@ python3 tools/example.py python workshop --app-id 480
 
 ### 9. [Friends](examples/09-friends/main.py)
 
-Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
+`Steam.Session.Friends.GetFriendCount` — Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
 
 ```sh
 python3 tools/example.py python friends --app-id 480
@@ -172,7 +176,7 @@ python3 tools/example.py python friends --app-id 480
 
 ### 10. [Downloadable content](examples/10-dlc/main.py)
 
-Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
+`Steam.Session.Apps.GetDLCCount` — Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
 
 ```sh
 python3 tools/example.py python dlc --app-id 480
@@ -180,7 +184,7 @@ python3 tools/example.py python dlc --app-id 480
 
 ### 11. [Game language](examples/11-language/main.py)
 
-Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
+`Steam.Session.Apps.GetCurrentGameLanguage` — Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
 
 ```sh
 python3 tools/example.py python language --app-id 480
@@ -188,7 +192,7 @@ python3 tools/example.py python language --app-id 480
 
 ### 12. [Battery and Big Picture](examples/12-battery/main.py)
 
-Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
+`Steam.Session.Utils.GetCurrentBatteryPower` — Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
 
 ```sh
 python3 tools/example.py python battery --app-id 480
@@ -196,7 +200,7 @@ python3 tools/example.py python battery --app-id 480
 
 ### 13. [Current players](examples/13-player-count/main.py)
 
-Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
+`Steam.Session.Stats.GetCurrentPlayers` — Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
 
 ```sh
 python3 tools/example.py python players --app-id 480
@@ -204,7 +208,7 @@ python3 tools/example.py python players --app-id 480
 
 ## Use it in your game
 
-Run `python3 -m pip install ./python` in your environment and import `opensteamworks`. Pass the absolute file path to `steam.load(library=...)` if needed. In a game, use `for event in session.poll():` on every tick.
+Install with `python3 -m pip install ./python` and use `from opensteamworks import Steam`. The `with` block releases Steam even if your code raises an exception.
 
 ## Running in a browser
 

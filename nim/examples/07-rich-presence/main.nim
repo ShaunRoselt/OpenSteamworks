@@ -1,19 +1,19 @@
 import std/os
-import oswNative
+import steam_api
 
 proc main() =
-  if Init() != 0: raise newException(IOError, $Error())
-  defer: Shutdown()
-  let player = ISteamUser_GetSteamID()
-  let keys = ISteamFriends_GetFriendRichPresenceKeyCount(player)
+  if Steam.Session.Init() != 0: raise newException(IOError, $Steam.Session.Error())
+  defer: Steam.Session.Shutdown()
+  let player = Steam.Session.User.GetSteamID()
+  let keys = Steam.Session.Friends.GetFriendRichPresenceKeyCount(player)
   echo "Active keys: ", keys
-  echo "Status: ", ISteamFriends_GetFriendRichPresence(player, "status")
+  echo "Status: ", Steam.Session.Friends.GetFriendRichPresence(player, "status")
   if getEnv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1":
     if keys == 0:
-      let published = ISteamFriends_SetRichPresence("status", "Exploring level 1")
+      let published = Steam.Session.Friends.SetRichPresence("status", "Exploring level 1")
       echo "Published: ", published
       if published != 0:
-        PumpFor(5000)
-        echo "Cleared: ", ISteamFriends_SetRichPresence("status", "")
+        Steam.Session.PumpFor(5000)
+        echo "Cleared: ", Steam.Session.Friends.SetRichPresence("status", "")
 
 main()

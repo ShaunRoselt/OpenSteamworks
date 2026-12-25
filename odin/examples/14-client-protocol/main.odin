@@ -2,17 +2,17 @@ package main
 
 import "core:fmt"
 import "core:os"
-import protocol "../../protocol"
+import Steam "../../protocol"
 
 main :: proc() {
-    client := protocol.Open()
+    client := Steam.Protocol.Open()
     if client == nil { panic("Cannot start worker") }
-    defer protocol.Close(client)
-    fmt.println(protocol.Request(client, `{"method":"catalog","service":"PublishedFile"}`))
-    fmt.println(protocol.Request(client, `{"method":"describe","operation":"PublishedFile.Vote"}`))
-    fmt.println(protocol.Request(client, `{"method":"catalog","service":"GameServerClient"}`))
+    defer Steam.Protocol.Close(client)
+    fmt.println(Steam.Protocol.Request(client, `{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}`))
+    fmt.println(Steam.Protocol.Request(client, `{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}`))
+    fmt.println(Steam.Protocol.Request(client, `{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}`))
     if os.get_env("OPENSTEAMWORKS_PROTOCOL_LIVE", context.temp_allocator) == "1" {
-        fmt.println(protocol.Request(client, `{"method":"connect","mode":"anonymous"}`))
-        fmt.println(protocol.Request(client, `{"method":"app","appId":480}`))
+        fmt.println(Steam.Protocol.Request(client, `{"method":"Steam.Protocol.Connect","mode":"anonymous"}`))
+        fmt.println(Steam.Protocol.Request(client, `{"method":"Steam.Protocol.App","appId":480}`))
     }
 }

@@ -1,5 +1,7 @@
+use opensteamworks::Steam;
+
 fn main() -> Result<(), String> {
-    let session = opensteamworks::Session::new()?;
-    println!("{}", session.persona_name()?);
+    let _session = Steam.Session.Init()?;
+    println!("{}", Steam.Session.Friends.GetPersonaName());
     Ok(())
 }

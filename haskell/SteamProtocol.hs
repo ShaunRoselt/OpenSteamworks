@@ -1,4 +1,4 @@
-module SteamProtocol (withClient) where
+module SteamProtocol (withClient, steam_Protocol_With, steam_Protocol_Request) where
 
 import Control.Monad (when)
 import Data.Maybe (fromMaybe)
@@ -22,3 +22,6 @@ withClient action = do
     hClose input
     _ <- waitForProcess process
     pure result
+
+steam_Protocol_With = withClient
+steam_Protocol_Request client json = client json

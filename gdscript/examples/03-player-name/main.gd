@@ -1,13 +1,12 @@
 extends SceneTree
 
-const Steam = preload("res://Steam.gd")
+const Steam = preload("res://SteamAPI.gd")
 
 func _initialize():
-    var steam = Steam.Bridge.new()
-    if steam.Init() != 0:
-        push_error(steam.Error())
+    if Steam.Session.Init() != 0:
+        push_error(Steam.Session.Error())
         quit(1)
         return
-    print(steam.ISteamFriends_GetPersonaName())
-    steam.Shutdown()
+    print(Steam.Session.Friends.GetPersonaName())
+    Steam.Session.Shutdown()
     quit()

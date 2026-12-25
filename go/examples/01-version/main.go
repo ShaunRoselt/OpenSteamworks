@@ -2,9 +2,9 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 )
 
 func main() {
-	fmt.Println(native.Version())
+	fmt.Println(Steam.Session.Version())
 }

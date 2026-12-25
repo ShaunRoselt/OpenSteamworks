@@ -1,21 +1,18 @@
-import 'package:opensteamworks/opensteamworks.dart';
 import 'dart:io';
-import 'package:ffi/ffi.dart';
+import 'package:opensteamworks/opensteamworks.dart';
 
 void main() {
-  withSteam((steam) {
-    using((arena) {
-      print("Enabled for account: ${steam.ISteamRemoteStorage_IsCloudEnabledForAccount()}");
-      print("Enabled for game: ${steam.ISteamRemoteStorage_IsCloudEnabledForApp()}");
-      print("Files: ${steam.ISteamRemoteStorage_GetFileCount()}");
-      if (Platform.environment["OPENSTEAMWORKS_EXAMPLE_APPLY"] == "1") {
-        print("New save created: ${steam.CloudWriteNewText("opensteamworks-lesson.txt".toNativeUtf8(allocator: arena), "level=3".toNativeUtf8(allocator: arena))}");
-      }
-      final exists = steam.ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt".toNativeUtf8(allocator: arena));
-      print("Example save exists: ${exists}");
-      if (exists != 0) {
-        print("Save: ${steam.CloudReadText("opensteamworks-lesson.txt".toNativeUtf8(allocator: arena)).toDartString()}");
-      }
-    });
+  Steam.Session.With((_) {
+    print("Enabled for account: ${Steam.Session.Cloud.IsCloudEnabledForAccount()}");
+    print("Enabled for game: ${Steam.Session.Cloud.IsCloudEnabledForApp()}");
+    print("Files: ${Steam.Session.Cloud.GetFileCount()}");
+    if (Platform.environment["OPENSTEAMWORKS_EXAMPLE_APPLY"] == "1") {
+      print("New save created: ${Steam.Session.Cloud.WriteNewText("opensteamworks-lesson.txt", "level=3")}");
+    }
+    final exists = Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt");
+    print("Example save exists: ${exists}");
+    if (exists != 0) {
+      print("Save: ${Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt")}");
+    }
   });
 }

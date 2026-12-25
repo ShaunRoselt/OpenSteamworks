@@ -16,6 +16,8 @@ import framework_lessons
 import frameworks
 import game_examples
 import tutorials
+import steam_api
+from steam_lessons import spelling
 from lessons import GAMES, WRITABLE
 
 
@@ -34,6 +36,33 @@ class Tutorials(unittest.TestCase):
                 self.assertIn(f"tools/example.py {folder} player --app-id 480", actual)
                 self.assertIn(f"({folder}/README.md)", (ROOT / "README.md").read_text(encoding="utf-8"))
 
+    def test_shared_paths(self):
+        for folder, language in tutorials.LANGUAGES.items():
+            for directory, command, _, name in tutorials.LESSONS + [
+                (lesson.folder, lesson.command, lesson.title, lesson.name) for lesson in GAMES
+            ]:
+                with self.subTest(folder=folder, lesson=command):
+                    path = ROOT / folder / "examples" / directory / language.main.format(name=name)
+                    code = path.read_text(encoding="utf-8")
+                    method = {
+                        "version": "Session.Version",
+                        "time": "Web.Utils.GetServerInfo",
+                        "player": "Session.Friends.GetPersonaName",
+                        **{k: "Session." + v for k, v in tutorials.GAME_PATHS.items()},
+                    }[command]
+                    self.assertIn(spelling(folder, "Steam." + method), code)
+        self.assertEqual(set(steam_api.SDK["Raw"]), set(steam_api.FUNCTIONS))
+        for key in steam_api.FUNCTIONS:
+            group, _, name = steam_api.sdk_name(key).rpartition(".")
+            self.assertEqual(steam_api.SDK[group][name], key)
+        self.assertEqual(
+            {k for group in steam_api.WEB.values() for k in group.values()}, set(steam_api.ROUTES)
+        )
+        self.assertEqual(
+            {k for group in steam_api.PROTOCOL.values() for k in group.values()},
+            set(steam_api.CONTRACT["operations"]),
+        )
+
     def test_optional_protocol(self):
         for folder in example.LANGUAGES:
             with self.subTest(folder=folder):
@@ -44,8 +73,12 @@ class Tutorials(unittest.TestCase):
                     path = path / "Console"
                 sources = [f.read_text(encoding="utf-8") for f in path.iterdir() if f.is_file()]
                 self.assertTrue(any("OPENSTEAMWORKS_PROTOCOL_LIVE" in s and "480" in s for s in sources))
-                self.assertTrue(any("PublishedFile.Vote" in s and "describe" in s for s in sources))
-                self.assertTrue(any("GameServerClient" in s and "catalog" in s for s in sources))
+                self.assertTrue(
+                    any("PublishedFile.Vote" in s and "Steam.Protocol.Describe" in s for s in sources)
+                )
+                self.assertTrue(
+                    any("GameServerClient" in s and "Steam.Protocol.Catalog" in s for s in sources)
+                )
                 self.assertIn("../docs/client-operations.md", tutorial)
 
     def test_game_examples(self):

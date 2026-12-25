@@ -1,12 +1,11 @@
-import { createBrowserProtocol } from './client.mjs'
-const client = createBrowserProtocol()
+import { Steam } from './client.mjs'
 const button = document.querySelector('button')
 const status = document.querySelector('[role=status]')
 button.addEventListener('click', async () => {
   button.disabled = true
   status.textContent = 'Connecting to Steam…'
   try {
-    const response = await client.request({ method: 'app', appId: 480 })
+    const response = await Steam.Protocol.App(480)
     status.textContent = response.ok
       ? `${response.result.name} · ${response.result.platforms.join(', ')}`
       : response.error.message

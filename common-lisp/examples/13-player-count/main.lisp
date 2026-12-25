@@ -1,6 +1,7 @@
 (load (merge-pathnames "../../opensteamworks.lisp" *load-truename*))
+(load (merge-pathnames "../../steam.lisp" *load-truename*))
 (in-package :opensteamworks)
 
-(with-steam
-  (let ((requestId (|ISteamUserStats_GetNumberOfCurrentPlayers|)))
-    (format t "Current players: ~A~%" (|WaitForPlayerCount| requestId 10000))))
+(|Steam.Session.With|
+  (let ((requestId (|Steam.Session.Stats.GetCurrentPlayers|)))
+    (format t "Current players: ~A~%" (|Steam.Session.Stats.WaitForPlayerCount| requestId 10000))))

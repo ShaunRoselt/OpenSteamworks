@@ -2,9 +2,9 @@
 #r "../../bin/Release/net10.0/OpenSteamworks.FSharp.dll"
 
 open OpenSteamworks
-open OpenSteamworks.FSharp
 
-Steam.withSteam (fun _ ->
-    printfn "Game language: %O" (System.Runtime.InteropServices.Marshal.PtrToStringUTF8(Native.ISteamApps_GetCurrentGameLanguage()))
-    printfn "Steam language: %O" (System.Runtime.InteropServices.Marshal.PtrToStringUTF8(Native.ISteamUtils_GetSteamUILanguage()))
-)
+let run () =
+    use session = Steam.Session.Init()
+    printfn "Game language: %O" (Steam.Session.Apps.GetCurrentGameLanguage())
+    printfn "Steam language: %O" (Steam.Session.Utils.GetSteamUILanguage())
+run ()

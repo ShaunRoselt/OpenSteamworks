@@ -1,13 +1,13 @@
 import OpenSteamworks as Steam
 
-Steam.withsteam() do
-    count = Steam.ISteamUGC_GetNumSubscribedItems(0)
+Steam.Session.With() do
+    count = Steam.Session.Workshop.GetNumSubscribedItems(0)
     println("Subscriptions: ", count)
     if count > 0
-        item = Steam.FirstSubscribedItem()
+        item = Steam.Session.Workshop.FirstSubscribedItem()
         if item != 0
             println("Published file ID: ", item)
-            println("State flags: ", Steam.ISteamUGC_GetItemState(item))
+            println("State flags: ", Steam.Session.Workshop.GetItemState(item))
         end
     end
 end

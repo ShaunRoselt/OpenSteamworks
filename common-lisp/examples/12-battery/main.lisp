@@ -1,6 +1,7 @@
 (load (merge-pathnames "../../opensteamworks.lisp" *load-truename*))
+(load (merge-pathnames "../../steam.lisp" *load-truename*))
 (in-package :opensteamworks)
 
-(with-steam
-  (format t "Battery: ~A~%" (|ISteamUtils_GetCurrentBatteryPower|))
-  (format t "Big Picture: ~A~%" (|ISteamUtils_IsSteamInBigPictureMode|)))
+(|Steam.Session.With|
+  (format t "Battery: ~A~%" (|Steam.Session.Utils.GetCurrentBatteryPower|))
+  (format t "Big Picture: ~A~%" (|Steam.Session.Utils.IsSteamInBigPictureMode|)))

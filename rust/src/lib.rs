@@ -68,3 +68,7 @@ mod tests {
         }
     }
 }
+
+// Steam entry point
+mod steam;
+pub use steam::Steam;

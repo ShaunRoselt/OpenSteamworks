@@ -1,23 +1,23 @@
 class Main {
     static function main() {
-        final steam = OpenSteamworks.init();
+        Steam.Session.Init();
         try {
-            final lookup = steam.raw.ISteamUserStats_FindLeaderboard("Quickest Win");
-            final board = steam.raw.WaitForLeaderboard(lookup, 10000);
+            final lookup = Steam.Session.Leaderboards.Find("Quickest Win");
+            final board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000);
             if (board == 0) {
-                trace("Lookup failed: " + steam.raw.Error());
+                trace("Lookup failed: " + Std.string(Steam.Session.Error()));
             }
             if (board != 0) {
-                trace("Entries: " + steam.raw.ISteamUserStats_GetLeaderboardEntryCount(board));
+                trace("Entries: " + Std.string(Steam.Session.Leaderboards.GetEntryCount(board)));
                 if (js.Syntax.code("process.env.OPENSTEAMWORKS_EXAMPLE_APPLY") == "1") {
-                    final upload = steam.raw.UploadBestScore(board, 1200);
-                    trace("Global rank: " + steam.raw.WaitForLeaderboardRank(upload, 10000));
+                    final upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200);
+                    trace("Global rank: " + Std.string(Steam.Session.Leaderboards.WaitForRank(upload, 10000)));
                 }
             }
         } catch (error:Dynamic) {
-            steam.close();
+            Steam.Session.Shutdown();
             throw error;
         }
-        steam.close();
+        Steam.Session.Shutdown();
     }
 }

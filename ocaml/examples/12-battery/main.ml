@@ -1,6 +1,6 @@
 open Steam
 
-let () = with_steam (fun () ->
-  Printf.printf "Battery: %d\n" (osw_ISteamUtils_GetCurrentBatteryPower ());
-  Printf.printf "Big Picture: %d\n" (osw_ISteamUtils_IsSteamInBigPictureMode ());
+let () = Steam.Session.withSession (fun () ->
+  Printf.printf "Battery: %d\n" (Steam.Session.Utils.getCurrentBatteryPower ());
+  Printf.printf "Big Picture: %d\n" (Steam.Session.Utils.isSteamInBigPictureMode ());
   ())

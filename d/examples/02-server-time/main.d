@@ -1,11 +1,11 @@
-import opensteamworks.web;
+import opensteamworks.steam;
 import std.stdio : writeln;
 import std.exception : enforce;
 
 void main() {
-    auto request = WebCreate(0, "");
+    auto request = Steam.Web.Create(0, "");
     enforce(request !is null, "Cannot create request");
-    scope(exit) WebFree(request);
-    enforce(WebSend(request, ISteamWebAPIUtil_GetServerInfo_v1) == 200, "Steam request failed");
-    writeln((cast(const(char)*) WebData(request))[0 .. WebSize(request)]);
+    scope(exit) Steam.Web.Free(request);
+    enforce(Steam.Web.Utils.GetServerInfo(request) == 200, "Steam request failed");
+    writeln((cast(const(char)*) Steam.Web.Data(request))[0 .. Steam.Web.Size(request)]);
 }

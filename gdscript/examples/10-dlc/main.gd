@@ -1,19 +1,18 @@
 extends SceneTree
 
-const Steam = preload("res://Steam.gd")
+const Steam = preload("res://SteamAPI.gd")
 
 func _initialize():
-    var steam = Steam.Bridge.new()
-    if steam.Init() != 0:
-        push_error(steam.Error())
+    if Steam.Session.Init() != 0:
+        push_error(Steam.Session.Error())
         quit(1)
         return
-    var count = steam.ISteamApps_GetDLCCount()
+    var count = Steam.Session.Apps.GetDLCCount()
     print("DLC entries:", count)
     if count > 0:
-        var app_id = steam.DlcAppIdAt(0)
+        var app_id = Steam.Session.Apps.GetDLCAppID(0)
         if app_id != 0:
             print("First DLC App ID:", app_id)
-            print("Installed:", steam.ISteamApps_BIsDlcInstalled(app_id))
-    steam.Shutdown()
+            print("Installed:", Steam.Session.Apps.IsDLCInstalled(app_id))
+    Steam.Session.Shutdown()
     quit()

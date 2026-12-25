@@ -89,14 +89,16 @@ test('the browser can inspect incoming requests and restrictions without dispatc
       body: JSON.stringify(input),
     })
   const operation = 'GameServerClient.QueryServerData'
-  const catalog = await (await post({ method: 'catalog', service: 'GameServerClient' })).json()
+  const catalog = await (await post({ method: 'Steam.Protocol.Catalog', service: 'GameServerClient' })).json()
   assert.deepEqual(catalog.result.incomingRequests, [operation])
-  const description = await (await post({ method: 'describe', operation, event: true })).json()
+  const description = await (await post({ method: 'Steam.Protocol.Describe', operation, event: true })).json()
   assert.equal(description.result.kind, 'incoming')
   const denied = await (await post({ method: 'describe', operation: 'Offline.GetOfflineLogonTicket' })).json()
   assert.equal(denied.result.kind, 'restricted')
   for (const input of [
     { method: 'Authentication.BeginAuthSessionViaQR' },
+    { method: 'Steam.Protocol.Connect', mode: 'qr' },
+    { method: 'Steam.Protocol.App', appId: 481 },
     { method: 'catalog', account: 'other' },
     { method: 'describe', operation, event: true, params: {} },
     { method: 'reply', operation, params: {} },

@@ -1,11 +1,11 @@
-import opensteamworks.native;
+import opensteamworks.steam;
 import std.stdio : writeln;
 import std.exception : enforce;
 import std.string : fromStringz;
 
 void main() {
-    enforce(Init() == 0, fromStringz(opensteamworks.native.Error()).idup);
-    scope(exit) Shutdown();
-    writeln("Game language: ", fromStringz(opensteamworks.native.ISteamApps_GetCurrentGameLanguage()));
-    writeln("Steam language: ", fromStringz(opensteamworks.native.ISteamUtils_GetSteamUILanguage()));
+    enforce(Steam.Session.Init() == 0, fromStringz(Steam.Session.Error()).idup);
+    scope(exit) Steam.Session.Shutdown();
+    writeln("Game language: ", fromStringz(Steam.Session.Apps.GetCurrentGameLanguage()));
+    writeln("Steam language: ", fromStringz(Steam.Session.Utils.GetSteamUILanguage()));
 }

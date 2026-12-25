@@ -2,14 +2,14 @@ import std/os
 import oswProtocol
 
 proc main() =
-  let client = startWorker()
+  let client = Steam.Protocol.Open()
   if client == nil: quit "Cannot start worker"
-  defer: closeWorker(client)
-  echo client.request("""{"method":"catalog","service":"PublishedFile"}""")
-  echo client.request("""{"method":"describe","operation":"PublishedFile.Vote"}""")
-  echo client.request("""{"method":"catalog","service":"GameServerClient"}""")
+  defer: Steam.Protocol.Close(client)
+  echo Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}""")
+  echo Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}""")
+  echo Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}""")
   if getEnv("OPENSTEAMWORKS_PROTOCOL_LIVE") == "1":
-    echo client.request("""{"method":"connect","mode":"anonymous"}""")
-    echo client.request("""{"method":"app","appId":480}""")
+    echo Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Connect","mode":"anonymous"}""")
+    echo Steam.Protocol.Request(client, """{"method":"Steam.Protocol.App","appId":480}""")
 
 main()

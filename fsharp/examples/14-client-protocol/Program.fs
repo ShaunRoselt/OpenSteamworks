@@ -3,11 +3,11 @@ open OpenSteamworks
 
 [<EntryPoint>]
 let main _ =
-    use client = new SteamProtocol()
-    printfn "%s" (client.Request("""{"method":"catalog","service":"PublishedFile"}"""))
-    printfn "%s" (client.Request("""{"method":"describe","operation":"PublishedFile.Vote"}"""))
-    printfn "%s" (client.Request("""{"method":"catalog","service":"GameServerClient"}"""))
+    use client = Steam.Protocol.Open()
+    printfn "%s" (Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}"""))
+    printfn "%s" (Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}"""))
+    printfn "%s" (Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}"""))
     if Environment.GetEnvironmentVariable("OPENSTEAMWORKS_PROTOCOL_LIVE") = "1" then
-        printfn "%s" (client.Request("""{"method":"connect","mode":"anonymous"}"""))
-        printfn "%s" (client.Request("""{"method":"app","appId":480}"""))
+        printfn "%s" (Steam.Protocol.Request(client, """{"method":"Steam.Protocol.Connect","mode":"anonymous"}"""))
+        printfn "%s" (Steam.Protocol.Request(client, """{"method":"Steam.Protocol.App","appId":480}"""))
     0

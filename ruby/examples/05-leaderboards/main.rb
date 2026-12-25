@@ -1,20 +1,19 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-steam = OpenSteamworks.native
-raise steam.Error unless steam.Init.zero?
+raise Steam.Session.Error unless Steam.Session.Init.zero?
 begin
-  lookup = steam.ISteamUserStats_FindLeaderboard("Quickest Win")
-  board = steam.WaitForLeaderboard(lookup, 10000)
+  lookup = Steam.Session.Leaderboards.Find("Quickest Win")
+  board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
   if board == 0
-    puts "Lookup failed: #{steam.Error()}"
+    puts "Lookup failed: #{Steam.Session.Error()}"
   end
   if board != 0
-    puts "Entries: #{steam.ISteamUserStats_GetLeaderboardEntryCount(board)}"
+    puts "Entries: #{Steam.Session.Leaderboards.GetEntryCount(board)}"
     if ENV["OPENSTEAMWORKS_EXAMPLE_APPLY"] == "1"
-      upload = steam.UploadBestScore(board, 1200)
-      puts "Global rank: #{steam.WaitForLeaderboardRank(upload, 10000)}"
+      upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200)
+      puts "Global rank: #{Steam.Session.Leaderboards.WaitForRank(upload, 10000)}"
     end
   end
 ensure
-  steam.Shutdown
+  Steam.Session.Shutdown
 end

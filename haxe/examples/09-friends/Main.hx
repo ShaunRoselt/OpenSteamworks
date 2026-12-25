@@ -1,17 +1,17 @@
 class Main {
     static function main() {
-        final steam = OpenSteamworks.init();
+        Steam.Session.Init();
         try {
-            final count = steam.raw.ISteamFriends_GetFriendCount(4);
-            trace("Friends: " + count);
+            final count = Steam.Session.Friends.GetFriendCount(4);
+            trace("Friends: " + Std.string(count));
             if (count > 0) {
-                final friendId = steam.raw.ISteamFriends_GetFriendByIndex(0, 4);
-                trace("First friend: " + steam.raw.ISteamFriends_GetFriendPersonaName(friendId));
+                final friendId = Steam.Session.Friends.GetFriendByIndex(0, 4);
+                trace("First friend: " + Std.string(Steam.Session.Friends.GetFriendPersonaName(friendId)));
             }
         } catch (error:Dynamic) {
-            steam.close();
+            Steam.Session.Shutdown();
             throw error;
         }
-        steam.close();
+        Steam.Session.Shutdown();
     }
 }

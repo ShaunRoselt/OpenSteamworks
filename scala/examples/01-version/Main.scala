@@ -1,7 +1,7 @@
-import org.opensteamworks.scalaapi.OpenSteamworks._
+import org.opensteamworks.Steam
 
 object Main {
   def main(args: Array[String]): Unit = {
-    println(native.Version())
+    println(Steam.Session.Version())
   }
 }

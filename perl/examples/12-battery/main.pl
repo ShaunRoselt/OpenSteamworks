@@ -1,7 +1,7 @@
 use v5.40;
 use open qw(:std :encoding(UTF-8));
-use OpenSteamworks;
+use Steam;
 
-my $session = OpenSteamworks::session();
-say "Battery: ", OpenSteamworks::ISteamUtils_GetCurrentBatteryPower();
-say "Big Picture: ", OpenSteamworks::ISteamUtils_IsSteamInBigPictureMode();
+my $session = Steam::Session::Open();
+say "Battery: ", Steam::Session::Utils::GetCurrentBatteryPower();
+say "Big Picture: ", Steam::Session::Utils::IsSteamInBigPictureMode();

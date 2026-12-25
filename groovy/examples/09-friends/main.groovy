@@ -1,10 +1,10 @@
-import org.opensteamworks.groovy.OpenSteamworks as Steam
+import org.opensteamworks.Steam
 
-Steam.withSteam {
-    def count = Steam.nativeApi.ISteamFriends_GetFriendCount(4)
+Steam.Session.Init().withCloseable {
+    def count = Steam.Session.Friends.GetFriendCount(4)
     println("Friends: " + count)
     if (count > 0) {
-        def friendId = Steam.nativeApi.ISteamFriends_GetFriendByIndex(0, 4)
-        println("First friend: " + Steam.nativeApi.ISteamFriends_GetFriendPersonaName(friendId))
+        def friendId = Steam.Session.Friends.GetFriendByIndex(0, 4)
+        println("First friend: " + Steam.Session.Friends.GetFriendPersonaName(friendId))
     }
 }

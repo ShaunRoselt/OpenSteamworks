@@ -6,17 +6,16 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
-	"github.com/ShaunRoselt/OpenSteamworks/go/web"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 )
 
 func Selected() string {
 	name := os.Getenv("OPENSTEAMWORKS_LESSON")
 	if name == "" || name == "version" {
-		return fmt.Sprint(native.Version())
+		return fmt.Sprint(Steam.Session.Version())
 	}
 	if name == "time" {
-		data, err := web.Request(web.ISteamWebAPIUtil_GetServerInfo_v1, nil, "", false)
+		data, err := Steam.Web.Utils.GetServerInfo()
 		if err != nil {
 			return err.Error()
 		}
@@ -24,77 +23,77 @@ func Selected() string {
 	}
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		return native.Error()
+	if Steam.Session.Init() != 0 {
+		return Steam.Session.Error()
 	}
-	defer native.Shutdown()
+	defer Steam.Session.Shutdown()
 	var lines strings.Builder
 	switch name {
 	case "player":
-		fmt.Fprintln(&lines, "Player:", native.ISteamFriends_GetPersonaName())
+		fmt.Fprintln(&lines, "Player:", Steam.Session.Friends.GetPersonaName())
 	case "achievements":
-		fmt.Fprintln(&lines, "Achievements:", native.ISteamUserStats_GetNumAchievements())
-		state := native.AchievementState("ACH_WIN_ONE_GAME")
+		fmt.Fprintln(&lines, "Achievements:", Steam.Session.Achievements.GetCount())
+		state := Steam.Session.Achievements.GetState("ACH_WIN_ONE_GAME")
 		fmt.Fprintln(&lines, "State of ACH_WIN_ONE_GAME:", state)
 	case "leaderboards":
-		lookup := native.ISteamUserStats_FindLeaderboard("Quickest Win")
-		board := native.WaitForLeaderboard(lookup, 10000)
+		lookup := Steam.Session.Leaderboards.Find("Quickest Win")
+		board := Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
 		if board == 0 {
-			fmt.Fprintln(&lines, "Lookup failed:", native.Error())
+			fmt.Fprintln(&lines, "Lookup failed:", Steam.Session.Error())
 		}
 		if board != 0 {
-			fmt.Fprintln(&lines, "Entries:", native.ISteamUserStats_GetLeaderboardEntryCount(board))
+			fmt.Fprintln(&lines, "Entries:", Steam.Session.Leaderboards.GetEntryCount(board))
 		}
 	case "cloud":
-		fmt.Fprintln(&lines, "Enabled for account:", native.ISteamRemoteStorage_IsCloudEnabledForAccount())
-		fmt.Fprintln(&lines, "Enabled for game:", native.ISteamRemoteStorage_IsCloudEnabledForApp())
-		fmt.Fprintln(&lines, "Files:", native.ISteamRemoteStorage_GetFileCount())
-		exists := native.ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt")
+		fmt.Fprintln(&lines, "Enabled for account:", Steam.Session.Cloud.IsCloudEnabledForAccount())
+		fmt.Fprintln(&lines, "Enabled for game:", Steam.Session.Cloud.IsCloudEnabledForApp())
+		fmt.Fprintln(&lines, "Files:", Steam.Session.Cloud.GetFileCount())
+		exists := Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt")
 		fmt.Fprintln(&lines, "Example save exists:", exists)
 		if exists != 0 {
-			fmt.Fprintln(&lines, "Save:", native.CloudReadText("opensteamworks-lesson.txt"))
+			fmt.Fprintln(&lines, "Save:", Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt"))
 		}
 	case "presence":
-		player := native.ISteamUser_GetSteamID()
-		keys := native.ISteamFriends_GetFriendRichPresenceKeyCount(player)
+		player := Steam.Session.User.GetSteamID()
+		keys := Steam.Session.Friends.GetFriendRichPresenceKeyCount(player)
 		fmt.Fprintln(&lines, "Active keys:", keys)
-		fmt.Fprintln(&lines, "Status:", native.ISteamFriends_GetFriendRichPresence(player, "status"))
+		fmt.Fprintln(&lines, "Status:", Steam.Session.Friends.GetFriendRichPresence(player, "status"))
 	case "workshop":
-		count := native.ISteamUGC_GetNumSubscribedItems(0)
+		count := Steam.Session.Workshop.GetNumSubscribedItems(0)
 		fmt.Fprintln(&lines, "Subscriptions:", count)
 		if count > 0 {
-			item := native.FirstSubscribedItem()
+			item := Steam.Session.Workshop.FirstSubscribedItem()
 			if item != 0 {
 				fmt.Fprintln(&lines, "Published file ID:", item)
-				fmt.Fprintln(&lines, "State flags:", native.ISteamUGC_GetItemState(item))
+				fmt.Fprintln(&lines, "State flags:", Steam.Session.Workshop.GetItemState(item))
 			}
 		}
 	case "friends":
-		count := native.ISteamFriends_GetFriendCount(4)
+		count := Steam.Session.Friends.GetFriendCount(4)
 		fmt.Fprintln(&lines, "Friends:", count)
 		if count > 0 {
-			friendId := native.ISteamFriends_GetFriendByIndex(0, 4)
-			fmt.Fprintln(&lines, "First friend:", native.ISteamFriends_GetFriendPersonaName(friendId))
+			friendId := Steam.Session.Friends.GetFriendByIndex(0, 4)
+			fmt.Fprintln(&lines, "First friend:", Steam.Session.Friends.GetFriendPersonaName(friendId))
 		}
 	case "dlc":
-		count := native.ISteamApps_GetDLCCount()
+		count := Steam.Session.Apps.GetDLCCount()
 		fmt.Fprintln(&lines, "DLC entries:", count)
 		if count > 0 {
-			appId := native.DlcAppIdAt(0)
+			appId := Steam.Session.Apps.GetDLCAppID(0)
 			if appId != 0 {
 				fmt.Fprintln(&lines, "First DLC App ID:", appId)
-				fmt.Fprintln(&lines, "Installed:", native.ISteamApps_BIsDlcInstalled(appId))
+				fmt.Fprintln(&lines, "Installed:", Steam.Session.Apps.IsDLCInstalled(appId))
 			}
 		}
 	case "language":
-		fmt.Fprintln(&lines, "Game language:", native.ISteamApps_GetCurrentGameLanguage())
-		fmt.Fprintln(&lines, "Steam language:", native.ISteamUtils_GetSteamUILanguage())
+		fmt.Fprintln(&lines, "Game language:", Steam.Session.Apps.GetCurrentGameLanguage())
+		fmt.Fprintln(&lines, "Steam language:", Steam.Session.Utils.GetSteamUILanguage())
 	case "battery":
-		fmt.Fprintln(&lines, "Battery:", native.ISteamUtils_GetCurrentBatteryPower())
-		fmt.Fprintln(&lines, "Big Picture:", native.ISteamUtils_IsSteamInBigPictureMode())
+		fmt.Fprintln(&lines, "Battery:", Steam.Session.Utils.GetCurrentBatteryPower())
+		fmt.Fprintln(&lines, "Big Picture:", Steam.Session.Utils.IsSteamInBigPictureMode())
 	case "players":
-		requestId := native.ISteamUserStats_GetNumberOfCurrentPlayers()
-		fmt.Fprintln(&lines, "Current players:", native.WaitForPlayerCount(requestId, 10000))
+		requestId := Steam.Session.Stats.GetCurrentPlayers()
+		fmt.Fprintln(&lines, "Current players:", Steam.Session.Stats.WaitForPlayerCount(requestId, 10000))
 	default:
 		return "Unknown lesson"
 	}

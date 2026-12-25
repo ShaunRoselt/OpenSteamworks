@@ -1,15 +1,16 @@
-local steam <close> = require("steam").start()
-local player = steam.ISteamUser_GetSteamID()
-local keys = steam.ISteamFriends_GetFriendRichPresenceKeyCount(player)
+local Steam = require("SteamAPI")
+local session <close> = Steam.Session.Open()
+local player = Steam.Session.User.GetSteamID()
+local keys = Steam.Session.Friends.GetFriendRichPresenceKeyCount(player)
 print("Active keys:", keys)
-print("Status:", steam.ISteamFriends_GetFriendRichPresence(player, "status"))
+print("Status:", Steam.Session.Friends.GetFriendRichPresence(player, "status"))
 if os.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1" then
   if keys == 0 then
-    local published = steam.ISteamFriends_SetRichPresence("status", "Exploring level 1")
+    local published = Steam.Session.Friends.SetRichPresence("status", "Exploring level 1")
     print("Published:", published)
     if published ~= 0 then
-      steam.PumpFor(5000)
-      print("Cleared:", steam.ISteamFriends_SetRichPresence("status", ""))
+      Steam.Session.PumpFor(5000)
+      print("Cleared:", Steam.Session.Friends.SetRichPresence("status", ""))
     end
   end
 end

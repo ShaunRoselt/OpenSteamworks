@@ -1,17 +1,16 @@
-import org.opensteamworks.kotlin.native
-import org.opensteamworks.kotlin.withSteam
+import org.opensteamworks.Steam
 
-fun main() = withSteam {
-    val lookup = native.ISteamUserStats_FindLeaderboard("Quickest Win")
-    val board = native.WaitForLeaderboard(lookup, 10000)
+fun main() = Steam.Session.Init().use {
+    val lookup = Steam.Session.Leaderboards.Find("Quickest Win")
+    val board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
     if (board == 0L) {
-        println("Lookup failed: " + native.Error())
+        println("Lookup failed: " + Steam.Session.Error())
     }
     if (board != 0L) {
-        println("Entries: " + native.ISteamUserStats_GetLeaderboardEntryCount(board))
+        println("Entries: " + Steam.Session.Leaderboards.GetEntryCount(board))
         if (System.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1") {
-            val upload = native.UploadBestScore(board, 1200)
-            println("Global rank: " + native.WaitForLeaderboardRank(upload, 10000))
+            val upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200)
+            println("Global rank: " + Steam.Session.Leaderboards.WaitForRank(upload, 10000))
         }
     }
 }

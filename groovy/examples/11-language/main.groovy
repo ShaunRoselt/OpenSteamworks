@@ -1,6 +1,6 @@
-import org.opensteamworks.groovy.OpenSteamworks as Steam
+import org.opensteamworks.Steam
 
-Steam.withSteam {
-    println("Game language: " + Steam.nativeApi.ISteamApps_GetCurrentGameLanguage())
-    println("Steam language: " + Steam.nativeApi.ISteamUtils_GetSteamUILanguage())
+Steam.Session.Init().withCloseable {
+    println("Game language: " + Steam.Session.Apps.GetCurrentGameLanguage())
+    println("Steam language: " + Steam.Session.Utils.GetSteamUILanguage())
 }

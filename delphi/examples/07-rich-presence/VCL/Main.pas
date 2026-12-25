@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -36,27 +36,27 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
-          var player := ISteamUser_GetSteamID();
-          var keys := ISteamFriends_GetFriendRichPresenceKeyCount(player);
+          var player := Steam.Session.User.GetSteamID();
+          var keys := Steam.Session.Friends.GetFriendRichPresenceKeyCount(player);
           Report := Report + 'Active keys: ' + (keys).ToString + sLineBreak;
-          Report := Report + 'Status: ' + string(UTF8String(ISteamFriends_GetFriendRichPresence(player, PAnsiChar(UTF8String('status'))))) + sLineBreak;
+          Report := Report + 'Status: ' + Steam.Session.Friends.GetFriendRichPresence(player, 'status') + sLineBreak;
           if GetEnvironmentVariable('OPENSTEAMWORKS_EXAMPLE_APPLY') = '1' then
           begin
             if keys = 0 then
             begin
-              var statusSet := ISteamFriends_SetRichPresence(PAnsiChar(UTF8String('status')), PAnsiChar(UTF8String('Exploring level 1')));
+              var statusSet := Steam.Session.Friends.SetRichPresence('status', 'Exploring level 1');
               Report := Report + 'Published: ' + (statusSet).ToString + sLineBreak;
               if statusSet <> 0 then
               begin
-                PumpFor(5000);
-                Report := Report + 'Cleared: ' + (ISteamFriends_SetRichPresence(PAnsiChar(UTF8String('status')), PAnsiChar(UTF8String('')))).ToString + sLineBreak;
+                Steam.Session.PumpFor(5000);
+                Report := Report + 'Cleared: ' + (Steam.Session.Friends.SetRichPresence('status', '')).ToString + sLineBreak;
               end;
             end;
           end;
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;

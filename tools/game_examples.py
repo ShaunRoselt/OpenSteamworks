@@ -5,6 +5,7 @@ import re
 from textwrap import indent
 
 import more_examples
+from steam_lessons import method, extra
 from lessons import GAMES
 from tutorials import LANGUAGES, ROOT
 
@@ -143,36 +144,6 @@ RECIPES = {
     ],
 }
 
-PREFIX = {
-    "c": "osw_",
-    "cpp": "osw_",
-    "objective-c": "osw_",
-    "swift": "osw_",
-    "javascript": "session.raw.",
-    "typescript": "session.raw.",
-    "python": "session.raw.",
-    "haxe": "steam.raw.",
-    "csharp": "Native.",
-    "visualbasic": "Native.",
-    "fsharp": "Native.",
-    "gdscript": "steam.",
-    "java": "Steam.API.",
-    "kotlin": "native.",
-    "scala": "native.",
-    "groovy": "Steam.nativeApi.",
-    "dart": "steam.",
-    "go": "native.",
-    "lua": "api.",
-    "zig": "steam.",
-    "odin": "steam.",
-    "julia": "Steam.",
-    "rust": "opensteamworks::",
-    "ruby": "steam.",
-    "php": "$steam->",
-    "crystal": "OpenSteamworks::Native.",
-    "d": "opensteamworks.native.",
-}
-
 # Only populated by the example runner when --apply and a development ID are given.
 ENV = "OPENSTEAMWORKS_EXAMPLE_APPLY"
 APPLY = {
@@ -262,11 +233,7 @@ class Writer:
             return self.var(value)
         if lang in PAS_LANGS:
             literal = value.replace('"', "'")
-            return f"PAnsiChar(UTF8String({literal}))" if lang == "delphi" else literal
-        if lang == "rust":
-            return f"c{value}.as_ptr()"
-        if lang == "dart":
-            return f"{value}.toNativeUtf8(allocator: arena)"
+            return literal
         return value
 
     def expression(self, value):
@@ -277,14 +244,8 @@ class Writer:
         expr = [self.argument(v, k) for v, (_, k) in zip(args, params, strict=True)]
         if self.lang == "clojure":
             tail = "".join(" " + v for v in expr)
-            return f"(.{name} (steam/native){tail})", t
-        if self.lang == "crystal":
-            name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", name).lower()
-        if self.lang in PAS_LANGS and name == "Error":
-            name = "OpenSteamworksNative.Error"
-        if self.lang == "nim" and name == "Error":
-            name = "oswNative.Error"
-        call = PREFIX.get(self.lang, "") + name + "(" + ", ".join(expr) + ")"
+            return f"({method(self.lang, name)}{tail})", t
+        call = method(self.lang, name) + "(" + ", ".join(expr) + ")"
         return call, t
 
     def assign(self, variable, value):
@@ -419,10 +380,8 @@ class Writer:
             if lang == "clojure":
                 expr = f"(Byte/toUnsignedInt {expr})"
         if lang in PAS_LANGS:
-            if text:
-                expr = f"UTF8String({expr})"
             if self.form:
-                convert = f"string({expr})" if text else f"({expr}).ToString"
+                convert = expr if text else f"({expr}).ToString"
                 return f"Report := Report + '{label}: ' + {convert} + sLineBreak;"
             return f"WriteLn('{label}: ', {expr});"
         if lang in ("c", "cpp", "objective-c"):
@@ -433,17 +392,8 @@ class Writer:
             return f'printf("{label}: %llu\\n", (unsigned long long){expr});'
         if text:
             expr = {
-                "csharp": f"System.Runtime.InteropServices.Marshal.PtrToStringUTF8({expr})",
-                "visualbasic": f"System.Runtime.InteropServices.Marshal.PtrToStringUTF8({expr})",
-                "fsharp": f"System.Runtime.InteropServices.Marshal.PtrToStringUTF8({expr})",
                 "d": f"fromStringz({expr})",
-                "dart": f"{expr}.toDartString()",
-                "rust": f"copy_text({expr})",
-                "swift": f'{expr}.map {{ String(cString: $0) }} ?? ""',
-                "julia": f"unsafe_string({expr})",
-                "lua": f"steam.text({expr})",
                 "zig": f'({expr} orelse "")',
-                "crystal": f"String.new({expr})",
             }.get(lang, expr)
         if lang in ("javascript", "typescript"):
             return f'console.log("{label}:", {expr})'
@@ -476,6 +426,8 @@ class Writer:
             return f'writeln("{label}: ", {expr});'
         if lang == "dart":
             return f'print("{label}: ${{{expr}}}");'
+        if lang == "haxe":
+            return f'trace("{label}: " + Std.string({expr}));'
         fn = {"haxe": "trace", "java": "IO.println"}.get(lang, "println")
         return f'{fn}("{label}: " + {expr})' + self.end()
 
@@ -500,50 +452,31 @@ class Writer:
 # session changes, keeping game examples independent of the tutorial runner.
 def program(folder, lesson):
     if folder in more_examples.FOLDERS:
-        return more_examples.Example(folder, FUNCTIONS).program(RECIPES[lesson.command], bool(lesson.writes))
+        return extra(
+            folder,
+            more_examples.Example(folder, FUNCTIONS).program(RECIPES[lesson.command], bool(lesson.writes)),
+        )
     w = Writer(folder)
     body = w.block(RECIPES[lesson.command])
+    if folder == "delphi" and lesson.command in {"cloud", "language", "battery"}:
+        # Give the first read a name before printing its value.
+        first, rest = body.split("\n", 1)
+        label, expression = first.split(", ", 1)
+        variable = {"cloud": "Enabled", "language": "Language", "battery": "Battery"}[lesson.command]
+        body = f"var {variable} := {expression[:-2]};\n{label}, {variable});\n{rest}"
     source = LANGUAGES[folder].main.format(name="PlayerName")
     base = (ROOT / folder / "examples/03-player-name" / source).read_text(encoding="utf-8")
     if folder == "dart":
-        imports = ["import 'package:opensteamworks/opensteamworks.dart';"]
-        if lesson.writes:
-            imports.append("import 'dart:io';")
-        if "toNativeUtf8" in body or "toDartString" in body:
-            imports.append("import 'package:ffi/ffi.dart';")
-        if "toNativeUtf8" in body:
-            body = "using((arena) {\n" + indent(body, "  ") + "\n});"
-        return (
-            "\n".join(imports)
-            + "\n\nvoid main() {\n  withSteam((steam) {\n"
+        base = (
+            base.split("  Steam.Session.With")[0]
+            + "  Steam.Session.With((_) {\n"
             + indent(body, "    ")
             + "\n  });\n}"
         )
-    if folder == "rust":
-        header = ""
-        if "copy_text" in body:
-            header = """unsafe fn copy_text(p: *const std::ffi::c_char) -> String {
-    if p.is_null() { return String::new(); }
-    unsafe { std::ffi::CStr::from_ptr(p) }.to_string_lossy().into_owned()
-}
-
-"""
-        return (
-            header
-            + """fn main() -> Result<(), String> {
-    let _session = opensteamworks::Session::new()?;
-    // The SDK is initialized and all borrowed strings are copied before shutdown.
-    unsafe {
-"""
-            + indent(body, "        ")
-            + "\n    }\n    Ok(())\n}"
-        )
-    if folder == "fsharp":
-        return base.split("Steam.withSteam")[0] + "Steam.withSteam (fun _ ->\n" + indent(body, "    ") + "\n)"
-    if folder == "swift":
-        base = base.split("try withSteam")[0] + "try withSteam {\n" + indent(body, "    ") + "\n}"
+    elif folder == "fsharp":
+        base = base.split("    printfn")[0] + indent(body, "    ") + "\nrun ()"
     elif folder in ("javascript", "typescript"):
-        base = base.split("using session")[0] + "using session = init({ interval: 0 })\n" + body
+        base = base.split("using session")[0] + "using session = Steam.Session.Init({ interval: 0 })\n" + body
     elif folder in ("c", "cpp", "objective-c"):
         lines = base.splitlines()
         lo = next(i for i, x in enumerate(lines) if "name =" in x)
@@ -567,13 +500,15 @@ def program(folder, lesson):
         lines[lo] = indent(body, line[: len(line) - len(line.lstrip())])
         base = "\n".join(lines)
         if folder == "clojure":
-            base += ")"
+            imports = " ".join(sorted(set(re.findall(r"Steam[\w$]+(?=/)", base))))
+            base = f"(import '(org.opensteamworks {imports}))\n" + base.split("\n", 1)[1] + ")"
     if folder in PAS_LANGS:
         base = base.replace("program PlayerName;", f"program {lesson.name}Demo;")
         if folder == "pascal":
-            base = base.replace("uses OpenSteamworks,", "uses SysUtils, OpenSteamworks,")
+            base = base.replace("uses SteamAPI;", "uses SysUtils, SteamAPI;")
             decls = "".join(f"\n  {w.var(name)}: {PAS[t]};" for name, t in w.vars.items())
-            base = base.replace("Session: TSteamSession;", "Session: TSteamSession;" + decls)
+            if decls:
+                base = base.replace("\nbegin", "\nvar" + decls + "\nbegin", 1)
     if lesson.writes:
         if folder in IMPORTS:
             base = IMPORTS[folder] + "\n" + base
@@ -625,11 +560,11 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
 BODY
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;
@@ -651,12 +586,12 @@ def introductory_files():
     for folder in sorted(more_examples.FOLDERS):
         root = ROOT / folder / "examples"
         filename = LANGUAGES[folder].main
-        yield root / "01-version" / filename, more_examples.VERSION[folder]
-        yield root / "02-server-time" / filename, more_examples.CLOCK[folder]
+        yield root / "01-version" / filename, extra(folder, more_examples.VERSION[folder])
+        yield root / "02-server-time" / filename, extra(folder, more_examples.CLOCK[folder])
         player = [show("Player", "ISteamFriends_GetPersonaName")]
         yield (
             root / "03-player-name" / filename,
-            more_examples.Example(folder, FUNCTIONS).program(player, False),
+            extra(folder, more_examples.Example(folder, FUNCTIONS).program(player, False)),
         )
 
 

@@ -1,9 +1,9 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
 import { fileURLToPath } from 'node:url'
-import { createProtocol } from '../../../index.cjs'
+import { Steam } from '../../../index.cjs'
 
 const file = (name) => fileURLToPath(new URL(name, import.meta.url))
-const client = createProtocol()
+Steam.Protocol.Open()
 const check = process.argv.includes('--check')
 async function start() {
   await app.whenReady()
@@ -23,16 +23,16 @@ async function start() {
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   window.webContents.on('will-navigate', (event) => event.preventDefault())
   window.on('closed', () => {
-    client.close()
+    Steam.Protocol.Close()
     app.quit()
   })
 
   // Only allow these three operations from the bundled page.
   ipcMain.handle('steam-example', async (event, action) => {
     if (event.senderFrame !== window.webContents.mainFrame) throw Error('Unknown window')
-    if (action === 'start' && !check) return client.request({ method: 'connect', mode: 'qr' })
-    if (action === 'status') return client.request({ method: 'status' })
-    if (action === 'profile') return client.request({ method: 'profile' })
+    if (action === 'start' && !check) return Steam.Protocol.Connect('qr')
+    if (action === 'status') return Steam.Protocol.Status()
+    if (action === 'profile') return Steam.Protocol.Request({ method: 'Steam.Protocol.Profile' })
     throw Error('Unknown operation')
   })
   await window.loadFile(file('index.html'))
@@ -47,6 +47,6 @@ async function start() {
 }
 start().catch((error) => {
   console.error(error.message)
-  client.close()
+  Steam.Protocol.Close()
   app.exit(1)
 })

@@ -1,17 +1,17 @@
 import std/os
-import oswNative
+import steam_api
 
 proc main() =
-  if Init() != 0: raise newException(IOError, $Error())
-  defer: Shutdown()
-  let lookup = ISteamUserStats_FindLeaderboard("Quickest Win")
-  let board = WaitForLeaderboard(lookup, 10000)
+  if Steam.Session.Init() != 0: raise newException(IOError, $Steam.Session.Error())
+  defer: Steam.Session.Shutdown()
+  let lookup = Steam.Session.Leaderboards.Find("Quickest Win")
+  let board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
   if board == 0:
-    echo "Lookup failed: ", oswNative.Error()
+    echo "Lookup failed: ", Steam.Session.Error()
   if board != 0:
-    echo "Entries: ", ISteamUserStats_GetLeaderboardEntryCount(board)
+    echo "Entries: ", Steam.Session.Leaderboards.GetEntryCount(board)
     if getEnv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1":
-      let upload = UploadBestScore(board, 1200)
-      echo "Global rank: ", WaitForLeaderboardRank(upload, 10000)
+      let upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200)
+      echo "Global rank: ", Steam.Session.Leaderboards.WaitForRank(upload, 10000)
 
 main()

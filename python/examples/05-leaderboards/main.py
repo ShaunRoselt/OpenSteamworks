@@ -1,13 +1,13 @@
 import os
-import opensteamworks as steam
+from opensteamworks import Steam
 
-with steam.Session() as session:
-    lookup = session.raw.ISteamUserStats_FindLeaderboard("Quickest Win")
-    board = session.raw.WaitForLeaderboard(lookup, 10000)
+with Steam.Session.Init():
+    lookup = Steam.Session.Leaderboards.Find("Quickest Win")
+    board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
     if board == 0:
-        print("Lookup failed:", session.raw.Error())
+        print("Lookup failed:", Steam.Session.Error())
     if board != 0:
-        print("Entries:", session.raw.ISteamUserStats_GetLeaderboardEntryCount(board))
+        print("Entries:", Steam.Session.Leaderboards.GetEntryCount(board))
         if os.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1":
-            upload = session.raw.UploadBestScore(board, 1200)
-            print("Global rank:", session.raw.WaitForLeaderboardRank(upload, 10000))
+            upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200)
+            print("Global rank:", Steam.Session.Leaderboards.WaitForRank(upload, 10000))

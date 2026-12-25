@@ -1,3 +1,3 @@
-require "../../src/opensteamworks"
+require "../../src/steam"
 
-puts OpenSteamworks.request(OpenSteamworks::Web::ISteamWebAPIUtil_GetServerInfo_v1)
+puts Steam::Web::Utils.get_server_info

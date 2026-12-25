@@ -1,13 +1,13 @@
 package main
 
 import "core:fmt"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    if steam.Init() != 0 {
-        fmt.println(steam.Error())
+    if Steam.Session.Init() != 0 {
+        fmt.println(Steam.Session.Error())
         return
     }
-    defer steam.Shutdown()
-    fmt.println(steam.ISteamFriends_GetPersonaName())
+    defer Steam.Session.Shutdown()
+    fmt.println(Steam.Session.Friends.GetPersonaName())
 }

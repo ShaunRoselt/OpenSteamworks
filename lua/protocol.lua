@@ -25,4 +25,7 @@ function Client:close()
     end
 end
 
+Client.Open = Client.open
+Client.Request = Client.request
+Client.Close = Client.close
 return Client

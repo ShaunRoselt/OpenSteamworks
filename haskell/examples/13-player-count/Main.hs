@@ -1,7 +1,8 @@
 import Steam
+import qualified SteamAPI as Steam
 
 main :: IO ()
-main = withSteam $ do
-  requestId <- c_ISteamUserStats_GetNumberOfCurrentPlayers
-  result1 <- c_WaitForPlayerCount requestId 10000
+main = Steam.steam_Session_With $ do
+  requestId <- Steam.steam_Session_Stats_GetCurrentPlayers
+  result1 <- Steam.steam_Session_Stats_WaitForPlayerCount requestId 10000
   putStrLn ("Current players: " ++ show result1)

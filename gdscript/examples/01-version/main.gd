@@ -1,8 +1,7 @@
 extends SceneTree
 
-const Steam = preload("res://Steam.gd")
+const Steam = preload("res://SteamAPI.gd")
 
 func _initialize():
-    var steam = Steam.Bridge.new()
-    print(steam.Version())
+    print(Steam.Session.Version())
     quit()

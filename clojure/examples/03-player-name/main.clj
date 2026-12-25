@@ -1,4 +1,3 @@
-(require '[opensteamworks.core :as steam])
-
-(steam/with-steam [session]
-  (println (.ISteamFriends_GetPersonaName (steam/native))))
+(import '(org.opensteamworks Steam$Session Steam$Session$Friends))
+(with-open [session (Steam$Session/Init)]
+  (println (Steam$Session$Friends/GetPersonaName)))

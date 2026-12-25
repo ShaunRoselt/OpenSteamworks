@@ -10,4 +10,4 @@ description = "Steamworks SDK and Steam Web API bindings"
 license = "MIT"
 
 [tool.setuptools.package-data]
-opensteamworks = ["api.json", "*.pyi", "py.typed"]
+opensteamworks = ["api.json", "steam.json", "*.pyi", "py.typed"]

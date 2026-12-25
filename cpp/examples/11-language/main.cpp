@@ -1,13 +1,13 @@
-#include "opensteamworks.hpp"
+#include "../../steam.h"
 #include <iostream>
 #include <cstdio>
 
 static const char* safeText(const char* text) { return text ? text : ""; }
 
 int main() try {
-    opensteamworks::Session session;
-    printf("Game language: %s\n", safeText(osw_ISteamApps_GetCurrentGameLanguage()));
-    printf("Steam language: %s\n", safeText(osw_ISteamUtils_GetSteamUILanguage()));
+    auto session = Steam.Session.Open();
+    printf("Game language: %s\n", safeText(Steam.Session.Apps.GetCurrentGameLanguage()));
+    printf("Steam language: %s\n", safeText(Steam.Session.Utils.GetSteamUILanguage()));
 } catch (const std::exception& error) {
     std::cerr << error.what() << '\n';
     return 1;

@@ -1,7 +1,7 @@
-use opensteamworks as steam;
+use opensteamworks::Steam;
 
 fn main() -> Result<(), String> {
-    let data = steam::request(steam::ISteamWebAPIUtil_GetServerInfo_v1, &[], "", false)?;
+    let data = Steam.Web.Utils.GetServerInfo()?;
     println!("{}", String::from_utf8_lossy(&data));
     Ok(())
 }

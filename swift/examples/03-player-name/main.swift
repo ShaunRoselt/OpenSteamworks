@@ -1,7 +1,5 @@
 import OpenSteamworks
 
-try withSteam {
-    if let name = osw_ISteamFriends_GetPersonaName() {
-        print(String(cString: name))
-    }
+try Steam.Session.With {
+    print(Steam.Session.Friends.GetPersonaName())
 }

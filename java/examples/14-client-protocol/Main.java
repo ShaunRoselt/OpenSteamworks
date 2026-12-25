@@ -1,13 +1,13 @@
-import org.opensteamworks.SteamProtocol;
+import org.opensteamworks.Steam;
 
 void main() throws Exception {
-    try (var client = new SteamProtocol()) {
-        IO.println(client.request("{\"method\":\"catalog\",\"service\":\"PublishedFile\"}"));
-        IO.println(client.request("{\"method\":\"describe\",\"operation\":\"PublishedFile.Vote\"}"));
-        IO.println(client.request("{\"method\":\"catalog\",\"service\":\"GameServerClient\"}"));
+    try (var client = Steam.Protocol.Open()) {
+        IO.println(Steam.Protocol.Request(client, "{\"method\":\"Steam.Protocol.Catalog\",\"service\":\"PublishedFile\"}"));
+        IO.println(Steam.Protocol.Request(client, "{\"method\":\"Steam.Protocol.Describe\",\"operation\":\"PublishedFile.Vote\"}"));
+        IO.println(Steam.Protocol.Request(client, "{\"method\":\"Steam.Protocol.Catalog\",\"service\":\"GameServerClient\"}"));
         if ("1".equals(System.getenv("OPENSTEAMWORKS_PROTOCOL_LIVE"))) {
-            IO.println(client.request("{\"method\":\"connect\",\"mode\":\"anonymous\"}"));
-            IO.println(client.request("{\"method\":\"app\",\"appId\":480}"));
+            IO.println(Steam.Protocol.Request(client, "{\"method\":\"Steam.Protocol.Connect\",\"mode\":\"anonymous\"}"));
+            IO.println(Steam.Protocol.Request(client, "{\"method\":\"Steam.Protocol.App\",\"appId\":480}"));
         }
     }
 }

@@ -15,3 +15,8 @@ let with_client action =
   Fun.protect
     ~finally:(fun () -> ignore (Unix.close_process (input, output)))
     (fun () -> action request)
+
+module Protocol = struct
+  let withClient = with_client
+  let request client json = client json
+end

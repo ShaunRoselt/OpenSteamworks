@@ -1,5 +1,5 @@
-import opensteamworks as steam
+from opensteamworks import Steam
 
-with steam.Session() as session:
-    print("Game language:", session.raw.ISteamApps_GetCurrentGameLanguage())
-    print("Steam language:", session.raw.ISteamUtils_GetSteamUILanguage())
+with Steam.Session.Init():
+    print("Game language:", Steam.Session.Apps.GetCurrentGameLanguage())
+    print("Steam language:", Steam.Session.Utils.GetSteamUILanguage())

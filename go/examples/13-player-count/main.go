@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 	"runtime"
 )
@@ -10,10 +10,10 @@ import (
 func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		log.Fatal(native.Error())
+	if Steam.Session.Init() != 0 {
+		log.Fatal(Steam.Session.Error())
 	}
-	defer native.Shutdown()
-	requestId := native.ISteamUserStats_GetNumberOfCurrentPlayers()
-	fmt.Println("Current players:", native.WaitForPlayerCount(requestId, 10000))
+	defer Steam.Session.Shutdown()
+	requestId := Steam.Session.Stats.GetCurrentPlayers()
+	fmt.Println("Current players:", Steam.Session.Stats.WaitForPlayerCount(requestId, 10000))
 }

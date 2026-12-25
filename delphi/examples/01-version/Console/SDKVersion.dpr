@@ -3,11 +3,12 @@ program SDKVersion;
 
 uses
   System.SysUtils,
+  SteamAPI in '../../../SteamAPI.pas',
   OpenSteamworksNative in '../../../OpenSteamworksNative.pas';
 
 begin
   try
-    var Version := OpenSteamworksNative.Version();
+    var Version := Steam.Session.Version();
     WriteLn(Version);
   except
     on E: Exception do

@@ -1,18 +1,18 @@
-import org.opensteamworks.*;
+import org.opensteamworks.Steam;
 
 void main() {
-    try (var session = new Client()) {
-        var player = Steam.API.ISteamUser_GetSteamID();
-        var keys = Steam.API.ISteamFriends_GetFriendRichPresenceKeyCount(player);
+    try (var session = Steam.Session.Init()) {
+        var player = Steam.Session.User.GetSteamID();
+        var keys = Steam.Session.Friends.GetFriendRichPresenceKeyCount(player);
         IO.println("Active keys: " + keys);
-        IO.println("Status: " + Steam.API.ISteamFriends_GetFriendRichPresence(player, "status"));
+        IO.println("Status: " + Steam.Session.Friends.GetFriendRichPresence(player, "status"));
         if ("1".equals(System.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY"))) {
             if (keys == 0) {
-                var published = Steam.API.ISteamFriends_SetRichPresence("status", "Exploring level 1");
+                var published = Steam.Session.Friends.SetRichPresence("status", "Exploring level 1");
                 IO.println("Published: " + published);
                 if (published != 0) {
-                    Steam.API.PumpFor(5000);
-                    IO.println("Cleared: " + Steam.API.ISteamFriends_SetRichPresence("status", ""));
+                    Steam.Session.PumpFor(5000);
+                    IO.println("Cleared: " + Steam.Session.Friends.SetRichPresence("status", ""));
                 }
             }
         }

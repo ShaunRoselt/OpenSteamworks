@@ -1,5 +1,7 @@
 # Framework examples
 
+The [shared call guide](steam.md) explains `Steam.Session`, `Steam.Web` and `Steam.Protocol`.
+
 Each example shows the result of one Steam operation in a window, scene or game. Start with the offline SDK version. Once you see `165` (SDK 1.65), try a different lesson with the same window.
 
 ## What has been tested

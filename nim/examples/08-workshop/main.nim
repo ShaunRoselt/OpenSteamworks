@@ -1,14 +1,14 @@
-import oswNative
+import steam_api
 
 proc main() =
-  if Init() != 0: raise newException(IOError, $Error())
-  defer: Shutdown()
-  let count = ISteamUGC_GetNumSubscribedItems(0)
+  if Steam.Session.Init() != 0: raise newException(IOError, $Steam.Session.Error())
+  defer: Steam.Session.Shutdown()
+  let count = Steam.Session.Workshop.GetNumSubscribedItems(0)
   echo "Subscriptions: ", count
   if count > 0:
-    let item = FirstSubscribedItem()
+    let item = Steam.Session.Workshop.FirstSubscribedItem()
     if item != 0:
       echo "Published file ID: ", item
-      echo "State flags: ", ISteamUGC_GetItemState(item)
+      echo "State flags: ", Steam.Session.Workshop.GetItemState(item)
 
 main()

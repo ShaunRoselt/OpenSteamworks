@@ -134,6 +134,7 @@ if(OSW_WEB)
     target_link_libraries(opensteamweb PRIVATE CURL::libcurl)
   endif()
 endif()
+install(FILES protocol/native/protocol.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/opensteamworks/protocol/native)
 install(DIRECTORY c cpp DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/opensteamworks
   FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
 if(BUILD_TESTING AND (OSW_NATIVE OR OSW_WEB))

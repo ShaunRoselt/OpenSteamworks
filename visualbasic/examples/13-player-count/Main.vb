@@ -1,11 +1,10 @@
 Imports OpenSteamworks
-Imports OpenSteamworks.VisualBasic
 
 Module Program
     Sub Main()
-        Using session As New Session()
-            Dim requestId = Native.ISteamUserStats_GetNumberOfCurrentPlayers()
-            Console.WriteLine("Current players: " & Native.WaitForPlayerCount(requestId, 10000))
+        Using session = Steam.Session.Init()
+            Dim requestId = Steam.Session.Stats.GetCurrentPlayers()
+            Console.WriteLine("Current players: " & Steam.Session.Stats.WaitForPlayerCount(requestId, 10000))
         End Using
     End Sub
 End Module

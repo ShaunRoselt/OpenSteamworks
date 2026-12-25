@@ -1,25 +1,25 @@
 // Explicit, read-only live check. Steam may display the current game to friends.
 const assert = require('node:assert/strict')
-const { init } = require('./')
+const { Steam } = require('./')
 
 async function live() {
   const appId = Number(process.argv[2] ?? process.env.SteamAppId ?? 480)
-  const steam = init(appId)
+  Steam.Session.Init(appId)
   try {
-    assert.equal(steam.apps.appId(), appId)
-    assert(steam.localplayer.isLoggedOn())
-    assert(steam.localplayer.getSteamId().steamId64 > 0n)
-    assert(steam.localplayer.getName())
-    assert(steam.friends.count() >= 0)
+    assert.equal(Steam.Session.Helpers.apps.appId(), appId)
+    assert(Steam.Session.Helpers.localplayer.isLoggedOn())
+    assert(Steam.Session.Helpers.localplayer.getSteamId().steamId64 > 0n)
+    assert(Steam.Session.Friends.GetPersonaName())
+    assert(Steam.Session.Friends.GetFriendCount(4) >= 0)
     console.log('Steam identity and friends OK for App ID', appId)
     console.log(
       'Cloud enabled for account and app',
-      steam.cloud.isEnabledForAccount() && steam.cloud.isEnabledForApp(),
+      Steam.Session.Helpers.cloud.isEnabledForAccount() && Steam.Session.Helpers.cloud.isEnabledForApp(),
     )
-    const ids = steam.workshop.getSubscribedItems()
+    const ids = Steam.Session.Helpers.workshop.getSubscribedItems()
     console.log('Workshop subscriptions', ids.length)
     if (ids.length) {
-      const { items } = await steam.workshop.getItems(ids.slice(0, 50))
+      const { items } = await Steam.Session.Helpers.workshop.getItems(ids.slice(0, 50))
       assert(
         items.some((item) => item && ids.includes(item.publishedFileId)),
         'No accessible subscription details',
@@ -27,16 +27,17 @@ async function live() {
       console.log('Workshop item lookup OK')
     }
     if (appId === 480) {
-      assert(steam.achievement.get('ACH_WIN_ONE_GAME'), 'Spacewar achievement unavailable')
-      const board = await steam.leaderboards.find('Quickest Win')
+      assert(Steam.Session.Helpers.achievement.get('ACH_WIN_ONE_GAME'), 'Spacewar achievement unavailable')
+      const board = await Steam.Session.Helpers.leaderboards.find('Quickest Win')
       assert(board, 'Spacewar leaderboard unavailable')
-      if (board.entries > 0) assert((await steam.leaderboards.scores(board.handle, 1, 1)).length)
+      if (board.entries > 0)
+        assert((await Steam.Session.Helpers.leaderboards.scores(board.handle, 1, 1)).length)
       console.log('Spacewar achievement and leaderboard OK')
     }
-    assert((await steam.stats.currentPlayers()) >= 0)
+    assert((await Steam.Session.Helpers.stats.currentPlayers()) >= 0)
     console.log('Current players callback OK')
   } finally {
-    steam.close()
+    Steam.Session.Shutdown()
   }
 }
 live().catch((error) => {

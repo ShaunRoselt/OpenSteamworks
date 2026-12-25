@@ -4,6 +4,8 @@ Start with three small programs. The first checks your installation. The second 
 
 The **SDK** connects a game to Steam on the same computer. The **Web API** sends requests over the internet. You can try these examples without publishing a game or getting a Web API key.
 
+Learn three starting points. Use `Steam.Session` for the desktop SDK, `Steam.Web` for HTTP requests and `Steam.Protocol` for a separate Steam connection. The examples show how to spell these in your language. See the [shared call guide](../docs/steam.md) to switch languages.
+
 ## Get ready
 
 Install the current Clojure CLI and JDK 25 or newer. The runner prepares the Java classes and sets the classpath. Check that `clojure -Spath` works.
@@ -15,6 +17,8 @@ Download the [whole project](https://github.com/ShaunRoselt/OpenSteamworks) and 
 For the desktop examples, follow the [one-time setup for Windows, macOS or Linux](../docs/start.md). The runner finds the files in `build` or `build/Release`. If you used a different folder, add `--lib-dir` followed by its path in quotes.
 
 ## Steam Client Protocol
+
+Use `Steam.Protocol.Catalog` to find services and `Steam.Protocol.Describe` to read an operation’s fields. In a request object, put the full path in `method`. Service names such as `PublishedFile.Vote` go in `operation`.
 
 The [example](examples/14-client-protocol/) looks up the Workshop voting instructions offline. It never casts a vote. Follow the [one-time setup](../docs/client-protocol.md#try-the-anonymous-example) and run this from the repository root.
 
@@ -44,18 +48,17 @@ python3 tools/example.py clojure version
 [Open the example](examples/01-version/main.clj)
 
 ```clojure
-(require '[opensteamworks.core :as steam])
-
-(println (.Version (steam/native)))
+(import '(org.opensteamworks Steam$Session))
+(println (Steam$Session/Version))
 ```
 
-`steam/native` returns the SDK object. The dot in `.Version` calls its method. `println` displays the number.
+`Steam$Session/Version` reads the SDK version from the local library. Run this first to check that your program can find the right files.
 
 **Expected output** is `165`, which represents Steamworks SDK 1.65. This is the SDK version used for this build.
 
 ## 2. Read Steam’s clock
 
-Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. Here we use `GetServerInfo`.
+Connect to the internet. This public call needs no App ID or login. A route is the name of a Web API operation. The binding selects `ISteamWebAPIUtil_GetServerInfo_v1` for you.
 
 ```sh
 python3 tools/example.py clojure time
@@ -64,13 +67,11 @@ python3 tools/example.py clojure time
 [Open the example](examples/02-server-time/main.clj)
 
 ```clojure
-(require '[opensteamworks.core :as steam])
-(import '[org.opensteamworks Web])
-
-(println (steam/request Web/ISteamWebAPIUtil_GetServerInfo_v1))
+(import '(org.opensteamworks Steam$Web$Utils))
+(println (Steam$Web$Utils/GetServerInfo))
 ```
 
-The slash after `Web` selects a constant. `steam/request` sends the public request, then returns the text for printing.
+`Steam$Web$Utils/GetServerInfo` sends a public request. The reply contains two values. Read `servertimestring` to display the time and `servertime` for calculations.
 
 **Expected output** is a short JSON reply. Look for `servertime`, a count of seconds since 1 January 1970 UTC, and `servertimestring`, a readable date.
 
@@ -87,13 +88,12 @@ python3 tools/example.py clojure player --app-id 480
 [Open the example](examples/03-player-name/main.clj)
 
 ```clojure
-(require '[opensteamworks.core :as steam])
-
-(steam/with-steam [session]
-  (println (.ISteamFriends_GetPersonaName (steam/native))))
+(import '(org.opensteamworks Steam$Session Steam$Session$Friends))
+(with-open [session (Steam$Session/Init)]
+  (println (Steam$Session$Friends/GetPersonaName)))
 ```
 
-`steam/with-steam` opens the session, binds it to a local name and closes it after the form finishes. The display name comes from the native interface.
+`Steam$Session$Friends/GetPersonaName` reads the display name of the signed-in player. Keep the session open until you have finished reading the result.
 
 **Expected output** is the display name from your Steam profile. The name can change. Use a Steam ID if your game needs a lasting player identifier.
 
@@ -107,7 +107,7 @@ These short desktop programs can wait for Steam. In a game, process [events](../
 
 ### 4. [Achievements](examples/04-achievements/main.clj)
 
-Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
+`Steam$Session$Achievements/GetState` — Print how many achievements are configured, then check `ACH_WIN_ONE_GAME`. This is Spacewar’s Winner achievement. For your game, use its achievement API name. A state of 0 means locked, 1 unlocked and −1 unavailable. Find the API name in Steamworks. The translated display name can be different.
 
 ```sh
 python3 tools/example.py clojure achievements --app-id 480
@@ -117,7 +117,7 @@ python3 tools/example.py clojure achievements --app-id 480
 
 ### 5. [Leaderboards](examples/05-leaderboards/main.clj)
 
-Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
+`Steam$Session$Leaderboards/Find` — Read Spacewar’s `Quickest Win` board. For your game, use its leaderboard API name. FindLeaderboard starts a request. WaitForLeaderboard converts the matching reply into a board handle. Use that handle to read the entry count. A missing board is never created automatically.
 
 ```sh
 python3 tools/example.py clojure leaderboards --app-id 480
@@ -127,7 +127,7 @@ python3 tools/example.py clojure leaderboards --app-id 480
 
 ### 6. [Steam Cloud](examples/06-steam-cloud/main.clj)
 
-Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
+`Steam$Session$Cloud/GetFileCount` — Check Cloud availability for the account and app. Print the file count and read the UTF-8 text in `opensteamworks-lesson.txt` if it exists. Enable Steam Cloud and configure a quota for this app first.
 
 ```sh
 python3 tools/example.py clojure cloud --app-id 480
@@ -137,7 +137,7 @@ python3 tools/example.py clojure cloud --app-id 480
 
 ### 7. [Rich Presence](examples/07-rich-presence/main.clj)
 
-Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
+`Steam$Session$Friends/GetFriendRichPresenceKeyCount` — Read the current player's status. An empty value means no status is set. A real game would change this on entering a new area. For a localized friends-list message configure `steam_display` tokens in Steamworks.
 
 ```sh
 python3 tools/example.py clojure presence --app-id 480
@@ -147,7 +147,7 @@ python3 tools/example.py clojure presence --app-id 480
 
 ### 8. [Workshop subscriptions](examples/08-workshop/main.clj)
 
-Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
+`Steam$Session$Workshop/GetNumSubscribedItems` — Count enabled subscriptions, get the first item's published file ID and inspect its state. State flags can be combined. For example, bit 4 means installed and bit 8 means an update is needed. Subscribe to a test item for this game in Steam first to see a result.
 
 ```sh
 python3 tools/example.py clojure workshop --app-id 480
@@ -155,7 +155,7 @@ python3 tools/example.py clojure workshop --app-id 480
 
 ### 9. [Friends](examples/09-friends/main.clj)
 
-Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
+`Steam$Session$Friends/GetFriendCount` — Count immediate friends using Steam's flag 4. Read the first friend's name only when the list has an entry. An empty list is normal. A negative count means Steam could not read the list.
 
 ```sh
 python3 tools/example.py clojure friends --app-id 480
@@ -163,7 +163,7 @@ python3 tools/example.py clojure friends --app-id 480
 
 ### 10. [Downloadable content](examples/10-dlc/main.clj)
 
-Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
+`Steam$Session$Apps/GetDLCCount` — Count the game's known DLC and check whether its first entry is installed. The catalog count alone does not prove ownership. Steam may expose only a subset for games with many DLC entries.
 
 ```sh
 python3 tools/example.py clojure dlc --app-id 480
@@ -171,7 +171,7 @@ python3 tools/example.py clojure dlc --app-id 480
 
 ### 11. [Game language](examples/11-language/main.clj)
 
-Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
+`Steam$Session$Apps/GetCurrentGameLanguage` — Read the language selected for this game and the language of the Steam client. Use the game value to select your translations. Steam uses names like `english` and `german`.
 
 ```sh
 python3 tools/example.py clojure language --app-id 480
@@ -179,7 +179,7 @@ python3 tools/example.py clojure language --app-id 480
 
 ### 12. [Battery and Big Picture](examples/12-battery/main.clj)
 
-Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
+`Steam$Session$Utils/GetCurrentBatteryPower` — Read the remaining battery percentage. The special value 255 means the computer is on external power. Big Picture mode can be used to suggest a controller-friendly interface. It does not identify a specific device.
 
 ```sh
 python3 tools/example.py clojure battery --app-id 480
@@ -187,7 +187,7 @@ python3 tools/example.py clojure battery --app-id 480
 
 ### 13. [Current players](examples/13-player-count/main.clj)
 
-Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
+`Steam$Session$Stats/GetCurrentPlayers` — Start a player-count request and wait for the reply with the matching call handle. A count of zero is valid. A value of −1 means that no valid result arrived. The count includes players across the app’s lobbies.
 
 ```sh
 python3 tools/example.py clojure players --app-id 480
@@ -195,7 +195,7 @@ python3 tools/example.py clojure players --app-id 480
 
 ## Use it in your game
 
-Include `clojure/src` and the compiled OpenSteamworks Java classes on the classpath. Use `steam/pump` with the session and a function to receive events.
+Compile the Java sources and put the classes on your classpath. Import the nested classes you need. The dollar signs separate the groups and the slash introduces a static method.
 
 ## Running in a browser
 

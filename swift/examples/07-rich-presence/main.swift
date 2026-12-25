@@ -1,18 +1,18 @@
 import Foundation
 import OpenSteamworks
 
-try withSteam {
-    let player = osw_ISteamUser_GetSteamID()
-    let keys = osw_ISteamFriends_GetFriendRichPresenceKeyCount(player)
+try Steam.Session.With {
+    let player = Steam.Session.User.GetSteamID()
+    let keys = Steam.Session.Friends.GetFriendRichPresenceKeyCount(player)
     print("Active keys:", keys)
-    print("Status:", osw_ISteamFriends_GetFriendRichPresence(player, "status").map { String(cString: $0) } ?? "")
+    print("Status:", Steam.Session.Friends.GetFriendRichPresence(player, "status"))
     if ProcessInfo.processInfo.environment["OPENSTEAMWORKS_EXAMPLE_APPLY"] == "1" {
         if keys == 0 {
-            let published = osw_ISteamFriends_SetRichPresence("status", "Exploring level 1")
+            let published = Steam.Session.Friends.SetRichPresence("status", "Exploring level 1")
             print("Published:", published)
             if published != 0 {
-                osw_PumpFor(5000)
-                print("Cleared:", osw_ISteamFriends_SetRichPresence("status", ""))
+                Steam.Session.PumpFor(5000)
+                print("Cleared:", Steam.Session.Friends.SetRichPresence("status", ""))
             }
         }
     }

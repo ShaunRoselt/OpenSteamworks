@@ -1,17 +1,17 @@
 import Foundation
 import OpenSteamworks
 
-try withSteam {
-    let lookup = osw_ISteamUserStats_FindLeaderboard("Quickest Win")
-    let board = osw_WaitForLeaderboard(lookup, 10000)
+try Steam.Session.With {
+    let lookup = Steam.Session.Leaderboards.Find("Quickest Win")
+    let board = Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
     if board == 0 {
-        print("Lookup failed:", osw_Error().map { String(cString: $0) } ?? "")
+        print("Lookup failed:", Steam.Session.Error())
     }
     if board != 0 {
-        print("Entries:", osw_ISteamUserStats_GetLeaderboardEntryCount(board))
+        print("Entries:", Steam.Session.Leaderboards.GetEntryCount(board))
         if ProcessInfo.processInfo.environment["OPENSTEAMWORKS_EXAMPLE_APPLY"] == "1" {
-            let upload = osw_UploadBestScore(board, 1200)
-            print("Global rank:", osw_WaitForLeaderboardRank(upload, 10000))
+            let upload = Steam.Session.Leaderboards.UploadBestScore(board, 1200)
+            print("Global rank:", Steam.Session.Leaderboards.WaitForRank(upload, 10000))
         }
     }
 }

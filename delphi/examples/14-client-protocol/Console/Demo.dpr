@@ -6,19 +6,19 @@ uses
   OpenSteamworksProtocol in '../../../OpenSteamworksProtocol.pas';
 
 begin
-  var Client := OpenSteamworksProtocol.Open();
+  var Client := Steam.Protocol.Open();
   if Client = nil then
     raise Exception.Create('Cannot start worker');
   try
-    WriteLn(Request(Client, '{"method":"catalog","service":"PublishedFile"}'));
-    WriteLn(Request(Client, '{"method":"describe","operation":"PublishedFile.Vote"}'));
-    WriteLn(Request(Client, '{"method":"catalog","service":"GameServerClient"}'));
+    WriteLn(Steam.Protocol.Request(Client, '{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}'));
+    WriteLn(Steam.Protocol.Request(Client, '{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}'));
+    WriteLn(Steam.Protocol.Request(Client, '{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}'));
     if GetEnvironmentVariable('OPENSTEAMWORKS_PROTOCOL_LIVE') = '1' then
     begin
-      WriteLn(Request(Client, '{"method":"connect","mode":"anonymous"}'));
-      WriteLn(Request(Client, '{"method":"app","appId":480}'));
+      WriteLn(Steam.Protocol.Request(Client, '{"method":"Steam.Protocol.Connect","mode":"anonymous"}'));
+      WriteLn(Steam.Protocol.Request(Client, '{"method":"Steam.Protocol.App","appId":480}'));
     end;
   finally
-    OpenSteamworksProtocol.Close(Client);
+    Steam.Protocol.Close(Client);
   end;
 end.

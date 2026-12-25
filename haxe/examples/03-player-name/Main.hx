@@ -1,12 +1,12 @@
 class Main {
     static function main() {
-        final steam = OpenSteamworks.init();
+        Steam.Session.Init();
         try {
-            trace(steam.raw.ISteamFriends_GetPersonaName());
+            trace(Steam.Session.Friends.GetPersonaName());
         } catch (error:Dynamic) {
-            steam.close();
+            Steam.Session.Shutdown();
             throw error;
         }
-        steam.close();
+        Steam.Session.Shutdown();
     }
 }

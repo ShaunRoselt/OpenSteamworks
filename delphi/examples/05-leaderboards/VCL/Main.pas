@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -36,25 +36,25 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
-          var lookup := ISteamUserStats_FindLeaderboard(PAnsiChar(UTF8String('Quickest Win')));
-          var board := WaitForLeaderboard(lookup, 10000);
+          var lookup := Steam.Session.Leaderboards.Find('Quickest Win');
+          var board := Steam.Session.Leaderboards.WaitForHandle(lookup, 10000);
           if board = 0 then
           begin
-            Report := Report + 'Lookup failed: ' + string(UTF8String(OpenSteamworksNative.Error())) + sLineBreak;
+            Report := Report + 'Lookup failed: ' + Steam.Session.Error() + sLineBreak;
           end;
           if board <> 0 then
           begin
-            Report := Report + 'Entries: ' + (ISteamUserStats_GetLeaderboardEntryCount(board)).ToString + sLineBreak;
+            Report := Report + 'Entries: ' + (Steam.Session.Leaderboards.GetEntryCount(board)).ToString + sLineBreak;
             if GetEnvironmentVariable('OPENSTEAMWORKS_EXAMPLE_APPLY') = '1' then
             begin
-              var upload := UploadBestScore(board, 1200);
-              Report := Report + 'Global rank: ' + (WaitForLeaderboardRank(upload, 10000)).ToString + sLineBreak;
+              var upload := Steam.Session.Leaderboards.UploadBestScore(board, 1200);
+              Report := Report + 'Global rank: ' + (Steam.Session.Leaderboards.WaitForRank(upload, 10000)).ToString + sLineBreak;
             end;
           end;
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;

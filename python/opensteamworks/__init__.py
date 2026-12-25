@@ -92,15 +92,25 @@ def load(library=None) -> "Native":
 class Session:
     def __init__(self, app_id=None, *, library=None, server=None):
         self.raw = load(library)
+        self._temporary_app_id = None
         if app_id is not None:
-            if not 0 < app_id <= 0xFFFFFFFF or os.environ.setdefault("SteamAppId", str(app_id)) != str(
-                app_id
-            ):
+            if not 0 < app_id <= 0xFFFFFFFF or os.environ.get("SteamAppId", str(app_id)) != str(app_id):
                 raise ValueError("Invalid or mismatched SteamAppId")
-        status = self.raw.InitServer(*server) if server else self.raw.Init()
-        if status:
-            raise RuntimeError(self.raw.Error())
-        self.closed = False
+            if "SteamAppId" not in os.environ:
+                self._temporary_app_id = os.environ["SteamAppId"] = str(app_id)
+        try:
+            status = self.raw.InitServer(*server) if server else self.raw.Init()
+            if status:
+                raise RuntimeError(self.raw.Error())
+            self.closed = False
+        except BaseException:
+            self._restore_app_id()
+            raise
+
+    def _restore_app_id(self):
+        if self._temporary_app_id is not None and os.environ.get("SteamAppId") == self._temporary_app_id:
+            os.environ.pop("SteamAppId", None)
+        self._temporary_app_id = None
 
     def poll(self):
         if self.closed:
@@ -119,7 +129,10 @@ class Session:
     def close(self):
         if not self.closed:
             self.closed = True
-            self.raw.Shutdown()
+            try:
+                self.raw.Shutdown()
+            finally:
+                self._restore_app_id()
 
     def __enter__(self):
         return self
@@ -149,3 +162,7 @@ def web(route, fields=None, *, key=None, partner=False, raw=False):
         return body if raw else json.loads(body)
     finally:
         conn.close()
+
+
+# The entry point wraps the session and request functions defined above.
+from .steam import Steam as Steam

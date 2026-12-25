@@ -1,21 +1,20 @@
 <?php
-require_once __DIR__.'/../../OpenSteamworks.php';
-use OpenSteamworks\Library;
+require_once __DIR__.'/../../Steam.php';
+use OpenSteamworks\Steam;
 
-$steam = Library::native();
-if ($steam->Init() !== 0) throw new RuntimeException($steam->Error());
+if (Steam::$Session->Init() !== 0) throw new RuntimeException(Steam::$Session->Error());
 try {
-    echo "Enabled for account: ", $steam->ISteamRemoteStorage_IsCloudEnabledForAccount(), PHP_EOL;
-    echo "Enabled for game: ", $steam->ISteamRemoteStorage_IsCloudEnabledForApp(), PHP_EOL;
-    echo "Files: ", $steam->ISteamRemoteStorage_GetFileCount(), PHP_EOL;
+    echo "Enabled for account: ", Steam::$Session->Cloud->IsCloudEnabledForAccount(), PHP_EOL;
+    echo "Enabled for game: ", Steam::$Session->Cloud->IsCloudEnabledForApp(), PHP_EOL;
+    echo "Files: ", Steam::$Session->Cloud->GetFileCount(), PHP_EOL;
     if (getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") === "1") {
-        echo "New save created: ", $steam->CloudWriteNewText("opensteamworks-lesson.txt", "level=3"), PHP_EOL;
+        echo "New save created: ", Steam::$Session->Cloud->WriteNewText("opensteamworks-lesson.txt", "level=3"), PHP_EOL;
     }
-    $exists = $steam->ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt");
+    $exists = Steam::$Session->Cloud->FileExists("opensteamworks-lesson.txt");
     echo "Example save exists: ", $exists, PHP_EOL;
     if ($exists != 0) {
-        echo "Save: ", $steam->CloudReadText("opensteamworks-lesson.txt"), PHP_EOL;
+        echo "Save: ", Steam::$Session->Cloud->ReadText("opensteamworks-lesson.txt"), PHP_EOL;
     }
 } finally {
-    $steam->Shutdown();
+    Steam::$Session->Shutdown();
 }

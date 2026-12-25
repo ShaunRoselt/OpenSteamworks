@@ -1,5 +1,5 @@
-import org.opensteamworks.groovy.OpenSteamworks as Steam
+import org.opensteamworks.Steam
 
-Steam.withSteam {
-    println Steam.nativeApi.ISteamFriends_GetPersonaName()
+Steam.Session.Init().withCloseable {
+    println Steam.Session.Friends.GetPersonaName()
 }

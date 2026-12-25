@@ -63,6 +63,10 @@ export function demoServer(client = createProtocol()) {
       } catch {
         return reject(400)
       }
+      // Only these three operations are available to the demo page.
+      if (input?.method === 'Steam.Protocol.Catalog') input.method = 'catalog'
+      if (input?.method === 'Steam.Protocol.Describe') input.method = 'describe'
+      if (input?.method === 'Steam.Protocol.App') input.method = 'app'
       let result
       if (input?.method === 'catalog' && Object.keys(input).every((k) => k === 'method' || k === 'service'))
         result = await client.request({ method: 'catalog', service: input.service })

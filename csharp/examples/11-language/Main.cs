@@ -1,6 +1,6 @@
 #:project ../../OpenSteamworks.csproj
 using OpenSteamworks;
 
-using var session = new Session();
-Console.WriteLine("Game language: " + System.Runtime.InteropServices.Marshal.PtrToStringUTF8(Native.ISteamApps_GetCurrentGameLanguage()));
-Console.WriteLine("Steam language: " + System.Runtime.InteropServices.Marshal.PtrToStringUTF8(Native.ISteamUtils_GetSteamUILanguage()));
+using var session = Steam.Session.Init();
+Console.WriteLine("Game language: " + Steam.Session.Apps.GetCurrentGameLanguage());
+Console.WriteLine("Steam language: " + Steam.Session.Utils.GetSteamUILanguage());

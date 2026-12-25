@@ -2,26 +2,26 @@ package main
 
 import "core:fmt"
 import "core:os"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    if steam.Init() != 0 {
-        fmt.println(steam.Error())
+    if Steam.Session.Init() != 0 {
+        fmt.println(Steam.Session.Error())
         return
     }
-    defer steam.Shutdown()
-    fmt.println("Achievements:", steam.ISteamUserStats_GetNumAchievements())
-    state := steam.AchievementState("ACH_WIN_ONE_GAME")
+    defer Steam.Session.Shutdown()
+    fmt.println("Achievements:", Steam.Session.Achievements.GetCount())
+    state := Steam.Session.Achievements.GetState("ACH_WIN_ONE_GAME")
     fmt.println("State of ACH_WIN_ONE_GAME:", state)
     if os.get_env("OPENSTEAMWORKS_EXAMPLE_APPLY", context.temp_allocator) == "1" {
         if state == 0 {
-            unlocked := steam.ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME")
+            unlocked := Steam.Session.Achievements.Unlock("ACH_WIN_ONE_GAME")
             fmt.println("Unlock accepted:", unlocked)
             if unlocked != 0 {
-                submitted := steam.ISteamUserStats_StoreStats()
+                submitted := Steam.Session.Stats.StoreStats()
                 fmt.println("Store requested:", submitted)
                 if submitted != 0 {
-                    fmt.println("Store confirmed:", steam.WaitForStatsStored(10000))
+                    fmt.println("Store confirmed:", Steam.Session.Stats.WaitForStored(10000))
                 }
             }
         }

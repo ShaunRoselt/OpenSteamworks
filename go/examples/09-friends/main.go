@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 	"runtime"
 )
@@ -10,14 +10,14 @@ import (
 func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		log.Fatal(native.Error())
+	if Steam.Session.Init() != 0 {
+		log.Fatal(Steam.Session.Error())
 	}
-	defer native.Shutdown()
-	count := native.ISteamFriends_GetFriendCount(4)
+	defer Steam.Session.Shutdown()
+	count := Steam.Session.Friends.GetFriendCount(4)
 	fmt.Println("Friends:", count)
 	if count > 0 {
-		friendId := native.ISteamFriends_GetFriendByIndex(0, 4)
-		fmt.Println("First friend:", native.ISteamFriends_GetFriendPersonaName(friendId))
+		friendId := Steam.Session.Friends.GetFriendByIndex(0, 4)
+		fmt.Println("First friend:", Steam.Session.Friends.GetFriendPersonaName(friendId))
 	}
 }

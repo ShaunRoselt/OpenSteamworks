@@ -47,3 +47,16 @@ impl Drop for Client {
         let _ = self.child.wait();
     }
 }
+
+pub struct Operations;
+
+#[allow(non_snake_case)]
+impl Operations {
+    pub fn Open(&self) -> io::Result<Client> {
+        Client::open()
+    }
+
+    pub fn Request(&self, client: &mut Client, json: &str) -> io::Result<String> {
+        client.request(json)
+    }
+}

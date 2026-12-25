@@ -1,3 +1,4 @@
-local steam <close> = require("steam").start()
-print("Game language:", steam.ISteamApps_GetCurrentGameLanguage())
-print("Steam language:", steam.ISteamUtils_GetSteamUILanguage())
+local Steam = require("SteamAPI")
+local session <close> = Steam.Session.Open()
+print("Game language:", Steam.Session.Apps.GetCurrentGameLanguage())
+print("Steam language:", Steam.Session.Utils.GetSteamUILanguage())

@@ -1,3 +1,3 @@
-import org.opensteamworks.groovy.OpenSteamworks as Steam
+import org.opensteamworks.Steam
 
-println Steam.nativeApi.Version()
+println Steam.Session.Version()

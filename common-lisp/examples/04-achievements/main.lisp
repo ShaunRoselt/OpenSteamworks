@@ -1,16 +1,17 @@
 (load (merge-pathnames "../../opensteamworks.lisp" *load-truename*))
+(load (merge-pathnames "../../steam.lisp" *load-truename*))
 (in-package :opensteamworks)
 
-(with-steam
-  (format t "Achievements: ~A~%" (|ISteamUserStats_GetNumAchievements|))
-  (let ((state (|AchievementState| "ACH_WIN_ONE_GAME")))
+(|Steam.Session.With|
+  (format t "Achievements: ~A~%" (|Steam.Session.Achievements.GetCount|))
+  (let ((state (|Steam.Session.Achievements.GetState| "ACH_WIN_ONE_GAME")))
     (format t "State of ACH_WIN_ONE_GAME: ~A~%" state)
     (when (equal (sb-ext:posix-getenv "OPENSTEAMWORKS_EXAMPLE_APPLY") "1")
       (when (= state 0)
-        (let ((unlocked (|ISteamUserStats_SetAchievement| "ACH_WIN_ONE_GAME")))
+        (let ((unlocked (|Steam.Session.Achievements.Unlock| "ACH_WIN_ONE_GAME")))
           (format t "Unlock accepted: ~A~%" unlocked)
           (when (/= unlocked 0)
-            (let ((submitted (|ISteamUserStats_StoreStats|)))
+            (let ((submitted (|Steam.Session.Stats.StoreStats|)))
               (format t "Store requested: ~A~%" submitted)
               (when (/= submitted 0)
-                (format t "Store confirmed: ~A~%" (|WaitForStatsStored| 10000))))))))))
+                (format t "Store confirmed: ~A~%" (|Steam.Session.Stats.WaitForStored| 10000))))))))))

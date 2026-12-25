@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   FMX.Forms, FMX.Controls, FMX.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -36,23 +36,23 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
-          Report := Report + 'Enabled for account: ' + (ISteamRemoteStorage_IsCloudEnabledForAccount()).ToString + sLineBreak;
-          Report := Report + 'Enabled for game: ' + (ISteamRemoteStorage_IsCloudEnabledForApp()).ToString + sLineBreak;
-          Report := Report + 'Files: ' + (ISteamRemoteStorage_GetFileCount()).ToString + sLineBreak;
+          Report := Report + 'Enabled for account: ' + (Steam.Session.Cloud.IsCloudEnabledForAccount()).ToString + sLineBreak;
+          Report := Report + 'Enabled for game: ' + (Steam.Session.Cloud.IsCloudEnabledForApp()).ToString + sLineBreak;
+          Report := Report + 'Files: ' + (Steam.Session.Cloud.GetFileCount()).ToString + sLineBreak;
           if GetEnvironmentVariable('OPENSTEAMWORKS_EXAMPLE_APPLY') = '1' then
           begin
-            Report := Report + 'New save created: ' + (CloudWriteNewText(PAnsiChar(UTF8String('opensteamworks-lesson.txt')), PAnsiChar(UTF8String('level=3')))).ToString + sLineBreak;
+            Report := Report + 'New save created: ' + (Steam.Session.Cloud.WriteNewText('opensteamworks-lesson.txt', 'level=3')).ToString + sLineBreak;
           end;
-          var exists := ISteamRemoteStorage_FileExists(PAnsiChar(UTF8String('opensteamworks-lesson.txt')));
+          var exists := Steam.Session.Cloud.FileExists('opensteamworks-lesson.txt');
           Report := Report + 'Example save exists: ' + (exists).ToString + sLineBreak;
           if exists <> 0 then
           begin
-            Report := Report + 'Save: ' + string(UTF8String(CloudReadText(PAnsiChar(UTF8String('opensteamworks-lesson.txt'))))) + sLineBreak;
+            Report := Report + 'Save: ' + Steam.Session.Cloud.ReadText('opensteamworks-lesson.txt') + sLineBreak;
           end;
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;

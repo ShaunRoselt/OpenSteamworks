@@ -1,13 +1,13 @@
 class Main {
     static function main() {
-        final steam = OpenSteamworks.init();
+        Steam.Session.Init();
         try {
-            trace("Game language: " + steam.raw.ISteamApps_GetCurrentGameLanguage());
-            trace("Steam language: " + steam.raw.ISteamUtils_GetSteamUILanguage());
+            trace("Game language: " + Std.string(Steam.Session.Apps.GetCurrentGameLanguage()));
+            trace("Steam language: " + Std.string(Steam.Session.Utils.GetSteamUILanguage()));
         } catch (error:Dynamic) {
-            steam.close();
+            Steam.Session.Shutdown();
             throw error;
         }
-        steam.close();
+        Steam.Session.Shutdown();
     }
 }

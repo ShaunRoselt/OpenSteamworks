@@ -4,17 +4,18 @@ program PlayerCountDemo;
 uses
   System.SysUtils,
   OpenSteamworks in '../../../OpenSteamworks.pas',
+  SteamAPI in '../../../SteamAPI.pas',
   OpenSteamworksNative in '../../../OpenSteamworksNative.pas',
   OpenSteamworksWeb in '../../../OpenSteamworksWeb.pas';
 
 begin
   try
-    var Session := TSteamSession.Create;
+    Steam.Session.Init();
     try
-      var requestId := ISteamUserStats_GetNumberOfCurrentPlayers();
-      WriteLn('Current players: ', WaitForPlayerCount(requestId, 10000));
+      var requestId := Steam.Session.Stats.GetCurrentPlayers();
+      WriteLn('Current players: ', Steam.Session.Stats.WaitForPlayerCount(requestId, 10000));
     finally
-      Session.Free;
+      Steam.Session.Shutdown();
     end;
   except
     on E: Exception do

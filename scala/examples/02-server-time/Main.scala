@@ -1,8 +1,7 @@
-import org.opensteamworks.scalaapi.OpenSteamworks._
-import org.opensteamworks.Web
+import org.opensteamworks.Steam
 
 object Main {
   def main(args: Array[String]): Unit = {
-    println(request(Web.ISteamWebAPIUtil_GetServerInfo_v1))
+    println(Steam.Web.Utils.GetServerInfo())
   }
 }

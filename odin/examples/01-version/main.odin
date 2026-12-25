@@ -1,8 +1,8 @@
 package main
 
 import "core:fmt"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    fmt.println(steam.Version())
+    fmt.println(Steam.Session.Version())
 }

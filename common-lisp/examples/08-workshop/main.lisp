@@ -1,11 +1,12 @@
 (load (merge-pathnames "../../opensteamworks.lisp" *load-truename*))
+(load (merge-pathnames "../../steam.lisp" *load-truename*))
 (in-package :opensteamworks)
 
-(with-steam
-  (let ((count (|ISteamUGC_GetNumSubscribedItems| 0)))
+(|Steam.Session.With|
+  (let ((count (|Steam.Session.Workshop.GetNumSubscribedItems| 0)))
     (format t "Subscriptions: ~A~%" count)
     (when (> count 0)
-      (let ((item (|FirstSubscribedItem|)))
+      (let ((item (|Steam.Session.Workshop.FirstSubscribedItem|)))
         (when (/= item 0)
           (format t "Published file ID: ~A~%" item)
-          (format t "State flags: ~A~%" (|ISteamUGC_GetItemState| item)))))))
+          (format t "State flags: ~A~%" (|Steam.Session.Workshop.GetItemState| item)))))))

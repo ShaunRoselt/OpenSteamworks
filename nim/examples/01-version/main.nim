@@ -1,3 +1,3 @@
-import oswNative
+import steam_api
 
-echo Version()
+echo Steam.Session.Version()

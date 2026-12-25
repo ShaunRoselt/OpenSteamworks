@@ -1,21 +1,21 @@
 import std.process : environment;
-import opensteamworks.native;
+import opensteamworks.steam;
 import std.stdio : writeln;
 import std.exception : enforce;
 import std.string : fromStringz;
 
 void main() {
-    enforce(Init() == 0, fromStringz(opensteamworks.native.Error()).idup);
-    scope(exit) Shutdown();
-    writeln("Enabled for account: ", opensteamworks.native.ISteamRemoteStorage_IsCloudEnabledForAccount());
-    writeln("Enabled for game: ", opensteamworks.native.ISteamRemoteStorage_IsCloudEnabledForApp());
-    writeln("Files: ", opensteamworks.native.ISteamRemoteStorage_GetFileCount());
+    enforce(Steam.Session.Init() == 0, fromStringz(Steam.Session.Error()).idup);
+    scope(exit) Steam.Session.Shutdown();
+    writeln("Enabled for account: ", Steam.Session.Cloud.IsCloudEnabledForAccount());
+    writeln("Enabled for game: ", Steam.Session.Cloud.IsCloudEnabledForApp());
+    writeln("Files: ", Steam.Session.Cloud.GetFileCount());
     if (environment.get("OPENSTEAMWORKS_EXAMPLE_APPLY", "") == "1") {
-        writeln("New save created: ", opensteamworks.native.CloudWriteNewText("opensteamworks-lesson.txt", "level=3"));
+        writeln("New save created: ", Steam.Session.Cloud.WriteNewText("opensteamworks-lesson.txt", "level=3"));
     }
-    auto exists = opensteamworks.native.ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt");
+    auto exists = Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt");
     writeln("Example save exists: ", exists);
     if (exists != 0) {
-        writeln("Save: ", fromStringz(opensteamworks.native.CloudReadText("opensteamworks-lesson.txt")));
+        writeln("Save: ", fromStringz(Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt")));
     }
 }

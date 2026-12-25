@@ -2,9 +2,9 @@
 #r "../../bin/Release/net10.0/OpenSteamworks.FSharp.dll"
 
 open OpenSteamworks
-open OpenSteamworks.FSharp
 
-Steam.withSteam (fun _ ->
-    printfn "Battery: %O" (Native.ISteamUtils_GetCurrentBatteryPower())
-    printfn "Big Picture: %O" (Native.ISteamUtils_IsSteamInBigPictureMode())
-)
+let run () =
+    use session = Steam.Session.Init()
+    printfn "Battery: %O" (Steam.Session.Utils.GetCurrentBatteryPower())
+    printfn "Big Picture: %O" (Steam.Session.Utils.IsSteamInBigPictureMode())
+run ()

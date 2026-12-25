@@ -1,7 +1,7 @@
 use v5.40;
 use open qw(:std :encoding(UTF-8));
-use OpenSteamworks;
+use Steam;
 
-my $session = OpenSteamworks::session();
-say "Game language: ", OpenSteamworks::ISteamApps_GetCurrentGameLanguage();
-say "Steam language: ", OpenSteamworks::ISteamUtils_GetSteamUILanguage();
+my $session = Steam::Session::Open();
+say "Game language: ", Steam::Session::Apps::GetCurrentGameLanguage();
+say "Steam language: ", Steam::Session::Utils::GetSteamUILanguage();

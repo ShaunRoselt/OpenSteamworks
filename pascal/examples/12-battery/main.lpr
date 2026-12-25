@@ -1,16 +1,14 @@
 program BatteryDemo;
 {$mode objfpc}{$H+}{$codepage utf8}
 
-uses SysUtils, OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+uses SysUtils, SteamAPI;
 
-var
-  Session: TSteamSession;
 begin
-  Session := TSteamSession.Create;
+  Steam.Session.Init();
   try
-    WriteLn('Battery: ', ISteamUtils_GetCurrentBatteryPower());
-    WriteLn('Big Picture: ', ISteamUtils_IsSteamInBigPictureMode());
+    WriteLn('Battery: ', Steam.Session.Utils.GetCurrentBatteryPower());
+    WriteLn('Big Picture: ', Steam.Session.Utils.IsSteamInBigPictureMode());
   finally
-    Session.Free;
+    Steam.Session.Shutdown();
   end;
 end.

@@ -1,6 +1,6 @@
-import org.opensteamworks.groovy.OpenSteamworks as Steam
+import org.opensteamworks.Steam
 
-Steam.withSteam {
-    println("Battery: " + Byte.toUnsignedInt(Steam.nativeApi.ISteamUtils_GetCurrentBatteryPower()))
-    println("Big Picture: " + Steam.nativeApi.ISteamUtils_IsSteamInBigPictureMode())
+Steam.Session.Init().withCloseable {
+    println("Battery: " + Byte.toUnsignedInt(Steam.Session.Utils.GetCurrentBatteryPower()))
+    println("Big Picture: " + Steam.Session.Utils.IsSteamInBigPictureMode())
 }

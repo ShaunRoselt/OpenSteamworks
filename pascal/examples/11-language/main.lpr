@@ -1,16 +1,14 @@
 program GameLanguageDemo;
 {$mode objfpc}{$H+}{$codepage utf8}
 
-uses SysUtils, OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+uses SysUtils, SteamAPI;
 
-var
-  Session: TSteamSession;
 begin
-  Session := TSteamSession.Create;
+  Steam.Session.Init();
   try
-    WriteLn('Game language: ', UTF8String(ISteamApps_GetCurrentGameLanguage()));
-    WriteLn('Steam language: ', UTF8String(ISteamUtils_GetSteamUILanguage()));
+    WriteLn('Game language: ', Steam.Session.Apps.GetCurrentGameLanguage());
+    WriteLn('Steam language: ', Steam.Session.Utils.GetSteamUILanguage());
   finally
-    Session.Free;
+    Steam.Session.Shutdown();
   end;
 end.

@@ -1,9 +1,8 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-steam = OpenSteamworks.native
-raise steam.Error unless steam.Init.zero?
+raise Steam.Session.Error unless Steam.Session.Init.zero?
 begin
-  puts steam.ISteamFriends_GetPersonaName
+  puts Steam.Session.Friends.GetPersonaName()
 ensure
-  steam.Shutdown
+  Steam.Session.Shutdown
 end

@@ -1,12 +1,11 @@
-(require '[opensteamworks.core :as steam])
-
-(steam/with-steam [session]
-  (let [lookup (.ISteamUserStats_FindLeaderboard (steam/native) "Quickest Win")]
-    (let [board (.WaitForLeaderboard (steam/native) lookup 10000)]
+(import '(org.opensteamworks Steam$Session Steam$Session$Leaderboards))
+(with-open [session (Steam$Session/Init)]
+  (let [lookup (Steam$Session$Leaderboards/Find "Quickest Win")]
+    (let [board (Steam$Session$Leaderboards/WaitForHandle lookup 10000)]
       (when (= board 0)
-        (println "Lookup failed:" (.Error (steam/native))))
+        (println "Lookup failed:" (Steam$Session/Error)))
       (when (not= board 0)
-        (println "Entries:" (.ISteamUserStats_GetLeaderboardEntryCount (steam/native) board))
+        (println "Entries:" (Steam$Session$Leaderboards/GetEntryCount board))
         (when (= (System/getenv "OPENSTEAMWORKS_EXAMPLE_APPLY") "1")
-          (let [upload (.UploadBestScore (steam/native) board 1200)]
-            (println "Global rank:" (.WaitForLeaderboardRank (steam/native) upload 10000))))))))
+          (let [upload (Steam$Session$Leaderboards/UploadBestScore board 1200)]
+            (println "Global rank:" (Steam$Session$Leaderboards/WaitForRank upload 10000))))))))

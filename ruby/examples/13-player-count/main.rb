@@ -1,10 +1,9 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-steam = OpenSteamworks.native
-raise steam.Error unless steam.Init.zero?
+raise Steam.Session.Error unless Steam.Session.Init.zero?
 begin
-  request_id = steam.ISteamUserStats_GetNumberOfCurrentPlayers()
-  puts "Current players: #{steam.WaitForPlayerCount(request_id, 10000)}"
+  request_id = Steam.Session.Stats.GetCurrentPlayers()
+  puts "Current players: #{Steam.Session.Stats.WaitForPlayerCount(request_id, 10000)}"
 ensure
-  steam.Shutdown
+  Steam.Session.Shutdown
 end

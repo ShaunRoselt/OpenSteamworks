@@ -1,5 +1,4 @@
-(require '[opensteamworks.core :as steam])
-
-(steam/with-steam [session]
-  (println "Battery:" (Byte/toUnsignedInt (.ISteamUtils_GetCurrentBatteryPower (steam/native))))
-  (println "Big Picture:" (.ISteamUtils_IsSteamInBigPictureMode (steam/native))))
+(import '(org.opensteamworks Steam$Session Steam$Session$Utils))
+(with-open [session (Steam$Session/Init)]
+  (println "Battery:" (Byte/toUnsignedInt (Steam$Session$Utils/GetCurrentBatteryPower)))
+  (println "Big Picture:" (Steam$Session$Utils/IsSteamInBigPictureMode)))

@@ -1,5 +1,4 @@
-import { init } from '../../index.ts'
+import { Steam } from '../../index.ts'
 
-using session = init()
-const name = session.raw.ISteamFriends_GetPersonaName()
-console.log(name ?? 'No display name')
+using session = Steam.Session.Init()
+console.log(Steam.Session.Friends.GetPersonaName())

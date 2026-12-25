@@ -1,19 +1,18 @@
 <?php
-require_once __DIR__.'/../../OpenSteamworks.php';
-use OpenSteamworks\Library;
+require_once __DIR__.'/../../Steam.php';
+use OpenSteamworks\Steam;
 
-$steam = Library::native();
-if ($steam->Init() !== 0) throw new RuntimeException($steam->Error());
+if (Steam::$Session->Init() !== 0) throw new RuntimeException(Steam::$Session->Error());
 try {
-    $count = $steam->ISteamApps_GetDLCCount();
+    $count = Steam::$Session->Apps->GetDLCCount();
     echo "DLC entries: ", $count, PHP_EOL;
     if ($count > 0) {
-        $appId = $steam->DlcAppIdAt(0);
+        $appId = Steam::$Session->Apps->GetDLCAppID(0);
         if ($appId != 0) {
             echo "First DLC App ID: ", $appId, PHP_EOL;
-            echo "Installed: ", $steam->ISteamApps_BIsDlcInstalled($appId), PHP_EOL;
+            echo "Installed: ", Steam::$Session->Apps->IsDLCInstalled($appId), PHP_EOL;
         }
     }
 } finally {
-    $steam->Shutdown();
+    Steam::$Session->Shutdown();
 }

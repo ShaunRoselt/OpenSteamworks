@@ -1,13 +1,13 @@
 class Main {
     static function main() {
-        final steam = OpenSteamworks.init();
+        Steam.Session.Init();
         try {
-            trace("Battery: " + steam.raw.ISteamUtils_GetCurrentBatteryPower());
-            trace("Big Picture: " + steam.raw.ISteamUtils_IsSteamInBigPictureMode());
+            trace("Battery: " + Std.string(Steam.Session.Utils.GetCurrentBatteryPower()));
+            trace("Big Picture: " + Std.string(Steam.Session.Utils.IsSteamInBigPictureMode()));
         } catch (error:Dynamic) {
-            steam.close();
+            Steam.Session.Shutdown();
             throw error;
         }
-        steam.close();
+        Steam.Session.Shutdown();
     }
 }

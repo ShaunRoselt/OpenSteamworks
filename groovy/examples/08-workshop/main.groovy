@@ -1,13 +1,13 @@
-import org.opensteamworks.groovy.OpenSteamworks as Steam
+import org.opensteamworks.Steam
 
-Steam.withSteam {
-    def count = Steam.nativeApi.ISteamUGC_GetNumSubscribedItems((byte) 0)
+Steam.Session.Init().withCloseable {
+    def count = Steam.Session.Workshop.GetNumSubscribedItems((byte) 0)
     println("Subscriptions: " + count)
     if (count > 0) {
-        def item = Steam.nativeApi.FirstSubscribedItem()
+        def item = Steam.Session.Workshop.FirstSubscribedItem()
         if (item != 0) {
             println("Published file ID: " + item)
-            println("State flags: " + Steam.nativeApi.ISteamUGC_GetItemState(item))
+            println("State flags: " + Steam.Session.Workshop.GetItemState(item))
         }
     }
 }

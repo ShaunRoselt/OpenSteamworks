@@ -32,15 +32,15 @@ begin
       Reply: string;
     begin
       try
-        var Client := OpenSteamworksProtocol.Open();
+        var Client := Steam.Protocol.Open();
         if Client = nil then
           raise Exception.Create('Cannot start worker');
         try
-          Reply := string(OpenSteamworksProtocol.Request(Client, '{"method":"connect","mode":"anonymous"}'));
+          Reply := Steam.Protocol.Request(Client, '{"method":"Steam.Protocol.Connect","mode":"anonymous"}');
           if Reply.Contains('"ok":true') then
-            Reply := string(OpenSteamworksProtocol.Request(Client, '{"method":"app","appId":480}'));
+            Reply := Steam.Protocol.Request(Client, '{"method":"Steam.Protocol.App","appId":480}');
         finally
-          OpenSteamworksProtocol.Close(Client);
+          Steam.Protocol.Close(Client);
         end;
       except
         on E: Exception do

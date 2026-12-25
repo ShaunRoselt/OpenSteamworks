@@ -1,7 +1,6 @@
-import org.opensteamworks.kotlin.native
-import org.opensteamworks.kotlin.withSteam
+import org.opensteamworks.Steam
 
-fun main() = withSteam {
-    println("Game language: " + native.ISteamApps_GetCurrentGameLanguage())
-    println("Steam language: " + native.ISteamUtils_GetSteamUILanguage())
+fun main() = Steam.Session.Init().use {
+    println("Game language: " + Steam.Session.Apps.GetCurrentGameLanguage())
+    println("Steam language: " + Steam.Session.Utils.GetSteamUILanguage())
 }

@@ -2,6 +2,8 @@
 #r "../../bin/Release/net10.0/OpenSteamworks.FSharp.dll"
 
 open OpenSteamworks
-open OpenSteamworks.FSharp
 
-Steam.withSteam (fun session -> printfn "%s" session.PersonaName)
+let run () =
+    use session = Steam.Session.Init()
+    printfn "%s" (Steam.Session.Friends.GetPersonaName())
+run ()

@@ -1,13 +1,13 @@
 class Main {
     static function main() {
-        final steam = OpenSteamworks.init();
+        Steam.Session.Init();
         try {
-            final requestId = steam.raw.ISteamUserStats_GetNumberOfCurrentPlayers();
-            trace("Current players: " + steam.raw.WaitForPlayerCount(requestId, 10000));
+            final requestId = Steam.Session.Stats.GetCurrentPlayers();
+            trace("Current players: " + Std.string(Steam.Session.Stats.WaitForPlayerCount(requestId, 10000)));
         } catch (error:Dynamic) {
-            steam.close();
+            Steam.Session.Shutdown();
             throw error;
         }
-        steam.close();
+        Steam.Session.Shutdown();
     }
 }

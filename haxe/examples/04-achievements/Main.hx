@@ -1,27 +1,27 @@
 class Main {
     static function main() {
-        final steam = OpenSteamworks.init();
+        Steam.Session.Init();
         try {
-            trace("Achievements: " + steam.raw.ISteamUserStats_GetNumAchievements());
-            final state = steam.raw.AchievementState("ACH_WIN_ONE_GAME");
-            trace("State of ACH_WIN_ONE_GAME: " + state);
+            trace("Achievements: " + Std.string(Steam.Session.Achievements.GetCount()));
+            final state = Steam.Session.Achievements.GetState("ACH_WIN_ONE_GAME");
+            trace("State of ACH_WIN_ONE_GAME: " + Std.string(state));
             if (js.Syntax.code("process.env.OPENSTEAMWORKS_EXAMPLE_APPLY") == "1") {
                 if (state == 0) {
-                    final unlocked = steam.raw.ISteamUserStats_SetAchievement("ACH_WIN_ONE_GAME");
-                    trace("Unlock accepted: " + unlocked);
+                    final unlocked = Steam.Session.Achievements.Unlock("ACH_WIN_ONE_GAME");
+                    trace("Unlock accepted: " + Std.string(unlocked));
                     if (unlocked != 0) {
-                        final submitted = steam.raw.ISteamUserStats_StoreStats();
-                        trace("Store requested: " + submitted);
+                        final submitted = Steam.Session.Stats.StoreStats();
+                        trace("Store requested: " + Std.string(submitted));
                         if (submitted != 0) {
-                            trace("Store confirmed: " + steam.raw.WaitForStatsStored(10000));
+                            trace("Store confirmed: " + Std.string(Steam.Session.Stats.WaitForStored(10000)));
                         }
                     }
                 }
             }
         } catch (error:Dynamic) {
-            steam.close();
+            Steam.Session.Shutdown();
             throw error;
         }
-        steam.close();
+        Steam.Session.Shutdown();
     }
 }

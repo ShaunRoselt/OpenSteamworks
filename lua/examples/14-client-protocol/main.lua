@@ -1,10 +1,10 @@
-local protocol = require("protocol")
-local client = protocol.open()
-print(client:request('{"method":"catalog","service":"PublishedFile"}'))
-print(client:request('{"method":"describe","operation":"PublishedFile.Vote"}'))
-print(client:request('{"method":"catalog","service":"GameServerClient"}'))
+local Steam = { Protocol = require("protocol") }
+local client = Steam.Protocol.Open()
+print(Steam.Protocol.Request(client, '{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}'))
+print(Steam.Protocol.Request(client, '{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}'))
+print(Steam.Protocol.Request(client, '{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}'))
 if os.getenv("OPENSTEAMWORKS_PROTOCOL_LIVE") == "1" then
-    print(client:request('{"method":"connect","mode":"anonymous"}'))
-    print(client:request('{"method":"app","appId":480}'))
+    print(Steam.Protocol.Request(client, '{"method":"Steam.Protocol.Connect","mode":"anonymous"}'))
+    print(Steam.Protocol.Request(client, '{"method":"Steam.Protocol.App","appId":480}'))
 end
-client:close()
+Steam.Protocol.Close(client)

@@ -2,7 +2,7 @@ package main
 
 import (
 	"fmt"
-	"github.com/ShaunRoselt/OpenSteamworks/go/native"
+	Steam "github.com/ShaunRoselt/OpenSteamworks/go/steam"
 	"log"
 	"os"
 	"runtime"
@@ -11,21 +11,21 @@ import (
 func main() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if native.Init() != 0 {
-		log.Fatal(native.Error())
+	if Steam.Session.Init() != 0 {
+		log.Fatal(Steam.Session.Error())
 	}
-	defer native.Shutdown()
-	player := native.ISteamUser_GetSteamID()
-	keys := native.ISteamFriends_GetFriendRichPresenceKeyCount(player)
+	defer Steam.Session.Shutdown()
+	player := Steam.Session.User.GetSteamID()
+	keys := Steam.Session.Friends.GetFriendRichPresenceKeyCount(player)
 	fmt.Println("Active keys:", keys)
-	fmt.Println("Status:", native.ISteamFriends_GetFriendRichPresence(player, "status"))
+	fmt.Println("Status:", Steam.Session.Friends.GetFriendRichPresence(player, "status"))
 	if os.Getenv("OPENSTEAMWORKS_EXAMPLE_APPLY") == "1" {
 		if keys == 0 {
-			published := native.ISteamFriends_SetRichPresence("status", "Exploring level 1")
+			published := Steam.Session.Friends.SetRichPresence("status", "Exploring level 1")
 			fmt.Println("Published:", published)
 			if published != 0 {
-				native.PumpFor(5000)
-				fmt.Println("Cleared:", native.ISteamFriends_SetRichPresence("status", ""))
+				Steam.Session.PumpFor(5000)
+				fmt.Println("Cleared:", Steam.Session.Friends.SetRichPresence("status", ""))
 			}
 		}
 	}

@@ -1,13 +1,13 @@
-const steam = @import("opensteamworks");
+const Steam = @import("opensteamworks");
 const std = @import("std");
 
 pub fn main() !void {
-    if (steam.Init() != 0) return error.SteamUnavailable;
-    defer steam.Shutdown();
-    const count = steam.ISteamFriends_GetFriendCount(4);
+    if (Steam.Session.Init() != 0) return error.SteamUnavailable;
+    defer Steam.Session.Shutdown();
+    const count = Steam.Session.Friends.GetFriendCount(4);
     std.debug.print("Friends: {d}\n", .{count});
     if (count > 0) {
-        const friend_id = steam.ISteamFriends_GetFriendByIndex(0, 4);
-        std.debug.print("First friend: {s}\n", .{(steam.ISteamFriends_GetFriendPersonaName(friend_id) orelse "")});
+        const friend_id = Steam.Session.Friends.GetFriendByIndex(0, 4);
+        std.debug.print("First friend: {s}\n", .{(Steam.Session.Friends.GetFriendPersonaName(friend_id) orelse "")});
     }
 }

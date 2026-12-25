@@ -2664,3 +2664,2437 @@ extern fn osw_SteamEncryptedAppTicket_BIsLicenseBorrowed(p_rgubTicketDecrypted: 
 pub const SteamEncryptedAppTicket_BIsLicenseBorrowed = osw_SteamEncryptedAppTicket_BIsLicenseBorrowed;
 extern fn osw_SteamEncryptedAppTicket_BIsLicenseTemporary(p_rgubTicketDecrypted: ?*anyopaque, p_cubTicketDecrypted: u32) u8;
 pub const SteamEncryptedAppTicket_BIsLicenseTemporary = osw_SteamEncryptedAppTicket_BIsLicenseTemporary;
+
+// Steam entry point
+const base = @This();
+pub const Session = struct {
+    pub const Version = base.Version;
+    pub const PumpFor = base.PumpFor;
+    pub const Init = base.Init;
+    pub const InitServer = base.InitServer;
+    pub const Shutdown = base.Shutdown;
+    pub const RestartAppIfNecessary = base.RestartAppIfNecessary;
+    pub const IsSteamRunning = base.IsSteamRunning;
+    pub const Error = base.Error;
+    pub const ReleaseCurrentThreadMemory = base.ReleaseCurrentThreadMemory;
+    pub const ResponsesCreate = base.ResponsesCreate;
+    pub const ResponsesFree = base.ResponsesFree;
+    pub const ResponsesInterface = base.ResponsesInterface;
+    pub const ResponsesNext = base.ResponsesNext;
+    pub const ResponseRequest = base.ResponseRequest;
+    pub const ResponseServer = base.ResponseServer;
+    pub const ResponseName = base.ResponseName;
+    pub const ResponseText = base.ResponseText;
+    pub const ResponseValue = base.ResponseValue;
+    pub const ResponseSeconds = base.ResponseSeconds;
+    pub const ResponseUser = base.ResponseUser;
+    pub const GetSteamInstallPath = base.GetSteamInstallPath;
+    pub const SetTryCatchCallbacks = base.SetTryCatchCallbacks;
+    pub const WriteMiniDump = base.WriteMiniDump;
+    pub const SetMiniDumpComment = base.SetMiniDumpComment;
+    pub const Pipe = base.Pipe;
+    pub const UserHandle = base.UserHandle;
+    pub const RunCallbacks = base.RunFrame;
+    pub const Poll = base.Poll;
+    pub const EventData = base.EventData;
+    pub const EventSize = base.EventSize;
+    pub const EventCall = base.EventCall;
+    pub const EventFailed = base.EventFailed;
+    pub const SizeOf = base.SizeOf;
+    pub const OffsetOf = base.OffsetOf;
+    pub const FieldSize = base.FieldSize;
+    pub const Constant = base.Constant;
+  pub const Achievements = struct {
+    pub const GetState = base.AchievementState;
+    pub const Unlock = base.ISteamUserStats_SetAchievement;
+    pub const Clear = base.ISteamUserStats_ClearAchievement;
+    pub const GetCount = base.ISteamUserStats_GetNumAchievements;
+  };
+  pub const Stats = struct {
+    pub const WaitForStored = base.WaitForStatsStored;
+    pub const WaitForPlayerCount = base.WaitForPlayerCount;
+    pub const GetStatInt32 = base.ISteamUserStats_GetStatInt32;
+    pub const GetStatFloat = base.ISteamUserStats_GetStatFloat;
+    pub const SetStatInt32 = base.ISteamUserStats_SetStatInt32;
+    pub const SetStatFloat = base.ISteamUserStats_SetStatFloat;
+    pub const UpdateAvgRateStat = base.ISteamUserStats_UpdateAvgRateStat;
+    pub const GetAchievement = base.ISteamUserStats_GetAchievement;
+    pub const GetAchievementAndUnlockTime = base.ISteamUserStats_GetAchievementAndUnlockTime;
+    pub const StoreStats = base.ISteamUserStats_StoreStats;
+    pub const GetAchievementIcon = base.ISteamUserStats_GetAchievementIcon;
+    pub const GetAchievementDisplayAttribute = base.ISteamUserStats_GetAchievementDisplayAttribute;
+    pub const IndicateAchievementProgress = base.ISteamUserStats_IndicateAchievementProgress;
+    pub const GetAchievementName = base.ISteamUserStats_GetAchievementName;
+    pub const RequestUserStats = base.ISteamUserStats_RequestUserStats;
+    pub const GetUserStatInt32 = base.ISteamUserStats_GetUserStatInt32;
+    pub const GetUserStatFloat = base.ISteamUserStats_GetUserStatFloat;
+    pub const GetUserAchievement = base.ISteamUserStats_GetUserAchievement;
+    pub const GetUserAchievementAndUnlockTime = base.ISteamUserStats_GetUserAchievementAndUnlockTime;
+    pub const ResetAllStats = base.ISteamUserStats_ResetAllStats;
+    pub const FindOrCreateLeaderboard = base.ISteamUserStats_FindOrCreateLeaderboard;
+    pub const GetLeaderboardName = base.ISteamUserStats_GetLeaderboardName;
+    pub const GetLeaderboardSortMethod = base.ISteamUserStats_GetLeaderboardSortMethod;
+    pub const GetLeaderboardDisplayType = base.ISteamUserStats_GetLeaderboardDisplayType;
+    pub const DownloadLeaderboardEntries = base.ISteamUserStats_DownloadLeaderboardEntries;
+    pub const DownloadLeaderboardEntriesForUsers = base.ISteamUserStats_DownloadLeaderboardEntriesForUsers;
+    pub const GetDownloadedLeaderboardEntry = base.ISteamUserStats_GetDownloadedLeaderboardEntry;
+    pub const UploadLeaderboardScore = base.ISteamUserStats_UploadLeaderboardScore;
+    pub const AttachLeaderboardUGC = base.ISteamUserStats_AttachLeaderboardUGC;
+    pub const GetCurrentPlayers = base.ISteamUserStats_GetNumberOfCurrentPlayers;
+    pub const RequestGlobalAchievementPercentages = base.ISteamUserStats_RequestGlobalAchievementPercentages;
+    pub const GetMostAchievedAchievementInfo = base.ISteamUserStats_GetMostAchievedAchievementInfo;
+    pub const GetNextMostAchievedAchievementInfo = base.ISteamUserStats_GetNextMostAchievedAchievementInfo;
+    pub const GetAchievementAchievedPercent = base.ISteamUserStats_GetAchievementAchievedPercent;
+    pub const RequestGlobalStats = base.ISteamUserStats_RequestGlobalStats;
+    pub const GetGlobalStatInt64 = base.ISteamUserStats_GetGlobalStatInt64;
+    pub const GetGlobalStatDouble = base.ISteamUserStats_GetGlobalStatDouble;
+    pub const GetGlobalStatHistoryInt64 = base.ISteamUserStats_GetGlobalStatHistoryInt64;
+    pub const GetGlobalStatHistoryDouble = base.ISteamUserStats_GetGlobalStatHistoryDouble;
+    pub const GetAchievementProgressLimitsInt32 = base.ISteamUserStats_GetAchievementProgressLimitsInt32;
+    pub const GetAchievementProgressLimitsFloat = base.ISteamUserStats_GetAchievementProgressLimitsFloat;
+  };
+  pub const Leaderboards = struct {
+    pub const WaitForHandle = base.WaitForLeaderboard;
+    pub const UploadBestScore = base.UploadBestScore;
+    pub const WaitForRank = base.WaitForLeaderboardRank;
+    pub const Find = base.ISteamUserStats_FindLeaderboard;
+    pub const GetEntryCount = base.ISteamUserStats_GetLeaderboardEntryCount;
+  };
+  pub const Cloud = struct {
+    pub const WriteNewText = base.CloudWriteNewText;
+    pub const ReadText = base.CloudReadText;
+    pub const WriteFile = base.ISteamRemoteStorage_FileWrite;
+    pub const ReadFile = base.ISteamRemoteStorage_FileRead;
+    pub const FileWriteAsync = base.ISteamRemoteStorage_FileWriteAsync;
+    pub const FileReadAsync = base.ISteamRemoteStorage_FileReadAsync;
+    pub const FileReadAsyncComplete = base.ISteamRemoteStorage_FileReadAsyncComplete;
+    pub const FileForget = base.ISteamRemoteStorage_FileForget;
+    pub const FileDelete = base.ISteamRemoteStorage_FileDelete;
+    pub const FileShare = base.ISteamRemoteStorage_FileShare;
+    pub const SetSyncPlatforms = base.ISteamRemoteStorage_SetSyncPlatforms;
+    pub const FileWriteStreamOpen = base.ISteamRemoteStorage_FileWriteStreamOpen;
+    pub const FileWriteStreamWriteChunk = base.ISteamRemoteStorage_FileWriteStreamWriteChunk;
+    pub const FileWriteStreamClose = base.ISteamRemoteStorage_FileWriteStreamClose;
+    pub const FileWriteStreamCancel = base.ISteamRemoteStorage_FileWriteStreamCancel;
+    pub const FileExists = base.ISteamRemoteStorage_FileExists;
+    pub const FilePersisted = base.ISteamRemoteStorage_FilePersisted;
+    pub const GetFileSize = base.ISteamRemoteStorage_GetFileSize;
+    pub const GetFileTimestamp = base.ISteamRemoteStorage_GetFileTimestamp;
+    pub const GetSyncPlatforms = base.ISteamRemoteStorage_GetSyncPlatforms;
+    pub const GetFileCount = base.ISteamRemoteStorage_GetFileCount;
+    pub const GetFileNameAndSize = base.ISteamRemoteStorage_GetFileNameAndSize;
+    pub const GetQuota = base.ISteamRemoteStorage_GetQuota;
+    pub const IsCloudEnabledForAccount = base.ISteamRemoteStorage_IsCloudEnabledForAccount;
+    pub const IsCloudEnabledForApp = base.ISteamRemoteStorage_IsCloudEnabledForApp;
+    pub const SetCloudEnabledForApp = base.ISteamRemoteStorage_SetCloudEnabledForApp;
+    pub const UGCDownload = base.ISteamRemoteStorage_UGCDownload;
+    pub const GetUGCDownloadProgress = base.ISteamRemoteStorage_GetUGCDownloadProgress;
+    pub const GetUGCDetails = base.ISteamRemoteStorage_GetUGCDetails;
+    pub const UGCRead = base.ISteamRemoteStorage_UGCRead;
+    pub const GetCachedUGCCount = base.ISteamRemoteStorage_GetCachedUGCCount;
+    pub const GetCachedUGCHandle = base.ISteamRemoteStorage_GetCachedUGCHandle;
+    pub const PublishWorkshopFile = base.ISteamRemoteStorage_PublishWorkshopFile;
+    pub const CreatePublishedFileUpdateRequest = base.ISteamRemoteStorage_CreatePublishedFileUpdateRequest;
+    pub const UpdatePublishedFileFile = base.ISteamRemoteStorage_UpdatePublishedFileFile;
+    pub const UpdatePublishedFilePreviewFile = base.ISteamRemoteStorage_UpdatePublishedFilePreviewFile;
+    pub const UpdatePublishedFileTitle = base.ISteamRemoteStorage_UpdatePublishedFileTitle;
+    pub const UpdatePublishedFileDescription = base.ISteamRemoteStorage_UpdatePublishedFileDescription;
+    pub const UpdatePublishedFileVisibility = base.ISteamRemoteStorage_UpdatePublishedFileVisibility;
+    pub const UpdatePublishedFileTags = base.ISteamRemoteStorage_UpdatePublishedFileTags;
+    pub const CommitPublishedFileUpdate = base.ISteamRemoteStorage_CommitPublishedFileUpdate;
+    pub const GetPublishedFileDetails = base.ISteamRemoteStorage_GetPublishedFileDetails;
+    pub const DeletePublishedFile = base.ISteamRemoteStorage_DeletePublishedFile;
+    pub const EnumerateUserPublishedFiles = base.ISteamRemoteStorage_EnumerateUserPublishedFiles;
+    pub const SubscribePublishedFile = base.ISteamRemoteStorage_SubscribePublishedFile;
+    pub const EnumerateUserSubscribedFiles = base.ISteamRemoteStorage_EnumerateUserSubscribedFiles;
+    pub const UnsubscribePublishedFile = base.ISteamRemoteStorage_UnsubscribePublishedFile;
+    pub const UpdatePublishedFileSetChangeDescription = base.ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription;
+    pub const GetPublishedItemVoteDetails = base.ISteamRemoteStorage_GetPublishedItemVoteDetails;
+    pub const UpdateUserPublishedItemVote = base.ISteamRemoteStorage_UpdateUserPublishedItemVote;
+    pub const GetUserPublishedItemVoteDetails = base.ISteamRemoteStorage_GetUserPublishedItemVoteDetails;
+    pub const EnumerateUserSharedWorkshopFiles = base.ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles;
+    pub const PublishVideo = base.ISteamRemoteStorage_PublishVideo;
+    pub const SetUserPublishedFileAction = base.ISteamRemoteStorage_SetUserPublishedFileAction;
+    pub const EnumeratePublishedFilesByUserAction = base.ISteamRemoteStorage_EnumeratePublishedFilesByUserAction;
+    pub const EnumeratePublishedWorkshopFiles = base.ISteamRemoteStorage_EnumeratePublishedWorkshopFiles;
+    pub const UGCDownloadToLocation = base.ISteamRemoteStorage_UGCDownloadToLocation;
+    pub const GetLocalFileChangeCount = base.ISteamRemoteStorage_GetLocalFileChangeCount;
+    pub const GetLocalFileChange = base.ISteamRemoteStorage_GetLocalFileChange;
+    pub const BeginFileWriteBatch = base.ISteamRemoteStorage_BeginFileWriteBatch;
+    pub const EndFileWriteBatch = base.ISteamRemoteStorage_EndFileWriteBatch;
+  };
+  pub const Workshop = struct {
+    pub const FirstSubscribedItem = base.FirstSubscribedItem;
+    pub const CreateQueryUserUGCRequest = base.ISteamUGC_CreateQueryUserUGCRequest;
+    pub const CreateQueryAllUGCRequestPage = base.ISteamUGC_CreateQueryAllUGCRequestPage;
+    pub const CreateQueryAllUGCRequestCursor = base.ISteamUGC_CreateQueryAllUGCRequestCursor;
+    pub const CreateQueryUGCDetailsRequest = base.ISteamUGC_CreateQueryUGCDetailsRequest;
+    pub const SendQueryUGCRequest = base.ISteamUGC_SendQueryUGCRequest;
+    pub const GetQueryUGCResult = base.ISteamUGC_GetQueryUGCResult;
+    pub const GetQueryUGCNumTags = base.ISteamUGC_GetQueryUGCNumTags;
+    pub const GetQueryUGCTag = base.ISteamUGC_GetQueryUGCTag;
+    pub const GetQueryUGCTagDisplayName = base.ISteamUGC_GetQueryUGCTagDisplayName;
+    pub const GetQueryUGCPreviewURL = base.ISteamUGC_GetQueryUGCPreviewURL;
+    pub const GetQueryUGCMetadata = base.ISteamUGC_GetQueryUGCMetadata;
+    pub const GetQueryUGCChildren = base.ISteamUGC_GetQueryUGCChildren;
+    pub const GetQueryUGCStatistic = base.ISteamUGC_GetQueryUGCStatistic;
+    pub const GetQueryUGCNumAdditionalPreviews = base.ISteamUGC_GetQueryUGCNumAdditionalPreviews;
+    pub const GetQueryUGCAdditionalPreview = base.ISteamUGC_GetQueryUGCAdditionalPreview;
+    pub const GetQueryUGCNumKeyValueTags = base.ISteamUGC_GetQueryUGCNumKeyValueTags;
+    pub const GetQueryUGCKeyValueTag = base.ISteamUGC_GetQueryUGCKeyValueTag;
+    pub const GetQueryFirstUGCKeyValueTag = base.ISteamUGC_GetQueryFirstUGCKeyValueTag;
+    pub const GetNumSupportedGameVersions = base.ISteamUGC_GetNumSupportedGameVersions;
+    pub const GetSupportedGameVersionData = base.ISteamUGC_GetSupportedGameVersionData;
+    pub const GetQueryUGCContentDescriptors = base.ISteamUGC_GetQueryUGCContentDescriptors;
+    pub const ReleaseQueryUGCRequest = base.ISteamUGC_ReleaseQueryUGCRequest;
+    pub const AddRequiredTag = base.ISteamUGC_AddRequiredTag;
+    pub const AddRequiredTagGroup = base.ISteamUGC_AddRequiredTagGroup;
+    pub const AddExcludedTag = base.ISteamUGC_AddExcludedTag;
+    pub const SetReturnOnlyIDs = base.ISteamUGC_SetReturnOnlyIDs;
+    pub const SetReturnKeyValueTags = base.ISteamUGC_SetReturnKeyValueTags;
+    pub const SetReturnLongDescription = base.ISteamUGC_SetReturnLongDescription;
+    pub const SetReturnMetadata = base.ISteamUGC_SetReturnMetadata;
+    pub const SetReturnChildren = base.ISteamUGC_SetReturnChildren;
+    pub const SetReturnAdditionalPreviews = base.ISteamUGC_SetReturnAdditionalPreviews;
+    pub const SetReturnTotalOnly = base.ISteamUGC_SetReturnTotalOnly;
+    pub const SetReturnPlaytimeStats = base.ISteamUGC_SetReturnPlaytimeStats;
+    pub const SetLanguage = base.ISteamUGC_SetLanguage;
+    pub const SetAllowCachedResponse = base.ISteamUGC_SetAllowCachedResponse;
+    pub const SetAdminQuery = base.ISteamUGC_SetAdminQuery;
+    pub const SetCloudFileNameFilter = base.ISteamUGC_SetCloudFileNameFilter;
+    pub const SetMatchAnyTag = base.ISteamUGC_SetMatchAnyTag;
+    pub const SetSearchText = base.ISteamUGC_SetSearchText;
+    pub const SetRankedByTrendDays = base.ISteamUGC_SetRankedByTrendDays;
+    pub const SetTimeCreatedDateRange = base.ISteamUGC_SetTimeCreatedDateRange;
+    pub const SetTimeUpdatedDateRange = base.ISteamUGC_SetTimeUpdatedDateRange;
+    pub const AddRequiredKeyValueTag = base.ISteamUGC_AddRequiredKeyValueTag;
+    pub const RequestUGCDetails = base.ISteamUGC_RequestUGCDetails;
+    pub const CreateItem = base.ISteamUGC_CreateItem;
+    pub const StartItemUpdate = base.ISteamUGC_StartItemUpdate;
+    pub const SetItemTitle = base.ISteamUGC_SetItemTitle;
+    pub const SetItemDescription = base.ISteamUGC_SetItemDescription;
+    pub const SetItemUpdateLanguage = base.ISteamUGC_SetItemUpdateLanguage;
+    pub const SetItemMetadata = base.ISteamUGC_SetItemMetadata;
+    pub const SetItemVisibility = base.ISteamUGC_SetItemVisibility;
+    pub const SetItemTags = base.ISteamUGC_SetItemTags;
+    pub const SetItemContent = base.ISteamUGC_SetItemContent;
+    pub const SetItemPreview = base.ISteamUGC_SetItemPreview;
+    pub const SetAllowLegacyUpload = base.ISteamUGC_SetAllowLegacyUpload;
+    pub const RemoveAllItemKeyValueTags = base.ISteamUGC_RemoveAllItemKeyValueTags;
+    pub const RemoveItemKeyValueTags = base.ISteamUGC_RemoveItemKeyValueTags;
+    pub const AddItemKeyValueTag = base.ISteamUGC_AddItemKeyValueTag;
+    pub const AddItemPreviewFile = base.ISteamUGC_AddItemPreviewFile;
+    pub const AddItemPreviewVideo = base.ISteamUGC_AddItemPreviewVideo;
+    pub const UpdateItemPreviewFile = base.ISteamUGC_UpdateItemPreviewFile;
+    pub const UpdateItemPreviewVideo = base.ISteamUGC_UpdateItemPreviewVideo;
+    pub const RemoveItemPreview = base.ISteamUGC_RemoveItemPreview;
+    pub const AddContentDescriptor = base.ISteamUGC_AddContentDescriptor;
+    pub const RemoveContentDescriptor = base.ISteamUGC_RemoveContentDescriptor;
+    pub const SetRequiredGameVersions = base.ISteamUGC_SetRequiredGameVersions;
+    pub const SubmitItemUpdate = base.ISteamUGC_SubmitItemUpdate;
+    pub const GetItemUpdateProgress = base.ISteamUGC_GetItemUpdateProgress;
+    pub const SetUserItemVote = base.ISteamUGC_SetUserItemVote;
+    pub const GetUserItemVote = base.ISteamUGC_GetUserItemVote;
+    pub const AddItemToFavorites = base.ISteamUGC_AddItemToFavorites;
+    pub const RemoveItemFromFavorites = base.ISteamUGC_RemoveItemFromFavorites;
+    pub const Subscribe = base.ISteamUGC_SubscribeItem;
+    pub const Unsubscribe = base.ISteamUGC_UnsubscribeItem;
+    pub const GetNumSubscribedItems = base.ISteamUGC_GetNumSubscribedItems;
+    pub const GetSubscribedItems = base.ISteamUGC_GetSubscribedItems;
+    pub const GetItemState = base.ISteamUGC_GetItemState;
+    pub const GetItemInstallInfo = base.ISteamUGC_GetItemInstallInfo;
+    pub const GetItemDownloadInfo = base.ISteamUGC_GetItemDownloadInfo;
+    pub const DownloadItem = base.ISteamUGC_DownloadItem;
+    pub const BInitWorkshopForGameServer = base.ISteamUGC_BInitWorkshopForGameServer;
+    pub const SuspendDownloads = base.ISteamUGC_SuspendDownloads;
+    pub const StartPlaytimeTracking = base.ISteamUGC_StartPlaytimeTracking;
+    pub const StopPlaytimeTracking = base.ISteamUGC_StopPlaytimeTracking;
+    pub const StopPlaytimeTrackingForAllItems = base.ISteamUGC_StopPlaytimeTrackingForAllItems;
+    pub const AddDependency = base.ISteamUGC_AddDependency;
+    pub const RemoveDependency = base.ISteamUGC_RemoveDependency;
+    pub const AddAppDependency = base.ISteamUGC_AddAppDependency;
+    pub const RemoveAppDependency = base.ISteamUGC_RemoveAppDependency;
+    pub const GetAppDependencies = base.ISteamUGC_GetAppDependencies;
+    pub const DeleteItem = base.ISteamUGC_DeleteItem;
+    pub const ShowWorkshopEULA = base.ISteamUGC_ShowWorkshopEULA;
+    pub const GetWorkshopEULAStatus = base.ISteamUGC_GetWorkshopEULAStatus;
+    pub const GetUserContentDescriptorPreferences = base.ISteamUGC_GetUserContentDescriptorPreferences;
+    pub const SetItemsDisabledLocally = base.ISteamUGC_SetItemsDisabledLocally;
+    pub const SetSubscriptionsLoadOrder = base.ISteamUGC_SetSubscriptionsLoadOrder;
+    pub const MarkDownloadedItemAsUnused = base.ISteamUGC_MarkDownloadedItemAsUnused;
+    pub const GetNumDownloadedItems = base.ISteamUGC_GetNumDownloadedItems;
+    pub const GetDownloadedItems = base.ISteamUGC_GetDownloadedItems;
+  };
+  pub const Apps = struct {
+    pub const GetDLCAppID = base.DlcAppIdAt;
+    pub const BIsSubscribed = base.ISteamApps_BIsSubscribed;
+    pub const BIsLowViolence = base.ISteamApps_BIsLowViolence;
+    pub const BIsCybercafe = base.ISteamApps_BIsCybercafe;
+    pub const BIsVACBanned = base.ISteamApps_BIsVACBanned;
+    pub const GetCurrentGameLanguage = base.ISteamApps_GetCurrentGameLanguage;
+    pub const GetAvailableGameLanguages = base.ISteamApps_GetAvailableGameLanguages;
+    pub const BIsSubscribedApp = base.ISteamApps_BIsSubscribedApp;
+    pub const IsDLCInstalled = base.ISteamApps_BIsDlcInstalled;
+    pub const GetEarliestPurchaseUnixTime = base.ISteamApps_GetEarliestPurchaseUnixTime;
+    pub const BIsSubscribedFromFreeWeekend = base.ISteamApps_BIsSubscribedFromFreeWeekend;
+    pub const GetDLCCount = base.ISteamApps_GetDLCCount;
+    pub const BGetDLCDataByIndex = base.ISteamApps_BGetDLCDataByIndex;
+    pub const InstallDLC = base.ISteamApps_InstallDLC;
+    pub const UninstallDLC = base.ISteamApps_UninstallDLC;
+    pub const RequestAppProofOfPurchaseKey = base.ISteamApps_RequestAppProofOfPurchaseKey;
+    pub const GetCurrentBetaName = base.ISteamApps_GetCurrentBetaName;
+    pub const MarkContentCorrupt = base.ISteamApps_MarkContentCorrupt;
+    pub const GetInstalledDepots = base.ISteamApps_GetInstalledDepots;
+    pub const GetAppInstallDir = base.ISteamApps_GetAppInstallDir;
+    pub const BIsAppInstalled = base.ISteamApps_BIsAppInstalled;
+    pub const GetAppOwner = base.ISteamApps_GetAppOwner;
+    pub const GetLaunchQueryParam = base.ISteamApps_GetLaunchQueryParam;
+    pub const GetDlcDownloadProgress = base.ISteamApps_GetDlcDownloadProgress;
+    pub const GetAppBuildId = base.ISteamApps_GetAppBuildId;
+    pub const RequestAllProofOfPurchaseKeys = base.ISteamApps_RequestAllProofOfPurchaseKeys;
+    pub const GetFileDetails = base.ISteamApps_GetFileDetails;
+    pub const GetLaunchCommandLine = base.ISteamApps_GetLaunchCommandLine;
+    pub const BIsSubscribedFromFamilySharing = base.ISteamApps_BIsSubscribedFromFamilySharing;
+    pub const BIsTimedTrial = base.ISteamApps_BIsTimedTrial;
+    pub const SetDlcContext = base.ISteamApps_SetDlcContext;
+    pub const GetNumBetas = base.ISteamApps_GetNumBetas;
+    pub const GetBetaInfo = base.ISteamApps_GetBetaInfo;
+    pub const SetActiveBeta = base.ISteamApps_SetActiveBeta;
+    pub const SetGamePerformanceSetting = base.ISteamApps_SetGamePerformanceSetting;
+    pub const SetGameRenderResolution = base.ISteamApps_SetGameRenderResolution;
+  };
+  pub const Raw = struct {
+    pub const Version = base.Version;
+    pub const AchievementState = base.AchievementState;
+    pub const WaitForStatsStored = base.WaitForStatsStored;
+    pub const WaitForLeaderboard = base.WaitForLeaderboard;
+    pub const UploadBestScore = base.UploadBestScore;
+    pub const WaitForLeaderboardRank = base.WaitForLeaderboardRank;
+    pub const WaitForPlayerCount = base.WaitForPlayerCount;
+    pub const CloudWriteNewText = base.CloudWriteNewText;
+    pub const CloudReadText = base.CloudReadText;
+    pub const FirstSubscribedItem = base.FirstSubscribedItem;
+    pub const DlcAppIdAt = base.DlcAppIdAt;
+    pub const PumpFor = base.PumpFor;
+    pub const Init = base.Init;
+    pub const InitServer = base.InitServer;
+    pub const Shutdown = base.Shutdown;
+    pub const RestartAppIfNecessary = base.RestartAppIfNecessary;
+    pub const IsSteamRunning = base.IsSteamRunning;
+    pub const Error = base.Error;
+    pub const ReleaseCurrentThreadMemory = base.ReleaseCurrentThreadMemory;
+    pub const ResponsesCreate = base.ResponsesCreate;
+    pub const ResponsesFree = base.ResponsesFree;
+    pub const ResponsesInterface = base.ResponsesInterface;
+    pub const ResponsesNext = base.ResponsesNext;
+    pub const ResponseRequest = base.ResponseRequest;
+    pub const ResponseServer = base.ResponseServer;
+    pub const ResponseName = base.ResponseName;
+    pub const ResponseText = base.ResponseText;
+    pub const ResponseValue = base.ResponseValue;
+    pub const ResponseSeconds = base.ResponseSeconds;
+    pub const ResponseUser = base.ResponseUser;
+    pub const GetSteamInstallPath = base.GetSteamInstallPath;
+    pub const SetTryCatchCallbacks = base.SetTryCatchCallbacks;
+    pub const WriteMiniDump = base.WriteMiniDump;
+    pub const SetMiniDumpComment = base.SetMiniDumpComment;
+    pub const GameServer_BSecure = base.GameServer_BSecure;
+    pub const GameServer_GetSteamID = base.GameServer_GetSteamID;
+    pub const Pipe = base.Pipe;
+    pub const UserHandle = base.UserHandle;
+    pub const RunFrame = base.RunFrame;
+    pub const Poll = base.Poll;
+    pub const EventData = base.EventData;
+    pub const EventSize = base.EventSize;
+    pub const EventCall = base.EventCall;
+    pub const EventFailed = base.EventFailed;
+    pub const SizeOf = base.SizeOf;
+    pub const OffsetOf = base.OffsetOf;
+    pub const FieldSize = base.FieldSize;
+    pub const Constant = base.Constant;
+    pub const SteamUser_v023 = base.SteamUser_v023;
+    pub const SteamFriends_v018 = base.SteamFriends_v018;
+    pub const SteamUtils_v011 = base.SteamUtils_v011;
+    pub const SteamGameServerUtils_v011 = base.SteamGameServerUtils_v011;
+    pub const SteamMatchmaking_v009 = base.SteamMatchmaking_v009;
+    pub const SteamMatchmakingServers_v003 = base.SteamMatchmakingServers_v003;
+    pub const SteamParties_v002 = base.SteamParties_v002;
+    pub const SteamRemoteStorage_v016 = base.SteamRemoteStorage_v016;
+    pub const SteamUserStats_v013 = base.SteamUserStats_v013;
+    pub const SteamApps_v009 = base.SteamApps_v009;
+    pub const SteamNetworking_v006 = base.SteamNetworking_v006;
+    pub const SteamGameServerNetworking_v006 = base.SteamGameServerNetworking_v006;
+    pub const SteamScreenshots_v003 = base.SteamScreenshots_v003;
+    pub const SteamMusic_v001 = base.SteamMusic_v001;
+    pub const SteamHTTP_v003 = base.SteamHTTP_v003;
+    pub const SteamGameServerHTTP_v003 = base.SteamGameServerHTTP_v003;
+    pub const SteamInput_v007 = base.SteamInput_v007;
+    pub const SteamController_v008 = base.SteamController_v008;
+    pub const SteamUGC_v021 = base.SteamUGC_v021;
+    pub const SteamGameServerUGC_v021 = base.SteamGameServerUGC_v021;
+    pub const SteamHTMLSurface_v005 = base.SteamHTMLSurface_v005;
+    pub const SteamInventory_v003 = base.SteamInventory_v003;
+    pub const SteamGameServerInventory_v003 = base.SteamGameServerInventory_v003;
+    pub const SteamTimeline_v004 = base.SteamTimeline_v004;
+    pub const SteamVideo_v007 = base.SteamVideo_v007;
+    pub const SteamParentalSettings_v001 = base.SteamParentalSettings_v001;
+    pub const SteamRemotePlay_v004 = base.SteamRemotePlay_v004;
+    pub const SteamNetworkingMessages_SteamAPI_v002 = base.SteamNetworkingMessages_SteamAPI_v002;
+    pub const SteamGameServerNetworkingMessages_SteamAPI_v002 = base.SteamGameServerNetworkingMessages_SteamAPI_v002;
+    pub const SteamNetworkingSockets_SteamAPI_v013 = base.SteamNetworkingSockets_SteamAPI_v013;
+    pub const SteamGameServerNetworkingSockets_SteamAPI_v013 = base.SteamGameServerNetworkingSockets_SteamAPI_v013;
+    pub const SteamNetworkingUtils_SteamAPI_v004 = base.SteamNetworkingUtils_SteamAPI_v004;
+    pub const SteamGameServer_v015 = base.SteamGameServer_v015;
+    pub const SteamGameServerStats_v001 = base.SteamGameServerStats_v001;
+    pub const ISteamClient_CreateSteamPipe = base.ISteamClient_CreateSteamPipe;
+    pub const ISteamClient_BReleaseSteamPipe = base.ISteamClient_BReleaseSteamPipe;
+    pub const ISteamClient_ConnectToGlobalUser = base.ISteamClient_ConnectToGlobalUser;
+    pub const ISteamClient_CreateLocalUser = base.ISteamClient_CreateLocalUser;
+    pub const ISteamClient_ReleaseUser = base.ISteamClient_ReleaseUser;
+    pub const ISteamClient_GetISteamUser = base.ISteamClient_GetISteamUser;
+    pub const ISteamClient_GetISteamGameServer = base.ISteamClient_GetISteamGameServer;
+    pub const ISteamClient_SetLocalIPBinding = base.ISteamClient_SetLocalIPBinding;
+    pub const ISteamClient_GetISteamFriends = base.ISteamClient_GetISteamFriends;
+    pub const ISteamClient_GetISteamUtils = base.ISteamClient_GetISteamUtils;
+    pub const ISteamClient_GetISteamMatchmaking = base.ISteamClient_GetISteamMatchmaking;
+    pub const ISteamClient_GetISteamMatchmakingServers = base.ISteamClient_GetISteamMatchmakingServers;
+    pub const ISteamClient_GetISteamGenericInterface = base.ISteamClient_GetISteamGenericInterface;
+    pub const ISteamClient_GetISteamUserStats = base.ISteamClient_GetISteamUserStats;
+    pub const ISteamClient_GetISteamGameServerStats = base.ISteamClient_GetISteamGameServerStats;
+    pub const ISteamClient_GetISteamApps = base.ISteamClient_GetISteamApps;
+    pub const ISteamClient_GetISteamNetworking = base.ISteamClient_GetISteamNetworking;
+    pub const ISteamClient_GetISteamRemoteStorage = base.ISteamClient_GetISteamRemoteStorage;
+    pub const ISteamClient_GetISteamScreenshots = base.ISteamClient_GetISteamScreenshots;
+    pub const ISteamClient_GetIPCCallCount = base.ISteamClient_GetIPCCallCount;
+    pub const ISteamClient_SetWarningMessageHook = base.ISteamClient_SetWarningMessageHook;
+    pub const ISteamClient_BShutdownIfAllPipesClosed = base.ISteamClient_BShutdownIfAllPipesClosed;
+    pub const ISteamClient_GetISteamHTTP = base.ISteamClient_GetISteamHTTP;
+    pub const ISteamClient_GetISteamController = base.ISteamClient_GetISteamController;
+    pub const ISteamClient_GetISteamUGC = base.ISteamClient_GetISteamUGC;
+    pub const ISteamClient_GetISteamMusic = base.ISteamClient_GetISteamMusic;
+    pub const ISteamClient_GetISteamHTMLSurface = base.ISteamClient_GetISteamHTMLSurface;
+    pub const ISteamClient_GetISteamInventory = base.ISteamClient_GetISteamInventory;
+    pub const ISteamClient_GetISteamVideo = base.ISteamClient_GetISteamVideo;
+    pub const ISteamClient_GetISteamParentalSettings = base.ISteamClient_GetISteamParentalSettings;
+    pub const ISteamClient_GetISteamInput = base.ISteamClient_GetISteamInput;
+    pub const ISteamClient_GetISteamParties = base.ISteamClient_GetISteamParties;
+    pub const ISteamClient_GetISteamRemotePlay = base.ISteamClient_GetISteamRemotePlay;
+    pub const ISteamUser_GetHSteamUser = base.ISteamUser_GetHSteamUser;
+    pub const ISteamUser_BLoggedOn = base.ISteamUser_BLoggedOn;
+    pub const ISteamUser_GetSteamID = base.ISteamUser_GetSteamID;
+    pub const ISteamUser_InitiateGameConnection_DEPRECATED = base.ISteamUser_InitiateGameConnection_DEPRECATED;
+    pub const ISteamUser_TerminateGameConnection_DEPRECATED = base.ISteamUser_TerminateGameConnection_DEPRECATED;
+    pub const ISteamUser_TrackAppUsageEvent = base.ISteamUser_TrackAppUsageEvent;
+    pub const ISteamUser_GetUserDataFolder = base.ISteamUser_GetUserDataFolder;
+    pub const ISteamUser_StartVoiceRecording = base.ISteamUser_StartVoiceRecording;
+    pub const ISteamUser_StopVoiceRecording = base.ISteamUser_StopVoiceRecording;
+    pub const ISteamUser_GetAvailableVoice = base.ISteamUser_GetAvailableVoice;
+    pub const ISteamUser_GetVoice = base.ISteamUser_GetVoice;
+    pub const ISteamUser_DecompressVoice = base.ISteamUser_DecompressVoice;
+    pub const ISteamUser_GetVoiceOptimalSampleRate = base.ISteamUser_GetVoiceOptimalSampleRate;
+    pub const ISteamUser_GetAuthSessionTicket = base.ISteamUser_GetAuthSessionTicket;
+    pub const ISteamUser_GetAuthTicketForWebApi = base.ISteamUser_GetAuthTicketForWebApi;
+    pub const ISteamUser_BeginAuthSession = base.ISteamUser_BeginAuthSession;
+    pub const ISteamUser_EndAuthSession = base.ISteamUser_EndAuthSession;
+    pub const ISteamUser_CancelAuthTicket = base.ISteamUser_CancelAuthTicket;
+    pub const ISteamUser_UserHasLicenseForApp = base.ISteamUser_UserHasLicenseForApp;
+    pub const ISteamUser_BIsBehindNAT = base.ISteamUser_BIsBehindNAT;
+    pub const ISteamUser_AdvertiseGame = base.ISteamUser_AdvertiseGame;
+    pub const ISteamUser_RequestEncryptedAppTicket = base.ISteamUser_RequestEncryptedAppTicket;
+    pub const ISteamUser_GetEncryptedAppTicket = base.ISteamUser_GetEncryptedAppTicket;
+    pub const ISteamUser_GetGameBadgeLevel = base.ISteamUser_GetGameBadgeLevel;
+    pub const ISteamUser_GetPlayerSteamLevel = base.ISteamUser_GetPlayerSteamLevel;
+    pub const ISteamUser_RequestStoreAuthURL = base.ISteamUser_RequestStoreAuthURL;
+    pub const ISteamUser_BIsPhoneVerified = base.ISteamUser_BIsPhoneVerified;
+    pub const ISteamUser_BIsTwoFactorEnabled = base.ISteamUser_BIsTwoFactorEnabled;
+    pub const ISteamUser_BIsPhoneIdentifying = base.ISteamUser_BIsPhoneIdentifying;
+    pub const ISteamUser_BIsPhoneRequiringVerification = base.ISteamUser_BIsPhoneRequiringVerification;
+    pub const ISteamUser_GetMarketEligibility = base.ISteamUser_GetMarketEligibility;
+    pub const ISteamUser_GetDurationControl = base.ISteamUser_GetDurationControl;
+    pub const ISteamUser_BSetDurationControlOnlineState = base.ISteamUser_BSetDurationControlOnlineState;
+    pub const ISteamFriends_GetPersonaName = base.ISteamFriends_GetPersonaName;
+    pub const ISteamFriends_GetPersonaState = base.ISteamFriends_GetPersonaState;
+    pub const ISteamFriends_GetFriendCount = base.ISteamFriends_GetFriendCount;
+    pub const ISteamFriends_GetFriendByIndex = base.ISteamFriends_GetFriendByIndex;
+    pub const ISteamFriends_GetFriendRelationship = base.ISteamFriends_GetFriendRelationship;
+    pub const ISteamFriends_GetFriendPersonaState = base.ISteamFriends_GetFriendPersonaState;
+    pub const ISteamFriends_GetFriendPersonaName = base.ISteamFriends_GetFriendPersonaName;
+    pub const ISteamFriends_GetFriendGamePlayed = base.ISteamFriends_GetFriendGamePlayed;
+    pub const ISteamFriends_GetFriendPersonaNameHistory = base.ISteamFriends_GetFriendPersonaNameHistory;
+    pub const ISteamFriends_GetFriendSteamLevel = base.ISteamFriends_GetFriendSteamLevel;
+    pub const ISteamFriends_GetPlayerNickname = base.ISteamFriends_GetPlayerNickname;
+    pub const ISteamFriends_GetFriendsGroupCount = base.ISteamFriends_GetFriendsGroupCount;
+    pub const ISteamFriends_GetFriendsGroupIDByIndex = base.ISteamFriends_GetFriendsGroupIDByIndex;
+    pub const ISteamFriends_GetFriendsGroupName = base.ISteamFriends_GetFriendsGroupName;
+    pub const ISteamFriends_GetFriendsGroupMembersCount = base.ISteamFriends_GetFriendsGroupMembersCount;
+    pub const ISteamFriends_GetFriendsGroupMembersList = base.ISteamFriends_GetFriendsGroupMembersList;
+    pub const ISteamFriends_HasFriend = base.ISteamFriends_HasFriend;
+    pub const ISteamFriends_GetClanCount = base.ISteamFriends_GetClanCount;
+    pub const ISteamFriends_GetClanByIndex = base.ISteamFriends_GetClanByIndex;
+    pub const ISteamFriends_GetClanName = base.ISteamFriends_GetClanName;
+    pub const ISteamFriends_GetClanTag = base.ISteamFriends_GetClanTag;
+    pub const ISteamFriends_GetClanActivityCounts = base.ISteamFriends_GetClanActivityCounts;
+    pub const ISteamFriends_DownloadClanActivityCounts = base.ISteamFriends_DownloadClanActivityCounts;
+    pub const ISteamFriends_GetFriendCountFromSource = base.ISteamFriends_GetFriendCountFromSource;
+    pub const ISteamFriends_GetFriendFromSourceByIndex = base.ISteamFriends_GetFriendFromSourceByIndex;
+    pub const ISteamFriends_IsUserInSource = base.ISteamFriends_IsUserInSource;
+    pub const ISteamFriends_SetInGameVoiceSpeaking = base.ISteamFriends_SetInGameVoiceSpeaking;
+    pub const ISteamFriends_ActivateGameOverlay = base.ISteamFriends_ActivateGameOverlay;
+    pub const ISteamFriends_ActivateGameOverlayToUser = base.ISteamFriends_ActivateGameOverlayToUser;
+    pub const ISteamFriends_ActivateGameOverlayToWebPage = base.ISteamFriends_ActivateGameOverlayToWebPage;
+    pub const ISteamFriends_ActivateGameOverlayToStore = base.ISteamFriends_ActivateGameOverlayToStore;
+    pub const ISteamFriends_SetPlayedWith = base.ISteamFriends_SetPlayedWith;
+    pub const ISteamFriends_ActivateGameOverlayInviteDialog = base.ISteamFriends_ActivateGameOverlayInviteDialog;
+    pub const ISteamFriends_GetSmallFriendAvatar = base.ISteamFriends_GetSmallFriendAvatar;
+    pub const ISteamFriends_GetMediumFriendAvatar = base.ISteamFriends_GetMediumFriendAvatar;
+    pub const ISteamFriends_GetLargeFriendAvatar = base.ISteamFriends_GetLargeFriendAvatar;
+    pub const ISteamFriends_RequestUserInformation = base.ISteamFriends_RequestUserInformation;
+    pub const ISteamFriends_RequestClanOfficerList = base.ISteamFriends_RequestClanOfficerList;
+    pub const ISteamFriends_GetClanOwner = base.ISteamFriends_GetClanOwner;
+    pub const ISteamFriends_GetClanOfficerCount = base.ISteamFriends_GetClanOfficerCount;
+    pub const ISteamFriends_GetClanOfficerByIndex = base.ISteamFriends_GetClanOfficerByIndex;
+    pub const ISteamFriends_SetRichPresence = base.ISteamFriends_SetRichPresence;
+    pub const ISteamFriends_ClearRichPresence = base.ISteamFriends_ClearRichPresence;
+    pub const ISteamFriends_GetFriendRichPresence = base.ISteamFriends_GetFriendRichPresence;
+    pub const ISteamFriends_GetFriendRichPresenceKeyCount = base.ISteamFriends_GetFriendRichPresenceKeyCount;
+    pub const ISteamFriends_GetFriendRichPresenceKeyByIndex = base.ISteamFriends_GetFriendRichPresenceKeyByIndex;
+    pub const ISteamFriends_RequestFriendRichPresence = base.ISteamFriends_RequestFriendRichPresence;
+    pub const ISteamFriends_InviteUserToGame = base.ISteamFriends_InviteUserToGame;
+    pub const ISteamFriends_GetCoplayFriendCount = base.ISteamFriends_GetCoplayFriendCount;
+    pub const ISteamFriends_GetCoplayFriend = base.ISteamFriends_GetCoplayFriend;
+    pub const ISteamFriends_GetFriendCoplayTime = base.ISteamFriends_GetFriendCoplayTime;
+    pub const ISteamFriends_GetFriendCoplayGame = base.ISteamFriends_GetFriendCoplayGame;
+    pub const ISteamFriends_JoinClanChatRoom = base.ISteamFriends_JoinClanChatRoom;
+    pub const ISteamFriends_LeaveClanChatRoom = base.ISteamFriends_LeaveClanChatRoom;
+    pub const ISteamFriends_GetClanChatMemberCount = base.ISteamFriends_GetClanChatMemberCount;
+    pub const ISteamFriends_GetChatMemberByIndex = base.ISteamFriends_GetChatMemberByIndex;
+    pub const ISteamFriends_SendClanChatMessage = base.ISteamFriends_SendClanChatMessage;
+    pub const ISteamFriends_GetClanChatMessage = base.ISteamFriends_GetClanChatMessage;
+    pub const ISteamFriends_IsClanChatAdmin = base.ISteamFriends_IsClanChatAdmin;
+    pub const ISteamFriends_IsClanChatWindowOpenInSteam = base.ISteamFriends_IsClanChatWindowOpenInSteam;
+    pub const ISteamFriends_OpenClanChatWindowInSteam = base.ISteamFriends_OpenClanChatWindowInSteam;
+    pub const ISteamFriends_CloseClanChatWindowInSteam = base.ISteamFriends_CloseClanChatWindowInSteam;
+    pub const ISteamFriends_SetListenForFriendsMessages = base.ISteamFriends_SetListenForFriendsMessages;
+    pub const ISteamFriends_ReplyToFriendMessage = base.ISteamFriends_ReplyToFriendMessage;
+    pub const ISteamFriends_GetFriendMessage = base.ISteamFriends_GetFriendMessage;
+    pub const ISteamFriends_GetFollowerCount = base.ISteamFriends_GetFollowerCount;
+    pub const ISteamFriends_IsFollowing = base.ISteamFriends_IsFollowing;
+    pub const ISteamFriends_EnumerateFollowingList = base.ISteamFriends_EnumerateFollowingList;
+    pub const ISteamFriends_IsClanPublic = base.ISteamFriends_IsClanPublic;
+    pub const ISteamFriends_IsClanOfficialGameGroup = base.ISteamFriends_IsClanOfficialGameGroup;
+    pub const ISteamFriends_GetNumChatsWithUnreadPriorityMessages = base.ISteamFriends_GetNumChatsWithUnreadPriorityMessages;
+    pub const ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog = base.ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog;
+    pub const ISteamFriends_RegisterProtocolInOverlayBrowser = base.ISteamFriends_RegisterProtocolInOverlayBrowser;
+    pub const ISteamFriends_ActivateGameOverlayInviteDialogConnectString = base.ISteamFriends_ActivateGameOverlayInviteDialogConnectString;
+    pub const ISteamFriends_RequestEquippedProfileItems = base.ISteamFriends_RequestEquippedProfileItems;
+    pub const ISteamFriends_BHasEquippedProfileItem = base.ISteamFriends_BHasEquippedProfileItem;
+    pub const ISteamFriends_GetProfileItemPropertyString = base.ISteamFriends_GetProfileItemPropertyString;
+    pub const ISteamFriends_GetProfileItemPropertyUint = base.ISteamFriends_GetProfileItemPropertyUint;
+    pub const ISteamUtils_GetSecondsSinceAppActive = base.ISteamUtils_GetSecondsSinceAppActive;
+    pub const ISteamUtils_GetSecondsSinceComputerActive = base.ISteamUtils_GetSecondsSinceComputerActive;
+    pub const ISteamUtils_GetConnectedUniverse = base.ISteamUtils_GetConnectedUniverse;
+    pub const ISteamUtils_GetServerRealTime = base.ISteamUtils_GetServerRealTime;
+    pub const ISteamUtils_GetIPCountry = base.ISteamUtils_GetIPCountry;
+    pub const ISteamUtils_GetImageSize = base.ISteamUtils_GetImageSize;
+    pub const ISteamUtils_GetImageRGBA = base.ISteamUtils_GetImageRGBA;
+    pub const ISteamUtils_GetCurrentBatteryPower = base.ISteamUtils_GetCurrentBatteryPower;
+    pub const ISteamUtils_GetAppID = base.ISteamUtils_GetAppID;
+    pub const ISteamUtils_SetOverlayNotificationPosition = base.ISteamUtils_SetOverlayNotificationPosition;
+    pub const ISteamUtils_IsAPICallCompleted = base.ISteamUtils_IsAPICallCompleted;
+    pub const ISteamUtils_GetAPICallFailureReason = base.ISteamUtils_GetAPICallFailureReason;
+    pub const ISteamUtils_GetAPICallResult = base.ISteamUtils_GetAPICallResult;
+    pub const ISteamUtils_GetIPCCallCount = base.ISteamUtils_GetIPCCallCount;
+    pub const ISteamUtils_SetWarningMessageHook = base.ISteamUtils_SetWarningMessageHook;
+    pub const ISteamUtils_IsOverlayEnabled = base.ISteamUtils_IsOverlayEnabled;
+    pub const ISteamUtils_BOverlayNeedsPresent = base.ISteamUtils_BOverlayNeedsPresent;
+    pub const ISteamUtils_CheckFileSignature = base.ISteamUtils_CheckFileSignature;
+    pub const ISteamUtils_ShowGamepadTextInput = base.ISteamUtils_ShowGamepadTextInput;
+    pub const ISteamUtils_GetEnteredGamepadTextLength = base.ISteamUtils_GetEnteredGamepadTextLength;
+    pub const ISteamUtils_GetEnteredGamepadTextInput = base.ISteamUtils_GetEnteredGamepadTextInput;
+    pub const ISteamUtils_GetSteamUILanguage = base.ISteamUtils_GetSteamUILanguage;
+    pub const ISteamUtils_IsSteamRunningInVR = base.ISteamUtils_IsSteamRunningInVR;
+    pub const ISteamUtils_SetOverlayNotificationInset = base.ISteamUtils_SetOverlayNotificationInset;
+    pub const ISteamUtils_IsSteamInBigPictureMode = base.ISteamUtils_IsSteamInBigPictureMode;
+    pub const ISteamUtils_StartVRDashboard = base.ISteamUtils_StartVRDashboard;
+    pub const ISteamUtils_IsVRHeadsetStreamingEnabled = base.ISteamUtils_IsVRHeadsetStreamingEnabled;
+    pub const ISteamUtils_SetVRHeadsetStreamingEnabled = base.ISteamUtils_SetVRHeadsetStreamingEnabled;
+    pub const ISteamUtils_IsSteamChinaLauncher = base.ISteamUtils_IsSteamChinaLauncher;
+    pub const ISteamUtils_InitFilterText = base.ISteamUtils_InitFilterText;
+    pub const ISteamUtils_FilterText = base.ISteamUtils_FilterText;
+    pub const ISteamUtils_GetIPv6ConnectivityState = base.ISteamUtils_GetIPv6ConnectivityState;
+    pub const ISteamUtils_ShowFloatingGamepadTextInput = base.ISteamUtils_ShowFloatingGamepadTextInput;
+    pub const ISteamUtils_SetGameLauncherMode = base.ISteamUtils_SetGameLauncherMode;
+    pub const ISteamUtils_DismissFloatingGamepadTextInput = base.ISteamUtils_DismissFloatingGamepadTextInput;
+    pub const ISteamUtils_DismissGamepadTextInput = base.ISteamUtils_DismissGamepadTextInput;
+    pub const ISteamUtils_IsRunningOnSteamHardware = base.ISteamUtils_IsRunningOnSteamHardware;
+    pub const ISteamUtils_GetSteamHardwareDefaultConfig = base.ISteamUtils_GetSteamHardwareDefaultConfig;
+    pub const ISteamUtils_IsRunningUnderProton = base.ISteamUtils_IsRunningUnderProton;
+    pub const ISteamMatchmaking_GetFavoriteGameCount = base.ISteamMatchmaking_GetFavoriteGameCount;
+    pub const ISteamMatchmaking_GetFavoriteGame = base.ISteamMatchmaking_GetFavoriteGame;
+    pub const ISteamMatchmaking_AddFavoriteGame = base.ISteamMatchmaking_AddFavoriteGame;
+    pub const ISteamMatchmaking_RemoveFavoriteGame = base.ISteamMatchmaking_RemoveFavoriteGame;
+    pub const ISteamMatchmaking_RequestLobbyList = base.ISteamMatchmaking_RequestLobbyList;
+    pub const ISteamMatchmaking_AddRequestLobbyListStringFilter = base.ISteamMatchmaking_AddRequestLobbyListStringFilter;
+    pub const ISteamMatchmaking_AddRequestLobbyListNumericalFilter = base.ISteamMatchmaking_AddRequestLobbyListNumericalFilter;
+    pub const ISteamMatchmaking_AddRequestLobbyListNearValueFilter = base.ISteamMatchmaking_AddRequestLobbyListNearValueFilter;
+    pub const ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable = base.ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable;
+    pub const ISteamMatchmaking_AddRequestLobbyListDistanceFilter = base.ISteamMatchmaking_AddRequestLobbyListDistanceFilter;
+    pub const ISteamMatchmaking_AddRequestLobbyListResultCountFilter = base.ISteamMatchmaking_AddRequestLobbyListResultCountFilter;
+    pub const ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter = base.ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter;
+    pub const ISteamMatchmaking_GetLobbyByIndex = base.ISteamMatchmaking_GetLobbyByIndex;
+    pub const ISteamMatchmaking_CreateLobby = base.ISteamMatchmaking_CreateLobby;
+    pub const ISteamMatchmaking_JoinLobby = base.ISteamMatchmaking_JoinLobby;
+    pub const ISteamMatchmaking_LeaveLobby = base.ISteamMatchmaking_LeaveLobby;
+    pub const ISteamMatchmaking_InviteUserToLobby = base.ISteamMatchmaking_InviteUserToLobby;
+    pub const ISteamMatchmaking_GetNumLobbyMembers = base.ISteamMatchmaking_GetNumLobbyMembers;
+    pub const ISteamMatchmaking_GetLobbyMemberByIndex = base.ISteamMatchmaking_GetLobbyMemberByIndex;
+    pub const ISteamMatchmaking_GetLobbyData = base.ISteamMatchmaking_GetLobbyData;
+    pub const ISteamMatchmaking_SetLobbyData = base.ISteamMatchmaking_SetLobbyData;
+    pub const ISteamMatchmaking_GetLobbyDataCount = base.ISteamMatchmaking_GetLobbyDataCount;
+    pub const ISteamMatchmaking_GetLobbyDataByIndex = base.ISteamMatchmaking_GetLobbyDataByIndex;
+    pub const ISteamMatchmaking_DeleteLobbyData = base.ISteamMatchmaking_DeleteLobbyData;
+    pub const ISteamMatchmaking_GetLobbyMemberData = base.ISteamMatchmaking_GetLobbyMemberData;
+    pub const ISteamMatchmaking_SetLobbyMemberData = base.ISteamMatchmaking_SetLobbyMemberData;
+    pub const ISteamMatchmaking_SendLobbyChatMsg = base.ISteamMatchmaking_SendLobbyChatMsg;
+    pub const ISteamMatchmaking_GetLobbyChatEntry = base.ISteamMatchmaking_GetLobbyChatEntry;
+    pub const ISteamMatchmaking_RequestLobbyData = base.ISteamMatchmaking_RequestLobbyData;
+    pub const ISteamMatchmaking_SetLobbyGameServer = base.ISteamMatchmaking_SetLobbyGameServer;
+    pub const ISteamMatchmaking_GetLobbyGameServer = base.ISteamMatchmaking_GetLobbyGameServer;
+    pub const ISteamMatchmaking_SetLobbyMemberLimit = base.ISteamMatchmaking_SetLobbyMemberLimit;
+    pub const ISteamMatchmaking_GetLobbyMemberLimit = base.ISteamMatchmaking_GetLobbyMemberLimit;
+    pub const ISteamMatchmaking_SetLobbyType = base.ISteamMatchmaking_SetLobbyType;
+    pub const ISteamMatchmaking_SetLobbyJoinable = base.ISteamMatchmaking_SetLobbyJoinable;
+    pub const ISteamMatchmaking_GetLobbyOwner = base.ISteamMatchmaking_GetLobbyOwner;
+    pub const ISteamMatchmaking_SetLobbyOwner = base.ISteamMatchmaking_SetLobbyOwner;
+    pub const ISteamMatchmaking_SetLinkedLobby = base.ISteamMatchmaking_SetLinkedLobby;
+    pub const ISteamMatchmakingServerListResponse_ServerResponded = base.ISteamMatchmakingServerListResponse_ServerResponded;
+    pub const ISteamMatchmakingServerListResponse_ServerFailedToRespond = base.ISteamMatchmakingServerListResponse_ServerFailedToRespond;
+    pub const ISteamMatchmakingServerListResponse_RefreshComplete = base.ISteamMatchmakingServerListResponse_RefreshComplete;
+    pub const ISteamMatchmakingPingResponse_ServerResponded = base.ISteamMatchmakingPingResponse_ServerResponded;
+    pub const ISteamMatchmakingPingResponse_ServerFailedToRespond = base.ISteamMatchmakingPingResponse_ServerFailedToRespond;
+    pub const ISteamMatchmakingPlayersResponse_AddPlayerToList = base.ISteamMatchmakingPlayersResponse_AddPlayerToList;
+    pub const ISteamMatchmakingPlayersResponse_PlayersFailedToRespond = base.ISteamMatchmakingPlayersResponse_PlayersFailedToRespond;
+    pub const ISteamMatchmakingPlayersResponse_PlayersRefreshComplete = base.ISteamMatchmakingPlayersResponse_PlayersRefreshComplete;
+    pub const ISteamMatchmakingRulesResponse_RulesResponded = base.ISteamMatchmakingRulesResponse_RulesResponded;
+    pub const ISteamMatchmakingRulesResponse_RulesFailedToRespond = base.ISteamMatchmakingRulesResponse_RulesFailedToRespond;
+    pub const ISteamMatchmakingRulesResponse_RulesRefreshComplete = base.ISteamMatchmakingRulesResponse_RulesRefreshComplete;
+    pub const ISteamMatchmakingServerFriendsResponse_AddFriendToList = base.ISteamMatchmakingServerFriendsResponse_AddFriendToList;
+    pub const ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond = base.ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond;
+    pub const ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete = base.ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete;
+    pub const ISteamMatchmakingServers_RequestInternetServerList = base.ISteamMatchmakingServers_RequestInternetServerList;
+    pub const ISteamMatchmakingServers_RequestLANServerList = base.ISteamMatchmakingServers_RequestLANServerList;
+    pub const ISteamMatchmakingServers_RequestFriendsServerList = base.ISteamMatchmakingServers_RequestFriendsServerList;
+    pub const ISteamMatchmakingServers_RequestFavoritesServerList = base.ISteamMatchmakingServers_RequestFavoritesServerList;
+    pub const ISteamMatchmakingServers_RequestHistoryServerList = base.ISteamMatchmakingServers_RequestHistoryServerList;
+    pub const ISteamMatchmakingServers_RequestSpectatorServerList = base.ISteamMatchmakingServers_RequestSpectatorServerList;
+    pub const ISteamMatchmakingServers_ReleaseRequest = base.ISteamMatchmakingServers_ReleaseRequest;
+    pub const ISteamMatchmakingServers_GetServerDetails = base.ISteamMatchmakingServers_GetServerDetails;
+    pub const ISteamMatchmakingServers_CancelQuery = base.ISteamMatchmakingServers_CancelQuery;
+    pub const ISteamMatchmakingServers_RefreshQuery = base.ISteamMatchmakingServers_RefreshQuery;
+    pub const ISteamMatchmakingServers_IsRefreshing = base.ISteamMatchmakingServers_IsRefreshing;
+    pub const ISteamMatchmakingServers_GetServerCount = base.ISteamMatchmakingServers_GetServerCount;
+    pub const ISteamMatchmakingServers_RefreshServer = base.ISteamMatchmakingServers_RefreshServer;
+    pub const ISteamMatchmakingServers_PingServer = base.ISteamMatchmakingServers_PingServer;
+    pub const ISteamMatchmakingServers_PlayerDetails = base.ISteamMatchmakingServers_PlayerDetails;
+    pub const ISteamMatchmakingServers_ServerRules = base.ISteamMatchmakingServers_ServerRules;
+    pub const ISteamMatchmakingServers_ServerFriends = base.ISteamMatchmakingServers_ServerFriends;
+    pub const ISteamMatchmakingServers_CancelServerQuery = base.ISteamMatchmakingServers_CancelServerQuery;
+    pub const ISteamParties_GetNumActiveBeacons = base.ISteamParties_GetNumActiveBeacons;
+    pub const ISteamParties_GetBeaconByIndex = base.ISteamParties_GetBeaconByIndex;
+    pub const ISteamParties_GetBeaconDetails = base.ISteamParties_GetBeaconDetails;
+    pub const ISteamParties_JoinParty = base.ISteamParties_JoinParty;
+    pub const ISteamParties_GetNumAvailableBeaconLocations = base.ISteamParties_GetNumAvailableBeaconLocations;
+    pub const ISteamParties_GetAvailableBeaconLocations = base.ISteamParties_GetAvailableBeaconLocations;
+    pub const ISteamParties_CreateBeacon = base.ISteamParties_CreateBeacon;
+    pub const ISteamParties_OnReservationCompleted = base.ISteamParties_OnReservationCompleted;
+    pub const ISteamParties_CancelReservation = base.ISteamParties_CancelReservation;
+    pub const ISteamParties_ChangeNumOpenSlots = base.ISteamParties_ChangeNumOpenSlots;
+    pub const ISteamParties_DestroyBeacon = base.ISteamParties_DestroyBeacon;
+    pub const ISteamParties_GetBeaconLocationData = base.ISteamParties_GetBeaconLocationData;
+    pub const ISteamRemoteStorage_FileWrite = base.ISteamRemoteStorage_FileWrite;
+    pub const ISteamRemoteStorage_FileRead = base.ISteamRemoteStorage_FileRead;
+    pub const ISteamRemoteStorage_FileWriteAsync = base.ISteamRemoteStorage_FileWriteAsync;
+    pub const ISteamRemoteStorage_FileReadAsync = base.ISteamRemoteStorage_FileReadAsync;
+    pub const ISteamRemoteStorage_FileReadAsyncComplete = base.ISteamRemoteStorage_FileReadAsyncComplete;
+    pub const ISteamRemoteStorage_FileForget = base.ISteamRemoteStorage_FileForget;
+    pub const ISteamRemoteStorage_FileDelete = base.ISteamRemoteStorage_FileDelete;
+    pub const ISteamRemoteStorage_FileShare = base.ISteamRemoteStorage_FileShare;
+    pub const ISteamRemoteStorage_SetSyncPlatforms = base.ISteamRemoteStorage_SetSyncPlatforms;
+    pub const ISteamRemoteStorage_FileWriteStreamOpen = base.ISteamRemoteStorage_FileWriteStreamOpen;
+    pub const ISteamRemoteStorage_FileWriteStreamWriteChunk = base.ISteamRemoteStorage_FileWriteStreamWriteChunk;
+    pub const ISteamRemoteStorage_FileWriteStreamClose = base.ISteamRemoteStorage_FileWriteStreamClose;
+    pub const ISteamRemoteStorage_FileWriteStreamCancel = base.ISteamRemoteStorage_FileWriteStreamCancel;
+    pub const ISteamRemoteStorage_FileExists = base.ISteamRemoteStorage_FileExists;
+    pub const ISteamRemoteStorage_FilePersisted = base.ISteamRemoteStorage_FilePersisted;
+    pub const ISteamRemoteStorage_GetFileSize = base.ISteamRemoteStorage_GetFileSize;
+    pub const ISteamRemoteStorage_GetFileTimestamp = base.ISteamRemoteStorage_GetFileTimestamp;
+    pub const ISteamRemoteStorage_GetSyncPlatforms = base.ISteamRemoteStorage_GetSyncPlatforms;
+    pub const ISteamRemoteStorage_GetFileCount = base.ISteamRemoteStorage_GetFileCount;
+    pub const ISteamRemoteStorage_GetFileNameAndSize = base.ISteamRemoteStorage_GetFileNameAndSize;
+    pub const ISteamRemoteStorage_GetQuota = base.ISteamRemoteStorage_GetQuota;
+    pub const ISteamRemoteStorage_IsCloudEnabledForAccount = base.ISteamRemoteStorage_IsCloudEnabledForAccount;
+    pub const ISteamRemoteStorage_IsCloudEnabledForApp = base.ISteamRemoteStorage_IsCloudEnabledForApp;
+    pub const ISteamRemoteStorage_SetCloudEnabledForApp = base.ISteamRemoteStorage_SetCloudEnabledForApp;
+    pub const ISteamRemoteStorage_UGCDownload = base.ISteamRemoteStorage_UGCDownload;
+    pub const ISteamRemoteStorage_GetUGCDownloadProgress = base.ISteamRemoteStorage_GetUGCDownloadProgress;
+    pub const ISteamRemoteStorage_GetUGCDetails = base.ISteamRemoteStorage_GetUGCDetails;
+    pub const ISteamRemoteStorage_UGCRead = base.ISteamRemoteStorage_UGCRead;
+    pub const ISteamRemoteStorage_GetCachedUGCCount = base.ISteamRemoteStorage_GetCachedUGCCount;
+    pub const ISteamRemoteStorage_GetCachedUGCHandle = base.ISteamRemoteStorage_GetCachedUGCHandle;
+    pub const ISteamRemoteStorage_PublishWorkshopFile = base.ISteamRemoteStorage_PublishWorkshopFile;
+    pub const ISteamRemoteStorage_CreatePublishedFileUpdateRequest = base.ISteamRemoteStorage_CreatePublishedFileUpdateRequest;
+    pub const ISteamRemoteStorage_UpdatePublishedFileFile = base.ISteamRemoteStorage_UpdatePublishedFileFile;
+    pub const ISteamRemoteStorage_UpdatePublishedFilePreviewFile = base.ISteamRemoteStorage_UpdatePublishedFilePreviewFile;
+    pub const ISteamRemoteStorage_UpdatePublishedFileTitle = base.ISteamRemoteStorage_UpdatePublishedFileTitle;
+    pub const ISteamRemoteStorage_UpdatePublishedFileDescription = base.ISteamRemoteStorage_UpdatePublishedFileDescription;
+    pub const ISteamRemoteStorage_UpdatePublishedFileVisibility = base.ISteamRemoteStorage_UpdatePublishedFileVisibility;
+    pub const ISteamRemoteStorage_UpdatePublishedFileTags = base.ISteamRemoteStorage_UpdatePublishedFileTags;
+    pub const ISteamRemoteStorage_CommitPublishedFileUpdate = base.ISteamRemoteStorage_CommitPublishedFileUpdate;
+    pub const ISteamRemoteStorage_GetPublishedFileDetails = base.ISteamRemoteStorage_GetPublishedFileDetails;
+    pub const ISteamRemoteStorage_DeletePublishedFile = base.ISteamRemoteStorage_DeletePublishedFile;
+    pub const ISteamRemoteStorage_EnumerateUserPublishedFiles = base.ISteamRemoteStorage_EnumerateUserPublishedFiles;
+    pub const ISteamRemoteStorage_SubscribePublishedFile = base.ISteamRemoteStorage_SubscribePublishedFile;
+    pub const ISteamRemoteStorage_EnumerateUserSubscribedFiles = base.ISteamRemoteStorage_EnumerateUserSubscribedFiles;
+    pub const ISteamRemoteStorage_UnsubscribePublishedFile = base.ISteamRemoteStorage_UnsubscribePublishedFile;
+    pub const ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription = base.ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription;
+    pub const ISteamRemoteStorage_GetPublishedItemVoteDetails = base.ISteamRemoteStorage_GetPublishedItemVoteDetails;
+    pub const ISteamRemoteStorage_UpdateUserPublishedItemVote = base.ISteamRemoteStorage_UpdateUserPublishedItemVote;
+    pub const ISteamRemoteStorage_GetUserPublishedItemVoteDetails = base.ISteamRemoteStorage_GetUserPublishedItemVoteDetails;
+    pub const ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles = base.ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles;
+    pub const ISteamRemoteStorage_PublishVideo = base.ISteamRemoteStorage_PublishVideo;
+    pub const ISteamRemoteStorage_SetUserPublishedFileAction = base.ISteamRemoteStorage_SetUserPublishedFileAction;
+    pub const ISteamRemoteStorage_EnumeratePublishedFilesByUserAction = base.ISteamRemoteStorage_EnumeratePublishedFilesByUserAction;
+    pub const ISteamRemoteStorage_EnumeratePublishedWorkshopFiles = base.ISteamRemoteStorage_EnumeratePublishedWorkshopFiles;
+    pub const ISteamRemoteStorage_UGCDownloadToLocation = base.ISteamRemoteStorage_UGCDownloadToLocation;
+    pub const ISteamRemoteStorage_GetLocalFileChangeCount = base.ISteamRemoteStorage_GetLocalFileChangeCount;
+    pub const ISteamRemoteStorage_GetLocalFileChange = base.ISteamRemoteStorage_GetLocalFileChange;
+    pub const ISteamRemoteStorage_BeginFileWriteBatch = base.ISteamRemoteStorage_BeginFileWriteBatch;
+    pub const ISteamRemoteStorage_EndFileWriteBatch = base.ISteamRemoteStorage_EndFileWriteBatch;
+    pub const ISteamUserStats_GetStatInt32 = base.ISteamUserStats_GetStatInt32;
+    pub const ISteamUserStats_GetStatFloat = base.ISteamUserStats_GetStatFloat;
+    pub const ISteamUserStats_SetStatInt32 = base.ISteamUserStats_SetStatInt32;
+    pub const ISteamUserStats_SetStatFloat = base.ISteamUserStats_SetStatFloat;
+    pub const ISteamUserStats_UpdateAvgRateStat = base.ISteamUserStats_UpdateAvgRateStat;
+    pub const ISteamUserStats_GetAchievement = base.ISteamUserStats_GetAchievement;
+    pub const ISteamUserStats_SetAchievement = base.ISteamUserStats_SetAchievement;
+    pub const ISteamUserStats_ClearAchievement = base.ISteamUserStats_ClearAchievement;
+    pub const ISteamUserStats_GetAchievementAndUnlockTime = base.ISteamUserStats_GetAchievementAndUnlockTime;
+    pub const ISteamUserStats_StoreStats = base.ISteamUserStats_StoreStats;
+    pub const ISteamUserStats_GetAchievementIcon = base.ISteamUserStats_GetAchievementIcon;
+    pub const ISteamUserStats_GetAchievementDisplayAttribute = base.ISteamUserStats_GetAchievementDisplayAttribute;
+    pub const ISteamUserStats_IndicateAchievementProgress = base.ISteamUserStats_IndicateAchievementProgress;
+    pub const ISteamUserStats_GetNumAchievements = base.ISteamUserStats_GetNumAchievements;
+    pub const ISteamUserStats_GetAchievementName = base.ISteamUserStats_GetAchievementName;
+    pub const ISteamUserStats_RequestUserStats = base.ISteamUserStats_RequestUserStats;
+    pub const ISteamUserStats_GetUserStatInt32 = base.ISteamUserStats_GetUserStatInt32;
+    pub const ISteamUserStats_GetUserStatFloat = base.ISteamUserStats_GetUserStatFloat;
+    pub const ISteamUserStats_GetUserAchievement = base.ISteamUserStats_GetUserAchievement;
+    pub const ISteamUserStats_GetUserAchievementAndUnlockTime = base.ISteamUserStats_GetUserAchievementAndUnlockTime;
+    pub const ISteamUserStats_ResetAllStats = base.ISteamUserStats_ResetAllStats;
+    pub const ISteamUserStats_FindOrCreateLeaderboard = base.ISteamUserStats_FindOrCreateLeaderboard;
+    pub const ISteamUserStats_FindLeaderboard = base.ISteamUserStats_FindLeaderboard;
+    pub const ISteamUserStats_GetLeaderboardName = base.ISteamUserStats_GetLeaderboardName;
+    pub const ISteamUserStats_GetLeaderboardEntryCount = base.ISteamUserStats_GetLeaderboardEntryCount;
+    pub const ISteamUserStats_GetLeaderboardSortMethod = base.ISteamUserStats_GetLeaderboardSortMethod;
+    pub const ISteamUserStats_GetLeaderboardDisplayType = base.ISteamUserStats_GetLeaderboardDisplayType;
+    pub const ISteamUserStats_DownloadLeaderboardEntries = base.ISteamUserStats_DownloadLeaderboardEntries;
+    pub const ISteamUserStats_DownloadLeaderboardEntriesForUsers = base.ISteamUserStats_DownloadLeaderboardEntriesForUsers;
+    pub const ISteamUserStats_GetDownloadedLeaderboardEntry = base.ISteamUserStats_GetDownloadedLeaderboardEntry;
+    pub const ISteamUserStats_UploadLeaderboardScore = base.ISteamUserStats_UploadLeaderboardScore;
+    pub const ISteamUserStats_AttachLeaderboardUGC = base.ISteamUserStats_AttachLeaderboardUGC;
+    pub const ISteamUserStats_GetNumberOfCurrentPlayers = base.ISteamUserStats_GetNumberOfCurrentPlayers;
+    pub const ISteamUserStats_RequestGlobalAchievementPercentages = base.ISteamUserStats_RequestGlobalAchievementPercentages;
+    pub const ISteamUserStats_GetMostAchievedAchievementInfo = base.ISteamUserStats_GetMostAchievedAchievementInfo;
+    pub const ISteamUserStats_GetNextMostAchievedAchievementInfo = base.ISteamUserStats_GetNextMostAchievedAchievementInfo;
+    pub const ISteamUserStats_GetAchievementAchievedPercent = base.ISteamUserStats_GetAchievementAchievedPercent;
+    pub const ISteamUserStats_RequestGlobalStats = base.ISteamUserStats_RequestGlobalStats;
+    pub const ISteamUserStats_GetGlobalStatInt64 = base.ISteamUserStats_GetGlobalStatInt64;
+    pub const ISteamUserStats_GetGlobalStatDouble = base.ISteamUserStats_GetGlobalStatDouble;
+    pub const ISteamUserStats_GetGlobalStatHistoryInt64 = base.ISteamUserStats_GetGlobalStatHistoryInt64;
+    pub const ISteamUserStats_GetGlobalStatHistoryDouble = base.ISteamUserStats_GetGlobalStatHistoryDouble;
+    pub const ISteamUserStats_GetAchievementProgressLimitsInt32 = base.ISteamUserStats_GetAchievementProgressLimitsInt32;
+    pub const ISteamUserStats_GetAchievementProgressLimitsFloat = base.ISteamUserStats_GetAchievementProgressLimitsFloat;
+    pub const ISteamApps_BIsSubscribed = base.ISteamApps_BIsSubscribed;
+    pub const ISteamApps_BIsLowViolence = base.ISteamApps_BIsLowViolence;
+    pub const ISteamApps_BIsCybercafe = base.ISteamApps_BIsCybercafe;
+    pub const ISteamApps_BIsVACBanned = base.ISteamApps_BIsVACBanned;
+    pub const ISteamApps_GetCurrentGameLanguage = base.ISteamApps_GetCurrentGameLanguage;
+    pub const ISteamApps_GetAvailableGameLanguages = base.ISteamApps_GetAvailableGameLanguages;
+    pub const ISteamApps_BIsSubscribedApp = base.ISteamApps_BIsSubscribedApp;
+    pub const ISteamApps_BIsDlcInstalled = base.ISteamApps_BIsDlcInstalled;
+    pub const ISteamApps_GetEarliestPurchaseUnixTime = base.ISteamApps_GetEarliestPurchaseUnixTime;
+    pub const ISteamApps_BIsSubscribedFromFreeWeekend = base.ISteamApps_BIsSubscribedFromFreeWeekend;
+    pub const ISteamApps_GetDLCCount = base.ISteamApps_GetDLCCount;
+    pub const ISteamApps_BGetDLCDataByIndex = base.ISteamApps_BGetDLCDataByIndex;
+    pub const ISteamApps_InstallDLC = base.ISteamApps_InstallDLC;
+    pub const ISteamApps_UninstallDLC = base.ISteamApps_UninstallDLC;
+    pub const ISteamApps_RequestAppProofOfPurchaseKey = base.ISteamApps_RequestAppProofOfPurchaseKey;
+    pub const ISteamApps_GetCurrentBetaName = base.ISteamApps_GetCurrentBetaName;
+    pub const ISteamApps_MarkContentCorrupt = base.ISteamApps_MarkContentCorrupt;
+    pub const ISteamApps_GetInstalledDepots = base.ISteamApps_GetInstalledDepots;
+    pub const ISteamApps_GetAppInstallDir = base.ISteamApps_GetAppInstallDir;
+    pub const ISteamApps_BIsAppInstalled = base.ISteamApps_BIsAppInstalled;
+    pub const ISteamApps_GetAppOwner = base.ISteamApps_GetAppOwner;
+    pub const ISteamApps_GetLaunchQueryParam = base.ISteamApps_GetLaunchQueryParam;
+    pub const ISteamApps_GetDlcDownloadProgress = base.ISteamApps_GetDlcDownloadProgress;
+    pub const ISteamApps_GetAppBuildId = base.ISteamApps_GetAppBuildId;
+    pub const ISteamApps_RequestAllProofOfPurchaseKeys = base.ISteamApps_RequestAllProofOfPurchaseKeys;
+    pub const ISteamApps_GetFileDetails = base.ISteamApps_GetFileDetails;
+    pub const ISteamApps_GetLaunchCommandLine = base.ISteamApps_GetLaunchCommandLine;
+    pub const ISteamApps_BIsSubscribedFromFamilySharing = base.ISteamApps_BIsSubscribedFromFamilySharing;
+    pub const ISteamApps_BIsTimedTrial = base.ISteamApps_BIsTimedTrial;
+    pub const ISteamApps_SetDlcContext = base.ISteamApps_SetDlcContext;
+    pub const ISteamApps_GetNumBetas = base.ISteamApps_GetNumBetas;
+    pub const ISteamApps_GetBetaInfo = base.ISteamApps_GetBetaInfo;
+    pub const ISteamApps_SetActiveBeta = base.ISteamApps_SetActiveBeta;
+    pub const ISteamApps_SetGamePerformanceSetting = base.ISteamApps_SetGamePerformanceSetting;
+    pub const ISteamApps_SetGameRenderResolution = base.ISteamApps_SetGameRenderResolution;
+    pub const ISteamNetworking_SendP2PPacket = base.ISteamNetworking_SendP2PPacket;
+    pub const ISteamNetworking_IsP2PPacketAvailable = base.ISteamNetworking_IsP2PPacketAvailable;
+    pub const ISteamNetworking_ReadP2PPacket = base.ISteamNetworking_ReadP2PPacket;
+    pub const ISteamNetworking_AcceptP2PSessionWithUser = base.ISteamNetworking_AcceptP2PSessionWithUser;
+    pub const ISteamNetworking_CloseP2PSessionWithUser = base.ISteamNetworking_CloseP2PSessionWithUser;
+    pub const ISteamNetworking_CloseP2PChannelWithUser = base.ISteamNetworking_CloseP2PChannelWithUser;
+    pub const ISteamNetworking_GetP2PSessionState = base.ISteamNetworking_GetP2PSessionState;
+    pub const ISteamNetworking_AllowP2PPacketRelay = base.ISteamNetworking_AllowP2PPacketRelay;
+    pub const ISteamNetworking_CreateListenSocket = base.ISteamNetworking_CreateListenSocket;
+    pub const ISteamNetworking_CreateP2PConnectionSocket = base.ISteamNetworking_CreateP2PConnectionSocket;
+    pub const ISteamNetworking_CreateConnectionSocket = base.ISteamNetworking_CreateConnectionSocket;
+    pub const ISteamNetworking_DestroySocket = base.ISteamNetworking_DestroySocket;
+    pub const ISteamNetworking_DestroyListenSocket = base.ISteamNetworking_DestroyListenSocket;
+    pub const ISteamNetworking_SendDataOnSocket = base.ISteamNetworking_SendDataOnSocket;
+    pub const ISteamNetworking_IsDataAvailableOnSocket = base.ISteamNetworking_IsDataAvailableOnSocket;
+    pub const ISteamNetworking_RetrieveDataFromSocket = base.ISteamNetworking_RetrieveDataFromSocket;
+    pub const ISteamNetworking_IsDataAvailable = base.ISteamNetworking_IsDataAvailable;
+    pub const ISteamNetworking_RetrieveData = base.ISteamNetworking_RetrieveData;
+    pub const ISteamNetworking_GetSocketInfo = base.ISteamNetworking_GetSocketInfo;
+    pub const ISteamNetworking_GetListenSocketInfo = base.ISteamNetworking_GetListenSocketInfo;
+    pub const ISteamNetworking_GetSocketConnectionType = base.ISteamNetworking_GetSocketConnectionType;
+    pub const ISteamNetworking_GetMaxPacketSize = base.ISteamNetworking_GetMaxPacketSize;
+    pub const ISteamScreenshots_WriteScreenshot = base.ISteamScreenshots_WriteScreenshot;
+    pub const ISteamScreenshots_AddScreenshotToLibrary = base.ISteamScreenshots_AddScreenshotToLibrary;
+    pub const ISteamScreenshots_TriggerScreenshot = base.ISteamScreenshots_TriggerScreenshot;
+    pub const ISteamScreenshots_HookScreenshots = base.ISteamScreenshots_HookScreenshots;
+    pub const ISteamScreenshots_SetLocation = base.ISteamScreenshots_SetLocation;
+    pub const ISteamScreenshots_TagUser = base.ISteamScreenshots_TagUser;
+    pub const ISteamScreenshots_TagPublishedFile = base.ISteamScreenshots_TagPublishedFile;
+    pub const ISteamScreenshots_IsScreenshotsHooked = base.ISteamScreenshots_IsScreenshotsHooked;
+    pub const ISteamScreenshots_AddVRScreenshotToLibrary = base.ISteamScreenshots_AddVRScreenshotToLibrary;
+    pub const ISteamMusic_BIsEnabled = base.ISteamMusic_BIsEnabled;
+    pub const ISteamMusic_BIsPlaying = base.ISteamMusic_BIsPlaying;
+    pub const ISteamMusic_GetPlaybackStatus = base.ISteamMusic_GetPlaybackStatus;
+    pub const ISteamMusic_Play = base.ISteamMusic_Play;
+    pub const ISteamMusic_Pause = base.ISteamMusic_Pause;
+    pub const ISteamMusic_PlayPrevious = base.ISteamMusic_PlayPrevious;
+    pub const ISteamMusic_PlayNext = base.ISteamMusic_PlayNext;
+    pub const ISteamMusic_SetVolume = base.ISteamMusic_SetVolume;
+    pub const ISteamMusic_GetVolume = base.ISteamMusic_GetVolume;
+    pub const ISteamHTTP_CreateHTTPRequest = base.ISteamHTTP_CreateHTTPRequest;
+    pub const ISteamHTTP_SetHTTPRequestContextValue = base.ISteamHTTP_SetHTTPRequestContextValue;
+    pub const ISteamHTTP_SetHTTPRequestNetworkActivityTimeout = base.ISteamHTTP_SetHTTPRequestNetworkActivityTimeout;
+    pub const ISteamHTTP_SetHTTPRequestHeaderValue = base.ISteamHTTP_SetHTTPRequestHeaderValue;
+    pub const ISteamHTTP_SetHTTPRequestGetOrPostParameter = base.ISteamHTTP_SetHTTPRequestGetOrPostParameter;
+    pub const ISteamHTTP_SendHTTPRequest = base.ISteamHTTP_SendHTTPRequest;
+    pub const ISteamHTTP_SendHTTPRequestAndStreamResponse = base.ISteamHTTP_SendHTTPRequestAndStreamResponse;
+    pub const ISteamHTTP_DeferHTTPRequest = base.ISteamHTTP_DeferHTTPRequest;
+    pub const ISteamHTTP_PrioritizeHTTPRequest = base.ISteamHTTP_PrioritizeHTTPRequest;
+    pub const ISteamHTTP_GetHTTPResponseHeaderSize = base.ISteamHTTP_GetHTTPResponseHeaderSize;
+    pub const ISteamHTTP_GetHTTPResponseHeaderValue = base.ISteamHTTP_GetHTTPResponseHeaderValue;
+    pub const ISteamHTTP_GetHTTPResponseBodySize = base.ISteamHTTP_GetHTTPResponseBodySize;
+    pub const ISteamHTTP_GetHTTPResponseBodyData = base.ISteamHTTP_GetHTTPResponseBodyData;
+    pub const ISteamHTTP_GetHTTPStreamingResponseBodyData = base.ISteamHTTP_GetHTTPStreamingResponseBodyData;
+    pub const ISteamHTTP_ReleaseHTTPRequest = base.ISteamHTTP_ReleaseHTTPRequest;
+    pub const ISteamHTTP_GetHTTPDownloadProgressPct = base.ISteamHTTP_GetHTTPDownloadProgressPct;
+    pub const ISteamHTTP_SetHTTPRequestRawPostBody = base.ISteamHTTP_SetHTTPRequestRawPostBody;
+    pub const ISteamHTTP_CreateCookieContainer = base.ISteamHTTP_CreateCookieContainer;
+    pub const ISteamHTTP_ReleaseCookieContainer = base.ISteamHTTP_ReleaseCookieContainer;
+    pub const ISteamHTTP_SetCookie = base.ISteamHTTP_SetCookie;
+    pub const ISteamHTTP_SetHTTPRequestCookieContainer = base.ISteamHTTP_SetHTTPRequestCookieContainer;
+    pub const ISteamHTTP_SetHTTPRequestUserAgentInfo = base.ISteamHTTP_SetHTTPRequestUserAgentInfo;
+    pub const ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate = base.ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate;
+    pub const ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS = base.ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS;
+    pub const ISteamHTTP_GetHTTPRequestWasTimedOut = base.ISteamHTTP_GetHTTPRequestWasTimedOut;
+    pub const ISteamInput_Init = base.ISteamInput_Init;
+    pub const ISteamInput_Shutdown = base.ISteamInput_Shutdown;
+    pub const ISteamInput_SetInputActionManifestFilePath = base.ISteamInput_SetInputActionManifestFilePath;
+    pub const ISteamInput_RunFrame = base.ISteamInput_RunFrame;
+    pub const ISteamInput_BWaitForData = base.ISteamInput_BWaitForData;
+    pub const ISteamInput_BNewDataAvailable = base.ISteamInput_BNewDataAvailable;
+    pub const ISteamInput_GetConnectedControllers = base.ISteamInput_GetConnectedControllers;
+    pub const ISteamInput_EnableDeviceCallbacks = base.ISteamInput_EnableDeviceCallbacks;
+    pub const ISteamInput_EnableActionEventCallbacks = base.ISteamInput_EnableActionEventCallbacks;
+    pub const ISteamInput_GetActionSetHandle = base.ISteamInput_GetActionSetHandle;
+    pub const ISteamInput_ActivateActionSet = base.ISteamInput_ActivateActionSet;
+    pub const ISteamInput_GetCurrentActionSet = base.ISteamInput_GetCurrentActionSet;
+    pub const ISteamInput_ActivateActionSetLayer = base.ISteamInput_ActivateActionSetLayer;
+    pub const ISteamInput_DeactivateActionSetLayer = base.ISteamInput_DeactivateActionSetLayer;
+    pub const ISteamInput_DeactivateAllActionSetLayers = base.ISteamInput_DeactivateAllActionSetLayers;
+    pub const ISteamInput_GetActiveActionSetLayers = base.ISteamInput_GetActiveActionSetLayers;
+    pub const ISteamInput_GetDigitalActionHandle = base.ISteamInput_GetDigitalActionHandle;
+    pub const ISteamInput_GetDigitalActionData = base.ISteamInput_GetDigitalActionData;
+    pub const ISteamInput_GetDigitalActionOrigins = base.ISteamInput_GetDigitalActionOrigins;
+    pub const ISteamInput_GetStringForDigitalActionName = base.ISteamInput_GetStringForDigitalActionName;
+    pub const ISteamInput_GetAnalogActionHandle = base.ISteamInput_GetAnalogActionHandle;
+    pub const ISteamInput_GetAnalogActionData = base.ISteamInput_GetAnalogActionData;
+    pub const ISteamInput_GetAnalogActionOrigins = base.ISteamInput_GetAnalogActionOrigins;
+    pub const ISteamInput_GetGlyphPNGForActionOrigin = base.ISteamInput_GetGlyphPNGForActionOrigin;
+    pub const ISteamInput_GetGlyphSVGForActionOrigin = base.ISteamInput_GetGlyphSVGForActionOrigin;
+    pub const ISteamInput_GetGlyphForActionOrigin_Legacy = base.ISteamInput_GetGlyphForActionOrigin_Legacy;
+    pub const ISteamInput_GetStringForActionOrigin = base.ISteamInput_GetStringForActionOrigin;
+    pub const ISteamInput_GetStringForAnalogActionName = base.ISteamInput_GetStringForAnalogActionName;
+    pub const ISteamInput_StopAnalogActionMomentum = base.ISteamInput_StopAnalogActionMomentum;
+    pub const ISteamInput_GetMotionData = base.ISteamInput_GetMotionData;
+    pub const ISteamInput_TriggerVibration = base.ISteamInput_TriggerVibration;
+    pub const ISteamInput_TriggerVibrationExtended = base.ISteamInput_TriggerVibrationExtended;
+    pub const ISteamInput_TriggerSimpleHapticEvent = base.ISteamInput_TriggerSimpleHapticEvent;
+    pub const ISteamInput_SetLEDColor = base.ISteamInput_SetLEDColor;
+    pub const ISteamInput_Legacy_TriggerHapticPulse = base.ISteamInput_Legacy_TriggerHapticPulse;
+    pub const ISteamInput_Legacy_TriggerRepeatedHapticPulse = base.ISteamInput_Legacy_TriggerRepeatedHapticPulse;
+    pub const ISteamInput_ShowBindingPanel = base.ISteamInput_ShowBindingPanel;
+    pub const ISteamInput_GetInputTypeForHandle = base.ISteamInput_GetInputTypeForHandle;
+    pub const ISteamInput_GetControllerForGamepadIndex = base.ISteamInput_GetControllerForGamepadIndex;
+    pub const ISteamInput_GetGamepadIndexForController = base.ISteamInput_GetGamepadIndexForController;
+    pub const ISteamInput_GetStringForXboxOrigin = base.ISteamInput_GetStringForXboxOrigin;
+    pub const ISteamInput_GetGlyphForXboxOrigin = base.ISteamInput_GetGlyphForXboxOrigin;
+    pub const ISteamInput_GetActionOriginFromXboxOrigin = base.ISteamInput_GetActionOriginFromXboxOrigin;
+    pub const ISteamInput_TranslateActionOrigin = base.ISteamInput_TranslateActionOrigin;
+    pub const ISteamInput_GetDeviceBindingRevision = base.ISteamInput_GetDeviceBindingRevision;
+    pub const ISteamInput_GetRemotePlaySessionID = base.ISteamInput_GetRemotePlaySessionID;
+    pub const ISteamInput_GetSessionInputConfigurationSettings = base.ISteamInput_GetSessionInputConfigurationSettings;
+    pub const ISteamInput_SetDualSenseTriggerEffect = base.ISteamInput_SetDualSenseTriggerEffect;
+    pub const ISteamController_Init = base.ISteamController_Init;
+    pub const ISteamController_Shutdown = base.ISteamController_Shutdown;
+    pub const ISteamController_RunFrame = base.ISteamController_RunFrame;
+    pub const ISteamController_GetConnectedControllers = base.ISteamController_GetConnectedControllers;
+    pub const ISteamController_GetActionSetHandle = base.ISteamController_GetActionSetHandle;
+    pub const ISteamController_ActivateActionSet = base.ISteamController_ActivateActionSet;
+    pub const ISteamController_GetCurrentActionSet = base.ISteamController_GetCurrentActionSet;
+    pub const ISteamController_ActivateActionSetLayer = base.ISteamController_ActivateActionSetLayer;
+    pub const ISteamController_DeactivateActionSetLayer = base.ISteamController_DeactivateActionSetLayer;
+    pub const ISteamController_DeactivateAllActionSetLayers = base.ISteamController_DeactivateAllActionSetLayers;
+    pub const ISteamController_GetActiveActionSetLayers = base.ISteamController_GetActiveActionSetLayers;
+    pub const ISteamController_GetDigitalActionHandle = base.ISteamController_GetDigitalActionHandle;
+    pub const ISteamController_GetDigitalActionData = base.ISteamController_GetDigitalActionData;
+    pub const ISteamController_GetDigitalActionOrigins = base.ISteamController_GetDigitalActionOrigins;
+    pub const ISteamController_GetAnalogActionHandle = base.ISteamController_GetAnalogActionHandle;
+    pub const ISteamController_GetAnalogActionData = base.ISteamController_GetAnalogActionData;
+    pub const ISteamController_GetAnalogActionOrigins = base.ISteamController_GetAnalogActionOrigins;
+    pub const ISteamController_GetGlyphForActionOrigin = base.ISteamController_GetGlyphForActionOrigin;
+    pub const ISteamController_GetStringForActionOrigin = base.ISteamController_GetStringForActionOrigin;
+    pub const ISteamController_StopAnalogActionMomentum = base.ISteamController_StopAnalogActionMomentum;
+    pub const ISteamController_GetMotionData = base.ISteamController_GetMotionData;
+    pub const ISteamController_TriggerHapticPulse = base.ISteamController_TriggerHapticPulse;
+    pub const ISteamController_TriggerRepeatedHapticPulse = base.ISteamController_TriggerRepeatedHapticPulse;
+    pub const ISteamController_TriggerVibration = base.ISteamController_TriggerVibration;
+    pub const ISteamController_SetLEDColor = base.ISteamController_SetLEDColor;
+    pub const ISteamController_ShowBindingPanel = base.ISteamController_ShowBindingPanel;
+    pub const ISteamController_GetInputTypeForHandle = base.ISteamController_GetInputTypeForHandle;
+    pub const ISteamController_GetControllerForGamepadIndex = base.ISteamController_GetControllerForGamepadIndex;
+    pub const ISteamController_GetGamepadIndexForController = base.ISteamController_GetGamepadIndexForController;
+    pub const ISteamController_GetStringForXboxOrigin = base.ISteamController_GetStringForXboxOrigin;
+    pub const ISteamController_GetGlyphForXboxOrigin = base.ISteamController_GetGlyphForXboxOrigin;
+    pub const ISteamController_GetActionOriginFromXboxOrigin = base.ISteamController_GetActionOriginFromXboxOrigin;
+    pub const ISteamController_TranslateActionOrigin = base.ISteamController_TranslateActionOrigin;
+    pub const ISteamController_GetControllerBindingRevision = base.ISteamController_GetControllerBindingRevision;
+    pub const ISteamUGC_CreateQueryUserUGCRequest = base.ISteamUGC_CreateQueryUserUGCRequest;
+    pub const ISteamUGC_CreateQueryAllUGCRequestPage = base.ISteamUGC_CreateQueryAllUGCRequestPage;
+    pub const ISteamUGC_CreateQueryAllUGCRequestCursor = base.ISteamUGC_CreateQueryAllUGCRequestCursor;
+    pub const ISteamUGC_CreateQueryUGCDetailsRequest = base.ISteamUGC_CreateQueryUGCDetailsRequest;
+    pub const ISteamUGC_SendQueryUGCRequest = base.ISteamUGC_SendQueryUGCRequest;
+    pub const ISteamUGC_GetQueryUGCResult = base.ISteamUGC_GetQueryUGCResult;
+    pub const ISteamUGC_GetQueryUGCNumTags = base.ISteamUGC_GetQueryUGCNumTags;
+    pub const ISteamUGC_GetQueryUGCTag = base.ISteamUGC_GetQueryUGCTag;
+    pub const ISteamUGC_GetQueryUGCTagDisplayName = base.ISteamUGC_GetQueryUGCTagDisplayName;
+    pub const ISteamUGC_GetQueryUGCPreviewURL = base.ISteamUGC_GetQueryUGCPreviewURL;
+    pub const ISteamUGC_GetQueryUGCMetadata = base.ISteamUGC_GetQueryUGCMetadata;
+    pub const ISteamUGC_GetQueryUGCChildren = base.ISteamUGC_GetQueryUGCChildren;
+    pub const ISteamUGC_GetQueryUGCStatistic = base.ISteamUGC_GetQueryUGCStatistic;
+    pub const ISteamUGC_GetQueryUGCNumAdditionalPreviews = base.ISteamUGC_GetQueryUGCNumAdditionalPreviews;
+    pub const ISteamUGC_GetQueryUGCAdditionalPreview = base.ISteamUGC_GetQueryUGCAdditionalPreview;
+    pub const ISteamUGC_GetQueryUGCNumKeyValueTags = base.ISteamUGC_GetQueryUGCNumKeyValueTags;
+    pub const ISteamUGC_GetQueryUGCKeyValueTag = base.ISteamUGC_GetQueryUGCKeyValueTag;
+    pub const ISteamUGC_GetQueryFirstUGCKeyValueTag = base.ISteamUGC_GetQueryFirstUGCKeyValueTag;
+    pub const ISteamUGC_GetNumSupportedGameVersions = base.ISteamUGC_GetNumSupportedGameVersions;
+    pub const ISteamUGC_GetSupportedGameVersionData = base.ISteamUGC_GetSupportedGameVersionData;
+    pub const ISteamUGC_GetQueryUGCContentDescriptors = base.ISteamUGC_GetQueryUGCContentDescriptors;
+    pub const ISteamUGC_ReleaseQueryUGCRequest = base.ISteamUGC_ReleaseQueryUGCRequest;
+    pub const ISteamUGC_AddRequiredTag = base.ISteamUGC_AddRequiredTag;
+    pub const ISteamUGC_AddRequiredTagGroup = base.ISteamUGC_AddRequiredTagGroup;
+    pub const ISteamUGC_AddExcludedTag = base.ISteamUGC_AddExcludedTag;
+    pub const ISteamUGC_SetReturnOnlyIDs = base.ISteamUGC_SetReturnOnlyIDs;
+    pub const ISteamUGC_SetReturnKeyValueTags = base.ISteamUGC_SetReturnKeyValueTags;
+    pub const ISteamUGC_SetReturnLongDescription = base.ISteamUGC_SetReturnLongDescription;
+    pub const ISteamUGC_SetReturnMetadata = base.ISteamUGC_SetReturnMetadata;
+    pub const ISteamUGC_SetReturnChildren = base.ISteamUGC_SetReturnChildren;
+    pub const ISteamUGC_SetReturnAdditionalPreviews = base.ISteamUGC_SetReturnAdditionalPreviews;
+    pub const ISteamUGC_SetReturnTotalOnly = base.ISteamUGC_SetReturnTotalOnly;
+    pub const ISteamUGC_SetReturnPlaytimeStats = base.ISteamUGC_SetReturnPlaytimeStats;
+    pub const ISteamUGC_SetLanguage = base.ISteamUGC_SetLanguage;
+    pub const ISteamUGC_SetAllowCachedResponse = base.ISteamUGC_SetAllowCachedResponse;
+    pub const ISteamUGC_SetAdminQuery = base.ISteamUGC_SetAdminQuery;
+    pub const ISteamUGC_SetCloudFileNameFilter = base.ISteamUGC_SetCloudFileNameFilter;
+    pub const ISteamUGC_SetMatchAnyTag = base.ISteamUGC_SetMatchAnyTag;
+    pub const ISteamUGC_SetSearchText = base.ISteamUGC_SetSearchText;
+    pub const ISteamUGC_SetRankedByTrendDays = base.ISteamUGC_SetRankedByTrendDays;
+    pub const ISteamUGC_SetTimeCreatedDateRange = base.ISteamUGC_SetTimeCreatedDateRange;
+    pub const ISteamUGC_SetTimeUpdatedDateRange = base.ISteamUGC_SetTimeUpdatedDateRange;
+    pub const ISteamUGC_AddRequiredKeyValueTag = base.ISteamUGC_AddRequiredKeyValueTag;
+    pub const ISteamUGC_RequestUGCDetails = base.ISteamUGC_RequestUGCDetails;
+    pub const ISteamUGC_CreateItem = base.ISteamUGC_CreateItem;
+    pub const ISteamUGC_StartItemUpdate = base.ISteamUGC_StartItemUpdate;
+    pub const ISteamUGC_SetItemTitle = base.ISteamUGC_SetItemTitle;
+    pub const ISteamUGC_SetItemDescription = base.ISteamUGC_SetItemDescription;
+    pub const ISteamUGC_SetItemUpdateLanguage = base.ISteamUGC_SetItemUpdateLanguage;
+    pub const ISteamUGC_SetItemMetadata = base.ISteamUGC_SetItemMetadata;
+    pub const ISteamUGC_SetItemVisibility = base.ISteamUGC_SetItemVisibility;
+    pub const ISteamUGC_SetItemTags = base.ISteamUGC_SetItemTags;
+    pub const ISteamUGC_SetItemContent = base.ISteamUGC_SetItemContent;
+    pub const ISteamUGC_SetItemPreview = base.ISteamUGC_SetItemPreview;
+    pub const ISteamUGC_SetAllowLegacyUpload = base.ISteamUGC_SetAllowLegacyUpload;
+    pub const ISteamUGC_RemoveAllItemKeyValueTags = base.ISteamUGC_RemoveAllItemKeyValueTags;
+    pub const ISteamUGC_RemoveItemKeyValueTags = base.ISteamUGC_RemoveItemKeyValueTags;
+    pub const ISteamUGC_AddItemKeyValueTag = base.ISteamUGC_AddItemKeyValueTag;
+    pub const ISteamUGC_AddItemPreviewFile = base.ISteamUGC_AddItemPreviewFile;
+    pub const ISteamUGC_AddItemPreviewVideo = base.ISteamUGC_AddItemPreviewVideo;
+    pub const ISteamUGC_UpdateItemPreviewFile = base.ISteamUGC_UpdateItemPreviewFile;
+    pub const ISteamUGC_UpdateItemPreviewVideo = base.ISteamUGC_UpdateItemPreviewVideo;
+    pub const ISteamUGC_RemoveItemPreview = base.ISteamUGC_RemoveItemPreview;
+    pub const ISteamUGC_AddContentDescriptor = base.ISteamUGC_AddContentDescriptor;
+    pub const ISteamUGC_RemoveContentDescriptor = base.ISteamUGC_RemoveContentDescriptor;
+    pub const ISteamUGC_SetRequiredGameVersions = base.ISteamUGC_SetRequiredGameVersions;
+    pub const ISteamUGC_SubmitItemUpdate = base.ISteamUGC_SubmitItemUpdate;
+    pub const ISteamUGC_GetItemUpdateProgress = base.ISteamUGC_GetItemUpdateProgress;
+    pub const ISteamUGC_SetUserItemVote = base.ISteamUGC_SetUserItemVote;
+    pub const ISteamUGC_GetUserItemVote = base.ISteamUGC_GetUserItemVote;
+    pub const ISteamUGC_AddItemToFavorites = base.ISteamUGC_AddItemToFavorites;
+    pub const ISteamUGC_RemoveItemFromFavorites = base.ISteamUGC_RemoveItemFromFavorites;
+    pub const ISteamUGC_SubscribeItem = base.ISteamUGC_SubscribeItem;
+    pub const ISteamUGC_UnsubscribeItem = base.ISteamUGC_UnsubscribeItem;
+    pub const ISteamUGC_GetNumSubscribedItems = base.ISteamUGC_GetNumSubscribedItems;
+    pub const ISteamUGC_GetSubscribedItems = base.ISteamUGC_GetSubscribedItems;
+    pub const ISteamUGC_GetItemState = base.ISteamUGC_GetItemState;
+    pub const ISteamUGC_GetItemInstallInfo = base.ISteamUGC_GetItemInstallInfo;
+    pub const ISteamUGC_GetItemDownloadInfo = base.ISteamUGC_GetItemDownloadInfo;
+    pub const ISteamUGC_DownloadItem = base.ISteamUGC_DownloadItem;
+    pub const ISteamUGC_BInitWorkshopForGameServer = base.ISteamUGC_BInitWorkshopForGameServer;
+    pub const ISteamUGC_SuspendDownloads = base.ISteamUGC_SuspendDownloads;
+    pub const ISteamUGC_StartPlaytimeTracking = base.ISteamUGC_StartPlaytimeTracking;
+    pub const ISteamUGC_StopPlaytimeTracking = base.ISteamUGC_StopPlaytimeTracking;
+    pub const ISteamUGC_StopPlaytimeTrackingForAllItems = base.ISteamUGC_StopPlaytimeTrackingForAllItems;
+    pub const ISteamUGC_AddDependency = base.ISteamUGC_AddDependency;
+    pub const ISteamUGC_RemoveDependency = base.ISteamUGC_RemoveDependency;
+    pub const ISteamUGC_AddAppDependency = base.ISteamUGC_AddAppDependency;
+    pub const ISteamUGC_RemoveAppDependency = base.ISteamUGC_RemoveAppDependency;
+    pub const ISteamUGC_GetAppDependencies = base.ISteamUGC_GetAppDependencies;
+    pub const ISteamUGC_DeleteItem = base.ISteamUGC_DeleteItem;
+    pub const ISteamUGC_ShowWorkshopEULA = base.ISteamUGC_ShowWorkshopEULA;
+    pub const ISteamUGC_GetWorkshopEULAStatus = base.ISteamUGC_GetWorkshopEULAStatus;
+    pub const ISteamUGC_GetUserContentDescriptorPreferences = base.ISteamUGC_GetUserContentDescriptorPreferences;
+    pub const ISteamUGC_SetItemsDisabledLocally = base.ISteamUGC_SetItemsDisabledLocally;
+    pub const ISteamUGC_SetSubscriptionsLoadOrder = base.ISteamUGC_SetSubscriptionsLoadOrder;
+    pub const ISteamUGC_MarkDownloadedItemAsUnused = base.ISteamUGC_MarkDownloadedItemAsUnused;
+    pub const ISteamUGC_GetNumDownloadedItems = base.ISteamUGC_GetNumDownloadedItems;
+    pub const ISteamUGC_GetDownloadedItems = base.ISteamUGC_GetDownloadedItems;
+    pub const ISteamHTMLSurface_Init = base.ISteamHTMLSurface_Init;
+    pub const ISteamHTMLSurface_Shutdown = base.ISteamHTMLSurface_Shutdown;
+    pub const ISteamHTMLSurface_CreateBrowser = base.ISteamHTMLSurface_CreateBrowser;
+    pub const ISteamHTMLSurface_RemoveBrowser = base.ISteamHTMLSurface_RemoveBrowser;
+    pub const ISteamHTMLSurface_LoadURL = base.ISteamHTMLSurface_LoadURL;
+    pub const ISteamHTMLSurface_SetSize = base.ISteamHTMLSurface_SetSize;
+    pub const ISteamHTMLSurface_StopLoad = base.ISteamHTMLSurface_StopLoad;
+    pub const ISteamHTMLSurface_Reload = base.ISteamHTMLSurface_Reload;
+    pub const ISteamHTMLSurface_GoBack = base.ISteamHTMLSurface_GoBack;
+    pub const ISteamHTMLSurface_GoForward = base.ISteamHTMLSurface_GoForward;
+    pub const ISteamHTMLSurface_AddHeader = base.ISteamHTMLSurface_AddHeader;
+    pub const ISteamHTMLSurface_ExecuteJavascript = base.ISteamHTMLSurface_ExecuteJavascript;
+    pub const ISteamHTMLSurface_MouseUp = base.ISteamHTMLSurface_MouseUp;
+    pub const ISteamHTMLSurface_MouseDown = base.ISteamHTMLSurface_MouseDown;
+    pub const ISteamHTMLSurface_MouseDoubleClick = base.ISteamHTMLSurface_MouseDoubleClick;
+    pub const ISteamHTMLSurface_MouseMove = base.ISteamHTMLSurface_MouseMove;
+    pub const ISteamHTMLSurface_MouseWheel = base.ISteamHTMLSurface_MouseWheel;
+    pub const ISteamHTMLSurface_KeyDown = base.ISteamHTMLSurface_KeyDown;
+    pub const ISteamHTMLSurface_KeyUp = base.ISteamHTMLSurface_KeyUp;
+    pub const ISteamHTMLSurface_KeyChar = base.ISteamHTMLSurface_KeyChar;
+    pub const ISteamHTMLSurface_SetHorizontalScroll = base.ISteamHTMLSurface_SetHorizontalScroll;
+    pub const ISteamHTMLSurface_SetVerticalScroll = base.ISteamHTMLSurface_SetVerticalScroll;
+    pub const ISteamHTMLSurface_SetKeyFocus = base.ISteamHTMLSurface_SetKeyFocus;
+    pub const ISteamHTMLSurface_ViewSource = base.ISteamHTMLSurface_ViewSource;
+    pub const ISteamHTMLSurface_CopyToClipboard = base.ISteamHTMLSurface_CopyToClipboard;
+    pub const ISteamHTMLSurface_PasteFromClipboard = base.ISteamHTMLSurface_PasteFromClipboard;
+    pub const ISteamHTMLSurface_Find = base.ISteamHTMLSurface_Find;
+    pub const ISteamHTMLSurface_StopFind = base.ISteamHTMLSurface_StopFind;
+    pub const ISteamHTMLSurface_GetLinkAtPosition = base.ISteamHTMLSurface_GetLinkAtPosition;
+    pub const ISteamHTMLSurface_SetCookie = base.ISteamHTMLSurface_SetCookie;
+    pub const ISteamHTMLSurface_SetPageScaleFactor = base.ISteamHTMLSurface_SetPageScaleFactor;
+    pub const ISteamHTMLSurface_SetBackgroundMode = base.ISteamHTMLSurface_SetBackgroundMode;
+    pub const ISteamHTMLSurface_SetDPIScalingFactor = base.ISteamHTMLSurface_SetDPIScalingFactor;
+    pub const ISteamHTMLSurface_OpenDeveloperTools = base.ISteamHTMLSurface_OpenDeveloperTools;
+    pub const ISteamHTMLSurface_AllowStartRequest = base.ISteamHTMLSurface_AllowStartRequest;
+    pub const ISteamHTMLSurface_JSDialogResponse = base.ISteamHTMLSurface_JSDialogResponse;
+    pub const ISteamHTMLSurface_FileLoadDialogResponse = base.ISteamHTMLSurface_FileLoadDialogResponse;
+    pub const ISteamInventory_GetResultStatus = base.ISteamInventory_GetResultStatus;
+    pub const ISteamInventory_GetResultItems = base.ISteamInventory_GetResultItems;
+    pub const ISteamInventory_GetResultItemProperty = base.ISteamInventory_GetResultItemProperty;
+    pub const ISteamInventory_GetResultTimestamp = base.ISteamInventory_GetResultTimestamp;
+    pub const ISteamInventory_CheckResultSteamID = base.ISteamInventory_CheckResultSteamID;
+    pub const ISteamInventory_DestroyResult = base.ISteamInventory_DestroyResult;
+    pub const ISteamInventory_GetAllItems = base.ISteamInventory_GetAllItems;
+    pub const ISteamInventory_GetItemsByID = base.ISteamInventory_GetItemsByID;
+    pub const ISteamInventory_SerializeResult = base.ISteamInventory_SerializeResult;
+    pub const ISteamInventory_DeserializeResult = base.ISteamInventory_DeserializeResult;
+    pub const ISteamInventory_GenerateItems = base.ISteamInventory_GenerateItems;
+    pub const ISteamInventory_GrantPromoItems = base.ISteamInventory_GrantPromoItems;
+    pub const ISteamInventory_AddPromoItem = base.ISteamInventory_AddPromoItem;
+    pub const ISteamInventory_AddPromoItems = base.ISteamInventory_AddPromoItems;
+    pub const ISteamInventory_ConsumeItem = base.ISteamInventory_ConsumeItem;
+    pub const ISteamInventory_ExchangeItems = base.ISteamInventory_ExchangeItems;
+    pub const ISteamInventory_TransferItemQuantity = base.ISteamInventory_TransferItemQuantity;
+    pub const ISteamInventory_SendItemDropHeartbeat = base.ISteamInventory_SendItemDropHeartbeat;
+    pub const ISteamInventory_TriggerItemDrop = base.ISteamInventory_TriggerItemDrop;
+    pub const ISteamInventory_TradeItems = base.ISteamInventory_TradeItems;
+    pub const ISteamInventory_LoadItemDefinitions = base.ISteamInventory_LoadItemDefinitions;
+    pub const ISteamInventory_GetItemDefinitionIDs = base.ISteamInventory_GetItemDefinitionIDs;
+    pub const ISteamInventory_GetItemDefinitionProperty = base.ISteamInventory_GetItemDefinitionProperty;
+    pub const ISteamInventory_RequestEligiblePromoItemDefinitionsIDs = base.ISteamInventory_RequestEligiblePromoItemDefinitionsIDs;
+    pub const ISteamInventory_GetEligiblePromoItemDefinitionIDs = base.ISteamInventory_GetEligiblePromoItemDefinitionIDs;
+    pub const ISteamInventory_StartPurchase = base.ISteamInventory_StartPurchase;
+    pub const ISteamInventory_RequestPrices = base.ISteamInventory_RequestPrices;
+    pub const ISteamInventory_GetNumItemsWithPrices = base.ISteamInventory_GetNumItemsWithPrices;
+    pub const ISteamInventory_GetItemsWithPrices = base.ISteamInventory_GetItemsWithPrices;
+    pub const ISteamInventory_GetItemPrice = base.ISteamInventory_GetItemPrice;
+    pub const ISteamInventory_StartUpdateProperties = base.ISteamInventory_StartUpdateProperties;
+    pub const ISteamInventory_RemoveProperty = base.ISteamInventory_RemoveProperty;
+    pub const ISteamInventory_SetPropertyString = base.ISteamInventory_SetPropertyString;
+    pub const ISteamInventory_SetPropertyBool = base.ISteamInventory_SetPropertyBool;
+    pub const ISteamInventory_SetPropertyInt64 = base.ISteamInventory_SetPropertyInt64;
+    pub const ISteamInventory_SetPropertyFloat = base.ISteamInventory_SetPropertyFloat;
+    pub const ISteamInventory_SubmitUpdateProperties = base.ISteamInventory_SubmitUpdateProperties;
+    pub const ISteamInventory_InspectItem = base.ISteamInventory_InspectItem;
+    pub const ISteamTimeline_SetTimelineTooltip = base.ISteamTimeline_SetTimelineTooltip;
+    pub const ISteamTimeline_ClearTimelineTooltip = base.ISteamTimeline_ClearTimelineTooltip;
+    pub const ISteamTimeline_SetTimelineGameMode = base.ISteamTimeline_SetTimelineGameMode;
+    pub const ISteamTimeline_AddInstantaneousTimelineEvent = base.ISteamTimeline_AddInstantaneousTimelineEvent;
+    pub const ISteamTimeline_AddRangeTimelineEvent = base.ISteamTimeline_AddRangeTimelineEvent;
+    pub const ISteamTimeline_StartRangeTimelineEvent = base.ISteamTimeline_StartRangeTimelineEvent;
+    pub const ISteamTimeline_UpdateRangeTimelineEvent = base.ISteamTimeline_UpdateRangeTimelineEvent;
+    pub const ISteamTimeline_EndRangeTimelineEvent = base.ISteamTimeline_EndRangeTimelineEvent;
+    pub const ISteamTimeline_RemoveTimelineEvent = base.ISteamTimeline_RemoveTimelineEvent;
+    pub const ISteamTimeline_DoesEventRecordingExist = base.ISteamTimeline_DoesEventRecordingExist;
+    pub const ISteamTimeline_StartGamePhase = base.ISteamTimeline_StartGamePhase;
+    pub const ISteamTimeline_EndGamePhase = base.ISteamTimeline_EndGamePhase;
+    pub const ISteamTimeline_SetGamePhaseID = base.ISteamTimeline_SetGamePhaseID;
+    pub const ISteamTimeline_DoesGamePhaseRecordingExist = base.ISteamTimeline_DoesGamePhaseRecordingExist;
+    pub const ISteamTimeline_AddGamePhaseTag = base.ISteamTimeline_AddGamePhaseTag;
+    pub const ISteamTimeline_SetGamePhaseAttribute = base.ISteamTimeline_SetGamePhaseAttribute;
+    pub const ISteamTimeline_OpenOverlayToGamePhase = base.ISteamTimeline_OpenOverlayToGamePhase;
+    pub const ISteamTimeline_OpenOverlayToTimelineEvent = base.ISteamTimeline_OpenOverlayToTimelineEvent;
+    pub const ISteamVideo_GetVideoURL = base.ISteamVideo_GetVideoURL;
+    pub const ISteamVideo_IsBroadcasting = base.ISteamVideo_IsBroadcasting;
+    pub const ISteamVideo_GetOPFSettings = base.ISteamVideo_GetOPFSettings;
+    pub const ISteamVideo_GetOPFStringForApp = base.ISteamVideo_GetOPFStringForApp;
+    pub const ISteamParentalSettings_BIsParentalLockEnabled = base.ISteamParentalSettings_BIsParentalLockEnabled;
+    pub const ISteamParentalSettings_BIsParentalLockLocked = base.ISteamParentalSettings_BIsParentalLockLocked;
+    pub const ISteamParentalSettings_BIsAppBlocked = base.ISteamParentalSettings_BIsAppBlocked;
+    pub const ISteamParentalSettings_BIsAppInBlockList = base.ISteamParentalSettings_BIsAppInBlockList;
+    pub const ISteamParentalSettings_BIsFeatureBlocked = base.ISteamParentalSettings_BIsFeatureBlocked;
+    pub const ISteamParentalSettings_BIsFeatureInBlockList = base.ISteamParentalSettings_BIsFeatureInBlockList;
+    pub const ISteamRemotePlay_GetSessionCount = base.ISteamRemotePlay_GetSessionCount;
+    pub const ISteamRemotePlay_GetSessionID = base.ISteamRemotePlay_GetSessionID;
+    pub const ISteamRemotePlay_BSessionRemotePlayTogether = base.ISteamRemotePlay_BSessionRemotePlayTogether;
+    pub const ISteamRemotePlay_GetSessionSteamID = base.ISteamRemotePlay_GetSessionSteamID;
+    pub const ISteamRemotePlay_GetSessionGuestID = base.ISteamRemotePlay_GetSessionGuestID;
+    pub const ISteamRemotePlay_GetSmallSessionAvatar = base.ISteamRemotePlay_GetSmallSessionAvatar;
+    pub const ISteamRemotePlay_GetMediumSessionAvatar = base.ISteamRemotePlay_GetMediumSessionAvatar;
+    pub const ISteamRemotePlay_GetLargeSessionAvatar = base.ISteamRemotePlay_GetLargeSessionAvatar;
+    pub const ISteamRemotePlay_GetSessionClientName = base.ISteamRemotePlay_GetSessionClientName;
+    pub const ISteamRemotePlay_GetSessionClientFormFactor = base.ISteamRemotePlay_GetSessionClientFormFactor;
+    pub const ISteamRemotePlay_BGetSessionClientResolution = base.ISteamRemotePlay_BGetSessionClientResolution;
+    pub const ISteamRemotePlay_ShowRemotePlayTogetherUI = base.ISteamRemotePlay_ShowRemotePlayTogetherUI;
+    pub const ISteamRemotePlay_BSendRemotePlayTogetherInvite = base.ISteamRemotePlay_BSendRemotePlayTogetherInvite;
+    pub const ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput = base.ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput;
+    pub const ISteamRemotePlay_DisableRemotePlayTogetherDirectInput = base.ISteamRemotePlay_DisableRemotePlayTogetherDirectInput;
+    pub const ISteamRemotePlay_GetInput = base.ISteamRemotePlay_GetInput;
+    pub const ISteamRemotePlay_SetMouseVisibility = base.ISteamRemotePlay_SetMouseVisibility;
+    pub const ISteamRemotePlay_SetMousePosition = base.ISteamRemotePlay_SetMousePosition;
+    pub const ISteamRemotePlay_CreateMouseCursor = base.ISteamRemotePlay_CreateMouseCursor;
+    pub const ISteamRemotePlay_SetMouseCursor = base.ISteamRemotePlay_SetMouseCursor;
+    pub const ISteamNetworkingMessages_SendMessageToUser = base.ISteamNetworkingMessages_SendMessageToUser;
+    pub const ISteamNetworkingMessages_ReceiveMessagesOnChannel = base.ISteamNetworkingMessages_ReceiveMessagesOnChannel;
+    pub const ISteamNetworkingMessages_AcceptSessionWithUser = base.ISteamNetworkingMessages_AcceptSessionWithUser;
+    pub const ISteamNetworkingMessages_CloseSessionWithUser = base.ISteamNetworkingMessages_CloseSessionWithUser;
+    pub const ISteamNetworkingMessages_CloseChannelWithUser = base.ISteamNetworkingMessages_CloseChannelWithUser;
+    pub const ISteamNetworkingMessages_GetSessionConnectionInfo = base.ISteamNetworkingMessages_GetSessionConnectionInfo;
+    pub const ISteamNetworkingSockets_CreateListenSocketIP = base.ISteamNetworkingSockets_CreateListenSocketIP;
+    pub const ISteamNetworkingSockets_ConnectByIPAddress = base.ISteamNetworkingSockets_ConnectByIPAddress;
+    pub const ISteamNetworkingSockets_CreateListenSocketP2P = base.ISteamNetworkingSockets_CreateListenSocketP2P;
+    pub const ISteamNetworkingSockets_ConnectP2P = base.ISteamNetworkingSockets_ConnectP2P;
+    pub const ISteamNetworkingSockets_AcceptConnection = base.ISteamNetworkingSockets_AcceptConnection;
+    pub const ISteamNetworkingSockets_CloseConnection = base.ISteamNetworkingSockets_CloseConnection;
+    pub const ISteamNetworkingSockets_CloseListenSocket = base.ISteamNetworkingSockets_CloseListenSocket;
+    pub const ISteamNetworkingSockets_SetConnectionUserData = base.ISteamNetworkingSockets_SetConnectionUserData;
+    pub const ISteamNetworkingSockets_GetConnectionUserData = base.ISteamNetworkingSockets_GetConnectionUserData;
+    pub const ISteamNetworkingSockets_SetConnectionName = base.ISteamNetworkingSockets_SetConnectionName;
+    pub const ISteamNetworkingSockets_GetConnectionName = base.ISteamNetworkingSockets_GetConnectionName;
+    pub const ISteamNetworkingSockets_SendMessageToConnection = base.ISteamNetworkingSockets_SendMessageToConnection;
+    pub const ISteamNetworkingSockets_SendMessages = base.ISteamNetworkingSockets_SendMessages;
+    pub const ISteamNetworkingSockets_FlushMessagesOnConnection = base.ISteamNetworkingSockets_FlushMessagesOnConnection;
+    pub const ISteamNetworkingSockets_ReceiveMessagesOnConnection = base.ISteamNetworkingSockets_ReceiveMessagesOnConnection;
+    pub const ISteamNetworkingSockets_GetConnectionInfo = base.ISteamNetworkingSockets_GetConnectionInfo;
+    pub const ISteamNetworkingSockets_GetConnectionRealTimeStatus = base.ISteamNetworkingSockets_GetConnectionRealTimeStatus;
+    pub const ISteamNetworkingSockets_GetDetailedConnectionStatus = base.ISteamNetworkingSockets_GetDetailedConnectionStatus;
+    pub const ISteamNetworkingSockets_GetListenSocketAddress = base.ISteamNetworkingSockets_GetListenSocketAddress;
+    pub const ISteamNetworkingSockets_CreateSocketPair = base.ISteamNetworkingSockets_CreateSocketPair;
+    pub const ISteamNetworkingSockets_ConfigureConnectionLanes = base.ISteamNetworkingSockets_ConfigureConnectionLanes;
+    pub const ISteamNetworkingSockets_GetIdentity = base.ISteamNetworkingSockets_GetIdentity;
+    pub const ISteamNetworkingSockets_InitAuthentication = base.ISteamNetworkingSockets_InitAuthentication;
+    pub const ISteamNetworkingSockets_GetAuthenticationStatus = base.ISteamNetworkingSockets_GetAuthenticationStatus;
+    pub const ISteamNetworkingSockets_CreatePollGroup = base.ISteamNetworkingSockets_CreatePollGroup;
+    pub const ISteamNetworkingSockets_DestroyPollGroup = base.ISteamNetworkingSockets_DestroyPollGroup;
+    pub const ISteamNetworkingSockets_SetConnectionPollGroup = base.ISteamNetworkingSockets_SetConnectionPollGroup;
+    pub const ISteamNetworkingSockets_ReceiveMessagesOnPollGroup = base.ISteamNetworkingSockets_ReceiveMessagesOnPollGroup;
+    pub const ISteamNetworkingSockets_ReceivedRelayAuthTicket = base.ISteamNetworkingSockets_ReceivedRelayAuthTicket;
+    pub const ISteamNetworkingSockets_FindRelayAuthTicketForServer = base.ISteamNetworkingSockets_FindRelayAuthTicketForServer;
+    pub const ISteamNetworkingSockets_ConnectToHostedDedicatedServer = base.ISteamNetworkingSockets_ConnectToHostedDedicatedServer;
+    pub const ISteamNetworkingSockets_GetHostedDedicatedServerPort = base.ISteamNetworkingSockets_GetHostedDedicatedServerPort;
+    pub const ISteamNetworkingSockets_GetHostedDedicatedServerPOPID = base.ISteamNetworkingSockets_GetHostedDedicatedServerPOPID;
+    pub const ISteamNetworkingSockets_GetHostedDedicatedServerAddress = base.ISteamNetworkingSockets_GetHostedDedicatedServerAddress;
+    pub const ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket = base.ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket;
+    pub const ISteamNetworkingSockets_GetGameCoordinatorServerLogin = base.ISteamNetworkingSockets_GetGameCoordinatorServerLogin;
+    pub const ISteamNetworkingSockets_ConnectP2PCustomSignaling = base.ISteamNetworkingSockets_ConnectP2PCustomSignaling;
+    pub const ISteamNetworkingSockets_ReceivedP2PCustomSignal = base.ISteamNetworkingSockets_ReceivedP2PCustomSignal;
+    pub const ISteamNetworkingSockets_GetCertificateRequest = base.ISteamNetworkingSockets_GetCertificateRequest;
+    pub const ISteamNetworkingSockets_SetCertificate = base.ISteamNetworkingSockets_SetCertificate;
+    pub const ISteamNetworkingSockets_ResetIdentity = base.ISteamNetworkingSockets_ResetIdentity;
+    pub const ISteamNetworkingSockets_RunCallbacks = base.ISteamNetworkingSockets_RunCallbacks;
+    pub const ISteamNetworkingSockets_BeginAsyncRequestFakeIP = base.ISteamNetworkingSockets_BeginAsyncRequestFakeIP;
+    pub const ISteamNetworkingSockets_GetFakeIP = base.ISteamNetworkingSockets_GetFakeIP;
+    pub const ISteamNetworkingSockets_CreateListenSocketP2PFakeIP = base.ISteamNetworkingSockets_CreateListenSocketP2PFakeIP;
+    pub const ISteamNetworkingSockets_GetRemoteFakeIPForConnection = base.ISteamNetworkingSockets_GetRemoteFakeIPForConnection;
+    pub const ISteamNetworkingSockets_CreateFakeUDPPort = base.ISteamNetworkingSockets_CreateFakeUDPPort;
+    pub const ISteamNetworkingUtils_AllocateMessage = base.ISteamNetworkingUtils_AllocateMessage;
+    pub const ISteamNetworkingUtils_InitRelayNetworkAccess = base.ISteamNetworkingUtils_InitRelayNetworkAccess;
+    pub const ISteamNetworkingUtils_GetRelayNetworkStatus = base.ISteamNetworkingUtils_GetRelayNetworkStatus;
+    pub const ISteamNetworkingUtils_GetLocalPingLocation = base.ISteamNetworkingUtils_GetLocalPingLocation;
+    pub const ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations = base.ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations;
+    pub const ISteamNetworkingUtils_EstimatePingTimeFromLocalHost = base.ISteamNetworkingUtils_EstimatePingTimeFromLocalHost;
+    pub const ISteamNetworkingUtils_ConvertPingLocationToString = base.ISteamNetworkingUtils_ConvertPingLocationToString;
+    pub const ISteamNetworkingUtils_ParsePingLocationString = base.ISteamNetworkingUtils_ParsePingLocationString;
+    pub const ISteamNetworkingUtils_CheckPingDataUpToDate = base.ISteamNetworkingUtils_CheckPingDataUpToDate;
+    pub const ISteamNetworkingUtils_GetPingToDataCenter = base.ISteamNetworkingUtils_GetPingToDataCenter;
+    pub const ISteamNetworkingUtils_GetDirectPingToPOP = base.ISteamNetworkingUtils_GetDirectPingToPOP;
+    pub const ISteamNetworkingUtils_GetPOPCount = base.ISteamNetworkingUtils_GetPOPCount;
+    pub const ISteamNetworkingUtils_GetPOPList = base.ISteamNetworkingUtils_GetPOPList;
+    pub const ISteamNetworkingUtils_GetLocalTimestamp = base.ISteamNetworkingUtils_GetLocalTimestamp;
+    pub const ISteamNetworkingUtils_SetDebugOutputFunction = base.ISteamNetworkingUtils_SetDebugOutputFunction;
+    pub const ISteamNetworkingUtils_IsFakeIPv4 = base.ISteamNetworkingUtils_IsFakeIPv4;
+    pub const ISteamNetworkingUtils_GetIPv4FakeIPType = base.ISteamNetworkingUtils_GetIPv4FakeIPType;
+    pub const ISteamNetworkingUtils_GetRealIdentityForFakeIP = base.ISteamNetworkingUtils_GetRealIdentityForFakeIP;
+    pub const ISteamNetworkingUtils_SetGlobalConfigValueInt32 = base.ISteamNetworkingUtils_SetGlobalConfigValueInt32;
+    pub const ISteamNetworkingUtils_SetGlobalConfigValueFloat = base.ISteamNetworkingUtils_SetGlobalConfigValueFloat;
+    pub const ISteamNetworkingUtils_SetGlobalConfigValueString = base.ISteamNetworkingUtils_SetGlobalConfigValueString;
+    pub const ISteamNetworkingUtils_SetGlobalConfigValuePtr = base.ISteamNetworkingUtils_SetGlobalConfigValuePtr;
+    pub const ISteamNetworkingUtils_SetConnectionConfigValueInt32 = base.ISteamNetworkingUtils_SetConnectionConfigValueInt32;
+    pub const ISteamNetworkingUtils_SetConnectionConfigValueFloat = base.ISteamNetworkingUtils_SetConnectionConfigValueFloat;
+    pub const ISteamNetworkingUtils_SetConnectionConfigValueString = base.ISteamNetworkingUtils_SetConnectionConfigValueString;
+    pub const ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged = base.ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged;
+    pub const ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged = base.ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged;
+    pub const ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged = base.ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged;
+    pub const ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult = base.ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult;
+    pub const ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest = base.ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest;
+    pub const ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed = base.ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed;
+    pub const ISteamNetworkingUtils_SetConfigValue = base.ISteamNetworkingUtils_SetConfigValue;
+    pub const ISteamNetworkingUtils_SetConfigValueStruct = base.ISteamNetworkingUtils_SetConfigValueStruct;
+    pub const ISteamNetworkingUtils_GetConfigValue = base.ISteamNetworkingUtils_GetConfigValue;
+    pub const ISteamNetworkingUtils_GetConfigValueInfo = base.ISteamNetworkingUtils_GetConfigValueInfo;
+    pub const ISteamNetworkingUtils_IterateGenericEditableConfigValues = base.ISteamNetworkingUtils_IterateGenericEditableConfigValues;
+    pub const ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString = base.ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString;
+    pub const ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString = base.ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString;
+    pub const ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType = base.ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType;
+    pub const ISteamNetworkingUtils_SteamNetworkingIdentity_ToString = base.ISteamNetworkingUtils_SteamNetworkingIdentity_ToString;
+    pub const ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString = base.ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString;
+    pub const ISteamGameServer_SetProduct = base.ISteamGameServer_SetProduct;
+    pub const ISteamGameServer_SetGameDescription = base.ISteamGameServer_SetGameDescription;
+    pub const ISteamGameServer_SetModDir = base.ISteamGameServer_SetModDir;
+    pub const ISteamGameServer_SetDedicatedServer = base.ISteamGameServer_SetDedicatedServer;
+    pub const ISteamGameServer_LogOn = base.ISteamGameServer_LogOn;
+    pub const ISteamGameServer_LogOnAnonymous = base.ISteamGameServer_LogOnAnonymous;
+    pub const ISteamGameServer_LogOff = base.ISteamGameServer_LogOff;
+    pub const ISteamGameServer_BLoggedOn = base.ISteamGameServer_BLoggedOn;
+    pub const ISteamGameServer_BSecure = base.ISteamGameServer_BSecure;
+    pub const ISteamGameServer_GetSteamID = base.ISteamGameServer_GetSteamID;
+    pub const ISteamGameServer_WasRestartRequested = base.ISteamGameServer_WasRestartRequested;
+    pub const ISteamGameServer_SetMaxPlayerCount = base.ISteamGameServer_SetMaxPlayerCount;
+    pub const ISteamGameServer_SetBotPlayerCount = base.ISteamGameServer_SetBotPlayerCount;
+    pub const ISteamGameServer_SetServerName = base.ISteamGameServer_SetServerName;
+    pub const ISteamGameServer_SetMapName = base.ISteamGameServer_SetMapName;
+    pub const ISteamGameServer_SetPasswordProtected = base.ISteamGameServer_SetPasswordProtected;
+    pub const ISteamGameServer_SetSpectatorPort = base.ISteamGameServer_SetSpectatorPort;
+    pub const ISteamGameServer_SetSpectatorServerName = base.ISteamGameServer_SetSpectatorServerName;
+    pub const ISteamGameServer_ClearAllKeyValues = base.ISteamGameServer_ClearAllKeyValues;
+    pub const ISteamGameServer_SetKeyValue = base.ISteamGameServer_SetKeyValue;
+    pub const ISteamGameServer_SetGameTags = base.ISteamGameServer_SetGameTags;
+    pub const ISteamGameServer_SetGameData = base.ISteamGameServer_SetGameData;
+    pub const ISteamGameServer_SetRegion = base.ISteamGameServer_SetRegion;
+    pub const ISteamGameServer_SetAdvertiseServerActive = base.ISteamGameServer_SetAdvertiseServerActive;
+    pub const ISteamGameServer_GetAuthSessionTicket = base.ISteamGameServer_GetAuthSessionTicket;
+    pub const ISteamGameServer_BeginAuthSession = base.ISteamGameServer_BeginAuthSession;
+    pub const ISteamGameServer_EndAuthSession = base.ISteamGameServer_EndAuthSession;
+    pub const ISteamGameServer_CancelAuthTicket = base.ISteamGameServer_CancelAuthTicket;
+    pub const ISteamGameServer_UserHasLicenseForApp = base.ISteamGameServer_UserHasLicenseForApp;
+    pub const ISteamGameServer_RequestUserGroupStatus = base.ISteamGameServer_RequestUserGroupStatus;
+    pub const ISteamGameServer_GetGameplayStats = base.ISteamGameServer_GetGameplayStats;
+    pub const ISteamGameServer_GetServerReputation = base.ISteamGameServer_GetServerReputation;
+    pub const ISteamGameServer_GetPublicIP = base.ISteamGameServer_GetPublicIP;
+    pub const ISteamGameServer_HandleIncomingPacket = base.ISteamGameServer_HandleIncomingPacket;
+    pub const ISteamGameServer_GetNextOutgoingPacket = base.ISteamGameServer_GetNextOutgoingPacket;
+    pub const ISteamGameServer_AssociateWithClan = base.ISteamGameServer_AssociateWithClan;
+    pub const ISteamGameServer_ComputeNewPlayerCompatibility = base.ISteamGameServer_ComputeNewPlayerCompatibility;
+    pub const ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED = base.ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED;
+    pub const ISteamGameServer_CreateUnauthenticatedUserConnection = base.ISteamGameServer_CreateUnauthenticatedUserConnection;
+    pub const ISteamGameServer_SendUserDisconnect_DEPRECATED = base.ISteamGameServer_SendUserDisconnect_DEPRECATED;
+    pub const ISteamGameServer_BUpdateUserData = base.ISteamGameServer_BUpdateUserData;
+    pub const ISteamGameServerStats_RequestUserStats = base.ISteamGameServerStats_RequestUserStats;
+    pub const ISteamGameServerStats_GetUserStatInt32 = base.ISteamGameServerStats_GetUserStatInt32;
+    pub const ISteamGameServerStats_GetUserStatFloat = base.ISteamGameServerStats_GetUserStatFloat;
+    pub const ISteamGameServerStats_GetUserAchievement = base.ISteamGameServerStats_GetUserAchievement;
+    pub const ISteamGameServerStats_SetUserStatInt32 = base.ISteamGameServerStats_SetUserStatInt32;
+    pub const ISteamGameServerStats_SetUserStatFloat = base.ISteamGameServerStats_SetUserStatFloat;
+    pub const ISteamGameServerStats_UpdateUserAvgRateStat = base.ISteamGameServerStats_UpdateUserAvgRateStat;
+    pub const ISteamGameServerStats_SetUserAchievement = base.ISteamGameServerStats_SetUserAchievement;
+    pub const ISteamGameServerStats_ClearUserAchievement = base.ISteamGameServerStats_ClearUserAchievement;
+    pub const ISteamGameServerStats_StoreUserStats = base.ISteamGameServerStats_StoreUserStats;
+    pub const ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort = base.ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort;
+    pub const ISteamNetworkingFakeUDPPort_SendMessageToFakeIP = base.ISteamNetworkingFakeUDPPort_SendMessageToFakeIP;
+    pub const ISteamNetworkingFakeUDPPort_ReceiveMessages = base.ISteamNetworkingFakeUDPPort_ReceiveMessages;
+    pub const ISteamNetworkingFakeUDPPort_ScheduleCleanup = base.ISteamNetworkingFakeUDPPort_ScheduleCleanup;
+    pub const SteamIPAddress_t_IsSet = base.SteamIPAddress_t_IsSet;
+    pub const MatchMakingKeyValuePair_t_Construct = base.MatchMakingKeyValuePair_t_Construct;
+    pub const servernetadr_t_Construct = base.servernetadr_t_Construct;
+    pub const servernetadr_t_Init = base.servernetadr_t_Init;
+    pub const servernetadr_t_GetQueryPort = base.servernetadr_t_GetQueryPort;
+    pub const servernetadr_t_SetQueryPort = base.servernetadr_t_SetQueryPort;
+    pub const servernetadr_t_GetConnectionPort = base.servernetadr_t_GetConnectionPort;
+    pub const servernetadr_t_SetConnectionPort = base.servernetadr_t_SetConnectionPort;
+    pub const servernetadr_t_GetIP = base.servernetadr_t_GetIP;
+    pub const servernetadr_t_SetIP = base.servernetadr_t_SetIP;
+    pub const servernetadr_t_GetConnectionAddressString = base.servernetadr_t_GetConnectionAddressString;
+    pub const servernetadr_t_GetQueryAddressString = base.servernetadr_t_GetQueryAddressString;
+    pub const servernetadr_t_IsLessThan = base.servernetadr_t_IsLessThan;
+    pub const servernetadr_t_Assign = base.servernetadr_t_Assign;
+    pub const servernetadr_t_IsEqualTo = base.servernetadr_t_IsEqualTo;
+    pub const gameserveritem_t_Construct = base.gameserveritem_t_Construct;
+    pub const gameserveritem_t_GetName = base.gameserveritem_t_GetName;
+    pub const gameserveritem_t_SetName = base.gameserveritem_t_SetName;
+    pub const gameserveritem_t_IsEqualTo = base.gameserveritem_t_IsEqualTo;
+    pub const SteamNetworkingIPAddr_Clear = base.SteamNetworkingIPAddr_Clear;
+    pub const SteamNetworkingIPAddr_IsIPv6AllZeros = base.SteamNetworkingIPAddr_IsIPv6AllZeros;
+    pub const SteamNetworkingIPAddr_SetIPv6 = base.SteamNetworkingIPAddr_SetIPv6;
+    pub const SteamNetworkingIPAddr_SetIPv4 = base.SteamNetworkingIPAddr_SetIPv4;
+    pub const SteamNetworkingIPAddr_IsIPv4 = base.SteamNetworkingIPAddr_IsIPv4;
+    pub const SteamNetworkingIPAddr_GetIPv4 = base.SteamNetworkingIPAddr_GetIPv4;
+    pub const SteamNetworkingIPAddr_SetIPv6LocalHost = base.SteamNetworkingIPAddr_SetIPv6LocalHost;
+    pub const SteamNetworkingIPAddr_IsLocalHost = base.SteamNetworkingIPAddr_IsLocalHost;
+    pub const SteamNetworkingIPAddr_ToString = base.SteamNetworkingIPAddr_ToString;
+    pub const SteamNetworkingIPAddr_ParseString = base.SteamNetworkingIPAddr_ParseString;
+    pub const SteamNetworkingIPAddr_IsEqualTo = base.SteamNetworkingIPAddr_IsEqualTo;
+    pub const SteamNetworkingIPAddr_GetFakeIPType = base.SteamNetworkingIPAddr_GetFakeIPType;
+    pub const SteamNetworkingIPAddr_IsFakeIP = base.SteamNetworkingIPAddr_IsFakeIP;
+    pub const SteamNetworkingIdentity_Clear = base.SteamNetworkingIdentity_Clear;
+    pub const SteamNetworkingIdentity_IsInvalid = base.SteamNetworkingIdentity_IsInvalid;
+    pub const SteamNetworkingIdentity_SetSteamID = base.SteamNetworkingIdentity_SetSteamID;
+    pub const SteamNetworkingIdentity_GetSteamID = base.SteamNetworkingIdentity_GetSteamID;
+    pub const SteamNetworkingIdentity_SetSteamID64 = base.SteamNetworkingIdentity_SetSteamID64;
+    pub const SteamNetworkingIdentity_GetSteamID64 = base.SteamNetworkingIdentity_GetSteamID64;
+    pub const SteamNetworkingIdentity_SetXboxPairwiseID = base.SteamNetworkingIdentity_SetXboxPairwiseID;
+    pub const SteamNetworkingIdentity_GetXboxPairwiseID = base.SteamNetworkingIdentity_GetXboxPairwiseID;
+    pub const SteamNetworkingIdentity_SetPSNID = base.SteamNetworkingIdentity_SetPSNID;
+    pub const SteamNetworkingIdentity_GetPSNID = base.SteamNetworkingIdentity_GetPSNID;
+    pub const SteamNetworkingIdentity_SetIPAddr = base.SteamNetworkingIdentity_SetIPAddr;
+    pub const SteamNetworkingIdentity_GetIPAddr = base.SteamNetworkingIdentity_GetIPAddr;
+    pub const SteamNetworkingIdentity_SetIPv4Addr = base.SteamNetworkingIdentity_SetIPv4Addr;
+    pub const SteamNetworkingIdentity_GetIPv4 = base.SteamNetworkingIdentity_GetIPv4;
+    pub const SteamNetworkingIdentity_GetFakeIPType = base.SteamNetworkingIdentity_GetFakeIPType;
+    pub const SteamNetworkingIdentity_IsFakeIP = base.SteamNetworkingIdentity_IsFakeIP;
+    pub const SteamNetworkingIdentity_SetLocalHost = base.SteamNetworkingIdentity_SetLocalHost;
+    pub const SteamNetworkingIdentity_IsLocalHost = base.SteamNetworkingIdentity_IsLocalHost;
+    pub const SteamNetworkingIdentity_SetGenericString = base.SteamNetworkingIdentity_SetGenericString;
+    pub const SteamNetworkingIdentity_GetGenericString = base.SteamNetworkingIdentity_GetGenericString;
+    pub const SteamNetworkingIdentity_SetGenericBytes = base.SteamNetworkingIdentity_SetGenericBytes;
+    pub const SteamNetworkingIdentity_GetGenericBytes = base.SteamNetworkingIdentity_GetGenericBytes;
+    pub const SteamNetworkingIdentity_IsEqualTo = base.SteamNetworkingIdentity_IsEqualTo;
+    pub const SteamNetworkingIdentity_ToString = base.SteamNetworkingIdentity_ToString;
+    pub const SteamNetworkingIdentity_ParseString = base.SteamNetworkingIdentity_ParseString;
+    pub const SteamNetworkingMessage_t_Release = base.SteamNetworkingMessage_t_Release;
+    pub const SteamNetworkingConfigValue_t_SetInt32 = base.SteamNetworkingConfigValue_t_SetInt32;
+    pub const SteamNetworkingConfigValue_t_SetInt64 = base.SteamNetworkingConfigValue_t_SetInt64;
+    pub const SteamNetworkingConfigValue_t_SetFloat = base.SteamNetworkingConfigValue_t_SetFloat;
+    pub const SteamNetworkingConfigValue_t_SetPtr = base.SteamNetworkingConfigValue_t_SetPtr;
+    pub const SteamNetworkingConfigValue_t_SetString = base.SteamNetworkingConfigValue_t_SetString;
+    pub const SteamDatagramHostedAddress_Clear = base.SteamDatagramHostedAddress_Clear;
+    pub const SteamDatagramHostedAddress_GetPopID = base.SteamDatagramHostedAddress_GetPopID;
+    pub const SteamDatagramHostedAddress_SetDevAddress = base.SteamDatagramHostedAddress_SetDevAddress;
+  };
+  pub const Client = struct {
+    pub const CreateSteamPipe = base.ISteamClient_CreateSteamPipe;
+    pub const BReleaseSteamPipe = base.ISteamClient_BReleaseSteamPipe;
+    pub const ConnectToGlobalUser = base.ISteamClient_ConnectToGlobalUser;
+    pub const CreateLocalUser = base.ISteamClient_CreateLocalUser;
+    pub const ReleaseUser = base.ISteamClient_ReleaseUser;
+    pub const GetISteamUser = base.ISteamClient_GetISteamUser;
+    pub const GetISteamGameServer = base.ISteamClient_GetISteamGameServer;
+    pub const SetLocalIPBinding = base.ISteamClient_SetLocalIPBinding;
+    pub const GetISteamFriends = base.ISteamClient_GetISteamFriends;
+    pub const GetISteamUtils = base.ISteamClient_GetISteamUtils;
+    pub const GetISteamMatchmaking = base.ISteamClient_GetISteamMatchmaking;
+    pub const GetISteamMatchmakingServers = base.ISteamClient_GetISteamMatchmakingServers;
+    pub const GetISteamGenericInterface = base.ISteamClient_GetISteamGenericInterface;
+    pub const GetISteamUserStats = base.ISteamClient_GetISteamUserStats;
+    pub const GetISteamGameServerStats = base.ISteamClient_GetISteamGameServerStats;
+    pub const GetISteamApps = base.ISteamClient_GetISteamApps;
+    pub const GetISteamNetworking = base.ISteamClient_GetISteamNetworking;
+    pub const GetISteamRemoteStorage = base.ISteamClient_GetISteamRemoteStorage;
+    pub const GetISteamScreenshots = base.ISteamClient_GetISteamScreenshots;
+    pub const GetIPCCallCount = base.ISteamClient_GetIPCCallCount;
+    pub const SetWarningMessageHook = base.ISteamClient_SetWarningMessageHook;
+    pub const BShutdownIfAllPipesClosed = base.ISteamClient_BShutdownIfAllPipesClosed;
+    pub const GetISteamHTTP = base.ISteamClient_GetISteamHTTP;
+    pub const GetISteamController = base.ISteamClient_GetISteamController;
+    pub const GetISteamUGC = base.ISteamClient_GetISteamUGC;
+    pub const GetISteamMusic = base.ISteamClient_GetISteamMusic;
+    pub const GetISteamHTMLSurface = base.ISteamClient_GetISteamHTMLSurface;
+    pub const GetISteamInventory = base.ISteamClient_GetISteamInventory;
+    pub const GetISteamVideo = base.ISteamClient_GetISteamVideo;
+    pub const GetISteamParentalSettings = base.ISteamClient_GetISteamParentalSettings;
+    pub const GetISteamInput = base.ISteamClient_GetISteamInput;
+    pub const GetISteamParties = base.ISteamClient_GetISteamParties;
+    pub const GetISteamRemotePlay = base.ISteamClient_GetISteamRemotePlay;
+  };
+  pub const User = struct {
+    pub const GetHSteamUser = base.ISteamUser_GetHSteamUser;
+    pub const BLoggedOn = base.ISteamUser_BLoggedOn;
+    pub const GetSteamID = base.ISteamUser_GetSteamID;
+    pub const InitiateGameConnection_DEPRECATED = base.ISteamUser_InitiateGameConnection_DEPRECATED;
+    pub const TerminateGameConnection_DEPRECATED = base.ISteamUser_TerminateGameConnection_DEPRECATED;
+    pub const TrackAppUsageEvent = base.ISteamUser_TrackAppUsageEvent;
+    pub const GetUserDataFolder = base.ISteamUser_GetUserDataFolder;
+    pub const StartVoiceRecording = base.ISteamUser_StartVoiceRecording;
+    pub const StopVoiceRecording = base.ISteamUser_StopVoiceRecording;
+    pub const GetAvailableVoice = base.ISteamUser_GetAvailableVoice;
+    pub const GetVoice = base.ISteamUser_GetVoice;
+    pub const DecompressVoice = base.ISteamUser_DecompressVoice;
+    pub const GetVoiceOptimalSampleRate = base.ISteamUser_GetVoiceOptimalSampleRate;
+    pub const GetAuthSessionTicket = base.ISteamUser_GetAuthSessionTicket;
+    pub const GetAuthTicketForWebApi = base.ISteamUser_GetAuthTicketForWebApi;
+    pub const BeginAuthSession = base.ISteamUser_BeginAuthSession;
+    pub const EndAuthSession = base.ISteamUser_EndAuthSession;
+    pub const CancelAuthTicket = base.ISteamUser_CancelAuthTicket;
+    pub const UserHasLicenseForApp = base.ISteamUser_UserHasLicenseForApp;
+    pub const BIsBehindNAT = base.ISteamUser_BIsBehindNAT;
+    pub const AdvertiseGame = base.ISteamUser_AdvertiseGame;
+    pub const RequestEncryptedAppTicket = base.ISteamUser_RequestEncryptedAppTicket;
+    pub const GetEncryptedAppTicket = base.ISteamUser_GetEncryptedAppTicket;
+    pub const GetGameBadgeLevel = base.ISteamUser_GetGameBadgeLevel;
+    pub const GetPlayerSteamLevel = base.ISteamUser_GetPlayerSteamLevel;
+    pub const RequestStoreAuthURL = base.ISteamUser_RequestStoreAuthURL;
+    pub const BIsPhoneVerified = base.ISteamUser_BIsPhoneVerified;
+    pub const BIsTwoFactorEnabled = base.ISteamUser_BIsTwoFactorEnabled;
+    pub const BIsPhoneIdentifying = base.ISteamUser_BIsPhoneIdentifying;
+    pub const BIsPhoneRequiringVerification = base.ISteamUser_BIsPhoneRequiringVerification;
+    pub const GetMarketEligibility = base.ISteamUser_GetMarketEligibility;
+    pub const GetDurationControl = base.ISteamUser_GetDurationControl;
+    pub const BSetDurationControlOnlineState = base.ISteamUser_BSetDurationControlOnlineState;
+  };
+  pub const Friends = struct {
+    pub const GetPersonaName = base.ISteamFriends_GetPersonaName;
+    pub const GetPersonaState = base.ISteamFriends_GetPersonaState;
+    pub const GetFriendCount = base.ISteamFriends_GetFriendCount;
+    pub const GetFriendByIndex = base.ISteamFriends_GetFriendByIndex;
+    pub const GetFriendRelationship = base.ISteamFriends_GetFriendRelationship;
+    pub const GetFriendPersonaState = base.ISteamFriends_GetFriendPersonaState;
+    pub const GetFriendPersonaName = base.ISteamFriends_GetFriendPersonaName;
+    pub const GetFriendGamePlayed = base.ISteamFriends_GetFriendGamePlayed;
+    pub const GetFriendPersonaNameHistory = base.ISteamFriends_GetFriendPersonaNameHistory;
+    pub const GetFriendSteamLevel = base.ISteamFriends_GetFriendSteamLevel;
+    pub const GetPlayerNickname = base.ISteamFriends_GetPlayerNickname;
+    pub const GetFriendsGroupCount = base.ISteamFriends_GetFriendsGroupCount;
+    pub const GetFriendsGroupIDByIndex = base.ISteamFriends_GetFriendsGroupIDByIndex;
+    pub const GetFriendsGroupName = base.ISteamFriends_GetFriendsGroupName;
+    pub const GetFriendsGroupMembersCount = base.ISteamFriends_GetFriendsGroupMembersCount;
+    pub const GetFriendsGroupMembersList = base.ISteamFriends_GetFriendsGroupMembersList;
+    pub const HasFriend = base.ISteamFriends_HasFriend;
+    pub const GetClanCount = base.ISteamFriends_GetClanCount;
+    pub const GetClanByIndex = base.ISteamFriends_GetClanByIndex;
+    pub const GetClanName = base.ISteamFriends_GetClanName;
+    pub const GetClanTag = base.ISteamFriends_GetClanTag;
+    pub const GetClanActivityCounts = base.ISteamFriends_GetClanActivityCounts;
+    pub const DownloadClanActivityCounts = base.ISteamFriends_DownloadClanActivityCounts;
+    pub const GetFriendCountFromSource = base.ISteamFriends_GetFriendCountFromSource;
+    pub const GetFriendFromSourceByIndex = base.ISteamFriends_GetFriendFromSourceByIndex;
+    pub const IsUserInSource = base.ISteamFriends_IsUserInSource;
+    pub const SetInGameVoiceSpeaking = base.ISteamFriends_SetInGameVoiceSpeaking;
+    pub const ActivateGameOverlayToUser = base.ISteamFriends_ActivateGameOverlayToUser;
+    pub const ActivateGameOverlayToWebPage = base.ISteamFriends_ActivateGameOverlayToWebPage;
+    pub const ActivateGameOverlayToStore = base.ISteamFriends_ActivateGameOverlayToStore;
+    pub const SetPlayedWith = base.ISteamFriends_SetPlayedWith;
+    pub const ActivateGameOverlayInviteDialog = base.ISteamFriends_ActivateGameOverlayInviteDialog;
+    pub const GetSmallFriendAvatar = base.ISteamFriends_GetSmallFriendAvatar;
+    pub const GetMediumFriendAvatar = base.ISteamFriends_GetMediumFriendAvatar;
+    pub const GetLargeFriendAvatar = base.ISteamFriends_GetLargeFriendAvatar;
+    pub const RequestUserInformation = base.ISteamFriends_RequestUserInformation;
+    pub const RequestClanOfficerList = base.ISteamFriends_RequestClanOfficerList;
+    pub const GetClanOwner = base.ISteamFriends_GetClanOwner;
+    pub const GetClanOfficerCount = base.ISteamFriends_GetClanOfficerCount;
+    pub const GetClanOfficerByIndex = base.ISteamFriends_GetClanOfficerByIndex;
+    pub const SetRichPresence = base.ISteamFriends_SetRichPresence;
+    pub const ClearRichPresence = base.ISteamFriends_ClearRichPresence;
+    pub const GetFriendRichPresence = base.ISteamFriends_GetFriendRichPresence;
+    pub const GetFriendRichPresenceKeyCount = base.ISteamFriends_GetFriendRichPresenceKeyCount;
+    pub const GetFriendRichPresenceKeyByIndex = base.ISteamFriends_GetFriendRichPresenceKeyByIndex;
+    pub const RequestFriendRichPresence = base.ISteamFriends_RequestFriendRichPresence;
+    pub const InviteUserToGame = base.ISteamFriends_InviteUserToGame;
+    pub const GetCoplayFriendCount = base.ISteamFriends_GetCoplayFriendCount;
+    pub const GetCoplayFriend = base.ISteamFriends_GetCoplayFriend;
+    pub const GetFriendCoplayTime = base.ISteamFriends_GetFriendCoplayTime;
+    pub const GetFriendCoplayGame = base.ISteamFriends_GetFriendCoplayGame;
+    pub const JoinClanChatRoom = base.ISteamFriends_JoinClanChatRoom;
+    pub const LeaveClanChatRoom = base.ISteamFriends_LeaveClanChatRoom;
+    pub const GetClanChatMemberCount = base.ISteamFriends_GetClanChatMemberCount;
+    pub const GetChatMemberByIndex = base.ISteamFriends_GetChatMemberByIndex;
+    pub const SendClanChatMessage = base.ISteamFriends_SendClanChatMessage;
+    pub const GetClanChatMessage = base.ISteamFriends_GetClanChatMessage;
+    pub const IsClanChatAdmin = base.ISteamFriends_IsClanChatAdmin;
+    pub const IsClanChatWindowOpenInSteam = base.ISteamFriends_IsClanChatWindowOpenInSteam;
+    pub const OpenClanChatWindowInSteam = base.ISteamFriends_OpenClanChatWindowInSteam;
+    pub const CloseClanChatWindowInSteam = base.ISteamFriends_CloseClanChatWindowInSteam;
+    pub const SetListenForFriendsMessages = base.ISteamFriends_SetListenForFriendsMessages;
+    pub const ReplyToFriendMessage = base.ISteamFriends_ReplyToFriendMessage;
+    pub const GetFriendMessage = base.ISteamFriends_GetFriendMessage;
+    pub const GetFollowerCount = base.ISteamFriends_GetFollowerCount;
+    pub const IsFollowing = base.ISteamFriends_IsFollowing;
+    pub const EnumerateFollowingList = base.ISteamFriends_EnumerateFollowingList;
+    pub const IsClanPublic = base.ISteamFriends_IsClanPublic;
+    pub const IsClanOfficialGameGroup = base.ISteamFriends_IsClanOfficialGameGroup;
+    pub const GetNumChatsWithUnreadPriorityMessages = base.ISteamFriends_GetNumChatsWithUnreadPriorityMessages;
+    pub const ActivateGameOverlayRemotePlayTogetherInviteDialog = base.ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog;
+    pub const RegisterProtocolInOverlayBrowser = base.ISteamFriends_RegisterProtocolInOverlayBrowser;
+    pub const ActivateGameOverlayInviteDialogConnectString = base.ISteamFriends_ActivateGameOverlayInviteDialogConnectString;
+    pub const RequestEquippedProfileItems = base.ISteamFriends_RequestEquippedProfileItems;
+    pub const BHasEquippedProfileItem = base.ISteamFriends_BHasEquippedProfileItem;
+    pub const GetProfileItemPropertyString = base.ISteamFriends_GetProfileItemPropertyString;
+    pub const GetProfileItemPropertyUint = base.ISteamFriends_GetProfileItemPropertyUint;
+  };
+  pub const Overlay = struct {
+    pub const Open = base.ISteamFriends_ActivateGameOverlay;
+  };
+  pub const Utils = struct {
+    pub const GetSecondsSinceAppActive = base.ISteamUtils_GetSecondsSinceAppActive;
+    pub const GetSecondsSinceComputerActive = base.ISteamUtils_GetSecondsSinceComputerActive;
+    pub const GetConnectedUniverse = base.ISteamUtils_GetConnectedUniverse;
+    pub const GetServerRealTime = base.ISteamUtils_GetServerRealTime;
+    pub const GetIPCountry = base.ISteamUtils_GetIPCountry;
+    pub const GetImageSize = base.ISteamUtils_GetImageSize;
+    pub const GetImageRGBA = base.ISteamUtils_GetImageRGBA;
+    pub const GetCurrentBatteryPower = base.ISteamUtils_GetCurrentBatteryPower;
+    pub const GetAppID = base.ISteamUtils_GetAppID;
+    pub const SetOverlayNotificationPosition = base.ISteamUtils_SetOverlayNotificationPosition;
+    pub const IsAPICallCompleted = base.ISteamUtils_IsAPICallCompleted;
+    pub const GetAPICallFailureReason = base.ISteamUtils_GetAPICallFailureReason;
+    pub const GetAPICallResult = base.ISteamUtils_GetAPICallResult;
+    pub const GetIPCCallCount = base.ISteamUtils_GetIPCCallCount;
+    pub const SetWarningMessageHook = base.ISteamUtils_SetWarningMessageHook;
+    pub const IsOverlayEnabled = base.ISteamUtils_IsOverlayEnabled;
+    pub const BOverlayNeedsPresent = base.ISteamUtils_BOverlayNeedsPresent;
+    pub const CheckFileSignature = base.ISteamUtils_CheckFileSignature;
+    pub const ShowGamepadTextInput = base.ISteamUtils_ShowGamepadTextInput;
+    pub const GetEnteredGamepadTextLength = base.ISteamUtils_GetEnteredGamepadTextLength;
+    pub const GetEnteredGamepadTextInput = base.ISteamUtils_GetEnteredGamepadTextInput;
+    pub const GetSteamUILanguage = base.ISteamUtils_GetSteamUILanguage;
+    pub const IsSteamRunningInVR = base.ISteamUtils_IsSteamRunningInVR;
+    pub const SetOverlayNotificationInset = base.ISteamUtils_SetOverlayNotificationInset;
+    pub const IsSteamInBigPictureMode = base.ISteamUtils_IsSteamInBigPictureMode;
+    pub const StartVRDashboard = base.ISteamUtils_StartVRDashboard;
+    pub const IsVRHeadsetStreamingEnabled = base.ISteamUtils_IsVRHeadsetStreamingEnabled;
+    pub const SetVRHeadsetStreamingEnabled = base.ISteamUtils_SetVRHeadsetStreamingEnabled;
+    pub const IsSteamChinaLauncher = base.ISteamUtils_IsSteamChinaLauncher;
+    pub const InitFilterText = base.ISteamUtils_InitFilterText;
+    pub const FilterText = base.ISteamUtils_FilterText;
+    pub const GetIPv6ConnectivityState = base.ISteamUtils_GetIPv6ConnectivityState;
+    pub const ShowFloatingGamepadTextInput = base.ISteamUtils_ShowFloatingGamepadTextInput;
+    pub const SetGameLauncherMode = base.ISteamUtils_SetGameLauncherMode;
+    pub const DismissFloatingGamepadTextInput = base.ISteamUtils_DismissFloatingGamepadTextInput;
+    pub const DismissGamepadTextInput = base.ISteamUtils_DismissGamepadTextInput;
+    pub const IsRunningOnSteamHardware = base.ISteamUtils_IsRunningOnSteamHardware;
+    pub const GetSteamHardwareDefaultConfig = base.ISteamUtils_GetSteamHardwareDefaultConfig;
+    pub const IsRunningUnderProton = base.ISteamUtils_IsRunningUnderProton;
+  };
+  pub const Matchmaking = struct {
+    pub const GetFavoriteGameCount = base.ISteamMatchmaking_GetFavoriteGameCount;
+    pub const GetFavoriteGame = base.ISteamMatchmaking_GetFavoriteGame;
+    pub const AddFavoriteGame = base.ISteamMatchmaking_AddFavoriteGame;
+    pub const RemoveFavoriteGame = base.ISteamMatchmaking_RemoveFavoriteGame;
+    pub const RequestLobbyList = base.ISteamMatchmaking_RequestLobbyList;
+    pub const AddRequestLobbyListStringFilter = base.ISteamMatchmaking_AddRequestLobbyListStringFilter;
+    pub const AddRequestLobbyListNumericalFilter = base.ISteamMatchmaking_AddRequestLobbyListNumericalFilter;
+    pub const AddRequestLobbyListNearValueFilter = base.ISteamMatchmaking_AddRequestLobbyListNearValueFilter;
+    pub const AddRequestLobbyListFilterSlotsAvailable = base.ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable;
+    pub const AddRequestLobbyListDistanceFilter = base.ISteamMatchmaking_AddRequestLobbyListDistanceFilter;
+    pub const AddRequestLobbyListResultCountFilter = base.ISteamMatchmaking_AddRequestLobbyListResultCountFilter;
+    pub const AddRequestLobbyListCompatibleMembersFilter = base.ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter;
+    pub const GetLobbyByIndex = base.ISteamMatchmaking_GetLobbyByIndex;
+    pub const CreateLobby = base.ISteamMatchmaking_CreateLobby;
+    pub const JoinLobby = base.ISteamMatchmaking_JoinLobby;
+    pub const LeaveLobby = base.ISteamMatchmaking_LeaveLobby;
+    pub const InviteUserToLobby = base.ISteamMatchmaking_InviteUserToLobby;
+    pub const GetNumLobbyMembers = base.ISteamMatchmaking_GetNumLobbyMembers;
+    pub const GetLobbyMemberByIndex = base.ISteamMatchmaking_GetLobbyMemberByIndex;
+    pub const GetLobbyData = base.ISteamMatchmaking_GetLobbyData;
+    pub const SetLobbyData = base.ISteamMatchmaking_SetLobbyData;
+    pub const GetLobbyDataCount = base.ISteamMatchmaking_GetLobbyDataCount;
+    pub const GetLobbyDataByIndex = base.ISteamMatchmaking_GetLobbyDataByIndex;
+    pub const DeleteLobbyData = base.ISteamMatchmaking_DeleteLobbyData;
+    pub const GetLobbyMemberData = base.ISteamMatchmaking_GetLobbyMemberData;
+    pub const SetLobbyMemberData = base.ISteamMatchmaking_SetLobbyMemberData;
+    pub const SendLobbyChatMsg = base.ISteamMatchmaking_SendLobbyChatMsg;
+    pub const GetLobbyChatEntry = base.ISteamMatchmaking_GetLobbyChatEntry;
+    pub const RequestLobbyData = base.ISteamMatchmaking_RequestLobbyData;
+    pub const SetLobbyGameServer = base.ISteamMatchmaking_SetLobbyGameServer;
+    pub const GetLobbyGameServer = base.ISteamMatchmaking_GetLobbyGameServer;
+    pub const SetLobbyMemberLimit = base.ISteamMatchmaking_SetLobbyMemberLimit;
+    pub const GetLobbyMemberLimit = base.ISteamMatchmaking_GetLobbyMemberLimit;
+    pub const SetLobbyType = base.ISteamMatchmaking_SetLobbyType;
+    pub const SetLobbyJoinable = base.ISteamMatchmaking_SetLobbyJoinable;
+    pub const GetLobbyOwner = base.ISteamMatchmaking_GetLobbyOwner;
+    pub const SetLobbyOwner = base.ISteamMatchmaking_SetLobbyOwner;
+    pub const SetLinkedLobby = base.ISteamMatchmaking_SetLinkedLobby;
+  };
+  pub const MatchmakingServerListResponse = struct {
+    pub const ServerResponded = base.ISteamMatchmakingServerListResponse_ServerResponded;
+    pub const ServerFailedToRespond = base.ISteamMatchmakingServerListResponse_ServerFailedToRespond;
+    pub const RefreshComplete = base.ISteamMatchmakingServerListResponse_RefreshComplete;
+  };
+  pub const MatchmakingPingResponse = struct {
+    pub const ServerResponded = base.ISteamMatchmakingPingResponse_ServerResponded;
+    pub const ServerFailedToRespond = base.ISteamMatchmakingPingResponse_ServerFailedToRespond;
+  };
+  pub const MatchmakingPlayersResponse = struct {
+    pub const AddPlayerToList = base.ISteamMatchmakingPlayersResponse_AddPlayerToList;
+    pub const PlayersFailedToRespond = base.ISteamMatchmakingPlayersResponse_PlayersFailedToRespond;
+    pub const PlayersRefreshComplete = base.ISteamMatchmakingPlayersResponse_PlayersRefreshComplete;
+  };
+  pub const MatchmakingRulesResponse = struct {
+    pub const RulesResponded = base.ISteamMatchmakingRulesResponse_RulesResponded;
+    pub const RulesFailedToRespond = base.ISteamMatchmakingRulesResponse_RulesFailedToRespond;
+    pub const RulesRefreshComplete = base.ISteamMatchmakingRulesResponse_RulesRefreshComplete;
+  };
+  pub const MatchmakingServerFriendsResponse = struct {
+    pub const AddFriendToList = base.ISteamMatchmakingServerFriendsResponse_AddFriendToList;
+    pub const FriendsFailedToRespond = base.ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond;
+    pub const FriendsRefreshComplete = base.ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete;
+  };
+  pub const MatchmakingServers = struct {
+    pub const RequestInternetServerList = base.ISteamMatchmakingServers_RequestInternetServerList;
+    pub const RequestLANServerList = base.ISteamMatchmakingServers_RequestLANServerList;
+    pub const RequestFriendsServerList = base.ISteamMatchmakingServers_RequestFriendsServerList;
+    pub const RequestFavoritesServerList = base.ISteamMatchmakingServers_RequestFavoritesServerList;
+    pub const RequestHistoryServerList = base.ISteamMatchmakingServers_RequestHistoryServerList;
+    pub const RequestSpectatorServerList = base.ISteamMatchmakingServers_RequestSpectatorServerList;
+    pub const ReleaseRequest = base.ISteamMatchmakingServers_ReleaseRequest;
+    pub const GetServerDetails = base.ISteamMatchmakingServers_GetServerDetails;
+    pub const CancelQuery = base.ISteamMatchmakingServers_CancelQuery;
+    pub const RefreshQuery = base.ISteamMatchmakingServers_RefreshQuery;
+    pub const IsRefreshing = base.ISteamMatchmakingServers_IsRefreshing;
+    pub const GetServerCount = base.ISteamMatchmakingServers_GetServerCount;
+    pub const RefreshServer = base.ISteamMatchmakingServers_RefreshServer;
+    pub const PingServer = base.ISteamMatchmakingServers_PingServer;
+    pub const PlayerDetails = base.ISteamMatchmakingServers_PlayerDetails;
+    pub const ServerRules = base.ISteamMatchmakingServers_ServerRules;
+    pub const ServerFriends = base.ISteamMatchmakingServers_ServerFriends;
+    pub const CancelServerQuery = base.ISteamMatchmakingServers_CancelServerQuery;
+  };
+  pub const Parties = struct {
+    pub const GetNumActiveBeacons = base.ISteamParties_GetNumActiveBeacons;
+    pub const GetBeaconByIndex = base.ISteamParties_GetBeaconByIndex;
+    pub const GetBeaconDetails = base.ISteamParties_GetBeaconDetails;
+    pub const JoinParty = base.ISteamParties_JoinParty;
+    pub const GetNumAvailableBeaconLocations = base.ISteamParties_GetNumAvailableBeaconLocations;
+    pub const GetAvailableBeaconLocations = base.ISteamParties_GetAvailableBeaconLocations;
+    pub const CreateBeacon = base.ISteamParties_CreateBeacon;
+    pub const OnReservationCompleted = base.ISteamParties_OnReservationCompleted;
+    pub const CancelReservation = base.ISteamParties_CancelReservation;
+    pub const ChangeNumOpenSlots = base.ISteamParties_ChangeNumOpenSlots;
+    pub const DestroyBeacon = base.ISteamParties_DestroyBeacon;
+    pub const GetBeaconLocationData = base.ISteamParties_GetBeaconLocationData;
+  };
+  pub const Networking = struct {
+    pub const SendP2PPacket = base.ISteamNetworking_SendP2PPacket;
+    pub const IsP2PPacketAvailable = base.ISteamNetworking_IsP2PPacketAvailable;
+    pub const ReadP2PPacket = base.ISteamNetworking_ReadP2PPacket;
+    pub const AcceptP2PSessionWithUser = base.ISteamNetworking_AcceptP2PSessionWithUser;
+    pub const CloseP2PSessionWithUser = base.ISteamNetworking_CloseP2PSessionWithUser;
+    pub const CloseP2PChannelWithUser = base.ISteamNetworking_CloseP2PChannelWithUser;
+    pub const GetP2PSessionState = base.ISteamNetworking_GetP2PSessionState;
+    pub const AllowP2PPacketRelay = base.ISteamNetworking_AllowP2PPacketRelay;
+    pub const CreateListenSocket = base.ISteamNetworking_CreateListenSocket;
+    pub const CreateP2PConnectionSocket = base.ISteamNetworking_CreateP2PConnectionSocket;
+    pub const CreateConnectionSocket = base.ISteamNetworking_CreateConnectionSocket;
+    pub const DestroySocket = base.ISteamNetworking_DestroySocket;
+    pub const DestroyListenSocket = base.ISteamNetworking_DestroyListenSocket;
+    pub const SendDataOnSocket = base.ISteamNetworking_SendDataOnSocket;
+    pub const IsDataAvailableOnSocket = base.ISteamNetworking_IsDataAvailableOnSocket;
+    pub const RetrieveDataFromSocket = base.ISteamNetworking_RetrieveDataFromSocket;
+    pub const IsDataAvailable = base.ISteamNetworking_IsDataAvailable;
+    pub const RetrieveData = base.ISteamNetworking_RetrieveData;
+    pub const GetSocketInfo = base.ISteamNetworking_GetSocketInfo;
+    pub const GetListenSocketInfo = base.ISteamNetworking_GetListenSocketInfo;
+    pub const GetSocketConnectionType = base.ISteamNetworking_GetSocketConnectionType;
+    pub const GetMaxPacketSize = base.ISteamNetworking_GetMaxPacketSize;
+  };
+  pub const Screenshots = struct {
+    pub const WriteScreenshot = base.ISteamScreenshots_WriteScreenshot;
+    pub const AddScreenshotToLibrary = base.ISteamScreenshots_AddScreenshotToLibrary;
+    pub const TriggerScreenshot = base.ISteamScreenshots_TriggerScreenshot;
+    pub const HookScreenshots = base.ISteamScreenshots_HookScreenshots;
+    pub const SetLocation = base.ISteamScreenshots_SetLocation;
+    pub const TagUser = base.ISteamScreenshots_TagUser;
+    pub const TagPublishedFile = base.ISteamScreenshots_TagPublishedFile;
+    pub const IsScreenshotsHooked = base.ISteamScreenshots_IsScreenshotsHooked;
+    pub const AddVRScreenshotToLibrary = base.ISteamScreenshots_AddVRScreenshotToLibrary;
+  };
+  pub const Music = struct {
+    pub const BIsEnabled = base.ISteamMusic_BIsEnabled;
+    pub const BIsPlaying = base.ISteamMusic_BIsPlaying;
+    pub const GetPlaybackStatus = base.ISteamMusic_GetPlaybackStatus;
+    pub const Play = base.ISteamMusic_Play;
+    pub const Pause = base.ISteamMusic_Pause;
+    pub const PlayPrevious = base.ISteamMusic_PlayPrevious;
+    pub const PlayNext = base.ISteamMusic_PlayNext;
+    pub const SetVolume = base.ISteamMusic_SetVolume;
+    pub const GetVolume = base.ISteamMusic_GetVolume;
+  };
+  pub const HTTP = struct {
+    pub const CreateHTTPRequest = base.ISteamHTTP_CreateHTTPRequest;
+    pub const SetHTTPRequestContextValue = base.ISteamHTTP_SetHTTPRequestContextValue;
+    pub const SetHTTPRequestNetworkActivityTimeout = base.ISteamHTTP_SetHTTPRequestNetworkActivityTimeout;
+    pub const SetHTTPRequestHeaderValue = base.ISteamHTTP_SetHTTPRequestHeaderValue;
+    pub const SetHTTPRequestGetOrPostParameter = base.ISteamHTTP_SetHTTPRequestGetOrPostParameter;
+    pub const SendHTTPRequest = base.ISteamHTTP_SendHTTPRequest;
+    pub const SendHTTPRequestAndStreamResponse = base.ISteamHTTP_SendHTTPRequestAndStreamResponse;
+    pub const DeferHTTPRequest = base.ISteamHTTP_DeferHTTPRequest;
+    pub const PrioritizeHTTPRequest = base.ISteamHTTP_PrioritizeHTTPRequest;
+    pub const GetHTTPResponseHeaderSize = base.ISteamHTTP_GetHTTPResponseHeaderSize;
+    pub const GetHTTPResponseHeaderValue = base.ISteamHTTP_GetHTTPResponseHeaderValue;
+    pub const GetHTTPResponseBodySize = base.ISteamHTTP_GetHTTPResponseBodySize;
+    pub const GetHTTPResponseBodyData = base.ISteamHTTP_GetHTTPResponseBodyData;
+    pub const GetHTTPStreamingResponseBodyData = base.ISteamHTTP_GetHTTPStreamingResponseBodyData;
+    pub const ReleaseHTTPRequest = base.ISteamHTTP_ReleaseHTTPRequest;
+    pub const GetHTTPDownloadProgressPct = base.ISteamHTTP_GetHTTPDownloadProgressPct;
+    pub const SetHTTPRequestRawPostBody = base.ISteamHTTP_SetHTTPRequestRawPostBody;
+    pub const CreateCookieContainer = base.ISteamHTTP_CreateCookieContainer;
+    pub const ReleaseCookieContainer = base.ISteamHTTP_ReleaseCookieContainer;
+    pub const SetCookie = base.ISteamHTTP_SetCookie;
+    pub const SetHTTPRequestCookieContainer = base.ISteamHTTP_SetHTTPRequestCookieContainer;
+    pub const SetHTTPRequestUserAgentInfo = base.ISteamHTTP_SetHTTPRequestUserAgentInfo;
+    pub const SetHTTPRequestRequiresVerifiedCertificate = base.ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate;
+    pub const SetHTTPRequestAbsoluteTimeoutMS = base.ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS;
+    pub const GetHTTPRequestWasTimedOut = base.ISteamHTTP_GetHTTPRequestWasTimedOut;
+  };
+  pub const Input = struct {
+    pub const Init = base.ISteamInput_Init;
+    pub const Shutdown = base.ISteamInput_Shutdown;
+    pub const SetInputActionManifestFilePath = base.ISteamInput_SetInputActionManifestFilePath;
+    pub const RunFrame = base.ISteamInput_RunFrame;
+    pub const BWaitForData = base.ISteamInput_BWaitForData;
+    pub const BNewDataAvailable = base.ISteamInput_BNewDataAvailable;
+    pub const GetConnectedControllers = base.ISteamInput_GetConnectedControllers;
+    pub const EnableDeviceCallbacks = base.ISteamInput_EnableDeviceCallbacks;
+    pub const EnableActionEventCallbacks = base.ISteamInput_EnableActionEventCallbacks;
+    pub const GetActionSetHandle = base.ISteamInput_GetActionSetHandle;
+    pub const ActivateActionSet = base.ISteamInput_ActivateActionSet;
+    pub const GetCurrentActionSet = base.ISteamInput_GetCurrentActionSet;
+    pub const ActivateActionSetLayer = base.ISteamInput_ActivateActionSetLayer;
+    pub const DeactivateActionSetLayer = base.ISteamInput_DeactivateActionSetLayer;
+    pub const DeactivateAllActionSetLayers = base.ISteamInput_DeactivateAllActionSetLayers;
+    pub const GetActiveActionSetLayers = base.ISteamInput_GetActiveActionSetLayers;
+    pub const GetDigitalActionHandle = base.ISteamInput_GetDigitalActionHandle;
+    pub const GetDigitalActionData = base.ISteamInput_GetDigitalActionData;
+    pub const GetDigitalActionOrigins = base.ISteamInput_GetDigitalActionOrigins;
+    pub const GetStringForDigitalActionName = base.ISteamInput_GetStringForDigitalActionName;
+    pub const GetAnalogActionHandle = base.ISteamInput_GetAnalogActionHandle;
+    pub const GetAnalogActionData = base.ISteamInput_GetAnalogActionData;
+    pub const GetAnalogActionOrigins = base.ISteamInput_GetAnalogActionOrigins;
+    pub const GetGlyphPNGForActionOrigin = base.ISteamInput_GetGlyphPNGForActionOrigin;
+    pub const GetGlyphSVGForActionOrigin = base.ISteamInput_GetGlyphSVGForActionOrigin;
+    pub const GetGlyphForActionOrigin_Legacy = base.ISteamInput_GetGlyphForActionOrigin_Legacy;
+    pub const GetStringForActionOrigin = base.ISteamInput_GetStringForActionOrigin;
+    pub const GetStringForAnalogActionName = base.ISteamInput_GetStringForAnalogActionName;
+    pub const StopAnalogActionMomentum = base.ISteamInput_StopAnalogActionMomentum;
+    pub const GetMotionData = base.ISteamInput_GetMotionData;
+    pub const TriggerVibration = base.ISteamInput_TriggerVibration;
+    pub const TriggerVibrationExtended = base.ISteamInput_TriggerVibrationExtended;
+    pub const TriggerSimpleHapticEvent = base.ISteamInput_TriggerSimpleHapticEvent;
+    pub const SetLEDColor = base.ISteamInput_SetLEDColor;
+    pub const Legacy_TriggerHapticPulse = base.ISteamInput_Legacy_TriggerHapticPulse;
+    pub const Legacy_TriggerRepeatedHapticPulse = base.ISteamInput_Legacy_TriggerRepeatedHapticPulse;
+    pub const ShowBindingPanel = base.ISteamInput_ShowBindingPanel;
+    pub const GetInputTypeForHandle = base.ISteamInput_GetInputTypeForHandle;
+    pub const GetControllerForGamepadIndex = base.ISteamInput_GetControllerForGamepadIndex;
+    pub const GetGamepadIndexForController = base.ISteamInput_GetGamepadIndexForController;
+    pub const GetStringForXboxOrigin = base.ISteamInput_GetStringForXboxOrigin;
+    pub const GetGlyphForXboxOrigin = base.ISteamInput_GetGlyphForXboxOrigin;
+    pub const GetActionOriginFromXboxOrigin = base.ISteamInput_GetActionOriginFromXboxOrigin;
+    pub const TranslateActionOrigin = base.ISteamInput_TranslateActionOrigin;
+    pub const GetDeviceBindingRevision = base.ISteamInput_GetDeviceBindingRevision;
+    pub const GetRemotePlaySessionID = base.ISteamInput_GetRemotePlaySessionID;
+    pub const GetSessionInputConfigurationSettings = base.ISteamInput_GetSessionInputConfigurationSettings;
+    pub const SetDualSenseTriggerEffect = base.ISteamInput_SetDualSenseTriggerEffect;
+  };
+  pub const Controller = struct {
+    pub const Init = base.ISteamController_Init;
+    pub const Shutdown = base.ISteamController_Shutdown;
+    pub const RunFrame = base.ISteamController_RunFrame;
+    pub const GetConnectedControllers = base.ISteamController_GetConnectedControllers;
+    pub const GetActionSetHandle = base.ISteamController_GetActionSetHandle;
+    pub const ActivateActionSet = base.ISteamController_ActivateActionSet;
+    pub const GetCurrentActionSet = base.ISteamController_GetCurrentActionSet;
+    pub const ActivateActionSetLayer = base.ISteamController_ActivateActionSetLayer;
+    pub const DeactivateActionSetLayer = base.ISteamController_DeactivateActionSetLayer;
+    pub const DeactivateAllActionSetLayers = base.ISteamController_DeactivateAllActionSetLayers;
+    pub const GetActiveActionSetLayers = base.ISteamController_GetActiveActionSetLayers;
+    pub const GetDigitalActionHandle = base.ISteamController_GetDigitalActionHandle;
+    pub const GetDigitalActionData = base.ISteamController_GetDigitalActionData;
+    pub const GetDigitalActionOrigins = base.ISteamController_GetDigitalActionOrigins;
+    pub const GetAnalogActionHandle = base.ISteamController_GetAnalogActionHandle;
+    pub const GetAnalogActionData = base.ISteamController_GetAnalogActionData;
+    pub const GetAnalogActionOrigins = base.ISteamController_GetAnalogActionOrigins;
+    pub const GetGlyphForActionOrigin = base.ISteamController_GetGlyphForActionOrigin;
+    pub const GetStringForActionOrigin = base.ISteamController_GetStringForActionOrigin;
+    pub const StopAnalogActionMomentum = base.ISteamController_StopAnalogActionMomentum;
+    pub const GetMotionData = base.ISteamController_GetMotionData;
+    pub const TriggerHapticPulse = base.ISteamController_TriggerHapticPulse;
+    pub const TriggerRepeatedHapticPulse = base.ISteamController_TriggerRepeatedHapticPulse;
+    pub const TriggerVibration = base.ISteamController_TriggerVibration;
+    pub const SetLEDColor = base.ISteamController_SetLEDColor;
+    pub const ShowBindingPanel = base.ISteamController_ShowBindingPanel;
+    pub const GetInputTypeForHandle = base.ISteamController_GetInputTypeForHandle;
+    pub const GetControllerForGamepadIndex = base.ISteamController_GetControllerForGamepadIndex;
+    pub const GetGamepadIndexForController = base.ISteamController_GetGamepadIndexForController;
+    pub const GetStringForXboxOrigin = base.ISteamController_GetStringForXboxOrigin;
+    pub const GetGlyphForXboxOrigin = base.ISteamController_GetGlyphForXboxOrigin;
+    pub const GetActionOriginFromXboxOrigin = base.ISteamController_GetActionOriginFromXboxOrigin;
+    pub const TranslateActionOrigin = base.ISteamController_TranslateActionOrigin;
+    pub const GetControllerBindingRevision = base.ISteamController_GetControllerBindingRevision;
+  };
+  pub const HTMLSurface = struct {
+    pub const Init = base.ISteamHTMLSurface_Init;
+    pub const Shutdown = base.ISteamHTMLSurface_Shutdown;
+    pub const CreateBrowser = base.ISteamHTMLSurface_CreateBrowser;
+    pub const RemoveBrowser = base.ISteamHTMLSurface_RemoveBrowser;
+    pub const LoadURL = base.ISteamHTMLSurface_LoadURL;
+    pub const SetSize = base.ISteamHTMLSurface_SetSize;
+    pub const StopLoad = base.ISteamHTMLSurface_StopLoad;
+    pub const Reload = base.ISteamHTMLSurface_Reload;
+    pub const GoBack = base.ISteamHTMLSurface_GoBack;
+    pub const GoForward = base.ISteamHTMLSurface_GoForward;
+    pub const AddHeader = base.ISteamHTMLSurface_AddHeader;
+    pub const ExecuteJavascript = base.ISteamHTMLSurface_ExecuteJavascript;
+    pub const MouseUp = base.ISteamHTMLSurface_MouseUp;
+    pub const MouseDown = base.ISteamHTMLSurface_MouseDown;
+    pub const MouseDoubleClick = base.ISteamHTMLSurface_MouseDoubleClick;
+    pub const MouseMove = base.ISteamHTMLSurface_MouseMove;
+    pub const MouseWheel = base.ISteamHTMLSurface_MouseWheel;
+    pub const KeyDown = base.ISteamHTMLSurface_KeyDown;
+    pub const KeyUp = base.ISteamHTMLSurface_KeyUp;
+    pub const KeyChar = base.ISteamHTMLSurface_KeyChar;
+    pub const SetHorizontalScroll = base.ISteamHTMLSurface_SetHorizontalScroll;
+    pub const SetVerticalScroll = base.ISteamHTMLSurface_SetVerticalScroll;
+    pub const SetKeyFocus = base.ISteamHTMLSurface_SetKeyFocus;
+    pub const ViewSource = base.ISteamHTMLSurface_ViewSource;
+    pub const CopyToClipboard = base.ISteamHTMLSurface_CopyToClipboard;
+    pub const PasteFromClipboard = base.ISteamHTMLSurface_PasteFromClipboard;
+    pub const Find = base.ISteamHTMLSurface_Find;
+    pub const StopFind = base.ISteamHTMLSurface_StopFind;
+    pub const GetLinkAtPosition = base.ISteamHTMLSurface_GetLinkAtPosition;
+    pub const SetCookie = base.ISteamHTMLSurface_SetCookie;
+    pub const SetPageScaleFactor = base.ISteamHTMLSurface_SetPageScaleFactor;
+    pub const SetBackgroundMode = base.ISteamHTMLSurface_SetBackgroundMode;
+    pub const SetDPIScalingFactor = base.ISteamHTMLSurface_SetDPIScalingFactor;
+    pub const OpenDeveloperTools = base.ISteamHTMLSurface_OpenDeveloperTools;
+    pub const AllowStartRequest = base.ISteamHTMLSurface_AllowStartRequest;
+    pub const JSDialogResponse = base.ISteamHTMLSurface_JSDialogResponse;
+    pub const FileLoadDialogResponse = base.ISteamHTMLSurface_FileLoadDialogResponse;
+  };
+  pub const Inventory = struct {
+    pub const GetResultStatus = base.ISteamInventory_GetResultStatus;
+    pub const GetResultItems = base.ISteamInventory_GetResultItems;
+    pub const GetResultItemProperty = base.ISteamInventory_GetResultItemProperty;
+    pub const GetResultTimestamp = base.ISteamInventory_GetResultTimestamp;
+    pub const CheckResultSteamID = base.ISteamInventory_CheckResultSteamID;
+    pub const DestroyResult = base.ISteamInventory_DestroyResult;
+    pub const GetAllItems = base.ISteamInventory_GetAllItems;
+    pub const GetItemsByID = base.ISteamInventory_GetItemsByID;
+    pub const SerializeResult = base.ISteamInventory_SerializeResult;
+    pub const DeserializeResult = base.ISteamInventory_DeserializeResult;
+    pub const GenerateItems = base.ISteamInventory_GenerateItems;
+    pub const GrantPromoItems = base.ISteamInventory_GrantPromoItems;
+    pub const AddPromoItem = base.ISteamInventory_AddPromoItem;
+    pub const AddPromoItems = base.ISteamInventory_AddPromoItems;
+    pub const ConsumeItem = base.ISteamInventory_ConsumeItem;
+    pub const ExchangeItems = base.ISteamInventory_ExchangeItems;
+    pub const TransferItemQuantity = base.ISteamInventory_TransferItemQuantity;
+    pub const SendItemDropHeartbeat = base.ISteamInventory_SendItemDropHeartbeat;
+    pub const TriggerItemDrop = base.ISteamInventory_TriggerItemDrop;
+    pub const TradeItems = base.ISteamInventory_TradeItems;
+    pub const LoadItemDefinitions = base.ISteamInventory_LoadItemDefinitions;
+    pub const GetItemDefinitionIDs = base.ISteamInventory_GetItemDefinitionIDs;
+    pub const GetItemDefinitionProperty = base.ISteamInventory_GetItemDefinitionProperty;
+    pub const RequestEligiblePromoItemDefinitionsIDs = base.ISteamInventory_RequestEligiblePromoItemDefinitionsIDs;
+    pub const GetEligiblePromoItemDefinitionIDs = base.ISteamInventory_GetEligiblePromoItemDefinitionIDs;
+    pub const StartPurchase = base.ISteamInventory_StartPurchase;
+    pub const RequestPrices = base.ISteamInventory_RequestPrices;
+    pub const GetNumItemsWithPrices = base.ISteamInventory_GetNumItemsWithPrices;
+    pub const GetItemsWithPrices = base.ISteamInventory_GetItemsWithPrices;
+    pub const GetItemPrice = base.ISteamInventory_GetItemPrice;
+    pub const StartUpdateProperties = base.ISteamInventory_StartUpdateProperties;
+    pub const RemoveProperty = base.ISteamInventory_RemoveProperty;
+    pub const SetPropertyString = base.ISteamInventory_SetPropertyString;
+    pub const SetPropertyBool = base.ISteamInventory_SetPropertyBool;
+    pub const SetPropertyInt64 = base.ISteamInventory_SetPropertyInt64;
+    pub const SetPropertyFloat = base.ISteamInventory_SetPropertyFloat;
+    pub const SubmitUpdateProperties = base.ISteamInventory_SubmitUpdateProperties;
+    pub const InspectItem = base.ISteamInventory_InspectItem;
+  };
+  pub const Timeline = struct {
+    pub const SetTimelineTooltip = base.ISteamTimeline_SetTimelineTooltip;
+    pub const ClearTimelineTooltip = base.ISteamTimeline_ClearTimelineTooltip;
+    pub const SetTimelineGameMode = base.ISteamTimeline_SetTimelineGameMode;
+    pub const AddInstantaneousTimelineEvent = base.ISteamTimeline_AddInstantaneousTimelineEvent;
+    pub const AddRangeTimelineEvent = base.ISteamTimeline_AddRangeTimelineEvent;
+    pub const StartRangeTimelineEvent = base.ISteamTimeline_StartRangeTimelineEvent;
+    pub const UpdateRangeTimelineEvent = base.ISteamTimeline_UpdateRangeTimelineEvent;
+    pub const EndRangeTimelineEvent = base.ISteamTimeline_EndRangeTimelineEvent;
+    pub const RemoveTimelineEvent = base.ISteamTimeline_RemoveTimelineEvent;
+    pub const DoesEventRecordingExist = base.ISteamTimeline_DoesEventRecordingExist;
+    pub const StartGamePhase = base.ISteamTimeline_StartGamePhase;
+    pub const EndGamePhase = base.ISteamTimeline_EndGamePhase;
+    pub const SetGamePhaseID = base.ISteamTimeline_SetGamePhaseID;
+    pub const DoesGamePhaseRecordingExist = base.ISteamTimeline_DoesGamePhaseRecordingExist;
+    pub const AddGamePhaseTag = base.ISteamTimeline_AddGamePhaseTag;
+    pub const SetGamePhaseAttribute = base.ISteamTimeline_SetGamePhaseAttribute;
+    pub const OpenOverlayToGamePhase = base.ISteamTimeline_OpenOverlayToGamePhase;
+    pub const OpenOverlayToTimelineEvent = base.ISteamTimeline_OpenOverlayToTimelineEvent;
+  };
+  pub const Video = struct {
+    pub const GetVideoURL = base.ISteamVideo_GetVideoURL;
+    pub const IsBroadcasting = base.ISteamVideo_IsBroadcasting;
+    pub const GetOPFSettings = base.ISteamVideo_GetOPFSettings;
+    pub const GetOPFStringForApp = base.ISteamVideo_GetOPFStringForApp;
+  };
+  pub const ParentalSettings = struct {
+    pub const BIsParentalLockEnabled = base.ISteamParentalSettings_BIsParentalLockEnabled;
+    pub const BIsParentalLockLocked = base.ISteamParentalSettings_BIsParentalLockLocked;
+    pub const BIsAppBlocked = base.ISteamParentalSettings_BIsAppBlocked;
+    pub const BIsAppInBlockList = base.ISteamParentalSettings_BIsAppInBlockList;
+    pub const BIsFeatureBlocked = base.ISteamParentalSettings_BIsFeatureBlocked;
+    pub const BIsFeatureInBlockList = base.ISteamParentalSettings_BIsFeatureInBlockList;
+  };
+  pub const RemotePlay = struct {
+    pub const GetSessionCount = base.ISteamRemotePlay_GetSessionCount;
+    pub const GetSessionID = base.ISteamRemotePlay_GetSessionID;
+    pub const BSessionRemotePlayTogether = base.ISteamRemotePlay_BSessionRemotePlayTogether;
+    pub const GetSessionSteamID = base.ISteamRemotePlay_GetSessionSteamID;
+    pub const GetSessionGuestID = base.ISteamRemotePlay_GetSessionGuestID;
+    pub const GetSmallSessionAvatar = base.ISteamRemotePlay_GetSmallSessionAvatar;
+    pub const GetMediumSessionAvatar = base.ISteamRemotePlay_GetMediumSessionAvatar;
+    pub const GetLargeSessionAvatar = base.ISteamRemotePlay_GetLargeSessionAvatar;
+    pub const GetSessionClientName = base.ISteamRemotePlay_GetSessionClientName;
+    pub const GetSessionClientFormFactor = base.ISteamRemotePlay_GetSessionClientFormFactor;
+    pub const BGetSessionClientResolution = base.ISteamRemotePlay_BGetSessionClientResolution;
+    pub const ShowRemotePlayTogetherUI = base.ISteamRemotePlay_ShowRemotePlayTogetherUI;
+    pub const BSendRemotePlayTogetherInvite = base.ISteamRemotePlay_BSendRemotePlayTogetherInvite;
+    pub const BEnableRemotePlayTogetherDirectInput = base.ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput;
+    pub const DisableRemotePlayTogetherDirectInput = base.ISteamRemotePlay_DisableRemotePlayTogetherDirectInput;
+    pub const GetInput = base.ISteamRemotePlay_GetInput;
+    pub const SetMouseVisibility = base.ISteamRemotePlay_SetMouseVisibility;
+    pub const SetMousePosition = base.ISteamRemotePlay_SetMousePosition;
+    pub const CreateMouseCursor = base.ISteamRemotePlay_CreateMouseCursor;
+    pub const SetMouseCursor = base.ISteamRemotePlay_SetMouseCursor;
+  };
+  pub const NetworkingMessages = struct {
+    pub const SendMessageToUser = base.ISteamNetworkingMessages_SendMessageToUser;
+    pub const ReceiveMessagesOnChannel = base.ISteamNetworkingMessages_ReceiveMessagesOnChannel;
+    pub const AcceptSessionWithUser = base.ISteamNetworkingMessages_AcceptSessionWithUser;
+    pub const CloseSessionWithUser = base.ISteamNetworkingMessages_CloseSessionWithUser;
+    pub const CloseChannelWithUser = base.ISteamNetworkingMessages_CloseChannelWithUser;
+    pub const GetSessionConnectionInfo = base.ISteamNetworkingMessages_GetSessionConnectionInfo;
+  };
+  pub const NetworkingSockets = struct {
+    pub const CreateListenSocketIP = base.ISteamNetworkingSockets_CreateListenSocketIP;
+    pub const ConnectByIPAddress = base.ISteamNetworkingSockets_ConnectByIPAddress;
+    pub const CreateListenSocketP2P = base.ISteamNetworkingSockets_CreateListenSocketP2P;
+    pub const ConnectP2P = base.ISteamNetworkingSockets_ConnectP2P;
+    pub const AcceptConnection = base.ISteamNetworkingSockets_AcceptConnection;
+    pub const CloseConnection = base.ISteamNetworkingSockets_CloseConnection;
+    pub const CloseListenSocket = base.ISteamNetworkingSockets_CloseListenSocket;
+    pub const SetConnectionUserData = base.ISteamNetworkingSockets_SetConnectionUserData;
+    pub const GetConnectionUserData = base.ISteamNetworkingSockets_GetConnectionUserData;
+    pub const SetConnectionName = base.ISteamNetworkingSockets_SetConnectionName;
+    pub const GetConnectionName = base.ISteamNetworkingSockets_GetConnectionName;
+    pub const SendMessageToConnection = base.ISteamNetworkingSockets_SendMessageToConnection;
+    pub const SendMessages = base.ISteamNetworkingSockets_SendMessages;
+    pub const FlushMessagesOnConnection = base.ISteamNetworkingSockets_FlushMessagesOnConnection;
+    pub const ReceiveMessagesOnConnection = base.ISteamNetworkingSockets_ReceiveMessagesOnConnection;
+    pub const GetConnectionInfo = base.ISteamNetworkingSockets_GetConnectionInfo;
+    pub const GetConnectionRealTimeStatus = base.ISteamNetworkingSockets_GetConnectionRealTimeStatus;
+    pub const GetDetailedConnectionStatus = base.ISteamNetworkingSockets_GetDetailedConnectionStatus;
+    pub const GetListenSocketAddress = base.ISteamNetworkingSockets_GetListenSocketAddress;
+    pub const CreateSocketPair = base.ISteamNetworkingSockets_CreateSocketPair;
+    pub const ConfigureConnectionLanes = base.ISteamNetworkingSockets_ConfigureConnectionLanes;
+    pub const GetIdentity = base.ISteamNetworkingSockets_GetIdentity;
+    pub const InitAuthentication = base.ISteamNetworkingSockets_InitAuthentication;
+    pub const GetAuthenticationStatus = base.ISteamNetworkingSockets_GetAuthenticationStatus;
+    pub const CreatePollGroup = base.ISteamNetworkingSockets_CreatePollGroup;
+    pub const DestroyPollGroup = base.ISteamNetworkingSockets_DestroyPollGroup;
+    pub const SetConnectionPollGroup = base.ISteamNetworkingSockets_SetConnectionPollGroup;
+    pub const ReceiveMessagesOnPollGroup = base.ISteamNetworkingSockets_ReceiveMessagesOnPollGroup;
+    pub const ReceivedRelayAuthTicket = base.ISteamNetworkingSockets_ReceivedRelayAuthTicket;
+    pub const FindRelayAuthTicketForServer = base.ISteamNetworkingSockets_FindRelayAuthTicketForServer;
+    pub const ConnectToHostedDedicatedServer = base.ISteamNetworkingSockets_ConnectToHostedDedicatedServer;
+    pub const GetHostedDedicatedServerPort = base.ISteamNetworkingSockets_GetHostedDedicatedServerPort;
+    pub const GetHostedDedicatedServerPOPID = base.ISteamNetworkingSockets_GetHostedDedicatedServerPOPID;
+    pub const GetHostedDedicatedServerAddress = base.ISteamNetworkingSockets_GetHostedDedicatedServerAddress;
+    pub const CreateHostedDedicatedServerListenSocket = base.ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket;
+    pub const GetGameCoordinatorServerLogin = base.ISteamNetworkingSockets_GetGameCoordinatorServerLogin;
+    pub const ConnectP2PCustomSignaling = base.ISteamNetworkingSockets_ConnectP2PCustomSignaling;
+    pub const ReceivedP2PCustomSignal = base.ISteamNetworkingSockets_ReceivedP2PCustomSignal;
+    pub const GetCertificateRequest = base.ISteamNetworkingSockets_GetCertificateRequest;
+    pub const SetCertificate = base.ISteamNetworkingSockets_SetCertificate;
+    pub const ResetIdentity = base.ISteamNetworkingSockets_ResetIdentity;
+    pub const RunCallbacks = base.ISteamNetworkingSockets_RunCallbacks;
+    pub const BeginAsyncRequestFakeIP = base.ISteamNetworkingSockets_BeginAsyncRequestFakeIP;
+    pub const GetFakeIP = base.ISteamNetworkingSockets_GetFakeIP;
+    pub const CreateListenSocketP2PFakeIP = base.ISteamNetworkingSockets_CreateListenSocketP2PFakeIP;
+    pub const GetRemoteFakeIPForConnection = base.ISteamNetworkingSockets_GetRemoteFakeIPForConnection;
+    pub const CreateFakeUDPPort = base.ISteamNetworkingSockets_CreateFakeUDPPort;
+  };
+  pub const NetworkingUtils = struct {
+    pub const AllocateMessage = base.ISteamNetworkingUtils_AllocateMessage;
+    pub const InitRelayNetworkAccess = base.ISteamNetworkingUtils_InitRelayNetworkAccess;
+    pub const GetRelayNetworkStatus = base.ISteamNetworkingUtils_GetRelayNetworkStatus;
+    pub const GetLocalPingLocation = base.ISteamNetworkingUtils_GetLocalPingLocation;
+    pub const EstimatePingTimeBetweenTwoLocations = base.ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations;
+    pub const EstimatePingTimeFromLocalHost = base.ISteamNetworkingUtils_EstimatePingTimeFromLocalHost;
+    pub const ConvertPingLocationToString = base.ISteamNetworkingUtils_ConvertPingLocationToString;
+    pub const ParsePingLocationString = base.ISteamNetworkingUtils_ParsePingLocationString;
+    pub const CheckPingDataUpToDate = base.ISteamNetworkingUtils_CheckPingDataUpToDate;
+    pub const GetPingToDataCenter = base.ISteamNetworkingUtils_GetPingToDataCenter;
+    pub const GetDirectPingToPOP = base.ISteamNetworkingUtils_GetDirectPingToPOP;
+    pub const GetPOPCount = base.ISteamNetworkingUtils_GetPOPCount;
+    pub const GetPOPList = base.ISteamNetworkingUtils_GetPOPList;
+    pub const GetLocalTimestamp = base.ISteamNetworkingUtils_GetLocalTimestamp;
+    pub const SetDebugOutputFunction = base.ISteamNetworkingUtils_SetDebugOutputFunction;
+    pub const IsFakeIPv4 = base.ISteamNetworkingUtils_IsFakeIPv4;
+    pub const GetIPv4FakeIPType = base.ISteamNetworkingUtils_GetIPv4FakeIPType;
+    pub const GetRealIdentityForFakeIP = base.ISteamNetworkingUtils_GetRealIdentityForFakeIP;
+    pub const SetGlobalConfigValueInt32 = base.ISteamNetworkingUtils_SetGlobalConfigValueInt32;
+    pub const SetGlobalConfigValueFloat = base.ISteamNetworkingUtils_SetGlobalConfigValueFloat;
+    pub const SetGlobalConfigValueString = base.ISteamNetworkingUtils_SetGlobalConfigValueString;
+    pub const SetGlobalConfigValuePtr = base.ISteamNetworkingUtils_SetGlobalConfigValuePtr;
+    pub const SetConnectionConfigValueInt32 = base.ISteamNetworkingUtils_SetConnectionConfigValueInt32;
+    pub const SetConnectionConfigValueFloat = base.ISteamNetworkingUtils_SetConnectionConfigValueFloat;
+    pub const SetConnectionConfigValueString = base.ISteamNetworkingUtils_SetConnectionConfigValueString;
+    pub const SetGlobalCallback_SteamNetConnectionStatusChanged = base.ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged;
+    pub const SetGlobalCallback_SteamNetAuthenticationStatusChanged = base.ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged;
+    pub const SetGlobalCallback_SteamRelayNetworkStatusChanged = base.ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged;
+    pub const SetGlobalCallback_FakeIPResult = base.ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult;
+    pub const SetGlobalCallback_MessagesSessionRequest = base.ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest;
+    pub const SetGlobalCallback_MessagesSessionFailed = base.ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed;
+    pub const SetConfigValue = base.ISteamNetworkingUtils_SetConfigValue;
+    pub const SetConfigValueStruct = base.ISteamNetworkingUtils_SetConfigValueStruct;
+    pub const GetConfigValue = base.ISteamNetworkingUtils_GetConfigValue;
+    pub const GetConfigValueInfo = base.ISteamNetworkingUtils_GetConfigValueInfo;
+    pub const IterateGenericEditableConfigValues = base.ISteamNetworkingUtils_IterateGenericEditableConfigValues;
+    pub const SteamNetworkingIPAddr_ToString = base.ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString;
+    pub const SteamNetworkingIPAddr_ParseString = base.ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString;
+    pub const SteamNetworkingIPAddr_GetFakeIPType = base.ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType;
+    pub const SteamNetworkingIdentity_ToString = base.ISteamNetworkingUtils_SteamNetworkingIdentity_ToString;
+    pub const SteamNetworkingIdentity_ParseString = base.ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString;
+  };
+  pub const GameServer = struct {
+    pub const SetProduct = base.ISteamGameServer_SetProduct;
+    pub const SetGameDescription = base.ISteamGameServer_SetGameDescription;
+    pub const SetModDir = base.ISteamGameServer_SetModDir;
+    pub const SetDedicatedServer = base.ISteamGameServer_SetDedicatedServer;
+    pub const LogOn = base.ISteamGameServer_LogOn;
+    pub const LogOnAnonymous = base.ISteamGameServer_LogOnAnonymous;
+    pub const LogOff = base.ISteamGameServer_LogOff;
+    pub const BLoggedOn = base.ISteamGameServer_BLoggedOn;
+    pub const BSecure = base.ISteamGameServer_BSecure;
+    pub const GetSteamID = base.ISteamGameServer_GetSteamID;
+    pub const WasRestartRequested = base.ISteamGameServer_WasRestartRequested;
+    pub const SetMaxPlayerCount = base.ISteamGameServer_SetMaxPlayerCount;
+    pub const SetBotPlayerCount = base.ISteamGameServer_SetBotPlayerCount;
+    pub const SetServerName = base.ISteamGameServer_SetServerName;
+    pub const SetMapName = base.ISteamGameServer_SetMapName;
+    pub const SetPasswordProtected = base.ISteamGameServer_SetPasswordProtected;
+    pub const SetSpectatorPort = base.ISteamGameServer_SetSpectatorPort;
+    pub const SetSpectatorServerName = base.ISteamGameServer_SetSpectatorServerName;
+    pub const ClearAllKeyValues = base.ISteamGameServer_ClearAllKeyValues;
+    pub const SetKeyValue = base.ISteamGameServer_SetKeyValue;
+    pub const SetGameTags = base.ISteamGameServer_SetGameTags;
+    pub const SetGameData = base.ISteamGameServer_SetGameData;
+    pub const SetRegion = base.ISteamGameServer_SetRegion;
+    pub const SetAdvertiseServerActive = base.ISteamGameServer_SetAdvertiseServerActive;
+    pub const GetAuthSessionTicket = base.ISteamGameServer_GetAuthSessionTicket;
+    pub const BeginAuthSession = base.ISteamGameServer_BeginAuthSession;
+    pub const EndAuthSession = base.ISteamGameServer_EndAuthSession;
+    pub const CancelAuthTicket = base.ISteamGameServer_CancelAuthTicket;
+    pub const UserHasLicenseForApp = base.ISteamGameServer_UserHasLicenseForApp;
+    pub const RequestUserGroupStatus = base.ISteamGameServer_RequestUserGroupStatus;
+    pub const GetGameplayStats = base.ISteamGameServer_GetGameplayStats;
+    pub const GetServerReputation = base.ISteamGameServer_GetServerReputation;
+    pub const GetPublicIP = base.ISteamGameServer_GetPublicIP;
+    pub const HandleIncomingPacket = base.ISteamGameServer_HandleIncomingPacket;
+    pub const GetNextOutgoingPacket = base.ISteamGameServer_GetNextOutgoingPacket;
+    pub const AssociateWithClan = base.ISteamGameServer_AssociateWithClan;
+    pub const ComputeNewPlayerCompatibility = base.ISteamGameServer_ComputeNewPlayerCompatibility;
+    pub const SendUserConnectAndAuthenticate_DEPRECATED = base.ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED;
+    pub const CreateUnauthenticatedUserConnection = base.ISteamGameServer_CreateUnauthenticatedUserConnection;
+    pub const SendUserDisconnect_DEPRECATED = base.ISteamGameServer_SendUserDisconnect_DEPRECATED;
+    pub const BUpdateUserData = base.ISteamGameServer_BUpdateUserData;
+  };
+  pub const GameServerStats = struct {
+    pub const RequestUserStats = base.ISteamGameServerStats_RequestUserStats;
+    pub const GetUserStatInt32 = base.ISteamGameServerStats_GetUserStatInt32;
+    pub const GetUserStatFloat = base.ISteamGameServerStats_GetUserStatFloat;
+    pub const GetUserAchievement = base.ISteamGameServerStats_GetUserAchievement;
+    pub const SetUserStatInt32 = base.ISteamGameServerStats_SetUserStatInt32;
+    pub const SetUserStatFloat = base.ISteamGameServerStats_SetUserStatFloat;
+    pub const UpdateUserAvgRateStat = base.ISteamGameServerStats_UpdateUserAvgRateStat;
+    pub const SetUserAchievement = base.ISteamGameServerStats_SetUserAchievement;
+    pub const ClearUserAchievement = base.ISteamGameServerStats_ClearUserAchievement;
+    pub const StoreUserStats = base.ISteamGameServerStats_StoreUserStats;
+  };
+  pub const NetworkingFakeUDPPort = struct {
+    pub const DestroyFakeUDPPort = base.ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort;
+    pub const SendMessageToFakeIP = base.ISteamNetworkingFakeUDPPort_SendMessageToFakeIP;
+    pub const ReceiveMessages = base.ISteamNetworkingFakeUDPPort_ReceiveMessages;
+    pub const ScheduleCleanup = base.ISteamNetworkingFakeUDPPort_ScheduleCleanup;
+  };
+};
+pub const Web = struct {
+  pub const Create = base.WebCreate;
+  pub const Add = base.WebAdd;
+  pub const Send = base.WebSend;
+  pub const Data = base.WebData;
+  pub const Size = base.WebSize;
+  pub const Error = base.WebError;
+  pub const Free = base.WebFree;
+  pub const Authentication = struct {
+    pub fn BeginAuthSessionViaCredentials(request: ?*anyopaque) i32 { return base.WebSend(request, base.IAuthenticationService_BeginAuthSessionViaCredentials_v1); }
+    pub fn BeginAuthSessionViaQR(request: ?*anyopaque) i32 { return base.WebSend(request, base.IAuthenticationService_BeginAuthSessionViaQR_v1); }
+    pub fn GetAuthSessionInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.IAuthenticationService_GetAuthSessionInfo_v1); }
+    pub fn GetAuthSessionRiskInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.IAuthenticationService_GetAuthSessionRiskInfo_v1); }
+    pub fn GetPasswordRSAPublicKey(request: ?*anyopaque) i32 { return base.WebSend(request, base.IAuthenticationService_GetPasswordRSAPublicKey_v1); }
+    pub fn NotifyRiskQuizResults(request: ?*anyopaque) i32 { return base.WebSend(request, base.IAuthenticationService_NotifyRiskQuizResults_v1); }
+    pub fn PollAuthSessionStatus(request: ?*anyopaque) i32 { return base.WebSend(request, base.IAuthenticationService_PollAuthSessionStatus_v1); }
+    pub fn UpdateAuthSessionWithMobileConfirmation(request: ?*anyopaque) i32 { return base.WebSend(request, base.IAuthenticationService_UpdateAuthSessionWithMobileConfirmation_v1); }
+    pub fn UpdateAuthSessionWithSteamGuardCode(request: ?*anyopaque) i32 { return base.WebSend(request, base.IAuthenticationService_UpdateAuthSessionWithSteamGuardCode_v1); }
+  };
+  pub const Broadcast = struct {
+    pub fn PostGameDataFrame(request: ?*anyopaque) i32 { return base.WebSend(request, base.IBroadcastService_PostGameDataFrame_v1); }
+    pub fn PostGameDataFrameRTMP(request: ?*anyopaque) i32 { return base.WebSend(request, base.IBroadcastService_PostGameDataFrameRTMP_v1); }
+  };
+  pub const CheatReporting = struct {
+    pub fn EndSecureMultiplayerSession(request: ?*anyopaque) i32 { return base.WebSend(request, base.ICheatReportingService_EndSecureMultiplayerSession_v1); }
+    pub fn GetCheatingReports(request: ?*anyopaque) i32 { return base.WebSend(request, base.ICheatReportingService_GetCheatingReports_v1); }
+    pub fn RemovePlayerGameBan(request: ?*anyopaque) i32 { return base.WebSend(request, base.ICheatReportingService_RemovePlayerGameBan_v1); }
+    pub fn ReportPlayerCheating(request: ?*anyopaque) i32 { return base.WebSend(request, base.ICheatReportingService_ReportPlayerCheating_v1); }
+    pub fn RequestPlayerGameBan(request: ?*anyopaque) i32 { return base.WebSend(request, base.ICheatReportingService_RequestPlayerGameBan_v1); }
+    pub fn RequestVacStatusForUser(request: ?*anyopaque) i32 { return base.WebSend(request, base.ICheatReportingService_RequestVacStatusForUser_v1); }
+    pub fn StartSecureMultiplayerSession(request: ?*anyopaque) i32 { return base.WebSend(request, base.ICheatReportingService_StartSecureMultiplayerSession_v1); }
+  };
+  pub const ClientStats_1046930 = struct {
+    pub fn ReportEvent(request: ?*anyopaque) i32 { return base.WebSend(request, base.IClientStats_1046930_ReportEvent_v1); }
+  };
+  pub const ContentServerDirectory = struct {
+    pub fn GetCDNForVideo(request: ?*anyopaque) i32 { return base.WebSend(request, base.IContentServerDirectoryService_GetCDNForVideo_v1); }
+    pub fn GetClientUpdateHosts(request: ?*anyopaque) i32 { return base.WebSend(request, base.IContentServerDirectoryService_GetClientUpdateHosts_v1); }
+    pub fn GetDepotPatchInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.IContentServerDirectoryService_GetDepotPatchInfo_v1); }
+    pub fn GetServersForSteamPipe(request: ?*anyopaque) i32 { return base.WebSend(request, base.IContentServerDirectoryService_GetServersForSteamPipe_v1); }
+    pub fn PickSingleContentServer(request: ?*anyopaque) i32 { return base.WebSend(request, base.IContentServerDirectoryService_PickSingleContentServer_v1); }
+  };
+  pub const EconMarket = struct {
+    pub fn CancelAppListingsForUser(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconMarketService_CancelAppListingsForUser_v1); }
+    pub fn GetAssetID(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconMarketService_GetAssetID_v1); }
+    pub fn GetMarketEligibility(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconMarketService_GetMarketEligibility_v1); }
+    pub fn GetPopular(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconMarketService_GetPopular_v1); }
+  };
+  pub const Econ = struct {
+    pub fn FlushAssetAppearanceCache(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconService_FlushAssetAppearanceCache_v1); }
+    pub fn FlushContextCache(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconService_FlushContextCache_v1); }
+    pub fn FlushInventoryCache(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconService_FlushInventoryCache_v1); }
+    pub fn GetTradeHistory(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconService_GetTradeHistory_v1); }
+    pub fn GetTradeOffer(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconService_GetTradeOffer_v1); }
+    pub fn GetTradeOffers(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconService_GetTradeOffers_v1); }
+    pub fn GetTradeOffersSummary(request: ?*anyopaque) i32 { return base.WebSend(request, base.IEconService_GetTradeOffersSummary_v1); }
+  };
+  pub const GCVersion_1046930 = struct {
+    pub fn GetClientVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_1046930_GetClientVersion_v1); }
+    pub fn GetServerVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_1046930_GetServerVersion_v1); }
+  };
+  pub const GCVersion_1269260 = struct {
+    pub fn GetClientVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_1269260_GetClientVersion_v1); }
+    pub fn GetServerVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_1269260_GetServerVersion_v1); }
+  };
+  pub const GCVersion_1422450 = struct {
+    pub fn GetClientVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_1422450_GetClientVersion_v1); }
+    pub fn GetServerVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_1422450_GetServerVersion_v1); }
+  };
+  pub const GCVersion_440 = struct {
+    pub fn GetClientVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_440_GetClientVersion_v1); }
+    pub fn GetServerVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_440_GetServerVersion_v1); }
+  };
+  pub const GCVersion_570 = struct {
+    pub fn GetClientVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_570_GetClientVersion_v1); }
+    pub fn GetServerVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_570_GetServerVersion_v1); }
+  };
+  pub const GCVersion_583950 = struct {
+    pub fn GetClientVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_583950_GetClientVersion_v1); }
+    pub fn GetServerVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_583950_GetServerVersion_v1); }
+  };
+  pub const GCVersion_730 = struct {
+    pub fn GetServerVersion(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGCVersion_730_GetServerVersion_v1); }
+  };
+  pub const GameInventory = struct {
+    pub fn GetHistoryCommandDetails(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameInventory_GetHistoryCommandDetails_v1); }
+    pub fn GetUserHistory(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameInventory_GetUserHistory_v1); }
+    pub fn HistoryExecuteCommands(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameInventory_HistoryExecuteCommands_v1); }
+    pub fn SupportGetAssetHistory(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameInventory_SupportGetAssetHistory_v1); }
+    pub fn UpdateItemDefs(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameInventory_UpdateItemDefs_v1); }
+  };
+  pub const GameNotifications = struct {
+    pub fn CreateSession(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_CreateSession_v1); }
+    pub fn DeleteSession(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_DeleteSession_v1); }
+    pub fn DeleteSessionBatch(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_DeleteSessionBatch_v1); }
+    pub fn EnumerateSessionsForApp(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_EnumerateSessionsForApp_v1); }
+    pub fn GetSessionDetailsForApp(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_GetSessionDetailsForApp_v1); }
+    pub fn RequestNotifications(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_RequestNotifications_v1); }
+    pub fn UpdateSession(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_UpdateSession_v1); }
+    pub fn UserCreateSession(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_UserCreateSession_v1); }
+    pub fn UserDeleteSession(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_UserDeleteSession_v1); }
+    pub fn UserUpdateSession(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameNotificationsService_UserUpdateSession_v1); }
+  };
+  pub const GameServers = struct {
+    pub fn CreateAccount(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameServersService_CreateAccount_v1); }
+    pub fn DeleteAccount(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameServersService_DeleteAccount_v1); }
+    pub fn GetAccountList(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameServersService_GetAccountList_v1); }
+    pub fn GetAccountPublicInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameServersService_GetAccountPublicInfo_v1); }
+    pub fn GetServerIPsBySteamID(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameServersService_GetServerIPsBySteamID_v1); }
+    pub fn GetServerSteamIDsByIP(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameServersService_GetServerSteamIDsByIP_v1); }
+    pub fn QueryLoginToken(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameServersService_QueryLoginToken_v1); }
+    pub fn ResetLoginToken(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameServersService_ResetLoginToken_v1); }
+    pub fn SetMemo(request: ?*anyopaque) i32 { return base.WebSend(request, base.IGameServersService_SetMemo_v1); }
+  };
+  pub const HelpRequestLogs = struct {
+    pub fn GetApplicationLogDemand(request: ?*anyopaque) i32 { return base.WebSend(request, base.IHelpRequestLogsService_GetApplicationLogDemand_v1); }
+    pub fn UploadUserApplicationLog(request: ?*anyopaque) i32 { return base.WebSend(request, base.IHelpRequestLogsService_UploadUserApplicationLog_v1); }
+  };
+  pub const Inventory = struct {
+    pub fn AddItem(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_AddItem_v1); }
+    pub fn AddPromoItem(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_AddPromoItem_v1); }
+    pub fn Consolidate(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_Consolidate_v1); }
+    pub fn ConsumeItem(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_ConsumeItem_v1); }
+    pub fn ExchangeItem(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_ExchangeItem_v1); }
+    pub fn GetInventory(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_GetInventory_v1); }
+    pub fn GetItemDefs(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_GetItemDefs_v1); }
+    pub fn GetPriceSheet(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_GetPriceSheet_v1); }
+    pub fn GetQuantity(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_GetQuantity_v1); }
+    pub fn ModifyItems(request: ?*anyopaque) i32 { return base.WebSend(request, base.IInventoryService_ModifyItems_v1); }
+  };
+  pub const LobbyMatchmaking = struct {
+    pub fn CreateLobby(request: ?*anyopaque) i32 { return base.WebSend(request, base.ILobbyMatchmakingService_CreateLobby_v1); }
+    pub fn GetLobbyData(request: ?*anyopaque) i32 { return base.WebSend(request, base.ILobbyMatchmakingService_GetLobbyData_v1); }
+    pub fn RemoveUserFromLobby(request: ?*anyopaque) i32 { return base.WebSend(request, base.ILobbyMatchmakingService_RemoveUserFromLobby_v1); }
+  };
+  pub const PartnerFinancials = struct {
+    pub fn GetAppWishlistReporting(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPartnerFinancialsService_GetAppWishlistReporting_v1); }
+    pub fn GetChangedDatesForPartner(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPartnerFinancialsService_GetChangedDatesForPartner_v1); }
+    pub fn GetDetailedSales(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPartnerFinancialsService_GetDetailedSales_v1); }
+  };
+  pub const Player = struct {
+    pub fn GetBadges(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPlayerService_GetBadges_v1); }
+    pub fn GetCommunityBadgeProgress(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPlayerService_GetCommunityBadgeProgress_v1); }
+    pub fn GetOwnedGames(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPlayerService_GetOwnedGames_v1); }
+    pub fn GetRecentlyPlayedGames(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPlayerService_GetRecentlyPlayedGames_v1); }
+    pub fn GetSingleGamePlaytime(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPlayerService_GetSingleGamePlaytime_v1); }
+    pub fn GetSteamLevel(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPlayerService_GetSteamLevel_v1); }
+    pub fn RecordOfflinePlaytime(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPlayerService_RecordOfflinePlaytime_v1); }
+  };
+  pub const Portal2Leaderboards_620 = struct {
+    pub fn GetBucketizedData(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPortal2Leaderboards_620_GetBucketizedData_v1); }
+  };
+  pub const PublishedFileModeration = struct {
+    pub fn GetAllApprovalRequests(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileModerationService_GetAllApprovalRequests_v1); }
+    pub fn ProcessApprovalRequest(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileModerationService_ProcessApprovalRequest_v1); }
+  };
+  pub const PublishedFile = struct {
+    pub fn Delete(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileService_Delete_v1); }
+    pub fn GetUserVoteSummary(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileService_GetUserVoteSummary_v1); }
+    pub fn QueryFiles(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileService_QueryFiles_v1); }
+    pub fn SetDeveloperMetadata(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileService_SetDeveloperMetadata_v1); }
+    pub fn UpdateAppUGCBan(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileService_UpdateAppUGCBan_v1); }
+    pub fn UpdateBanStatus(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileService_UpdateBanStatus_v1); }
+    pub fn UpdateIncompatibleStatus(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileService_UpdateIncompatibleStatus_v1); }
+    pub fn UpdateTags(request: ?*anyopaque) i32 { return base.WebSend(request, base.IPublishedFileService_UpdateTags_v1); }
+  };
+  pub const Apps = struct {
+    pub fn GetAppBetas(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_GetAppBetas_v1); }
+    pub fn GetAppBuilds(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_GetAppBuilds_v1); }
+    pub fn GetAppDepotVersions(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_GetAppDepotVersions_v1); }
+    pub fn GetAppList(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_GetAppList_v2); }
+    pub fn GetPartnerAppListForWebAPIKey(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_GetPartnerAppListForWebAPIKey_v2); }
+    pub fn GetPlayersBanned(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_GetPlayersBanned_v1); }
+    pub fn GetSDRConfig(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_GetSDRConfig_v1); }
+    pub fn GetServerList(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_GetServerList_v1); }
+    pub fn GetServersAtAddress(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_GetServersAtAddress_v1); }
+    pub fn SetAppBuildLive(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_SetAppBuildLive_v2); }
+    pub fn UpToDateCheck(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamApps_UpToDateCheck_v1); }
+  };
+  pub const SteamBroadcast = struct {
+    pub fn PlayerStats(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamBroadcast_PlayerStats_v1); }
+    pub fn ViewerHeartbeat(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamBroadcast_ViewerHeartbeat_v1); }
+  };
+  pub const Community = struct {
+    pub fn ReportAbuse(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamCommunity_ReportAbuse_v1); }
+  };
+  pub const Directory = struct {
+    pub fn GetCMList(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamDirectory_GetCMList_v1); }
+    pub fn GetCMListForConnect(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamDirectory_GetCMListForConnect_v1); }
+    pub fn GetSteamPipeDomains(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamDirectory_GetSteamPipeDomains_v1); }
+  };
+  pub const Economy = struct {
+    pub fn CanTrade(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamEconomy_CanTrade_v1); }
+    pub fn FinalizeAssetTransaction(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamEconomy_FinalizeAssetTransaction_v1); }
+    pub fn GetAssetClassInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamEconomy_GetAssetClassInfo_v1); }
+    pub fn GetAssetPrices(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamEconomy_GetAssetPrices_v1); }
+    pub fn GetExportedAssetsForUser(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamEconomy_GetExportedAssetsForUser_v1); }
+    pub fn GetMarketPrices(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamEconomy_GetMarketPrices_v1); }
+    pub fn StartAssetTransaction(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamEconomy_StartAssetTransaction_v1); }
+    pub fn StartTrade(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamEconomy_StartTrade_v1); }
+  };
+  pub const GameServerStats = struct {
+    pub fn GetGameServerPlayerStatsForGame(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamGameServerStats_GetGameServerPlayerStatsForGame_v1); }
+  };
+  pub const Leaderboards = struct {
+    pub fn DeleteLeaderboard(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamLeaderboards_DeleteLeaderboard_v1); }
+    pub fn DeleteLeaderboardScore(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamLeaderboards_DeleteLeaderboardScore_v1); }
+    pub fn FindOrCreateLeaderboard(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamLeaderboards_FindOrCreateLeaderboard_v2); }
+    pub fn GetLeaderboardEntries(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamLeaderboards_GetLeaderboardEntries_v1); }
+    pub fn GetLeaderboardsForGame(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamLeaderboards_GetLeaderboardsForGame_v2); }
+    pub fn ResetLeaderboard(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamLeaderboards_ResetLeaderboard_v1); }
+    pub fn SetLeaderboardScore(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamLeaderboards_SetLeaderboardScore_v1); }
+  };
+  pub const MicroTxn = struct {
+    pub fn AdjustAgreement(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_AdjustAgreement_v1); }
+    pub fn CancelAgreement(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_CancelAgreement_v1); }
+    pub fn FinalizeTxn(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_FinalizeTxn_v2); }
+    pub fn GetReport(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_GetReport_v5); }
+    pub fn GetUserAgreementInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_GetUserAgreementInfo_v2); }
+    pub fn GetUserInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_GetUserInfo_v2); }
+    pub fn InitTxn(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_InitTxn_v3); }
+    pub fn ProcessAgreement(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_ProcessAgreement_v1); }
+    pub fn QueryTxn(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_QueryTxn_v3); }
+    pub fn RefundTxn(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxn_RefundTxn_v2); }
+  };
+  pub const MicroTxnSandbox = struct {
+    pub fn AdjustAgreement(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_AdjustAgreement_v1); }
+    pub fn CancelAgreement(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_CancelAgreement_v1); }
+    pub fn FinalizeTxn(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_FinalizeTxn_v2); }
+    pub fn GetReport(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_GetReport_v5); }
+    pub fn GetUserAgreementInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_GetUserAgreementInfo_v2); }
+    pub fn GetUserInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_GetUserInfo_v2); }
+    pub fn InitTxn(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_InitTxn_v3); }
+    pub fn ProcessAgreement(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_ProcessAgreement_v1); }
+    pub fn QueryTxn(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_QueryTxn_v3); }
+    pub fn RefundTxn(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamMicroTxnSandbox_RefundTxn_v2); }
+  };
+  pub const News = struct {
+    pub fn GetNewsForAppV1(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamNews_GetNewsForApp_v1); }
+    pub fn GetNewsForApp(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamNews_GetNewsForApp_v2); }
+    pub fn GetNewsForAppAuthed(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamNews_GetNewsForAppAuthed_v2); }
+  };
+  pub const PublishedItemSearch = struct {
+    pub fn RankedByPublicationOrder(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamPublishedItemSearch_RankedByPublicationOrder_v1); }
+    pub fn RankedByTrend(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamPublishedItemSearch_RankedByTrend_v1); }
+    pub fn RankedByVote(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamPublishedItemSearch_RankedByVote_v1); }
+    pub fn ResultSetSummary(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamPublishedItemSearch_ResultSetSummary_v1); }
+  };
+  pub const PublishedItemVoting = struct {
+    pub fn ItemVoteSummary(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamPublishedItemVoting_ItemVoteSummary_v1); }
+    pub fn UserVoteSummary(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamPublishedItemVoting_UserVoteSummary_v1); }
+  };
+  pub const RemoteStorage = struct {
+    pub fn EnumerateUserSubscribedFiles(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamRemoteStorage_EnumerateUserSubscribedFiles_v1); }
+    pub fn GetCollectionDetails(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamRemoteStorage_GetCollectionDetails_v1); }
+    pub fn GetPublishedFileDetails(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamRemoteStorage_GetPublishedFileDetails_v1); }
+    pub fn GetUGCFileDetails(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamRemoteStorage_GetUGCFileDetails_v1); }
+    pub fn SetUGCUsedByGC(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamRemoteStorage_SetUGCUsedByGC_v1); }
+    pub fn SubscribePublishedFile(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamRemoteStorage_SubscribePublishedFile_v1); }
+    pub fn UnsubscribePublishedFile(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamRemoteStorage_UnsubscribePublishedFile_v1); }
+  };
+  pub const User = struct {
+    pub fn CheckAppOwnership(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUser_CheckAppOwnership_v4); }
+    pub fn GetAppPriceInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUser_GetAppPriceInfo_v1); }
+    pub fn GetDeletedSteamIDs(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUser_GetDeletedSteamIDs_v1); }
+    pub fn GetFriendList(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUser_GetFriendList_v1); }
+    pub fn GetPlayerBans(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUser_GetPlayerBans_v1); }
+    pub fn GetPlayerSummaries(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUser_GetPlayerSummaries_v2); }
+    pub fn GetPublisherAppOwnership(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUser_GetPublisherAppOwnership_v4); }
+    pub fn GetUserGroupList(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUser_GetUserGroupList_v1); }
+    pub fn ResolveVanityURL(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUser_ResolveVanityURL_v1); }
+  };
+  pub const UserAuth = struct {
+    pub fn AuthenticateUser(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserAuth_AuthenticateUser_v1); }
+    pub fn AuthenticateUserTicket(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserAuth_AuthenticateUserTicket_v1); }
+  };
+  pub const UserOAuth = struct {
+    pub fn GetTokenDetails(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserOAuth_GetTokenDetails_v1); }
+  };
+  pub const UserStats = struct {
+    pub fn GetGlobalAchievementPercentagesForAppV1(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserStats_GetGlobalAchievementPercentagesForApp_v1); }
+    pub fn GetGlobalAchievementPercentagesForApp(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserStats_GetGlobalAchievementPercentagesForApp_v2); }
+    pub fn GetGlobalStatsForGame(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserStats_GetGlobalStatsForGame_v1); }
+    pub fn GetNumberOfCurrentPlayers(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserStats_GetNumberOfCurrentPlayers_v1); }
+    pub fn GetPlayerAchievements(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserStats_GetPlayerAchievements_v1); }
+    pub fn GetSchemaForGame(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserStats_GetSchemaForGame_v2); }
+    pub fn GetUserStatsForGame(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserStats_GetUserStatsForGame_v2); }
+    pub fn SetUserStatsForGame(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamUserStats_SetUserStatsForGame_v1); }
+  };
+  pub const Utils = struct {
+    pub fn GetServerInfo(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamWebAPIUtil_GetServerInfo_v1); }
+    pub fn GetSupportedAPIList(request: ?*anyopaque) i32 { return base.WebSend(request, base.ISteamWebAPIUtil_GetSupportedAPIList_v1); }
+  };
+  pub const Store = struct {
+    pub fn GetAppList(request: ?*anyopaque) i32 { return base.WebSend(request, base.IStoreService_GetAppList_v1); }
+    pub fn GetGamesFollowed(request: ?*anyopaque) i32 { return base.WebSend(request, base.IStoreService_GetGamesFollowed_v1); }
+    pub fn GetGamesFollowedCount(request: ?*anyopaque) i32 { return base.WebSend(request, base.IStoreService_GetGamesFollowedCount_v1); }
+    pub fn GetRecommendedTagsForUser(request: ?*anyopaque) i32 { return base.WebSend(request, base.IStoreService_GetRecommendedTagsForUser_v1); }
+  };
+  pub const TFSystem_440 = struct {
+    pub fn GetWorldStatus(request: ?*anyopaque) i32 { return base.WebSend(request, base.ITFSystem_440_GetWorldStatus_v1); }
+  };
+  pub const UserReviews = struct {
+    pub fn GetAppReviews(request: ?*anyopaque) i32 { return base.WebSend(request, base.IUserReviewsService_GetAppReviews_v1); }
+  };
+  pub const Wishlist = struct {
+    pub fn GetWishlist(request: ?*anyopaque) i32 { return base.WebSend(request, base.IWishlistService_GetWishlist_v1); }
+    pub fn GetWishlistItemCount(request: ?*anyopaque) i32 { return base.WebSend(request, base.IWishlistService_GetWishlistItemCount_v1); }
+    pub fn GetWishlistSortedFiltered(request: ?*anyopaque) i32 { return base.WebSend(request, base.IWishlistService_GetWishlistSortedFiltered_v1); }
+  };
+  pub const Workshop = struct {
+    pub fn GetFinalizedContributors(request: ?*anyopaque) i32 { return base.WebSend(request, base.IWorkshopService_GetFinalizedContributors_v1); }
+    pub fn GetItemDailyRevenue(request: ?*anyopaque) i32 { return base.WebSend(request, base.IWorkshopService_GetItemDailyRevenue_v1); }
+    pub fn PopulateItemDescriptions(request: ?*anyopaque) i32 { return base.WebSend(request, base.IWorkshopService_PopulateItemDescriptions_v1); }
+    pub fn SetItemPaymentRules(request: ?*anyopaque) i32 { return base.WebSend(request, base.IWorkshopService_SetItemPaymentRules_v1); }
+  };
+};

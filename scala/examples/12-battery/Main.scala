@@ -1,10 +1,10 @@
-import org.opensteamworks.scalaapi.OpenSteamworks._
+import org.opensteamworks.Steam
 
 object Main {
   def main(args: Array[String]): Unit = {
-    withSteam { _ =>
-      println("Battery: " + java.lang.Byte.toUnsignedInt(native.ISteamUtils_GetCurrentBatteryPower()))
-      println("Big Picture: " + native.ISteamUtils_IsSteamInBigPictureMode())
+    scala.util.Using.resource(Steam.Session.Init()) { _ =>
+      println("Battery: " + java.lang.Byte.toUnsignedInt(Steam.Session.Utils.GetCurrentBatteryPower()))
+      println("Big Picture: " + Steam.Session.Utils.IsSteamInBigPictureMode())
     }
   }
 }

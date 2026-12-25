@@ -1,8 +1,7 @@
 Imports OpenSteamworks
-Imports OpenSteamworks.VisualBasic
 
 Module Program
     Sub Main()
-        Console.WriteLine(Steam.Request(Web.ISteamWebAPIUtil_GetServerInfo_v1))
+        Console.WriteLine(Steam.Web.Utils.GetServerInfo())
     End Sub
 End Module

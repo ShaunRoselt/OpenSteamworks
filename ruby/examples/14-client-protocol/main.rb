@@ -1,11 +1,11 @@
-require_relative '../../protocol'
+require_relative '../../steam'
 
-OpenSteamworks::SteamProtocol.open do |client|
-  puts JSON.generate(client.request(method: 'catalog', service: 'PublishedFile'))
-  puts JSON.generate(client.request(method: 'describe', operation: 'PublishedFile.Vote'))
-  puts JSON.generate(client.request(method: 'catalog', service: 'GameServerClient'))
+Steam.Protocol.Open do |client|
+  puts JSON.generate(Steam.Protocol.Request(client, method: 'Steam.Protocol.Catalog', service: 'PublishedFile'))
+  puts JSON.generate(Steam.Protocol.Request(client, method: 'Steam.Protocol.Describe', operation: 'PublishedFile.Vote'))
+  puts JSON.generate(Steam.Protocol.Request(client, method: 'Steam.Protocol.Catalog', service: 'GameServerClient'))
   if ENV['OPENSTEAMWORKS_PROTOCOL_LIVE'] == '1'
-    puts JSON.generate(client.request(method: 'connect', mode: 'anonymous'))
-    puts JSON.generate(client.request(method: 'app', appId: 480))
+    puts JSON.generate(Steam.Protocol.Request(client, method: 'Steam.Protocol.Connect', mode: 'anonymous'))
+    puts JSON.generate(Steam.Protocol.Request(client, method: 'Steam.Protocol.App', appId: 480))
   end
 end

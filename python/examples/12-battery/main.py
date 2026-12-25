@@ -1,5 +1,5 @@
-import opensteamworks as steam
+from opensteamworks import Steam
 
-with steam.Session() as session:
-    print("Battery:", session.raw.ISteamUtils_GetCurrentBatteryPower())
-    print("Big Picture:", session.raw.ISteamUtils_IsSteamInBigPictureMode())
+with Steam.Session.Init():
+    print("Battery:", Steam.Session.Utils.GetCurrentBatteryPower())
+    print("Big Picture:", Steam.Session.Utils.IsSteamInBigPictureMode())

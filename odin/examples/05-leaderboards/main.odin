@@ -2,24 +2,24 @@ package main
 
 import "core:fmt"
 import "core:os"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    if steam.Init() != 0 {
-        fmt.println(steam.Error())
+    if Steam.Session.Init() != 0 {
+        fmt.println(Steam.Session.Error())
         return
     }
-    defer steam.Shutdown()
-    lookup := steam.ISteamUserStats_FindLeaderboard("Quickest Win")
-    board := steam.WaitForLeaderboard(lookup, 10000)
+    defer Steam.Session.Shutdown()
+    lookup := Steam.Session.Leaderboards.Find("Quickest Win")
+    board := Steam.Session.Leaderboards.WaitForHandle(lookup, 10000)
     if board == 0 {
-        fmt.println("Lookup failed:", steam.Error())
+        fmt.println("Lookup failed:", Steam.Session.Error())
     }
     if board != 0 {
-        fmt.println("Entries:", steam.ISteamUserStats_GetLeaderboardEntryCount(board))
+        fmt.println("Entries:", Steam.Session.Leaderboards.GetEntryCount(board))
         if os.get_env("OPENSTEAMWORKS_EXAMPLE_APPLY", context.temp_allocator) == "1" {
-            upload := steam.UploadBestScore(board, 1200)
-            fmt.println("Global rank:", steam.WaitForLeaderboardRank(upload, 10000))
+            upload := Steam.Session.Leaderboards.UploadBestScore(board, 1200)
+            fmt.println("Global rank:", Steam.Session.Leaderboards.WaitForRank(upload, 10000))
         }
     }
 }

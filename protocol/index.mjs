@@ -51,6 +51,16 @@ export const methods = Object.freeze([
   'appDetails',
   ...serviceMethods,
 ])
+// Both spellings pass through the same validation, permissions and dispatch.
+const qualified = new Map(
+  methods.map((name) => ['Steam.Protocol.' + name[0].toUpperCase() + name.slice(1), name]),
+)
+qualified.set('Steam.Protocol.Friends.GetFriends', 'FriendsList.GetFriendsList')
+function resolveName(name) {
+  if (typeof name !== 'string' || !name.startsWith('Steam.Protocol.')) return name
+  return qualified.get(name) ?? name.slice('Steam.Protocol.'.length)
+}
+
 const states = ['Offline', 'Online', 'Busy', 'Away', 'Snooze', 'LookingToTrade', 'LookingToPlay', 'Invisible']
 const relationships = [
   'none',
@@ -515,6 +525,8 @@ export function createProtocol(transport = provider) {
         input && typeof input === 'object' && !Array.isArray(input) && typeof input.method === 'string',
         'Unknown method',
       )
+      const resolved = resolveName(input.method)
+      if (resolved !== input.method) input = { ...input, method: resolved }
       if (isRestricted(input.method)) throw new Problem('restricted', describe(input.method).reason)
       if (isManaged(input.method)) {
         // Start and poll only this client's own approval. No raw session inputs.
@@ -540,7 +552,7 @@ export function createProtocol(transport = provider) {
       }
       if (method === 'describe') {
         check(typeof input.operation === 'string')
-        return { ok: true, result: describe(input.operation, input.event === true) }
+        return { ok: true, result: describe(resolveName(input.operation), input.event === true) }
       }
       if (method === 'accounts') return { ok: true, result: [...accounts.values()].map((a) => a.status()) }
       const old = accounts.get(account)
@@ -573,5 +585,74 @@ export function createProtocol(transport = provider) {
     for (const account of accounts.values()) account.end()
     accounts.clear()
   }
-  return { request, close, [Symbol.dispose]: close }
+  return {
+    request,
+    close,
+    get closed() {
+      return closed
+    },
+    [Symbol.dispose]: close,
+  }
 }
+
+// One client per owner. Additional independent owners can use createProtocol().
+const services = new Map()
+for (const [qualifiedName, method] of qualified) {
+  const [, , service, operation] = qualifiedName.split('.')
+  if (!operation || !isService(method)) continue
+  if (!services.has(service)) services.set(service, new Map())
+  services.get(service).set(operation, method)
+}
+
+function steamProtocol() {
+  let client
+  function Open() {
+    if (!client || client.closed) client = createProtocol()
+    return client
+  }
+  function connection(account) {
+    const Request = (input) => Open().request(account === undefined ? input : { ...input, account })
+    const api = {
+      Request,
+      Catalog: (service) => Request({ method: 'catalog', service }),
+      Describe: (operation) => Request({ method: 'describe', operation }),
+      App: (appId) => Request({ method: 'app', appId }),
+      Connect: (mode = 'qr') => Request({ method: 'connect', mode }),
+      Status: () => Request({ method: 'status' }),
+      Disconnect: () => Request({ method: 'disconnect' }),
+    }
+    for (const [service, operations] of services) {
+      let calls
+      Object.defineProperty(api, service, {
+        enumerable: true,
+        get() {
+          if (!calls) {
+            calls = Object.create(null)
+            for (const [operation, method] of operations) {
+              calls[operation] = (params = {}, options = {}) =>
+                Request({ method, params, confirm: options.confirm })
+            }
+            Object.freeze(calls)
+          }
+          return calls
+        },
+      })
+    }
+    return api
+  }
+  return Object.freeze(
+    Object.assign(connection(), {
+      Open,
+      Account(name) {
+        if (typeof name !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(name))
+          throw new TypeError('Invalid account label')
+        return Object.freeze(connection(name))
+      },
+      Close() {
+        client?.close()
+        client = undefined
+      },
+    }),
+  )
+}
+export const Steam = Object.freeze({ Protocol: steamProtocol() })

@@ -1,17 +1,16 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-steam = OpenSteamworks.native
-raise steam.Error unless steam.Init.zero?
+raise Steam.Session.Error unless Steam.Session.Init.zero?
 begin
-  count = steam.ISteamUGC_GetNumSubscribedItems(0)
+  count = Steam.Session.Workshop.GetNumSubscribedItems(0)
   puts "Subscriptions: #{count}"
   if count > 0
-    item = steam.FirstSubscribedItem()
+    item = Steam.Session.Workshop.FirstSubscribedItem()
     if item != 0
       puts "Published file ID: #{item}"
-      puts "State flags: #{steam.ISteamUGC_GetItemState(item)}"
+      puts "State flags: #{Steam.Session.Workshop.GetItemState(item)}"
     end
   end
 ensure
-  steam.Shutdown
+  Steam.Session.Shutdown
 end

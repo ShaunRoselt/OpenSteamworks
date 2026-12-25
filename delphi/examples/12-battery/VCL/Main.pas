@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -36,12 +36,12 @@ begin
     begin
       var Report := '';
       try
-        var Session := TSteamSession.Create;
+        Steam.Session.Init();
         try
-          Report := Report + 'Battery: ' + (ISteamUtils_GetCurrentBatteryPower()).ToString + sLineBreak;
-          Report := Report + 'Big Picture: ' + (ISteamUtils_IsSteamInBigPictureMode()).ToString + sLineBreak;
+          Report := Report + 'Battery: ' + (Steam.Session.Utils.GetCurrentBatteryPower()).ToString + sLineBreak;
+          Report := Report + 'Big Picture: ' + (Steam.Session.Utils.IsSteamInBigPictureMode()).ToString + sLineBreak;
         finally
-          Session.Free;
+          Steam.Session.Shutdown();
         end;
       except
         on E: Exception do Report := E.Message;

@@ -63,3 +63,14 @@ func (c *Client) Close() error {
 	c.in = nil
 	return c.cmd.Wait()
 }
+
+// Protocol is also available through the combined steam package.
+type Operations struct{}
+
+var Protocol Operations
+
+func (Operations) Open() (*Client, error) { return Open() }
+func (Operations) Request(client *Client, input any) (json.RawMessage, error) {
+	return client.Request(input)
+}
+func (Operations) Close(client *Client) error { return client.Close() }

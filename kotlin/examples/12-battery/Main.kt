@@ -1,7 +1,6 @@
-import org.opensteamworks.kotlin.native
-import org.opensteamworks.kotlin.withSteam
+import org.opensteamworks.Steam
 
-fun main() = withSteam {
-    println("Battery: " + native.ISteamUtils_GetCurrentBatteryPower().toUByte())
-    println("Big Picture: " + native.ISteamUtils_IsSteamInBigPictureMode())
+fun main() = Steam.Session.Init().use {
+    println("Battery: " + Steam.Session.Utils.GetCurrentBatteryPower().toUByte())
+    println("Big Picture: " + Steam.Session.Utils.IsSteamInBigPictureMode())
 }

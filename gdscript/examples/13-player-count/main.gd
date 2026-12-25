@@ -1,14 +1,13 @@
 extends SceneTree
 
-const Steam = preload("res://Steam.gd")
+const Steam = preload("res://SteamAPI.gd")
 
 func _initialize():
-    var steam = Steam.Bridge.new()
-    if steam.Init() != 0:
-        push_error(steam.Error())
+    if Steam.Session.Init() != 0:
+        push_error(Steam.Session.Error())
         quit(1)
         return
-    var request_id = steam.ISteamUserStats_GetNumberOfCurrentPlayers()
-    print("Current players:", steam.WaitForPlayerCount(request_id, 10000))
-    steam.Shutdown()
+    var request_id = Steam.Session.Stats.GetCurrentPlayers()
+    print("Current players:", Steam.Session.Stats.WaitForPlayerCount(request_id, 10000))
+    Steam.Session.Shutdown()
     quit()

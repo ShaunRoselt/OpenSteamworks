@@ -1,14 +1,13 @@
 extends SceneTree
 
-const Steam = preload("res://Steam.gd")
+const Steam = preload("res://SteamAPI.gd")
 
 func _initialize():
-    var steam = Steam.Bridge.new()
-    if steam.Init() != 0:
-        push_error(steam.Error())
+    if Steam.Session.Init() != 0:
+        push_error(Steam.Session.Error())
         quit(1)
         return
-    print("Game language:", steam.ISteamApps_GetCurrentGameLanguage())
-    print("Steam language:", steam.ISteamUtils_GetSteamUILanguage())
-    steam.Shutdown()
+    print("Game language:", Steam.Session.Apps.GetCurrentGameLanguage())
+    print("Steam language:", Steam.Session.Utils.GetSteamUILanguage())
+    Steam.Session.Shutdown()
     quit()

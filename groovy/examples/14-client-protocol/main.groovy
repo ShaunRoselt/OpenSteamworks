@@ -1,9 +1,11 @@
-Protocol.withClient { client ->
-    println client.request('{"method":"catalog","service":"PublishedFile"}')
-    println client.request('{"method":"describe","operation":"PublishedFile.Vote"}')
-    println client.request('{"method":"catalog","service":"GameServerClient"}')
+import org.opensteamworks.Steam
+
+Steam.Protocol.Open().withCloseable { client ->
+    println Steam.Protocol.Request(client, '{"method":"Steam.Protocol.Catalog","service":"PublishedFile"}')
+    println Steam.Protocol.Request(client, '{"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"}')
+    println Steam.Protocol.Request(client, '{"method":"Steam.Protocol.Catalog","service":"GameServerClient"}')
     if (System.getenv('OPENSTEAMWORKS_PROTOCOL_LIVE') == '1') {
-        println client.request('{"method":"connect","mode":"anonymous"}')
-        println client.request('{"method":"app","appId":480}')
+        println Steam.Protocol.Request(client, '{"method":"Steam.Protocol.Connect","mode":"anonymous"}')
+        println Steam.Protocol.Request(client, '{"method":"Steam.Protocol.App","appId":480}')
     }
 }

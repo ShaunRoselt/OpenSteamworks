@@ -1,5 +1,5 @@
 open Steam
 
-let () = with_steam (fun () ->
-  Printf.printf "Player: %s\n" (osw_ISteamFriends_GetPersonaName ());
+let () = Steam.Session.withSession (fun () ->
+  Printf.printf "Player: %s\n" (Steam.Session.Friends.getPersonaName ());
   ())

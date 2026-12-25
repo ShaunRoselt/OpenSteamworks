@@ -1,17 +1,17 @@
-import org.opensteamworks.*;
+import org.opensteamworks.Steam;
 
 void main() {
-    try (var session = new Client()) {
-        IO.println("Enabled for account: " + Steam.API.ISteamRemoteStorage_IsCloudEnabledForAccount());
-        IO.println("Enabled for game: " + Steam.API.ISteamRemoteStorage_IsCloudEnabledForApp());
-        IO.println("Files: " + Steam.API.ISteamRemoteStorage_GetFileCount());
+    try (var session = Steam.Session.Init()) {
+        IO.println("Enabled for account: " + Steam.Session.Cloud.IsCloudEnabledForAccount());
+        IO.println("Enabled for game: " + Steam.Session.Cloud.IsCloudEnabledForApp());
+        IO.println("Files: " + Steam.Session.Cloud.GetFileCount());
         if ("1".equals(System.getenv("OPENSTEAMWORKS_EXAMPLE_APPLY"))) {
-            IO.println("New save created: " + Steam.API.CloudWriteNewText("opensteamworks-lesson.txt", "level=3"));
+            IO.println("New save created: " + Steam.Session.Cloud.WriteNewText("opensteamworks-lesson.txt", "level=3"));
         }
-        var exists = Steam.API.ISteamRemoteStorage_FileExists("opensteamworks-lesson.txt");
+        var exists = Steam.Session.Cloud.FileExists("opensteamworks-lesson.txt");
         IO.println("Example save exists: " + exists);
         if (exists != 0) {
-            IO.println("Save: " + Steam.API.CloudReadText("opensteamworks-lesson.txt"));
+            IO.println("Save: " + Steam.Session.Cloud.ReadText("opensteamworks-lesson.txt"));
         }
     }
 }

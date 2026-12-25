@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__.'/../../OpenSteamworks.php';
-use OpenSteamworks\Library;
+require_once __DIR__.'/../../Steam.php';
+use OpenSteamworks\Steam;
 
-echo Library::native()->Version(), PHP_EOL;
+echo Steam::$Session->Version(), PHP_EOL;

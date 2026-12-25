@@ -5,7 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, System.Threading,
   Vcl.Forms, Vcl.Controls, Vcl.StdCtrls,
-  OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+  SteamAPI;
 
 type
   TMainForm = class(TForm)
@@ -31,7 +31,7 @@ begin
     begin
       var Reply: string;
       try
-        Reply := string(WebRequest(ISteamWebAPIUtil_GetServerInfo_v1));
+        Reply := Steam.Web.Utils.GetServerInfo();
       except
         on E: Exception do Reply := E.Message;
       end;

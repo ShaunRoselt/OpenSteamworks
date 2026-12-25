@@ -1,14 +1,14 @@
 package main
 
 import "core:fmt"
-import steam "../../native"
+import Steam "../../steam"
 
 main :: proc() {
-    if steam.Init() != 0 {
-        fmt.println(steam.Error())
+    if Steam.Session.Init() != 0 {
+        fmt.println(Steam.Session.Error())
         return
     }
-    defer steam.Shutdown()
-    request_id := steam.ISteamUserStats_GetNumberOfCurrentPlayers()
-    fmt.println("Current players:", steam.WaitForPlayerCount(request_id, 10000))
+    defer Steam.Session.Shutdown()
+    request_id := Steam.Session.Stats.GetCurrentPlayers()
+    fmt.println("Current players:", Steam.Session.Stats.WaitForPlayerCount(request_id, 10000))
 }

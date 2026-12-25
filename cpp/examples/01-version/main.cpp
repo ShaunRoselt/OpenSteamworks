@@ -1,6 +1,6 @@
-#include "opensteamworks.hpp"
+#include "../../steam.h"
 #include <iostream>
 
 int main() {
-    std::cout << osw_Version() << '\n';
+    std::cout << Steam.Session.Version() << '\n';
 }

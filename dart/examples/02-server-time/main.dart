@@ -2,6 +2,6 @@ import 'dart:convert';
 import 'package:opensteamworks/opensteamworks.dart';
 
 void main() {
-  final bytes = web().request(Web.ISteamWebAPIUtil_GetServerInfo_v1);
+  final bytes = Steam.Web.Utils.GetServerInfo();
   print(utf8.decode(bytes));
 }

@@ -1,12 +1,11 @@
 <?php
-require_once __DIR__.'/../../OpenSteamworks.php';
-use OpenSteamworks\Library;
+require_once __DIR__.'/../../Steam.php';
+use OpenSteamworks\Steam;
 
-$steam = Library::native();
-if ($steam->Init() !== 0) throw new RuntimeException($steam->Error());
+if (Steam::$Session->Init() !== 0) throw new RuntimeException(Steam::$Session->Error());
 try {
-    $requestId = $steam->ISteamUserStats_GetNumberOfCurrentPlayers();
-    echo "Current players: ", $steam->WaitForPlayerCount($requestId, 10000), PHP_EOL;
+    $requestId = Steam::$Session->Stats->GetCurrentPlayers();
+    echo "Current players: ", Steam::$Session->Stats->WaitForPlayerCount($requestId, 10000), PHP_EOL;
 } finally {
-    $steam->Shutdown();
+    Steam::$Session->Shutdown();
 }

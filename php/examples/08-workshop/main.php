@@ -1,19 +1,18 @@
 <?php
-require_once __DIR__.'/../../OpenSteamworks.php';
-use OpenSteamworks\Library;
+require_once __DIR__.'/../../Steam.php';
+use OpenSteamworks\Steam;
 
-$steam = Library::native();
-if ($steam->Init() !== 0) throw new RuntimeException($steam->Error());
+if (Steam::$Session->Init() !== 0) throw new RuntimeException(Steam::$Session->Error());
 try {
-    $count = $steam->ISteamUGC_GetNumSubscribedItems(0);
+    $count = Steam::$Session->Workshop->GetNumSubscribedItems(0);
     echo "Subscriptions: ", $count, PHP_EOL;
     if ($count > 0) {
-        $item = $steam->FirstSubscribedItem();
+        $item = Steam::$Session->Workshop->FirstSubscribedItem();
         if ($item != 0) {
             echo "Published file ID: ", $item, PHP_EOL;
-            echo "State flags: ", $steam->ISteamUGC_GetItemState($item), PHP_EOL;
+            echo "State flags: ", Steam::$Session->Workshop->GetItemState($item), PHP_EOL;
         }
     }
 } finally {
-    $steam->Shutdown();
+    Steam::$Session->Shutdown();
 }

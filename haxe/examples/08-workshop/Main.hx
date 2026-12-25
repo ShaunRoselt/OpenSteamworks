@@ -1,20 +1,20 @@
 class Main {
     static function main() {
-        final steam = OpenSteamworks.init();
+        Steam.Session.Init();
         try {
-            final count = steam.raw.ISteamUGC_GetNumSubscribedItems(0);
-            trace("Subscriptions: " + count);
+            final count = Steam.Session.Workshop.GetNumSubscribedItems(0);
+            trace("Subscriptions: " + Std.string(count));
             if (count > 0) {
-                final item = steam.raw.FirstSubscribedItem();
+                final item = Steam.Session.Workshop.FirstSubscribedItem();
                 if (item != 0) {
-                    trace("Published file ID: " + item);
-                    trace("State flags: " + steam.raw.ISteamUGC_GetItemState(item));
+                    trace("Published file ID: " + Std.string(item));
+                    trace("State flags: " + Std.string(Steam.Session.Workshop.GetItemState(item)));
                 }
             }
         } catch (error:Dynamic) {
-            steam.close();
+            Steam.Session.Shutdown();
             throw error;
         }
-        steam.close();
+        Steam.Session.Shutdown();
     }
 }

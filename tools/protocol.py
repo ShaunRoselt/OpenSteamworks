@@ -94,10 +94,22 @@ def launch(lang, lib, live):
             f"res://examples/{LESSON}/main.gd",
         )
     elif lang == "haxe":
-        run("haxe", "-cp", binding, "-cp", src, "-main", "Main", "-js", out / "main.cjs")
+        run(
+            "haxe",
+            "-D",
+            "osw_protocol_example",
+            "-cp",
+            binding,
+            "-cp",
+            src,
+            "-main",
+            "Main",
+            "-js",
+            out / "main.cjs",
+        )
         run(node, out / "main.cjs")
     elif lang in JVM:
-        run("javac", "-d", out, ROOT / "java/src/main/java/org/opensteamworks/SteamProtocol.java")
+        run("javac", "-d", out, *(ROOT / "java/src/main/java/org/opensteamworks").glob("*.java"))
         if lang == "java":
             run("java", "-cp", out, src / "Main.java")
         elif lang == "kotlin":
@@ -163,8 +175,17 @@ def launch(lang, lib, live):
     elif lang == "go":
         run("go", "run", "./examples/" + LESSON, cwd=folder)
     elif lang == "rust":
-        run("rustc", "--edition=2024", src / "main.rs", "-o", exe)
-        run(exe)
+        run(
+            "cargo",
+            "run",
+            "--quiet",
+            "--no-default-features",
+            "--features",
+            "protocol",
+            "--example",
+            LESSON,
+            cwd=folder,
+        )
     elif lang == "dart":
         run("dart", src / "main.dart")
     elif lang == "pascal":

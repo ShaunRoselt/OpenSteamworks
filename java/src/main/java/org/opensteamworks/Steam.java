@@ -9958,4 +9958,2648 @@ public final class Steam {
             throw Bridge.failure(error);
         }
     }
+
+  // Steam entry point
+  public static final class Session {
+      public static int Version() { return Steam.API.Version(); }
+      public static void PumpFor(int p0) { Steam.API.PumpFor(p0); }
+      public static org.opensteamworks.Client Init() { return new org.opensteamworks.Client(); }
+      public static int InitServer(int p0, short p1, short p2, int p3, String p4) { return Steam.API.InitServer(p0, p1, p2, p3, p4); }
+      public static void Shutdown() { Steam.API.Shutdown(); }
+      public static byte RestartAppIfNecessary(int p0) { return Steam.API.RestartAppIfNecessary(p0); }
+      public static byte IsSteamRunning() { return Steam.API.IsSteamRunning(); }
+      public static String Error() { return Steam.API.Error(); }
+      public static void ReleaseCurrentThreadMemory() { Steam.API.ReleaseCurrentThreadMemory(); }
+      public static MemorySegment ResponsesCreate() { return Steam.API.ResponsesCreate(); }
+      public static void ResponsesFree(MemorySegment p0) { Steam.API.ResponsesFree(p0); }
+      public static MemorySegment ResponsesInterface(MemorySegment p0, int p1) { return Steam.API.ResponsesInterface(p0, p1); }
+      public static int ResponsesNext(MemorySegment p0) { return Steam.API.ResponsesNext(p0); }
+      public static MemorySegment ResponseRequest(MemorySegment p0) { return Steam.API.ResponseRequest(p0); }
+      public static MemorySegment ResponseServer(MemorySegment p0) { return Steam.API.ResponseServer(p0); }
+      public static String ResponseName(MemorySegment p0) { return Steam.API.ResponseName(p0); }
+      public static String ResponseText(MemorySegment p0) { return Steam.API.ResponseText(p0); }
+      public static int ResponseValue(MemorySegment p0) { return Steam.API.ResponseValue(p0); }
+      public static float ResponseSeconds(MemorySegment p0) { return Steam.API.ResponseSeconds(p0); }
+      public static long ResponseUser(MemorySegment p0) { return Steam.API.ResponseUser(p0); }
+      public static String GetSteamInstallPath() { return Steam.API.GetSteamInstallPath(); }
+      public static void SetTryCatchCallbacks(byte p0) { Steam.API.SetTryCatchCallbacks(p0); }
+      public static void WriteMiniDump(int p0, MemorySegment p1, int p2) { Steam.API.WriteMiniDump(p0, p1, p2); }
+      public static void SetMiniDumpComment(String p0) { Steam.API.SetMiniDumpComment(p0); }
+      public static int Pipe() { return Steam.API.Pipe(); }
+      public static int UserHandle() { return Steam.API.UserHandle(); }
+      public static void RunCallbacks() { Steam.API.RunFrame(); }
+      public static int Poll() { return Steam.API.Poll(); }
+      public static MemorySegment EventData() { return Steam.API.EventData(); }
+      public static int EventSize() { return Steam.API.EventSize(); }
+      public static long EventCall() { return Steam.API.EventCall(); }
+      public static byte EventFailed() { return Steam.API.EventFailed(); }
+      public static int SizeOf(String p0) { return Steam.API.SizeOf(p0); }
+      public static int OffsetOf(String p0, String p1) { return Steam.API.OffsetOf(p0, p1); }
+      public static int FieldSize(String p0, String p1) { return Steam.API.FieldSize(p0, p1); }
+      public static long Constant(String p0) { return Steam.API.Constant(p0); }
+    public static final class Achievements {
+      public static int GetState(String p0) { return Steam.API.AchievementState(p0); }
+      public static byte Unlock(String p0) { return Steam.API.ISteamUserStats_SetAchievement(p0); }
+      public static byte Clear(String p0) { return Steam.API.ISteamUserStats_ClearAchievement(p0); }
+      public static int GetCount() { return Steam.API.ISteamUserStats_GetNumAchievements(); }
+    }
+    public static final class Stats {
+      public static byte WaitForStored(int p0) { return Steam.API.WaitForStatsStored(p0); }
+      public static int WaitForPlayerCount(long p0, int p1) { return Steam.API.WaitForPlayerCount(p0, p1); }
+      public static byte GetStatInt32(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetStatInt32(p0, p1); }
+      public static byte GetStatFloat(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetStatFloat(p0, p1); }
+      public static byte SetStatInt32(String p0, int p1) { return Steam.API.ISteamUserStats_SetStatInt32(p0, p1); }
+      public static byte SetStatFloat(String p0, float p1) { return Steam.API.ISteamUserStats_SetStatFloat(p0, p1); }
+      public static byte UpdateAvgRateStat(String p0, float p1, double p2) { return Steam.API.ISteamUserStats_UpdateAvgRateStat(p0, p1, p2); }
+      public static byte GetAchievement(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetAchievement(p0, p1); }
+      public static byte GetAchievementAndUnlockTime(String p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetAchievementAndUnlockTime(p0, p1, p2); }
+      public static byte StoreStats() { return Steam.API.ISteamUserStats_StoreStats(); }
+      public static int GetAchievementIcon(String p0) { return Steam.API.ISteamUserStats_GetAchievementIcon(p0); }
+      public static String GetAchievementDisplayAttribute(String p0, String p1) { return Steam.API.ISteamUserStats_GetAchievementDisplayAttribute(p0, p1); }
+      public static byte IndicateAchievementProgress(String p0, int p1, int p2) { return Steam.API.ISteamUserStats_IndicateAchievementProgress(p0, p1, p2); }
+      public static String GetAchievementName(int p0) { return Steam.API.ISteamUserStats_GetAchievementName(p0); }
+      public static long RequestUserStats(long p0) { return Steam.API.ISteamUserStats_RequestUserStats(p0); }
+      public static byte GetUserStatInt32(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetUserStatInt32(p0, p1, p2); }
+      public static byte GetUserStatFloat(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetUserStatFloat(p0, p1, p2); }
+      public static byte GetUserAchievement(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetUserAchievement(p0, p1, p2); }
+      public static byte GetUserAchievementAndUnlockTime(long p0, String p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamUserStats_GetUserAchievementAndUnlockTime(p0, p1, p2, p3); }
+      public static byte ResetAllStats(byte p0) { return Steam.API.ISteamUserStats_ResetAllStats(p0); }
+      public static long FindOrCreateLeaderboard(String p0, int p1, int p2) { return Steam.API.ISteamUserStats_FindOrCreateLeaderboard(p0, p1, p2); }
+      public static String GetLeaderboardName(long p0) { return Steam.API.ISteamUserStats_GetLeaderboardName(p0); }
+      public static int GetLeaderboardSortMethod(long p0) { return Steam.API.ISteamUserStats_GetLeaderboardSortMethod(p0); }
+      public static int GetLeaderboardDisplayType(long p0) { return Steam.API.ISteamUserStats_GetLeaderboardDisplayType(p0); }
+      public static long DownloadLeaderboardEntries(long p0, int p1, int p2, int p3) { return Steam.API.ISteamUserStats_DownloadLeaderboardEntries(p0, p1, p2, p3); }
+      public static long DownloadLeaderboardEntriesForUsers(long p0, MemorySegment p1, int p2) { return Steam.API.ISteamUserStats_DownloadLeaderboardEntriesForUsers(p0, p1, p2); }
+      public static byte GetDownloadedLeaderboardEntry(long p0, int p1, MemorySegment p2, MemorySegment p3, int p4) { return Steam.API.ISteamUserStats_GetDownloadedLeaderboardEntry(p0, p1, p2, p3, p4); }
+      public static long UploadLeaderboardScore(long p0, int p1, int p2, MemorySegment p3, int p4) { return Steam.API.ISteamUserStats_UploadLeaderboardScore(p0, p1, p2, p3, p4); }
+      public static long AttachLeaderboardUGC(long p0, long p1) { return Steam.API.ISteamUserStats_AttachLeaderboardUGC(p0, p1); }
+      public static long GetCurrentPlayers() { return Steam.API.ISteamUserStats_GetNumberOfCurrentPlayers(); }
+      public static long RequestGlobalAchievementPercentages() { return Steam.API.ISteamUserStats_RequestGlobalAchievementPercentages(); }
+      public static int GetMostAchievedAchievementInfo(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamUserStats_GetMostAchievedAchievementInfo(p0, p1, p2, p3); }
+      public static int GetNextMostAchievedAchievementInfo(int p0, MemorySegment p1, int p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamUserStats_GetNextMostAchievedAchievementInfo(p0, p1, p2, p3, p4); }
+      public static byte GetAchievementAchievedPercent(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetAchievementAchievedPercent(p0, p1); }
+      public static long RequestGlobalStats(int p0) { return Steam.API.ISteamUserStats_RequestGlobalStats(p0); }
+      public static byte GetGlobalStatInt64(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetGlobalStatInt64(p0, p1); }
+      public static byte GetGlobalStatDouble(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetGlobalStatDouble(p0, p1); }
+      public static int GetGlobalStatHistoryInt64(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamUserStats_GetGlobalStatHistoryInt64(p0, p1, p2); }
+      public static int GetGlobalStatHistoryDouble(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamUserStats_GetGlobalStatHistoryDouble(p0, p1, p2); }
+      public static byte GetAchievementProgressLimitsInt32(String p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetAchievementProgressLimitsInt32(p0, p1, p2); }
+      public static byte GetAchievementProgressLimitsFloat(String p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetAchievementProgressLimitsFloat(p0, p1, p2); }
+    }
+    public static final class Leaderboards {
+      public static long WaitForHandle(long p0, int p1) { return Steam.API.WaitForLeaderboard(p0, p1); }
+      public static long UploadBestScore(long p0, int p1) { return Steam.API.UploadBestScore(p0, p1); }
+      public static int WaitForRank(long p0, int p1) { return Steam.API.WaitForLeaderboardRank(p0, p1); }
+      public static long Find(String p0) { return Steam.API.ISteamUserStats_FindLeaderboard(p0); }
+      public static int GetEntryCount(long p0) { return Steam.API.ISteamUserStats_GetLeaderboardEntryCount(p0); }
+    }
+    public static final class Cloud {
+      public static byte WriteNewText(String p0, String p1) { return Steam.API.CloudWriteNewText(p0, p1); }
+      public static String ReadText(String p0) { return Steam.API.CloudReadText(p0); }
+      public static byte WriteFile(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileWrite(p0, p1, p2); }
+      public static int ReadFile(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileRead(p0, p1, p2); }
+      public static long FileWriteAsync(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileWriteAsync(p0, p1, p2); }
+      public static long FileReadAsync(String p0, int p1, int p2) { return Steam.API.ISteamRemoteStorage_FileReadAsync(p0, p1, p2); }
+      public static byte FileReadAsyncComplete(long p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileReadAsyncComplete(p0, p1, p2); }
+      public static byte FileForget(String p0) { return Steam.API.ISteamRemoteStorage_FileForget(p0); }
+      public static byte FileDelete(String p0) { return Steam.API.ISteamRemoteStorage_FileDelete(p0); }
+      public static long FileShare(String p0) { return Steam.API.ISteamRemoteStorage_FileShare(p0); }
+      public static byte SetSyncPlatforms(String p0, int p1) { return Steam.API.ISteamRemoteStorage_SetSyncPlatforms(p0, p1); }
+      public static long FileWriteStreamOpen(String p0) { return Steam.API.ISteamRemoteStorage_FileWriteStreamOpen(p0); }
+      public static byte FileWriteStreamWriteChunk(long p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileWriteStreamWriteChunk(p0, p1, p2); }
+      public static byte FileWriteStreamClose(long p0) { return Steam.API.ISteamRemoteStorage_FileWriteStreamClose(p0); }
+      public static byte FileWriteStreamCancel(long p0) { return Steam.API.ISteamRemoteStorage_FileWriteStreamCancel(p0); }
+      public static byte FileExists(String p0) { return Steam.API.ISteamRemoteStorage_FileExists(p0); }
+      public static byte FilePersisted(String p0) { return Steam.API.ISteamRemoteStorage_FilePersisted(p0); }
+      public static int GetFileSize(String p0) { return Steam.API.ISteamRemoteStorage_GetFileSize(p0); }
+      public static long GetFileTimestamp(String p0) { return Steam.API.ISteamRemoteStorage_GetFileTimestamp(p0); }
+      public static int GetSyncPlatforms(String p0) { return Steam.API.ISteamRemoteStorage_GetSyncPlatforms(p0); }
+      public static int GetFileCount() { return Steam.API.ISteamRemoteStorage_GetFileCount(); }
+      public static String GetFileNameAndSize(int p0, MemorySegment p1) { return Steam.API.ISteamRemoteStorage_GetFileNameAndSize(p0, p1); }
+      public static byte GetQuota(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamRemoteStorage_GetQuota(p0, p1); }
+      public static byte IsCloudEnabledForAccount() { return Steam.API.ISteamRemoteStorage_IsCloudEnabledForAccount(); }
+      public static byte IsCloudEnabledForApp() { return Steam.API.ISteamRemoteStorage_IsCloudEnabledForApp(); }
+      public static void SetCloudEnabledForApp(byte p0) { Steam.API.ISteamRemoteStorage_SetCloudEnabledForApp(p0); }
+      public static long UGCDownload(long p0, int p1) { return Steam.API.ISteamRemoteStorage_UGCDownload(p0, p1); }
+      public static byte GetUGCDownloadProgress(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamRemoteStorage_GetUGCDownloadProgress(p0, p1, p2); }
+      public static byte GetUGCDetails(long p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamRemoteStorage_GetUGCDetails(p0, p1, p2, p3, p4); }
+      public static int UGCRead(long p0, MemorySegment p1, int p2, int p3, int p4) { return Steam.API.ISteamRemoteStorage_UGCRead(p0, p1, p2, p3, p4); }
+      public static int GetCachedUGCCount() { return Steam.API.ISteamRemoteStorage_GetCachedUGCCount(); }
+      public static long GetCachedUGCHandle(int p0) { return Steam.API.ISteamRemoteStorage_GetCachedUGCHandle(p0); }
+      public static long PublishWorkshopFile(String p0, String p1, int p2, String p3, String p4, int p5, MemorySegment p6, int p7) { return Steam.API.ISteamRemoteStorage_PublishWorkshopFile(p0, p1, p2, p3, p4, p5, p6, p7); }
+      public static long CreatePublishedFileUpdateRequest(long p0) { return Steam.API.ISteamRemoteStorage_CreatePublishedFileUpdateRequest(p0); }
+      public static byte UpdatePublishedFileFile(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileFile(p0, p1); }
+      public static byte UpdatePublishedFilePreviewFile(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFilePreviewFile(p0, p1); }
+      public static byte UpdatePublishedFileTitle(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileTitle(p0, p1); }
+      public static byte UpdatePublishedFileDescription(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileDescription(p0, p1); }
+      public static byte UpdatePublishedFileVisibility(long p0, int p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileVisibility(p0, p1); }
+      public static byte UpdatePublishedFileTags(long p0, MemorySegment p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileTags(p0, p1); }
+      public static long CommitPublishedFileUpdate(long p0) { return Steam.API.ISteamRemoteStorage_CommitPublishedFileUpdate(p0); }
+      public static long GetPublishedFileDetails(long p0, int p1) { return Steam.API.ISteamRemoteStorage_GetPublishedFileDetails(p0, p1); }
+      public static long DeletePublishedFile(long p0) { return Steam.API.ISteamRemoteStorage_DeletePublishedFile(p0); }
+      public static long EnumerateUserPublishedFiles(int p0) { return Steam.API.ISteamRemoteStorage_EnumerateUserPublishedFiles(p0); }
+      public static long SubscribePublishedFile(long p0) { return Steam.API.ISteamRemoteStorage_SubscribePublishedFile(p0); }
+      public static long EnumerateUserSubscribedFiles(int p0) { return Steam.API.ISteamRemoteStorage_EnumerateUserSubscribedFiles(p0); }
+      public static long UnsubscribePublishedFile(long p0) { return Steam.API.ISteamRemoteStorage_UnsubscribePublishedFile(p0); }
+      public static byte UpdatePublishedFileSetChangeDescription(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription(p0, p1); }
+      public static long GetPublishedItemVoteDetails(long p0) { return Steam.API.ISteamRemoteStorage_GetPublishedItemVoteDetails(p0); }
+      public static long UpdateUserPublishedItemVote(long p0, byte p1) { return Steam.API.ISteamRemoteStorage_UpdateUserPublishedItemVote(p0, p1); }
+      public static long GetUserPublishedItemVoteDetails(long p0) { return Steam.API.ISteamRemoteStorage_GetUserPublishedItemVoteDetails(p0); }
+      public static long EnumerateUserSharedWorkshopFiles(long p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles(p0, p1, p2, p3); }
+      public static long PublishVideo(int p0, String p1, String p2, String p3, int p4, String p5, String p6, int p7, MemorySegment p8) { return Steam.API.ISteamRemoteStorage_PublishVideo(p0, p1, p2, p3, p4, p5, p6, p7, p8); }
+      public static long SetUserPublishedFileAction(long p0, int p1) { return Steam.API.ISteamRemoteStorage_SetUserPublishedFileAction(p0, p1); }
+      public static long EnumeratePublishedFilesByUserAction(int p0, int p1) { return Steam.API.ISteamRemoteStorage_EnumeratePublishedFilesByUserAction(p0, p1); }
+      public static long EnumeratePublishedWorkshopFiles(int p0, int p1, int p2, int p3, MemorySegment p4, MemorySegment p5) { return Steam.API.ISteamRemoteStorage_EnumeratePublishedWorkshopFiles(p0, p1, p2, p3, p4, p5); }
+      public static long UGCDownloadToLocation(long p0, String p1, int p2) { return Steam.API.ISteamRemoteStorage_UGCDownloadToLocation(p0, p1, p2); }
+      public static int GetLocalFileChangeCount() { return Steam.API.ISteamRemoteStorage_GetLocalFileChangeCount(); }
+      public static String GetLocalFileChange(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamRemoteStorage_GetLocalFileChange(p0, p1, p2); }
+      public static byte BeginFileWriteBatch() { return Steam.API.ISteamRemoteStorage_BeginFileWriteBatch(); }
+      public static byte EndFileWriteBatch() { return Steam.API.ISteamRemoteStorage_EndFileWriteBatch(); }
+    }
+    public static final class Workshop {
+      public static long FirstSubscribedItem() { return Steam.API.FirstSubscribedItem(); }
+      public static long CreateQueryUserUGCRequest(int p0, int p1, int p2, int p3, int p4, int p5, int p6) { return Steam.API.ISteamUGC_CreateQueryUserUGCRequest(p0, p1, p2, p3, p4, p5, p6); }
+      public static long CreateQueryAllUGCRequestPage(int p0, int p1, int p2, int p3, int p4) { return Steam.API.ISteamUGC_CreateQueryAllUGCRequestPage(p0, p1, p2, p3, p4); }
+      public static long CreateQueryAllUGCRequestCursor(int p0, int p1, int p2, int p3, String p4) { return Steam.API.ISteamUGC_CreateQueryAllUGCRequestCursor(p0, p1, p2, p3, p4); }
+      public static long CreateQueryUGCDetailsRequest(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_CreateQueryUGCDetailsRequest(p0, p1); }
+      public static long SendQueryUGCRequest(long p0) { return Steam.API.ISteamUGC_SendQueryUGCRequest(p0); }
+      public static byte GetQueryUGCResult(long p0, int p1, MemorySegment p2) { return Steam.API.ISteamUGC_GetQueryUGCResult(p0, p1, p2); }
+      public static int GetQueryUGCNumTags(long p0, int p1) { return Steam.API.ISteamUGC_GetQueryUGCNumTags(p0, p1); }
+      public static byte GetQueryUGCTag(long p0, int p1, int p2, MemorySegment p3, int p4) { return Steam.API.ISteamUGC_GetQueryUGCTag(p0, p1, p2, p3, p4); }
+      public static byte GetQueryUGCTagDisplayName(long p0, int p1, int p2, MemorySegment p3, int p4) { return Steam.API.ISteamUGC_GetQueryUGCTagDisplayName(p0, p1, p2, p3, p4); }
+      public static byte GetQueryUGCPreviewURL(long p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamUGC_GetQueryUGCPreviewURL(p0, p1, p2, p3); }
+      public static byte GetQueryUGCMetadata(long p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamUGC_GetQueryUGCMetadata(p0, p1, p2, p3); }
+      public static byte GetQueryUGCChildren(long p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamUGC_GetQueryUGCChildren(p0, p1, p2, p3); }
+      public static byte GetQueryUGCStatistic(long p0, int p1, int p2, MemorySegment p3) { return Steam.API.ISteamUGC_GetQueryUGCStatistic(p0, p1, p2, p3); }
+      public static int GetQueryUGCNumAdditionalPreviews(long p0, int p1) { return Steam.API.ISteamUGC_GetQueryUGCNumAdditionalPreviews(p0, p1); }
+      public static byte GetQueryUGCAdditionalPreview(long p0, int p1, int p2, MemorySegment p3, int p4, MemorySegment p5, int p6, MemorySegment p7) { return Steam.API.ISteamUGC_GetQueryUGCAdditionalPreview(p0, p1, p2, p3, p4, p5, p6, p7); }
+      public static int GetQueryUGCNumKeyValueTags(long p0, int p1) { return Steam.API.ISteamUGC_GetQueryUGCNumKeyValueTags(p0, p1); }
+      public static byte GetQueryUGCKeyValueTag(long p0, int p1, int p2, MemorySegment p3, int p4, MemorySegment p5, int p6) { return Steam.API.ISteamUGC_GetQueryUGCKeyValueTag(p0, p1, p2, p3, p4, p5, p6); }
+      public static byte GetQueryFirstUGCKeyValueTag(long p0, int p1, String p2, MemorySegment p3, int p4) { return Steam.API.ISteamUGC_GetQueryFirstUGCKeyValueTag(p0, p1, p2, p3, p4); }
+      public static int GetNumSupportedGameVersions(long p0, int p1) { return Steam.API.ISteamUGC_GetNumSupportedGameVersions(p0, p1); }
+      public static byte GetSupportedGameVersionData(long p0, int p1, int p2, MemorySegment p3, MemorySegment p4, int p5) { return Steam.API.ISteamUGC_GetSupportedGameVersionData(p0, p1, p2, p3, p4, p5); }
+      public static int GetQueryUGCContentDescriptors(long p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamUGC_GetQueryUGCContentDescriptors(p0, p1, p2, p3); }
+      public static byte ReleaseQueryUGCRequest(long p0) { return Steam.API.ISteamUGC_ReleaseQueryUGCRequest(p0); }
+      public static byte AddRequiredTag(long p0, String p1) { return Steam.API.ISteamUGC_AddRequiredTag(p0, p1); }
+      public static byte AddRequiredTagGroup(long p0, MemorySegment p1) { return Steam.API.ISteamUGC_AddRequiredTagGroup(p0, p1); }
+      public static byte AddExcludedTag(long p0, String p1) { return Steam.API.ISteamUGC_AddExcludedTag(p0, p1); }
+      public static byte SetReturnOnlyIDs(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnOnlyIDs(p0, p1); }
+      public static byte SetReturnKeyValueTags(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnKeyValueTags(p0, p1); }
+      public static byte SetReturnLongDescription(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnLongDescription(p0, p1); }
+      public static byte SetReturnMetadata(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnMetadata(p0, p1); }
+      public static byte SetReturnChildren(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnChildren(p0, p1); }
+      public static byte SetReturnAdditionalPreviews(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnAdditionalPreviews(p0, p1); }
+      public static byte SetReturnTotalOnly(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnTotalOnly(p0, p1); }
+      public static byte SetReturnPlaytimeStats(long p0, int p1) { return Steam.API.ISteamUGC_SetReturnPlaytimeStats(p0, p1); }
+      public static byte SetLanguage(long p0, String p1) { return Steam.API.ISteamUGC_SetLanguage(p0, p1); }
+      public static byte SetAllowCachedResponse(long p0, int p1) { return Steam.API.ISteamUGC_SetAllowCachedResponse(p0, p1); }
+      public static byte SetAdminQuery(long p0, byte p1) { return Steam.API.ISteamUGC_SetAdminQuery(p0, p1); }
+      public static byte SetCloudFileNameFilter(long p0, String p1) { return Steam.API.ISteamUGC_SetCloudFileNameFilter(p0, p1); }
+      public static byte SetMatchAnyTag(long p0, byte p1) { return Steam.API.ISteamUGC_SetMatchAnyTag(p0, p1); }
+      public static byte SetSearchText(long p0, String p1) { return Steam.API.ISteamUGC_SetSearchText(p0, p1); }
+      public static byte SetRankedByTrendDays(long p0, int p1) { return Steam.API.ISteamUGC_SetRankedByTrendDays(p0, p1); }
+      public static byte SetTimeCreatedDateRange(long p0, int p1, int p2) { return Steam.API.ISteamUGC_SetTimeCreatedDateRange(p0, p1, p2); }
+      public static byte SetTimeUpdatedDateRange(long p0, int p1, int p2) { return Steam.API.ISteamUGC_SetTimeUpdatedDateRange(p0, p1, p2); }
+      public static byte AddRequiredKeyValueTag(long p0, String p1, String p2) { return Steam.API.ISteamUGC_AddRequiredKeyValueTag(p0, p1, p2); }
+      public static long RequestUGCDetails(long p0, int p1) { return Steam.API.ISteamUGC_RequestUGCDetails(p0, p1); }
+      public static long CreateItem(int p0, int p1) { return Steam.API.ISteamUGC_CreateItem(p0, p1); }
+      public static long StartItemUpdate(int p0, long p1) { return Steam.API.ISteamUGC_StartItemUpdate(p0, p1); }
+      public static byte SetItemTitle(long p0, String p1) { return Steam.API.ISteamUGC_SetItemTitle(p0, p1); }
+      public static byte SetItemDescription(long p0, String p1) { return Steam.API.ISteamUGC_SetItemDescription(p0, p1); }
+      public static byte SetItemUpdateLanguage(long p0, String p1) { return Steam.API.ISteamUGC_SetItemUpdateLanguage(p0, p1); }
+      public static byte SetItemMetadata(long p0, String p1) { return Steam.API.ISteamUGC_SetItemMetadata(p0, p1); }
+      public static byte SetItemVisibility(long p0, int p1) { return Steam.API.ISteamUGC_SetItemVisibility(p0, p1); }
+      public static byte SetItemTags(long p0, MemorySegment p1, byte p2) { return Steam.API.ISteamUGC_SetItemTags(p0, p1, p2); }
+      public static byte SetItemContent(long p0, String p1) { return Steam.API.ISteamUGC_SetItemContent(p0, p1); }
+      public static byte SetItemPreview(long p0, String p1) { return Steam.API.ISteamUGC_SetItemPreview(p0, p1); }
+      public static byte SetAllowLegacyUpload(long p0, byte p1) { return Steam.API.ISteamUGC_SetAllowLegacyUpload(p0, p1); }
+      public static byte RemoveAllItemKeyValueTags(long p0) { return Steam.API.ISteamUGC_RemoveAllItemKeyValueTags(p0); }
+      public static byte RemoveItemKeyValueTags(long p0, String p1) { return Steam.API.ISteamUGC_RemoveItemKeyValueTags(p0, p1); }
+      public static byte AddItemKeyValueTag(long p0, String p1, String p2) { return Steam.API.ISteamUGC_AddItemKeyValueTag(p0, p1, p2); }
+      public static byte AddItemPreviewFile(long p0, String p1, int p2) { return Steam.API.ISteamUGC_AddItemPreviewFile(p0, p1, p2); }
+      public static byte AddItemPreviewVideo(long p0, String p1) { return Steam.API.ISteamUGC_AddItemPreviewVideo(p0, p1); }
+      public static byte UpdateItemPreviewFile(long p0, int p1, String p2) { return Steam.API.ISteamUGC_UpdateItemPreviewFile(p0, p1, p2); }
+      public static byte UpdateItemPreviewVideo(long p0, int p1, String p2) { return Steam.API.ISteamUGC_UpdateItemPreviewVideo(p0, p1, p2); }
+      public static byte RemoveItemPreview(long p0, int p1) { return Steam.API.ISteamUGC_RemoveItemPreview(p0, p1); }
+      public static byte AddContentDescriptor(long p0, int p1) { return Steam.API.ISteamUGC_AddContentDescriptor(p0, p1); }
+      public static byte RemoveContentDescriptor(long p0, int p1) { return Steam.API.ISteamUGC_RemoveContentDescriptor(p0, p1); }
+      public static byte SetRequiredGameVersions(long p0, String p1, String p2) { return Steam.API.ISteamUGC_SetRequiredGameVersions(p0, p1, p2); }
+      public static long SubmitItemUpdate(long p0, String p1) { return Steam.API.ISteamUGC_SubmitItemUpdate(p0, p1); }
+      public static int GetItemUpdateProgress(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUGC_GetItemUpdateProgress(p0, p1, p2); }
+      public static long SetUserItemVote(long p0, byte p1) { return Steam.API.ISteamUGC_SetUserItemVote(p0, p1); }
+      public static long GetUserItemVote(long p0) { return Steam.API.ISteamUGC_GetUserItemVote(p0); }
+      public static long AddItemToFavorites(int p0, long p1) { return Steam.API.ISteamUGC_AddItemToFavorites(p0, p1); }
+      public static long RemoveItemFromFavorites(int p0, long p1) { return Steam.API.ISteamUGC_RemoveItemFromFavorites(p0, p1); }
+      public static long Subscribe(long p0) { return Steam.API.ISteamUGC_SubscribeItem(p0); }
+      public static long Unsubscribe(long p0) { return Steam.API.ISteamUGC_UnsubscribeItem(p0); }
+      public static int GetNumSubscribedItems(byte p0) { return Steam.API.ISteamUGC_GetNumSubscribedItems(p0); }
+      public static int GetSubscribedItems(MemorySegment p0, int p1, byte p2) { return Steam.API.ISteamUGC_GetSubscribedItems(p0, p1, p2); }
+      public static int GetItemState(long p0) { return Steam.API.ISteamUGC_GetItemState(p0); }
+      public static byte GetItemInstallInfo(long p0, MemorySegment p1, MemorySegment p2, int p3, MemorySegment p4) { return Steam.API.ISteamUGC_GetItemInstallInfo(p0, p1, p2, p3, p4); }
+      public static byte GetItemDownloadInfo(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUGC_GetItemDownloadInfo(p0, p1, p2); }
+      public static byte DownloadItem(long p0, byte p1) { return Steam.API.ISteamUGC_DownloadItem(p0, p1); }
+      public static byte BInitWorkshopForGameServer(int p0, String p1) { return Steam.API.ISteamUGC_BInitWorkshopForGameServer(p0, p1); }
+      public static void SuspendDownloads(byte p0) { Steam.API.ISteamUGC_SuspendDownloads(p0); }
+      public static long StartPlaytimeTracking(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_StartPlaytimeTracking(p0, p1); }
+      public static long StopPlaytimeTracking(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_StopPlaytimeTracking(p0, p1); }
+      public static long StopPlaytimeTrackingForAllItems() { return Steam.API.ISteamUGC_StopPlaytimeTrackingForAllItems(); }
+      public static long AddDependency(long p0, long p1) { return Steam.API.ISteamUGC_AddDependency(p0, p1); }
+      public static long RemoveDependency(long p0, long p1) { return Steam.API.ISteamUGC_RemoveDependency(p0, p1); }
+      public static long AddAppDependency(long p0, int p1) { return Steam.API.ISteamUGC_AddAppDependency(p0, p1); }
+      public static long RemoveAppDependency(long p0, int p1) { return Steam.API.ISteamUGC_RemoveAppDependency(p0, p1); }
+      public static long GetAppDependencies(long p0) { return Steam.API.ISteamUGC_GetAppDependencies(p0); }
+      public static long DeleteItem(long p0) { return Steam.API.ISteamUGC_DeleteItem(p0); }
+      public static byte ShowWorkshopEULA() { return Steam.API.ISteamUGC_ShowWorkshopEULA(); }
+      public static long GetWorkshopEULAStatus() { return Steam.API.ISteamUGC_GetWorkshopEULAStatus(); }
+      public static int GetUserContentDescriptorPreferences(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_GetUserContentDescriptorPreferences(p0, p1); }
+      public static byte SetItemsDisabledLocally(MemorySegment p0, int p1, byte p2) { return Steam.API.ISteamUGC_SetItemsDisabledLocally(p0, p1, p2); }
+      public static byte SetSubscriptionsLoadOrder(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_SetSubscriptionsLoadOrder(p0, p1); }
+      public static byte MarkDownloadedItemAsUnused(long p0) { return Steam.API.ISteamUGC_MarkDownloadedItemAsUnused(p0); }
+      public static int GetNumDownloadedItems() { return Steam.API.ISteamUGC_GetNumDownloadedItems(); }
+      public static int GetDownloadedItems(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_GetDownloadedItems(p0, p1); }
+    }
+    public static final class Apps {
+      public static int GetDLCAppID(int p0) { return Steam.API.DlcAppIdAt(p0); }
+      public static byte BIsSubscribed() { return Steam.API.ISteamApps_BIsSubscribed(); }
+      public static byte BIsLowViolence() { return Steam.API.ISteamApps_BIsLowViolence(); }
+      public static byte BIsCybercafe() { return Steam.API.ISteamApps_BIsCybercafe(); }
+      public static byte BIsVACBanned() { return Steam.API.ISteamApps_BIsVACBanned(); }
+      public static String GetCurrentGameLanguage() { return Steam.API.ISteamApps_GetCurrentGameLanguage(); }
+      public static String GetAvailableGameLanguages() { return Steam.API.ISteamApps_GetAvailableGameLanguages(); }
+      public static byte BIsSubscribedApp(int p0) { return Steam.API.ISteamApps_BIsSubscribedApp(p0); }
+      public static byte IsDLCInstalled(int p0) { return Steam.API.ISteamApps_BIsDlcInstalled(p0); }
+      public static int GetEarliestPurchaseUnixTime(int p0) { return Steam.API.ISteamApps_GetEarliestPurchaseUnixTime(p0); }
+      public static byte BIsSubscribedFromFreeWeekend() { return Steam.API.ISteamApps_BIsSubscribedFromFreeWeekend(); }
+      public static int GetDLCCount() { return Steam.API.ISteamApps_GetDLCCount(); }
+      public static byte BGetDLCDataByIndex(int p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, int p4) { return Steam.API.ISteamApps_BGetDLCDataByIndex(p0, p1, p2, p3, p4); }
+      public static void InstallDLC(int p0) { Steam.API.ISteamApps_InstallDLC(p0); }
+      public static void UninstallDLC(int p0) { Steam.API.ISteamApps_UninstallDLC(p0); }
+      public static void RequestAppProofOfPurchaseKey(int p0) { Steam.API.ISteamApps_RequestAppProofOfPurchaseKey(p0); }
+      public static byte GetCurrentBetaName(MemorySegment p0, int p1) { return Steam.API.ISteamApps_GetCurrentBetaName(p0, p1); }
+      public static byte MarkContentCorrupt(byte p0) { return Steam.API.ISteamApps_MarkContentCorrupt(p0); }
+      public static int GetInstalledDepots(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamApps_GetInstalledDepots(p0, p1, p2); }
+      public static int GetAppInstallDir(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamApps_GetAppInstallDir(p0, p1, p2); }
+      public static byte BIsAppInstalled(int p0) { return Steam.API.ISteamApps_BIsAppInstalled(p0); }
+      public static long GetAppOwner() { return Steam.API.ISteamApps_GetAppOwner(); }
+      public static String GetLaunchQueryParam(String p0) { return Steam.API.ISteamApps_GetLaunchQueryParam(p0); }
+      public static byte GetDlcDownloadProgress(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamApps_GetDlcDownloadProgress(p0, p1, p2); }
+      public static int GetAppBuildId() { return Steam.API.ISteamApps_GetAppBuildId(); }
+      public static void RequestAllProofOfPurchaseKeys() { Steam.API.ISteamApps_RequestAllProofOfPurchaseKeys(); }
+      public static long GetFileDetails(String p0) { return Steam.API.ISteamApps_GetFileDetails(p0); }
+      public static int GetLaunchCommandLine(MemorySegment p0, int p1) { return Steam.API.ISteamApps_GetLaunchCommandLine(p0, p1); }
+      public static byte BIsSubscribedFromFamilySharing() { return Steam.API.ISteamApps_BIsSubscribedFromFamilySharing(); }
+      public static byte BIsTimedTrial(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamApps_BIsTimedTrial(p0, p1); }
+      public static byte SetDlcContext(int p0) { return Steam.API.ISteamApps_SetDlcContext(p0); }
+      public static int GetNumBetas(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamApps_GetNumBetas(p0, p1); }
+      public static byte GetBetaInfo(int p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, int p4, MemorySegment p5, int p6, MemorySegment p7) { return Steam.API.ISteamApps_GetBetaInfo(p0, p1, p2, p3, p4, p5, p6, p7); }
+      public static byte SetActiveBeta(String p0) { return Steam.API.ISteamApps_SetActiveBeta(p0); }
+      public static void SetGamePerformanceSetting(int p0) { Steam.API.ISteamApps_SetGamePerformanceSetting(p0); }
+      public static void SetGameRenderResolution(int p0, int p1) { Steam.API.ISteamApps_SetGameRenderResolution(p0, p1); }
+    }
+    public static final class Raw {
+      public static int Version() { return Steam.API.Version(); }
+      public static int AchievementState(String p0) { return Steam.API.AchievementState(p0); }
+      public static byte WaitForStatsStored(int p0) { return Steam.API.WaitForStatsStored(p0); }
+      public static long WaitForLeaderboard(long p0, int p1) { return Steam.API.WaitForLeaderboard(p0, p1); }
+      public static long UploadBestScore(long p0, int p1) { return Steam.API.UploadBestScore(p0, p1); }
+      public static int WaitForLeaderboardRank(long p0, int p1) { return Steam.API.WaitForLeaderboardRank(p0, p1); }
+      public static int WaitForPlayerCount(long p0, int p1) { return Steam.API.WaitForPlayerCount(p0, p1); }
+      public static byte CloudWriteNewText(String p0, String p1) { return Steam.API.CloudWriteNewText(p0, p1); }
+      public static String CloudReadText(String p0) { return Steam.API.CloudReadText(p0); }
+      public static long FirstSubscribedItem() { return Steam.API.FirstSubscribedItem(); }
+      public static int DlcAppIdAt(int p0) { return Steam.API.DlcAppIdAt(p0); }
+      public static void PumpFor(int p0) { Steam.API.PumpFor(p0); }
+      public static int Init() { return Steam.API.Init(); }
+      public static int InitServer(int p0, short p1, short p2, int p3, String p4) { return Steam.API.InitServer(p0, p1, p2, p3, p4); }
+      public static void Shutdown() { Steam.API.Shutdown(); }
+      public static byte RestartAppIfNecessary(int p0) { return Steam.API.RestartAppIfNecessary(p0); }
+      public static byte IsSteamRunning() { return Steam.API.IsSteamRunning(); }
+      public static String Error() { return Steam.API.Error(); }
+      public static void ReleaseCurrentThreadMemory() { Steam.API.ReleaseCurrentThreadMemory(); }
+      public static MemorySegment ResponsesCreate() { return Steam.API.ResponsesCreate(); }
+      public static void ResponsesFree(MemorySegment p0) { Steam.API.ResponsesFree(p0); }
+      public static MemorySegment ResponsesInterface(MemorySegment p0, int p1) { return Steam.API.ResponsesInterface(p0, p1); }
+      public static int ResponsesNext(MemorySegment p0) { return Steam.API.ResponsesNext(p0); }
+      public static MemorySegment ResponseRequest(MemorySegment p0) { return Steam.API.ResponseRequest(p0); }
+      public static MemorySegment ResponseServer(MemorySegment p0) { return Steam.API.ResponseServer(p0); }
+      public static String ResponseName(MemorySegment p0) { return Steam.API.ResponseName(p0); }
+      public static String ResponseText(MemorySegment p0) { return Steam.API.ResponseText(p0); }
+      public static int ResponseValue(MemorySegment p0) { return Steam.API.ResponseValue(p0); }
+      public static float ResponseSeconds(MemorySegment p0) { return Steam.API.ResponseSeconds(p0); }
+      public static long ResponseUser(MemorySegment p0) { return Steam.API.ResponseUser(p0); }
+      public static String GetSteamInstallPath() { return Steam.API.GetSteamInstallPath(); }
+      public static void SetTryCatchCallbacks(byte p0) { Steam.API.SetTryCatchCallbacks(p0); }
+      public static void WriteMiniDump(int p0, MemorySegment p1, int p2) { Steam.API.WriteMiniDump(p0, p1, p2); }
+      public static void SetMiniDumpComment(String p0) { Steam.API.SetMiniDumpComment(p0); }
+      public static byte GameServer_BSecure() { return Steam.API.GameServer_BSecure(); }
+      public static long GameServer_GetSteamID() { return Steam.API.GameServer_GetSteamID(); }
+      public static int Pipe() { return Steam.API.Pipe(); }
+      public static int UserHandle() { return Steam.API.UserHandle(); }
+      public static void RunFrame() { Steam.API.RunFrame(); }
+      public static int Poll() { return Steam.API.Poll(); }
+      public static MemorySegment EventData() { return Steam.API.EventData(); }
+      public static int EventSize() { return Steam.API.EventSize(); }
+      public static long EventCall() { return Steam.API.EventCall(); }
+      public static byte EventFailed() { return Steam.API.EventFailed(); }
+      public static int SizeOf(String p0) { return Steam.API.SizeOf(p0); }
+      public static int OffsetOf(String p0, String p1) { return Steam.API.OffsetOf(p0, p1); }
+      public static int FieldSize(String p0, String p1) { return Steam.API.FieldSize(p0, p1); }
+      public static long Constant(String p0) { return Steam.API.Constant(p0); }
+      public static MemorySegment SteamUser_v023() { return Steam.API.SteamUser_v023(); }
+      public static MemorySegment SteamFriends_v018() { return Steam.API.SteamFriends_v018(); }
+      public static MemorySegment SteamUtils_v011() { return Steam.API.SteamUtils_v011(); }
+      public static MemorySegment SteamGameServerUtils_v011() { return Steam.API.SteamGameServerUtils_v011(); }
+      public static MemorySegment SteamMatchmaking_v009() { return Steam.API.SteamMatchmaking_v009(); }
+      public static MemorySegment SteamMatchmakingServers_v003() { return Steam.API.SteamMatchmakingServers_v003(); }
+      public static MemorySegment SteamParties_v002() { return Steam.API.SteamParties_v002(); }
+      public static MemorySegment SteamRemoteStorage_v016() { return Steam.API.SteamRemoteStorage_v016(); }
+      public static MemorySegment SteamUserStats_v013() { return Steam.API.SteamUserStats_v013(); }
+      public static MemorySegment SteamApps_v009() { return Steam.API.SteamApps_v009(); }
+      public static MemorySegment SteamNetworking_v006() { return Steam.API.SteamNetworking_v006(); }
+      public static MemorySegment SteamGameServerNetworking_v006() { return Steam.API.SteamGameServerNetworking_v006(); }
+      public static MemorySegment SteamScreenshots_v003() { return Steam.API.SteamScreenshots_v003(); }
+      public static MemorySegment SteamMusic_v001() { return Steam.API.SteamMusic_v001(); }
+      public static MemorySegment SteamHTTP_v003() { return Steam.API.SteamHTTP_v003(); }
+      public static MemorySegment SteamGameServerHTTP_v003() { return Steam.API.SteamGameServerHTTP_v003(); }
+      public static MemorySegment SteamInput_v007() { return Steam.API.SteamInput_v007(); }
+      public static MemorySegment SteamController_v008() { return Steam.API.SteamController_v008(); }
+      public static MemorySegment SteamUGC_v021() { return Steam.API.SteamUGC_v021(); }
+      public static MemorySegment SteamGameServerUGC_v021() { return Steam.API.SteamGameServerUGC_v021(); }
+      public static MemorySegment SteamHTMLSurface_v005() { return Steam.API.SteamHTMLSurface_v005(); }
+      public static MemorySegment SteamInventory_v003() { return Steam.API.SteamInventory_v003(); }
+      public static MemorySegment SteamGameServerInventory_v003() { return Steam.API.SteamGameServerInventory_v003(); }
+      public static MemorySegment SteamTimeline_v004() { return Steam.API.SteamTimeline_v004(); }
+      public static MemorySegment SteamVideo_v007() { return Steam.API.SteamVideo_v007(); }
+      public static MemorySegment SteamParentalSettings_v001() { return Steam.API.SteamParentalSettings_v001(); }
+      public static MemorySegment SteamRemotePlay_v004() { return Steam.API.SteamRemotePlay_v004(); }
+      public static MemorySegment SteamNetworkingMessages_SteamAPI_v002() { return Steam.API.SteamNetworkingMessages_SteamAPI_v002(); }
+      public static MemorySegment SteamGameServerNetworkingMessages_SteamAPI_v002() { return Steam.API.SteamGameServerNetworkingMessages_SteamAPI_v002(); }
+      public static MemorySegment SteamNetworkingSockets_SteamAPI_v013() { return Steam.API.SteamNetworkingSockets_SteamAPI_v013(); }
+      public static MemorySegment SteamGameServerNetworkingSockets_SteamAPI_v013() { return Steam.API.SteamGameServerNetworkingSockets_SteamAPI_v013(); }
+      public static MemorySegment SteamNetworkingUtils_SteamAPI_v004() { return Steam.API.SteamNetworkingUtils_SteamAPI_v004(); }
+      public static MemorySegment SteamGameServer_v015() { return Steam.API.SteamGameServer_v015(); }
+      public static MemorySegment SteamGameServerStats_v001() { return Steam.API.SteamGameServerStats_v001(); }
+      public static int ISteamClient_CreateSteamPipe() { return Steam.API.ISteamClient_CreateSteamPipe(); }
+      public static byte ISteamClient_BReleaseSteamPipe(int p0) { return Steam.API.ISteamClient_BReleaseSteamPipe(p0); }
+      public static int ISteamClient_ConnectToGlobalUser(int p0) { return Steam.API.ISteamClient_ConnectToGlobalUser(p0); }
+      public static int ISteamClient_CreateLocalUser(MemorySegment p0, int p1) { return Steam.API.ISteamClient_CreateLocalUser(p0, p1); }
+      public static void ISteamClient_ReleaseUser(int p0, int p1) { Steam.API.ISteamClient_ReleaseUser(p0, p1); }
+      public static MemorySegment ISteamClient_GetISteamUser(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamUser(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamGameServer(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamGameServer(p0, p1, p2); }
+      public static void ISteamClient_SetLocalIPBinding(MemorySegment p0, short p1) { Steam.API.ISteamClient_SetLocalIPBinding(p0, p1); }
+      public static MemorySegment ISteamClient_GetISteamFriends(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamFriends(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamUtils(int p0, String p1) { return Steam.API.ISteamClient_GetISteamUtils(p0, p1); }
+      public static MemorySegment ISteamClient_GetISteamMatchmaking(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamMatchmaking(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamMatchmakingServers(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamMatchmakingServers(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamGenericInterface(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamGenericInterface(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamUserStats(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamUserStats(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamGameServerStats(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamGameServerStats(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamApps(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamApps(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamNetworking(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamNetworking(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamRemoteStorage(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamRemoteStorage(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamScreenshots(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamScreenshots(p0, p1, p2); }
+      public static int ISteamClient_GetIPCCallCount() { return Steam.API.ISteamClient_GetIPCCallCount(); }
+      public static void ISteamClient_SetWarningMessageHook(MemorySegment p0) { Steam.API.ISteamClient_SetWarningMessageHook(p0); }
+      public static byte ISteamClient_BShutdownIfAllPipesClosed() { return Steam.API.ISteamClient_BShutdownIfAllPipesClosed(); }
+      public static MemorySegment ISteamClient_GetISteamHTTP(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamHTTP(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamController(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamController(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamUGC(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamUGC(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamMusic(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamMusic(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamHTMLSurface(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamHTMLSurface(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamInventory(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamInventory(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamVideo(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamVideo(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamParentalSettings(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamParentalSettings(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamInput(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamInput(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamParties(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamParties(p0, p1, p2); }
+      public static MemorySegment ISteamClient_GetISteamRemotePlay(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamRemotePlay(p0, p1, p2); }
+      public static int ISteamUser_GetHSteamUser() { return Steam.API.ISteamUser_GetHSteamUser(); }
+      public static byte ISteamUser_BLoggedOn() { return Steam.API.ISteamUser_BLoggedOn(); }
+      public static long ISteamUser_GetSteamID() { return Steam.API.ISteamUser_GetSteamID(); }
+      public static int ISteamUser_InitiateGameConnection_DEPRECATED(MemorySegment p0, int p1, long p2, int p3, short p4, byte p5) { return Steam.API.ISteamUser_InitiateGameConnection_DEPRECATED(p0, p1, p2, p3, p4, p5); }
+      public static void ISteamUser_TerminateGameConnection_DEPRECATED(int p0, short p1) { Steam.API.ISteamUser_TerminateGameConnection_DEPRECATED(p0, p1); }
+      public static void ISteamUser_TrackAppUsageEvent(long p0, int p1, String p2) { Steam.API.ISteamUser_TrackAppUsageEvent(p0, p1, p2); }
+      public static byte ISteamUser_GetUserDataFolder(MemorySegment p0, int p1) { return Steam.API.ISteamUser_GetUserDataFolder(p0, p1); }
+      public static void ISteamUser_StartVoiceRecording() { Steam.API.ISteamUser_StartVoiceRecording(); }
+      public static void ISteamUser_StopVoiceRecording() { Steam.API.ISteamUser_StopVoiceRecording(); }
+      public static int ISteamUser_GetAvailableVoice(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamUser_GetAvailableVoice(p0, p1, p2); }
+      public static int ISteamUser_GetVoice(byte p0, MemorySegment p1, int p2, MemorySegment p3, byte p4, MemorySegment p5, int p6, MemorySegment p7, int p8) { return Steam.API.ISteamUser_GetVoice(p0, p1, p2, p3, p4, p5, p6, p7, p8); }
+      public static int ISteamUser_DecompressVoice(MemorySegment p0, int p1, MemorySegment p2, int p3, MemorySegment p4, int p5) { return Steam.API.ISteamUser_DecompressVoice(p0, p1, p2, p3, p4, p5); }
+      public static int ISteamUser_GetVoiceOptimalSampleRate() { return Steam.API.ISteamUser_GetVoiceOptimalSampleRate(); }
+      public static int ISteamUser_GetAuthSessionTicket(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamUser_GetAuthSessionTicket(p0, p1, p2, p3); }
+      public static int ISteamUser_GetAuthTicketForWebApi(String p0) { return Steam.API.ISteamUser_GetAuthTicketForWebApi(p0); }
+      public static int ISteamUser_BeginAuthSession(MemorySegment p0, int p1, long p2) { return Steam.API.ISteamUser_BeginAuthSession(p0, p1, p2); }
+      public static void ISteamUser_EndAuthSession(long p0) { Steam.API.ISteamUser_EndAuthSession(p0); }
+      public static void ISteamUser_CancelAuthTicket(int p0) { Steam.API.ISteamUser_CancelAuthTicket(p0); }
+      public static int ISteamUser_UserHasLicenseForApp(long p0, int p1) { return Steam.API.ISteamUser_UserHasLicenseForApp(p0, p1); }
+      public static byte ISteamUser_BIsBehindNAT() { return Steam.API.ISteamUser_BIsBehindNAT(); }
+      public static void ISteamUser_AdvertiseGame(long p0, int p1, short p2) { Steam.API.ISteamUser_AdvertiseGame(p0, p1, p2); }
+      public static long ISteamUser_RequestEncryptedAppTicket(MemorySegment p0, int p1) { return Steam.API.ISteamUser_RequestEncryptedAppTicket(p0, p1); }
+      public static byte ISteamUser_GetEncryptedAppTicket(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamUser_GetEncryptedAppTicket(p0, p1, p2); }
+      public static int ISteamUser_GetGameBadgeLevel(int p0, byte p1) { return Steam.API.ISteamUser_GetGameBadgeLevel(p0, p1); }
+      public static int ISteamUser_GetPlayerSteamLevel() { return Steam.API.ISteamUser_GetPlayerSteamLevel(); }
+      public static long ISteamUser_RequestStoreAuthURL(String p0) { return Steam.API.ISteamUser_RequestStoreAuthURL(p0); }
+      public static byte ISteamUser_BIsPhoneVerified() { return Steam.API.ISteamUser_BIsPhoneVerified(); }
+      public static byte ISteamUser_BIsTwoFactorEnabled() { return Steam.API.ISteamUser_BIsTwoFactorEnabled(); }
+      public static byte ISteamUser_BIsPhoneIdentifying() { return Steam.API.ISteamUser_BIsPhoneIdentifying(); }
+      public static byte ISteamUser_BIsPhoneRequiringVerification() { return Steam.API.ISteamUser_BIsPhoneRequiringVerification(); }
+      public static long ISteamUser_GetMarketEligibility() { return Steam.API.ISteamUser_GetMarketEligibility(); }
+      public static long ISteamUser_GetDurationControl() { return Steam.API.ISteamUser_GetDurationControl(); }
+      public static byte ISteamUser_BSetDurationControlOnlineState(int p0) { return Steam.API.ISteamUser_BSetDurationControlOnlineState(p0); }
+      public static String ISteamFriends_GetPersonaName() { return Steam.API.ISteamFriends_GetPersonaName(); }
+      public static int ISteamFriends_GetPersonaState() { return Steam.API.ISteamFriends_GetPersonaState(); }
+      public static int ISteamFriends_GetFriendCount(int p0) { return Steam.API.ISteamFriends_GetFriendCount(p0); }
+      public static long ISteamFriends_GetFriendByIndex(int p0, int p1) { return Steam.API.ISteamFriends_GetFriendByIndex(p0, p1); }
+      public static int ISteamFriends_GetFriendRelationship(long p0) { return Steam.API.ISteamFriends_GetFriendRelationship(p0); }
+      public static int ISteamFriends_GetFriendPersonaState(long p0) { return Steam.API.ISteamFriends_GetFriendPersonaState(p0); }
+      public static String ISteamFriends_GetFriendPersonaName(long p0) { return Steam.API.ISteamFriends_GetFriendPersonaName(p0); }
+      public static byte ISteamFriends_GetFriendGamePlayed(long p0, MemorySegment p1) { return Steam.API.ISteamFriends_GetFriendGamePlayed(p0, p1); }
+      public static String ISteamFriends_GetFriendPersonaNameHistory(long p0, int p1) { return Steam.API.ISteamFriends_GetFriendPersonaNameHistory(p0, p1); }
+      public static int ISteamFriends_GetFriendSteamLevel(long p0) { return Steam.API.ISteamFriends_GetFriendSteamLevel(p0); }
+      public static String ISteamFriends_GetPlayerNickname(long p0) { return Steam.API.ISteamFriends_GetPlayerNickname(p0); }
+      public static int ISteamFriends_GetFriendsGroupCount() { return Steam.API.ISteamFriends_GetFriendsGroupCount(); }
+      public static short ISteamFriends_GetFriendsGroupIDByIndex(int p0) { return Steam.API.ISteamFriends_GetFriendsGroupIDByIndex(p0); }
+      public static String ISteamFriends_GetFriendsGroupName(short p0) { return Steam.API.ISteamFriends_GetFriendsGroupName(p0); }
+      public static int ISteamFriends_GetFriendsGroupMembersCount(short p0) { return Steam.API.ISteamFriends_GetFriendsGroupMembersCount(p0); }
+      public static void ISteamFriends_GetFriendsGroupMembersList(short p0, MemorySegment p1, int p2) { Steam.API.ISteamFriends_GetFriendsGroupMembersList(p0, p1, p2); }
+      public static byte ISteamFriends_HasFriend(long p0, int p1) { return Steam.API.ISteamFriends_HasFriend(p0, p1); }
+      public static int ISteamFriends_GetClanCount() { return Steam.API.ISteamFriends_GetClanCount(); }
+      public static long ISteamFriends_GetClanByIndex(int p0) { return Steam.API.ISteamFriends_GetClanByIndex(p0); }
+      public static String ISteamFriends_GetClanName(long p0) { return Steam.API.ISteamFriends_GetClanName(p0); }
+      public static String ISteamFriends_GetClanTag(long p0) { return Steam.API.ISteamFriends_GetClanTag(p0); }
+      public static byte ISteamFriends_GetClanActivityCounts(long p0, MemorySegment p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamFriends_GetClanActivityCounts(p0, p1, p2, p3); }
+      public static long ISteamFriends_DownloadClanActivityCounts(MemorySegment p0, int p1) { return Steam.API.ISteamFriends_DownloadClanActivityCounts(p0, p1); }
+      public static int ISteamFriends_GetFriendCountFromSource(long p0) { return Steam.API.ISteamFriends_GetFriendCountFromSource(p0); }
+      public static long ISteamFriends_GetFriendFromSourceByIndex(long p0, int p1) { return Steam.API.ISteamFriends_GetFriendFromSourceByIndex(p0, p1); }
+      public static byte ISteamFriends_IsUserInSource(long p0, long p1) { return Steam.API.ISteamFriends_IsUserInSource(p0, p1); }
+      public static void ISteamFriends_SetInGameVoiceSpeaking(long p0, byte p1) { Steam.API.ISteamFriends_SetInGameVoiceSpeaking(p0, p1); }
+      public static void ISteamFriends_ActivateGameOverlay(String p0) { Steam.API.ISteamFriends_ActivateGameOverlay(p0); }
+      public static void ISteamFriends_ActivateGameOverlayToUser(String p0, long p1) { Steam.API.ISteamFriends_ActivateGameOverlayToUser(p0, p1); }
+      public static void ISteamFriends_ActivateGameOverlayToWebPage(String p0, int p1) { Steam.API.ISteamFriends_ActivateGameOverlayToWebPage(p0, p1); }
+      public static void ISteamFriends_ActivateGameOverlayToStore(int p0, int p1) { Steam.API.ISteamFriends_ActivateGameOverlayToStore(p0, p1); }
+      public static void ISteamFriends_SetPlayedWith(long p0) { Steam.API.ISteamFriends_SetPlayedWith(p0); }
+      public static void ISteamFriends_ActivateGameOverlayInviteDialog(long p0) { Steam.API.ISteamFriends_ActivateGameOverlayInviteDialog(p0); }
+      public static int ISteamFriends_GetSmallFriendAvatar(long p0) { return Steam.API.ISteamFriends_GetSmallFriendAvatar(p0); }
+      public static int ISteamFriends_GetMediumFriendAvatar(long p0) { return Steam.API.ISteamFriends_GetMediumFriendAvatar(p0); }
+      public static int ISteamFriends_GetLargeFriendAvatar(long p0) { return Steam.API.ISteamFriends_GetLargeFriendAvatar(p0); }
+      public static byte ISteamFriends_RequestUserInformation(long p0, byte p1) { return Steam.API.ISteamFriends_RequestUserInformation(p0, p1); }
+      public static long ISteamFriends_RequestClanOfficerList(long p0) { return Steam.API.ISteamFriends_RequestClanOfficerList(p0); }
+      public static long ISteamFriends_GetClanOwner(long p0) { return Steam.API.ISteamFriends_GetClanOwner(p0); }
+      public static int ISteamFriends_GetClanOfficerCount(long p0) { return Steam.API.ISteamFriends_GetClanOfficerCount(p0); }
+      public static long ISteamFriends_GetClanOfficerByIndex(long p0, int p1) { return Steam.API.ISteamFriends_GetClanOfficerByIndex(p0, p1); }
+      public static byte ISteamFriends_SetRichPresence(String p0, String p1) { return Steam.API.ISteamFriends_SetRichPresence(p0, p1); }
+      public static void ISteamFriends_ClearRichPresence() { Steam.API.ISteamFriends_ClearRichPresence(); }
+      public static String ISteamFriends_GetFriendRichPresence(long p0, String p1) { return Steam.API.ISteamFriends_GetFriendRichPresence(p0, p1); }
+      public static int ISteamFriends_GetFriendRichPresenceKeyCount(long p0) { return Steam.API.ISteamFriends_GetFriendRichPresenceKeyCount(p0); }
+      public static String ISteamFriends_GetFriendRichPresenceKeyByIndex(long p0, int p1) { return Steam.API.ISteamFriends_GetFriendRichPresenceKeyByIndex(p0, p1); }
+      public static void ISteamFriends_RequestFriendRichPresence(long p0) { Steam.API.ISteamFriends_RequestFriendRichPresence(p0); }
+      public static byte ISteamFriends_InviteUserToGame(long p0, String p1) { return Steam.API.ISteamFriends_InviteUserToGame(p0, p1); }
+      public static int ISteamFriends_GetCoplayFriendCount() { return Steam.API.ISteamFriends_GetCoplayFriendCount(); }
+      public static long ISteamFriends_GetCoplayFriend(int p0) { return Steam.API.ISteamFriends_GetCoplayFriend(p0); }
+      public static int ISteamFriends_GetFriendCoplayTime(long p0) { return Steam.API.ISteamFriends_GetFriendCoplayTime(p0); }
+      public static int ISteamFriends_GetFriendCoplayGame(long p0) { return Steam.API.ISteamFriends_GetFriendCoplayGame(p0); }
+      public static long ISteamFriends_JoinClanChatRoom(long p0) { return Steam.API.ISteamFriends_JoinClanChatRoom(p0); }
+      public static byte ISteamFriends_LeaveClanChatRoom(long p0) { return Steam.API.ISteamFriends_LeaveClanChatRoom(p0); }
+      public static int ISteamFriends_GetClanChatMemberCount(long p0) { return Steam.API.ISteamFriends_GetClanChatMemberCount(p0); }
+      public static long ISteamFriends_GetChatMemberByIndex(long p0, int p1) { return Steam.API.ISteamFriends_GetChatMemberByIndex(p0, p1); }
+      public static byte ISteamFriends_SendClanChatMessage(long p0, String p1) { return Steam.API.ISteamFriends_SendClanChatMessage(p0, p1); }
+      public static int ISteamFriends_GetClanChatMessage(long p0, int p1, MemorySegment p2, int p3, MemorySegment p4, MemorySegment p5) { return Steam.API.ISteamFriends_GetClanChatMessage(p0, p1, p2, p3, p4, p5); }
+      public static byte ISteamFriends_IsClanChatAdmin(long p0, long p1) { return Steam.API.ISteamFriends_IsClanChatAdmin(p0, p1); }
+      public static byte ISteamFriends_IsClanChatWindowOpenInSteam(long p0) { return Steam.API.ISteamFriends_IsClanChatWindowOpenInSteam(p0); }
+      public static byte ISteamFriends_OpenClanChatWindowInSteam(long p0) { return Steam.API.ISteamFriends_OpenClanChatWindowInSteam(p0); }
+      public static byte ISteamFriends_CloseClanChatWindowInSteam(long p0) { return Steam.API.ISteamFriends_CloseClanChatWindowInSteam(p0); }
+      public static byte ISteamFriends_SetListenForFriendsMessages(byte p0) { return Steam.API.ISteamFriends_SetListenForFriendsMessages(p0); }
+      public static byte ISteamFriends_ReplyToFriendMessage(long p0, String p1) { return Steam.API.ISteamFriends_ReplyToFriendMessage(p0, p1); }
+      public static int ISteamFriends_GetFriendMessage(long p0, int p1, MemorySegment p2, int p3, MemorySegment p4) { return Steam.API.ISteamFriends_GetFriendMessage(p0, p1, p2, p3, p4); }
+      public static long ISteamFriends_GetFollowerCount(long p0) { return Steam.API.ISteamFriends_GetFollowerCount(p0); }
+      public static long ISteamFriends_IsFollowing(long p0) { return Steam.API.ISteamFriends_IsFollowing(p0); }
+      public static long ISteamFriends_EnumerateFollowingList(int p0) { return Steam.API.ISteamFriends_EnumerateFollowingList(p0); }
+      public static byte ISteamFriends_IsClanPublic(long p0) { return Steam.API.ISteamFriends_IsClanPublic(p0); }
+      public static byte ISteamFriends_IsClanOfficialGameGroup(long p0) { return Steam.API.ISteamFriends_IsClanOfficialGameGroup(p0); }
+      public static int ISteamFriends_GetNumChatsWithUnreadPriorityMessages() { return Steam.API.ISteamFriends_GetNumChatsWithUnreadPriorityMessages(); }
+      public static void ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog(long p0) { Steam.API.ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog(p0); }
+      public static byte ISteamFriends_RegisterProtocolInOverlayBrowser(String p0) { return Steam.API.ISteamFriends_RegisterProtocolInOverlayBrowser(p0); }
+      public static void ISteamFriends_ActivateGameOverlayInviteDialogConnectString(String p0) { Steam.API.ISteamFriends_ActivateGameOverlayInviteDialogConnectString(p0); }
+      public static long ISteamFriends_RequestEquippedProfileItems(long p0) { return Steam.API.ISteamFriends_RequestEquippedProfileItems(p0); }
+      public static byte ISteamFriends_BHasEquippedProfileItem(long p0, int p1) { return Steam.API.ISteamFriends_BHasEquippedProfileItem(p0, p1); }
+      public static String ISteamFriends_GetProfileItemPropertyString(long p0, int p1, int p2) { return Steam.API.ISteamFriends_GetProfileItemPropertyString(p0, p1, p2); }
+      public static int ISteamFriends_GetProfileItemPropertyUint(long p0, int p1, int p2) { return Steam.API.ISteamFriends_GetProfileItemPropertyUint(p0, p1, p2); }
+      public static int ISteamUtils_GetSecondsSinceAppActive() { return Steam.API.ISteamUtils_GetSecondsSinceAppActive(); }
+      public static int ISteamUtils_GetSecondsSinceComputerActive() { return Steam.API.ISteamUtils_GetSecondsSinceComputerActive(); }
+      public static int ISteamUtils_GetConnectedUniverse() { return Steam.API.ISteamUtils_GetConnectedUniverse(); }
+      public static int ISteamUtils_GetServerRealTime() { return Steam.API.ISteamUtils_GetServerRealTime(); }
+      public static String ISteamUtils_GetIPCountry() { return Steam.API.ISteamUtils_GetIPCountry(); }
+      public static byte ISteamUtils_GetImageSize(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUtils_GetImageSize(p0, p1, p2); }
+      public static byte ISteamUtils_GetImageRGBA(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamUtils_GetImageRGBA(p0, p1, p2); }
+      public static byte ISteamUtils_GetCurrentBatteryPower() { return Steam.API.ISteamUtils_GetCurrentBatteryPower(); }
+      public static int ISteamUtils_GetAppID() { return Steam.API.ISteamUtils_GetAppID(); }
+      public static void ISteamUtils_SetOverlayNotificationPosition(int p0) { Steam.API.ISteamUtils_SetOverlayNotificationPosition(p0); }
+      public static byte ISteamUtils_IsAPICallCompleted(long p0, MemorySegment p1) { return Steam.API.ISteamUtils_IsAPICallCompleted(p0, p1); }
+      public static int ISteamUtils_GetAPICallFailureReason(long p0) { return Steam.API.ISteamUtils_GetAPICallFailureReason(p0); }
+      public static byte ISteamUtils_GetAPICallResult(long p0, MemorySegment p1, int p2, int p3, MemorySegment p4) { return Steam.API.ISteamUtils_GetAPICallResult(p0, p1, p2, p3, p4); }
+      public static int ISteamUtils_GetIPCCallCount() { return Steam.API.ISteamUtils_GetIPCCallCount(); }
+      public static void ISteamUtils_SetWarningMessageHook(MemorySegment p0) { Steam.API.ISteamUtils_SetWarningMessageHook(p0); }
+      public static byte ISteamUtils_IsOverlayEnabled() { return Steam.API.ISteamUtils_IsOverlayEnabled(); }
+      public static byte ISteamUtils_BOverlayNeedsPresent() { return Steam.API.ISteamUtils_BOverlayNeedsPresent(); }
+      public static long ISteamUtils_CheckFileSignature(String p0) { return Steam.API.ISteamUtils_CheckFileSignature(p0); }
+      public static byte ISteamUtils_ShowGamepadTextInput(int p0, int p1, String p2, int p3, String p4) { return Steam.API.ISteamUtils_ShowGamepadTextInput(p0, p1, p2, p3, p4); }
+      public static int ISteamUtils_GetEnteredGamepadTextLength() { return Steam.API.ISteamUtils_GetEnteredGamepadTextLength(); }
+      public static byte ISteamUtils_GetEnteredGamepadTextInput(MemorySegment p0, int p1) { return Steam.API.ISteamUtils_GetEnteredGamepadTextInput(p0, p1); }
+      public static String ISteamUtils_GetSteamUILanguage() { return Steam.API.ISteamUtils_GetSteamUILanguage(); }
+      public static byte ISteamUtils_IsSteamRunningInVR() { return Steam.API.ISteamUtils_IsSteamRunningInVR(); }
+      public static void ISteamUtils_SetOverlayNotificationInset(int p0, int p1) { Steam.API.ISteamUtils_SetOverlayNotificationInset(p0, p1); }
+      public static byte ISteamUtils_IsSteamInBigPictureMode() { return Steam.API.ISteamUtils_IsSteamInBigPictureMode(); }
+      public static void ISteamUtils_StartVRDashboard() { Steam.API.ISteamUtils_StartVRDashboard(); }
+      public static byte ISteamUtils_IsVRHeadsetStreamingEnabled() { return Steam.API.ISteamUtils_IsVRHeadsetStreamingEnabled(); }
+      public static void ISteamUtils_SetVRHeadsetStreamingEnabled(byte p0) { Steam.API.ISteamUtils_SetVRHeadsetStreamingEnabled(p0); }
+      public static byte ISteamUtils_IsSteamChinaLauncher() { return Steam.API.ISteamUtils_IsSteamChinaLauncher(); }
+      public static byte ISteamUtils_InitFilterText(int p0) { return Steam.API.ISteamUtils_InitFilterText(p0); }
+      public static int ISteamUtils_FilterText(int p0, long p1, String p2, MemorySegment p3, int p4) { return Steam.API.ISteamUtils_FilterText(p0, p1, p2, p3, p4); }
+      public static int ISteamUtils_GetIPv6ConnectivityState(int p0) { return Steam.API.ISteamUtils_GetIPv6ConnectivityState(p0); }
+      public static byte ISteamUtils_ShowFloatingGamepadTextInput(int p0, int p1, int p2, int p3, int p4) { return Steam.API.ISteamUtils_ShowFloatingGamepadTextInput(p0, p1, p2, p3, p4); }
+      public static void ISteamUtils_SetGameLauncherMode(byte p0) { Steam.API.ISteamUtils_SetGameLauncherMode(p0); }
+      public static byte ISteamUtils_DismissFloatingGamepadTextInput() { return Steam.API.ISteamUtils_DismissFloatingGamepadTextInput(); }
+      public static byte ISteamUtils_DismissGamepadTextInput() { return Steam.API.ISteamUtils_DismissGamepadTextInput(); }
+      public static int ISteamUtils_IsRunningOnSteamHardware() { return Steam.API.ISteamUtils_IsRunningOnSteamHardware(); }
+      public static int ISteamUtils_GetSteamHardwareDefaultConfig() { return Steam.API.ISteamUtils_GetSteamHardwareDefaultConfig(); }
+      public static byte ISteamUtils_IsRunningUnderProton() { return Steam.API.ISteamUtils_IsRunningUnderProton(); }
+      public static int ISteamMatchmaking_GetFavoriteGameCount() { return Steam.API.ISteamMatchmaking_GetFavoriteGameCount(); }
+      public static byte ISteamMatchmaking_GetFavoriteGame(int p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, MemorySegment p4, MemorySegment p5, MemorySegment p6) { return Steam.API.ISteamMatchmaking_GetFavoriteGame(p0, p1, p2, p3, p4, p5, p6); }
+      public static int ISteamMatchmaking_AddFavoriteGame(int p0, int p1, short p2, short p3, int p4, int p5) { return Steam.API.ISteamMatchmaking_AddFavoriteGame(p0, p1, p2, p3, p4, p5); }
+      public static byte ISteamMatchmaking_RemoveFavoriteGame(int p0, int p1, short p2, short p3, int p4) { return Steam.API.ISteamMatchmaking_RemoveFavoriteGame(p0, p1, p2, p3, p4); }
+      public static long ISteamMatchmaking_RequestLobbyList() { return Steam.API.ISteamMatchmaking_RequestLobbyList(); }
+      public static void ISteamMatchmaking_AddRequestLobbyListStringFilter(String p0, String p1, int p2) { Steam.API.ISteamMatchmaking_AddRequestLobbyListStringFilter(p0, p1, p2); }
+      public static void ISteamMatchmaking_AddRequestLobbyListNumericalFilter(String p0, int p1, int p2) { Steam.API.ISteamMatchmaking_AddRequestLobbyListNumericalFilter(p0, p1, p2); }
+      public static void ISteamMatchmaking_AddRequestLobbyListNearValueFilter(String p0, int p1) { Steam.API.ISteamMatchmaking_AddRequestLobbyListNearValueFilter(p0, p1); }
+      public static void ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable(int p0) { Steam.API.ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable(p0); }
+      public static void ISteamMatchmaking_AddRequestLobbyListDistanceFilter(int p0) { Steam.API.ISteamMatchmaking_AddRequestLobbyListDistanceFilter(p0); }
+      public static void ISteamMatchmaking_AddRequestLobbyListResultCountFilter(int p0) { Steam.API.ISteamMatchmaking_AddRequestLobbyListResultCountFilter(p0); }
+      public static void ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter(long p0) { Steam.API.ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter(p0); }
+      public static long ISteamMatchmaking_GetLobbyByIndex(int p0) { return Steam.API.ISteamMatchmaking_GetLobbyByIndex(p0); }
+      public static long ISteamMatchmaking_CreateLobby(int p0, int p1) { return Steam.API.ISteamMatchmaking_CreateLobby(p0, p1); }
+      public static long ISteamMatchmaking_JoinLobby(long p0) { return Steam.API.ISteamMatchmaking_JoinLobby(p0); }
+      public static void ISteamMatchmaking_LeaveLobby(long p0) { Steam.API.ISteamMatchmaking_LeaveLobby(p0); }
+      public static byte ISteamMatchmaking_InviteUserToLobby(long p0, long p1) { return Steam.API.ISteamMatchmaking_InviteUserToLobby(p0, p1); }
+      public static int ISteamMatchmaking_GetNumLobbyMembers(long p0) { return Steam.API.ISteamMatchmaking_GetNumLobbyMembers(p0); }
+      public static long ISteamMatchmaking_GetLobbyMemberByIndex(long p0, int p1) { return Steam.API.ISteamMatchmaking_GetLobbyMemberByIndex(p0, p1); }
+      public static String ISteamMatchmaking_GetLobbyData(long p0, String p1) { return Steam.API.ISteamMatchmaking_GetLobbyData(p0, p1); }
+      public static byte ISteamMatchmaking_SetLobbyData(long p0, String p1, String p2) { return Steam.API.ISteamMatchmaking_SetLobbyData(p0, p1, p2); }
+      public static int ISteamMatchmaking_GetLobbyDataCount(long p0) { return Steam.API.ISteamMatchmaking_GetLobbyDataCount(p0); }
+      public static byte ISteamMatchmaking_GetLobbyDataByIndex(long p0, int p1, MemorySegment p2, int p3, MemorySegment p4, int p5) { return Steam.API.ISteamMatchmaking_GetLobbyDataByIndex(p0, p1, p2, p3, p4, p5); }
+      public static byte ISteamMatchmaking_DeleteLobbyData(long p0, String p1) { return Steam.API.ISteamMatchmaking_DeleteLobbyData(p0, p1); }
+      public static String ISteamMatchmaking_GetLobbyMemberData(long p0, long p1, String p2) { return Steam.API.ISteamMatchmaking_GetLobbyMemberData(p0, p1, p2); }
+      public static void ISteamMatchmaking_SetLobbyMemberData(long p0, String p1, String p2) { Steam.API.ISteamMatchmaking_SetLobbyMemberData(p0, p1, p2); }
+      public static byte ISteamMatchmaking_SendLobbyChatMsg(long p0, MemorySegment p1, int p2) { return Steam.API.ISteamMatchmaking_SendLobbyChatMsg(p0, p1, p2); }
+      public static int ISteamMatchmaking_GetLobbyChatEntry(long p0, int p1, MemorySegment p2, MemorySegment p3, int p4, MemorySegment p5) { return Steam.API.ISteamMatchmaking_GetLobbyChatEntry(p0, p1, p2, p3, p4, p5); }
+      public static byte ISteamMatchmaking_RequestLobbyData(long p0) { return Steam.API.ISteamMatchmaking_RequestLobbyData(p0); }
+      public static void ISteamMatchmaking_SetLobbyGameServer(long p0, int p1, short p2, long p3) { Steam.API.ISteamMatchmaking_SetLobbyGameServer(p0, p1, p2, p3); }
+      public static byte ISteamMatchmaking_GetLobbyGameServer(long p0, MemorySegment p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamMatchmaking_GetLobbyGameServer(p0, p1, p2, p3); }
+      public static byte ISteamMatchmaking_SetLobbyMemberLimit(long p0, int p1) { return Steam.API.ISteamMatchmaking_SetLobbyMemberLimit(p0, p1); }
+      public static int ISteamMatchmaking_GetLobbyMemberLimit(long p0) { return Steam.API.ISteamMatchmaking_GetLobbyMemberLimit(p0); }
+      public static byte ISteamMatchmaking_SetLobbyType(long p0, int p1) { return Steam.API.ISteamMatchmaking_SetLobbyType(p0, p1); }
+      public static byte ISteamMatchmaking_SetLobbyJoinable(long p0, byte p1) { return Steam.API.ISteamMatchmaking_SetLobbyJoinable(p0, p1); }
+      public static long ISteamMatchmaking_GetLobbyOwner(long p0) { return Steam.API.ISteamMatchmaking_GetLobbyOwner(p0); }
+      public static byte ISteamMatchmaking_SetLobbyOwner(long p0, long p1) { return Steam.API.ISteamMatchmaking_SetLobbyOwner(p0, p1); }
+      public static byte ISteamMatchmaking_SetLinkedLobby(long p0, long p1) { return Steam.API.ISteamMatchmaking_SetLinkedLobby(p0, p1); }
+      public static void ISteamMatchmakingServerListResponse_ServerResponded(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamMatchmakingServerListResponse_ServerResponded(p0, p1, p2); }
+      public static void ISteamMatchmakingServerListResponse_ServerFailedToRespond(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamMatchmakingServerListResponse_ServerFailedToRespond(p0, p1, p2); }
+      public static void ISteamMatchmakingServerListResponse_RefreshComplete(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamMatchmakingServerListResponse_RefreshComplete(p0, p1, p2); }
+      public static void ISteamMatchmakingPingResponse_ServerResponded(MemorySegment p0, MemorySegment p1) { Steam.API.ISteamMatchmakingPingResponse_ServerResponded(p0, p1); }
+      public static void ISteamMatchmakingPingResponse_ServerFailedToRespond(MemorySegment p0) { Steam.API.ISteamMatchmakingPingResponse_ServerFailedToRespond(p0); }
+      public static void ISteamMatchmakingPlayersResponse_AddPlayerToList(MemorySegment p0, String p1, int p2, float p3) { Steam.API.ISteamMatchmakingPlayersResponse_AddPlayerToList(p0, p1, p2, p3); }
+      public static void ISteamMatchmakingPlayersResponse_PlayersFailedToRespond(MemorySegment p0) { Steam.API.ISteamMatchmakingPlayersResponse_PlayersFailedToRespond(p0); }
+      public static void ISteamMatchmakingPlayersResponse_PlayersRefreshComplete(MemorySegment p0) { Steam.API.ISteamMatchmakingPlayersResponse_PlayersRefreshComplete(p0); }
+      public static void ISteamMatchmakingRulesResponse_RulesResponded(MemorySegment p0, String p1, String p2) { Steam.API.ISteamMatchmakingRulesResponse_RulesResponded(p0, p1, p2); }
+      public static void ISteamMatchmakingRulesResponse_RulesFailedToRespond(MemorySegment p0) { Steam.API.ISteamMatchmakingRulesResponse_RulesFailedToRespond(p0); }
+      public static void ISteamMatchmakingRulesResponse_RulesRefreshComplete(MemorySegment p0) { Steam.API.ISteamMatchmakingRulesResponse_RulesRefreshComplete(p0); }
+      public static void ISteamMatchmakingServerFriendsResponse_AddFriendToList(MemorySegment p0, long p1, String p2, byte p3) { Steam.API.ISteamMatchmakingServerFriendsResponse_AddFriendToList(p0, p1, p2, p3); }
+      public static void ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond(MemorySegment p0) { Steam.API.ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond(p0); }
+      public static void ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete(MemorySegment p0) { Steam.API.ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete(p0); }
+      public static MemorySegment ISteamMatchmakingServers_RequestInternetServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestInternetServerList(p0, p1, p2, p3); }
+      public static MemorySegment ISteamMatchmakingServers_RequestLANServerList(int p0, MemorySegment p1) { return Steam.API.ISteamMatchmakingServers_RequestLANServerList(p0, p1); }
+      public static MemorySegment ISteamMatchmakingServers_RequestFriendsServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestFriendsServerList(p0, p1, p2, p3); }
+      public static MemorySegment ISteamMatchmakingServers_RequestFavoritesServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestFavoritesServerList(p0, p1, p2, p3); }
+      public static MemorySegment ISteamMatchmakingServers_RequestHistoryServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestHistoryServerList(p0, p1, p2, p3); }
+      public static MemorySegment ISteamMatchmakingServers_RequestSpectatorServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestSpectatorServerList(p0, p1, p2, p3); }
+      public static void ISteamMatchmakingServers_ReleaseRequest(MemorySegment p0) { Steam.API.ISteamMatchmakingServers_ReleaseRequest(p0); }
+      public static MemorySegment ISteamMatchmakingServers_GetServerDetails(MemorySegment p0, int p1) { return Steam.API.ISteamMatchmakingServers_GetServerDetails(p0, p1); }
+      public static void ISteamMatchmakingServers_CancelQuery(MemorySegment p0) { Steam.API.ISteamMatchmakingServers_CancelQuery(p0); }
+      public static void ISteamMatchmakingServers_RefreshQuery(MemorySegment p0) { Steam.API.ISteamMatchmakingServers_RefreshQuery(p0); }
+      public static byte ISteamMatchmakingServers_IsRefreshing(MemorySegment p0) { return Steam.API.ISteamMatchmakingServers_IsRefreshing(p0); }
+      public static int ISteamMatchmakingServers_GetServerCount(MemorySegment p0) { return Steam.API.ISteamMatchmakingServers_GetServerCount(p0); }
+      public static void ISteamMatchmakingServers_RefreshServer(MemorySegment p0, int p1) { Steam.API.ISteamMatchmakingServers_RefreshServer(p0, p1); }
+      public static int ISteamMatchmakingServers_PingServer(int p0, short p1, MemorySegment p2) { return Steam.API.ISteamMatchmakingServers_PingServer(p0, p1, p2); }
+      public static int ISteamMatchmakingServers_PlayerDetails(int p0, short p1, MemorySegment p2) { return Steam.API.ISteamMatchmakingServers_PlayerDetails(p0, p1, p2); }
+      public static int ISteamMatchmakingServers_ServerRules(int p0, short p1, MemorySegment p2) { return Steam.API.ISteamMatchmakingServers_ServerRules(p0, p1, p2); }
+      public static int ISteamMatchmakingServers_ServerFriends(int p0, short p1, MemorySegment p2) { return Steam.API.ISteamMatchmakingServers_ServerFriends(p0, p1, p2); }
+      public static void ISteamMatchmakingServers_CancelServerQuery(int p0) { Steam.API.ISteamMatchmakingServers_CancelServerQuery(p0); }
+      public static int ISteamParties_GetNumActiveBeacons() { return Steam.API.ISteamParties_GetNumActiveBeacons(); }
+      public static long ISteamParties_GetBeaconByIndex(int p0) { return Steam.API.ISteamParties_GetBeaconByIndex(p0); }
+      public static byte ISteamParties_GetBeaconDetails(long p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, int p4) { return Steam.API.ISteamParties_GetBeaconDetails(p0, p1, p2, p3, p4); }
+      public static long ISteamParties_JoinParty(long p0) { return Steam.API.ISteamParties_JoinParty(p0); }
+      public static byte ISteamParties_GetNumAvailableBeaconLocations(MemorySegment p0) { return Steam.API.ISteamParties_GetNumAvailableBeaconLocations(p0); }
+      public static byte ISteamParties_GetAvailableBeaconLocations(MemorySegment p0, int p1) { return Steam.API.ISteamParties_GetAvailableBeaconLocations(p0, p1); }
+      public static long ISteamParties_CreateBeacon(int p0, MemorySegment p1, String p2, String p3) { return Steam.API.ISteamParties_CreateBeacon(p0, p1, p2, p3); }
+      public static void ISteamParties_OnReservationCompleted(long p0, long p1) { Steam.API.ISteamParties_OnReservationCompleted(p0, p1); }
+      public static void ISteamParties_CancelReservation(long p0, long p1) { Steam.API.ISteamParties_CancelReservation(p0, p1); }
+      public static long ISteamParties_ChangeNumOpenSlots(long p0, int p1) { return Steam.API.ISteamParties_ChangeNumOpenSlots(p0, p1); }
+      public static byte ISteamParties_DestroyBeacon(long p0) { return Steam.API.ISteamParties_DestroyBeacon(p0); }
+      public static byte ISteamParties_GetBeaconLocationData(MemorySegment p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamParties_GetBeaconLocationData(p0, p1, p2, p3); }
+      public static byte ISteamRemoteStorage_FileWrite(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileWrite(p0, p1, p2); }
+      public static int ISteamRemoteStorage_FileRead(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileRead(p0, p1, p2); }
+      public static long ISteamRemoteStorage_FileWriteAsync(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileWriteAsync(p0, p1, p2); }
+      public static long ISteamRemoteStorage_FileReadAsync(String p0, int p1, int p2) { return Steam.API.ISteamRemoteStorage_FileReadAsync(p0, p1, p2); }
+      public static byte ISteamRemoteStorage_FileReadAsyncComplete(long p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileReadAsyncComplete(p0, p1, p2); }
+      public static byte ISteamRemoteStorage_FileForget(String p0) { return Steam.API.ISteamRemoteStorage_FileForget(p0); }
+      public static byte ISteamRemoteStorage_FileDelete(String p0) { return Steam.API.ISteamRemoteStorage_FileDelete(p0); }
+      public static long ISteamRemoteStorage_FileShare(String p0) { return Steam.API.ISteamRemoteStorage_FileShare(p0); }
+      public static byte ISteamRemoteStorage_SetSyncPlatforms(String p0, int p1) { return Steam.API.ISteamRemoteStorage_SetSyncPlatforms(p0, p1); }
+      public static long ISteamRemoteStorage_FileWriteStreamOpen(String p0) { return Steam.API.ISteamRemoteStorage_FileWriteStreamOpen(p0); }
+      public static byte ISteamRemoteStorage_FileWriteStreamWriteChunk(long p0, MemorySegment p1, int p2) { return Steam.API.ISteamRemoteStorage_FileWriteStreamWriteChunk(p0, p1, p2); }
+      public static byte ISteamRemoteStorage_FileWriteStreamClose(long p0) { return Steam.API.ISteamRemoteStorage_FileWriteStreamClose(p0); }
+      public static byte ISteamRemoteStorage_FileWriteStreamCancel(long p0) { return Steam.API.ISteamRemoteStorage_FileWriteStreamCancel(p0); }
+      public static byte ISteamRemoteStorage_FileExists(String p0) { return Steam.API.ISteamRemoteStorage_FileExists(p0); }
+      public static byte ISteamRemoteStorage_FilePersisted(String p0) { return Steam.API.ISteamRemoteStorage_FilePersisted(p0); }
+      public static int ISteamRemoteStorage_GetFileSize(String p0) { return Steam.API.ISteamRemoteStorage_GetFileSize(p0); }
+      public static long ISteamRemoteStorage_GetFileTimestamp(String p0) { return Steam.API.ISteamRemoteStorage_GetFileTimestamp(p0); }
+      public static int ISteamRemoteStorage_GetSyncPlatforms(String p0) { return Steam.API.ISteamRemoteStorage_GetSyncPlatforms(p0); }
+      public static int ISteamRemoteStorage_GetFileCount() { return Steam.API.ISteamRemoteStorage_GetFileCount(); }
+      public static String ISteamRemoteStorage_GetFileNameAndSize(int p0, MemorySegment p1) { return Steam.API.ISteamRemoteStorage_GetFileNameAndSize(p0, p1); }
+      public static byte ISteamRemoteStorage_GetQuota(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamRemoteStorage_GetQuota(p0, p1); }
+      public static byte ISteamRemoteStorage_IsCloudEnabledForAccount() { return Steam.API.ISteamRemoteStorage_IsCloudEnabledForAccount(); }
+      public static byte ISteamRemoteStorage_IsCloudEnabledForApp() { return Steam.API.ISteamRemoteStorage_IsCloudEnabledForApp(); }
+      public static void ISteamRemoteStorage_SetCloudEnabledForApp(byte p0) { Steam.API.ISteamRemoteStorage_SetCloudEnabledForApp(p0); }
+      public static long ISteamRemoteStorage_UGCDownload(long p0, int p1) { return Steam.API.ISteamRemoteStorage_UGCDownload(p0, p1); }
+      public static byte ISteamRemoteStorage_GetUGCDownloadProgress(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamRemoteStorage_GetUGCDownloadProgress(p0, p1, p2); }
+      public static byte ISteamRemoteStorage_GetUGCDetails(long p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamRemoteStorage_GetUGCDetails(p0, p1, p2, p3, p4); }
+      public static int ISteamRemoteStorage_UGCRead(long p0, MemorySegment p1, int p2, int p3, int p4) { return Steam.API.ISteamRemoteStorage_UGCRead(p0, p1, p2, p3, p4); }
+      public static int ISteamRemoteStorage_GetCachedUGCCount() { return Steam.API.ISteamRemoteStorage_GetCachedUGCCount(); }
+      public static long ISteamRemoteStorage_GetCachedUGCHandle(int p0) { return Steam.API.ISteamRemoteStorage_GetCachedUGCHandle(p0); }
+      public static long ISteamRemoteStorage_PublishWorkshopFile(String p0, String p1, int p2, String p3, String p4, int p5, MemorySegment p6, int p7) { return Steam.API.ISteamRemoteStorage_PublishWorkshopFile(p0, p1, p2, p3, p4, p5, p6, p7); }
+      public static long ISteamRemoteStorage_CreatePublishedFileUpdateRequest(long p0) { return Steam.API.ISteamRemoteStorage_CreatePublishedFileUpdateRequest(p0); }
+      public static byte ISteamRemoteStorage_UpdatePublishedFileFile(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileFile(p0, p1); }
+      public static byte ISteamRemoteStorage_UpdatePublishedFilePreviewFile(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFilePreviewFile(p0, p1); }
+      public static byte ISteamRemoteStorage_UpdatePublishedFileTitle(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileTitle(p0, p1); }
+      public static byte ISteamRemoteStorage_UpdatePublishedFileDescription(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileDescription(p0, p1); }
+      public static byte ISteamRemoteStorage_UpdatePublishedFileVisibility(long p0, int p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileVisibility(p0, p1); }
+      public static byte ISteamRemoteStorage_UpdatePublishedFileTags(long p0, MemorySegment p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileTags(p0, p1); }
+      public static long ISteamRemoteStorage_CommitPublishedFileUpdate(long p0) { return Steam.API.ISteamRemoteStorage_CommitPublishedFileUpdate(p0); }
+      public static long ISteamRemoteStorage_GetPublishedFileDetails(long p0, int p1) { return Steam.API.ISteamRemoteStorage_GetPublishedFileDetails(p0, p1); }
+      public static long ISteamRemoteStorage_DeletePublishedFile(long p0) { return Steam.API.ISteamRemoteStorage_DeletePublishedFile(p0); }
+      public static long ISteamRemoteStorage_EnumerateUserPublishedFiles(int p0) { return Steam.API.ISteamRemoteStorage_EnumerateUserPublishedFiles(p0); }
+      public static long ISteamRemoteStorage_SubscribePublishedFile(long p0) { return Steam.API.ISteamRemoteStorage_SubscribePublishedFile(p0); }
+      public static long ISteamRemoteStorage_EnumerateUserSubscribedFiles(int p0) { return Steam.API.ISteamRemoteStorage_EnumerateUserSubscribedFiles(p0); }
+      public static long ISteamRemoteStorage_UnsubscribePublishedFile(long p0) { return Steam.API.ISteamRemoteStorage_UnsubscribePublishedFile(p0); }
+      public static byte ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription(long p0, String p1) { return Steam.API.ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription(p0, p1); }
+      public static long ISteamRemoteStorage_GetPublishedItemVoteDetails(long p0) { return Steam.API.ISteamRemoteStorage_GetPublishedItemVoteDetails(p0); }
+      public static long ISteamRemoteStorage_UpdateUserPublishedItemVote(long p0, byte p1) { return Steam.API.ISteamRemoteStorage_UpdateUserPublishedItemVote(p0, p1); }
+      public static long ISteamRemoteStorage_GetUserPublishedItemVoteDetails(long p0) { return Steam.API.ISteamRemoteStorage_GetUserPublishedItemVoteDetails(p0); }
+      public static long ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles(long p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles(p0, p1, p2, p3); }
+      public static long ISteamRemoteStorage_PublishVideo(int p0, String p1, String p2, String p3, int p4, String p5, String p6, int p7, MemorySegment p8) { return Steam.API.ISteamRemoteStorage_PublishVideo(p0, p1, p2, p3, p4, p5, p6, p7, p8); }
+      public static long ISteamRemoteStorage_SetUserPublishedFileAction(long p0, int p1) { return Steam.API.ISteamRemoteStorage_SetUserPublishedFileAction(p0, p1); }
+      public static long ISteamRemoteStorage_EnumeratePublishedFilesByUserAction(int p0, int p1) { return Steam.API.ISteamRemoteStorage_EnumeratePublishedFilesByUserAction(p0, p1); }
+      public static long ISteamRemoteStorage_EnumeratePublishedWorkshopFiles(int p0, int p1, int p2, int p3, MemorySegment p4, MemorySegment p5) { return Steam.API.ISteamRemoteStorage_EnumeratePublishedWorkshopFiles(p0, p1, p2, p3, p4, p5); }
+      public static long ISteamRemoteStorage_UGCDownloadToLocation(long p0, String p1, int p2) { return Steam.API.ISteamRemoteStorage_UGCDownloadToLocation(p0, p1, p2); }
+      public static int ISteamRemoteStorage_GetLocalFileChangeCount() { return Steam.API.ISteamRemoteStorage_GetLocalFileChangeCount(); }
+      public static String ISteamRemoteStorage_GetLocalFileChange(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamRemoteStorage_GetLocalFileChange(p0, p1, p2); }
+      public static byte ISteamRemoteStorage_BeginFileWriteBatch() { return Steam.API.ISteamRemoteStorage_BeginFileWriteBatch(); }
+      public static byte ISteamRemoteStorage_EndFileWriteBatch() { return Steam.API.ISteamRemoteStorage_EndFileWriteBatch(); }
+      public static byte ISteamUserStats_GetStatInt32(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetStatInt32(p0, p1); }
+      public static byte ISteamUserStats_GetStatFloat(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetStatFloat(p0, p1); }
+      public static byte ISteamUserStats_SetStatInt32(String p0, int p1) { return Steam.API.ISteamUserStats_SetStatInt32(p0, p1); }
+      public static byte ISteamUserStats_SetStatFloat(String p0, float p1) { return Steam.API.ISteamUserStats_SetStatFloat(p0, p1); }
+      public static byte ISteamUserStats_UpdateAvgRateStat(String p0, float p1, double p2) { return Steam.API.ISteamUserStats_UpdateAvgRateStat(p0, p1, p2); }
+      public static byte ISteamUserStats_GetAchievement(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetAchievement(p0, p1); }
+      public static byte ISteamUserStats_SetAchievement(String p0) { return Steam.API.ISteamUserStats_SetAchievement(p0); }
+      public static byte ISteamUserStats_ClearAchievement(String p0) { return Steam.API.ISteamUserStats_ClearAchievement(p0); }
+      public static byte ISteamUserStats_GetAchievementAndUnlockTime(String p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetAchievementAndUnlockTime(p0, p1, p2); }
+      public static byte ISteamUserStats_StoreStats() { return Steam.API.ISteamUserStats_StoreStats(); }
+      public static int ISteamUserStats_GetAchievementIcon(String p0) { return Steam.API.ISteamUserStats_GetAchievementIcon(p0); }
+      public static String ISteamUserStats_GetAchievementDisplayAttribute(String p0, String p1) { return Steam.API.ISteamUserStats_GetAchievementDisplayAttribute(p0, p1); }
+      public static byte ISteamUserStats_IndicateAchievementProgress(String p0, int p1, int p2) { return Steam.API.ISteamUserStats_IndicateAchievementProgress(p0, p1, p2); }
+      public static int ISteamUserStats_GetNumAchievements() { return Steam.API.ISteamUserStats_GetNumAchievements(); }
+      public static String ISteamUserStats_GetAchievementName(int p0) { return Steam.API.ISteamUserStats_GetAchievementName(p0); }
+      public static long ISteamUserStats_RequestUserStats(long p0) { return Steam.API.ISteamUserStats_RequestUserStats(p0); }
+      public static byte ISteamUserStats_GetUserStatInt32(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetUserStatInt32(p0, p1, p2); }
+      public static byte ISteamUserStats_GetUserStatFloat(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetUserStatFloat(p0, p1, p2); }
+      public static byte ISteamUserStats_GetUserAchievement(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetUserAchievement(p0, p1, p2); }
+      public static byte ISteamUserStats_GetUserAchievementAndUnlockTime(long p0, String p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamUserStats_GetUserAchievementAndUnlockTime(p0, p1, p2, p3); }
+      public static byte ISteamUserStats_ResetAllStats(byte p0) { return Steam.API.ISteamUserStats_ResetAllStats(p0); }
+      public static long ISteamUserStats_FindOrCreateLeaderboard(String p0, int p1, int p2) { return Steam.API.ISteamUserStats_FindOrCreateLeaderboard(p0, p1, p2); }
+      public static long ISteamUserStats_FindLeaderboard(String p0) { return Steam.API.ISteamUserStats_FindLeaderboard(p0); }
+      public static String ISteamUserStats_GetLeaderboardName(long p0) { return Steam.API.ISteamUserStats_GetLeaderboardName(p0); }
+      public static int ISteamUserStats_GetLeaderboardEntryCount(long p0) { return Steam.API.ISteamUserStats_GetLeaderboardEntryCount(p0); }
+      public static int ISteamUserStats_GetLeaderboardSortMethod(long p0) { return Steam.API.ISteamUserStats_GetLeaderboardSortMethod(p0); }
+      public static int ISteamUserStats_GetLeaderboardDisplayType(long p0) { return Steam.API.ISteamUserStats_GetLeaderboardDisplayType(p0); }
+      public static long ISteamUserStats_DownloadLeaderboardEntries(long p0, int p1, int p2, int p3) { return Steam.API.ISteamUserStats_DownloadLeaderboardEntries(p0, p1, p2, p3); }
+      public static long ISteamUserStats_DownloadLeaderboardEntriesForUsers(long p0, MemorySegment p1, int p2) { return Steam.API.ISteamUserStats_DownloadLeaderboardEntriesForUsers(p0, p1, p2); }
+      public static byte ISteamUserStats_GetDownloadedLeaderboardEntry(long p0, int p1, MemorySegment p2, MemorySegment p3, int p4) { return Steam.API.ISteamUserStats_GetDownloadedLeaderboardEntry(p0, p1, p2, p3, p4); }
+      public static long ISteamUserStats_UploadLeaderboardScore(long p0, int p1, int p2, MemorySegment p3, int p4) { return Steam.API.ISteamUserStats_UploadLeaderboardScore(p0, p1, p2, p3, p4); }
+      public static long ISteamUserStats_AttachLeaderboardUGC(long p0, long p1) { return Steam.API.ISteamUserStats_AttachLeaderboardUGC(p0, p1); }
+      public static long ISteamUserStats_GetNumberOfCurrentPlayers() { return Steam.API.ISteamUserStats_GetNumberOfCurrentPlayers(); }
+      public static long ISteamUserStats_RequestGlobalAchievementPercentages() { return Steam.API.ISteamUserStats_RequestGlobalAchievementPercentages(); }
+      public static int ISteamUserStats_GetMostAchievedAchievementInfo(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamUserStats_GetMostAchievedAchievementInfo(p0, p1, p2, p3); }
+      public static int ISteamUserStats_GetNextMostAchievedAchievementInfo(int p0, MemorySegment p1, int p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamUserStats_GetNextMostAchievedAchievementInfo(p0, p1, p2, p3, p4); }
+      public static byte ISteamUserStats_GetAchievementAchievedPercent(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetAchievementAchievedPercent(p0, p1); }
+      public static long ISteamUserStats_RequestGlobalStats(int p0) { return Steam.API.ISteamUserStats_RequestGlobalStats(p0); }
+      public static byte ISteamUserStats_GetGlobalStatInt64(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetGlobalStatInt64(p0, p1); }
+      public static byte ISteamUserStats_GetGlobalStatDouble(String p0, MemorySegment p1) { return Steam.API.ISteamUserStats_GetGlobalStatDouble(p0, p1); }
+      public static int ISteamUserStats_GetGlobalStatHistoryInt64(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamUserStats_GetGlobalStatHistoryInt64(p0, p1, p2); }
+      public static int ISteamUserStats_GetGlobalStatHistoryDouble(String p0, MemorySegment p1, int p2) { return Steam.API.ISteamUserStats_GetGlobalStatHistoryDouble(p0, p1, p2); }
+      public static byte ISteamUserStats_GetAchievementProgressLimitsInt32(String p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetAchievementProgressLimitsInt32(p0, p1, p2); }
+      public static byte ISteamUserStats_GetAchievementProgressLimitsFloat(String p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUserStats_GetAchievementProgressLimitsFloat(p0, p1, p2); }
+      public static byte ISteamApps_BIsSubscribed() { return Steam.API.ISteamApps_BIsSubscribed(); }
+      public static byte ISteamApps_BIsLowViolence() { return Steam.API.ISteamApps_BIsLowViolence(); }
+      public static byte ISteamApps_BIsCybercafe() { return Steam.API.ISteamApps_BIsCybercafe(); }
+      public static byte ISteamApps_BIsVACBanned() { return Steam.API.ISteamApps_BIsVACBanned(); }
+      public static String ISteamApps_GetCurrentGameLanguage() { return Steam.API.ISteamApps_GetCurrentGameLanguage(); }
+      public static String ISteamApps_GetAvailableGameLanguages() { return Steam.API.ISteamApps_GetAvailableGameLanguages(); }
+      public static byte ISteamApps_BIsSubscribedApp(int p0) { return Steam.API.ISteamApps_BIsSubscribedApp(p0); }
+      public static byte ISteamApps_BIsDlcInstalled(int p0) { return Steam.API.ISteamApps_BIsDlcInstalled(p0); }
+      public static int ISteamApps_GetEarliestPurchaseUnixTime(int p0) { return Steam.API.ISteamApps_GetEarliestPurchaseUnixTime(p0); }
+      public static byte ISteamApps_BIsSubscribedFromFreeWeekend() { return Steam.API.ISteamApps_BIsSubscribedFromFreeWeekend(); }
+      public static int ISteamApps_GetDLCCount() { return Steam.API.ISteamApps_GetDLCCount(); }
+      public static byte ISteamApps_BGetDLCDataByIndex(int p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, int p4) { return Steam.API.ISteamApps_BGetDLCDataByIndex(p0, p1, p2, p3, p4); }
+      public static void ISteamApps_InstallDLC(int p0) { Steam.API.ISteamApps_InstallDLC(p0); }
+      public static void ISteamApps_UninstallDLC(int p0) { Steam.API.ISteamApps_UninstallDLC(p0); }
+      public static void ISteamApps_RequestAppProofOfPurchaseKey(int p0) { Steam.API.ISteamApps_RequestAppProofOfPurchaseKey(p0); }
+      public static byte ISteamApps_GetCurrentBetaName(MemorySegment p0, int p1) { return Steam.API.ISteamApps_GetCurrentBetaName(p0, p1); }
+      public static byte ISteamApps_MarkContentCorrupt(byte p0) { return Steam.API.ISteamApps_MarkContentCorrupt(p0); }
+      public static int ISteamApps_GetInstalledDepots(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamApps_GetInstalledDepots(p0, p1, p2); }
+      public static int ISteamApps_GetAppInstallDir(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamApps_GetAppInstallDir(p0, p1, p2); }
+      public static byte ISteamApps_BIsAppInstalled(int p0) { return Steam.API.ISteamApps_BIsAppInstalled(p0); }
+      public static long ISteamApps_GetAppOwner() { return Steam.API.ISteamApps_GetAppOwner(); }
+      public static String ISteamApps_GetLaunchQueryParam(String p0) { return Steam.API.ISteamApps_GetLaunchQueryParam(p0); }
+      public static byte ISteamApps_GetDlcDownloadProgress(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamApps_GetDlcDownloadProgress(p0, p1, p2); }
+      public static int ISteamApps_GetAppBuildId() { return Steam.API.ISteamApps_GetAppBuildId(); }
+      public static void ISteamApps_RequestAllProofOfPurchaseKeys() { Steam.API.ISteamApps_RequestAllProofOfPurchaseKeys(); }
+      public static long ISteamApps_GetFileDetails(String p0) { return Steam.API.ISteamApps_GetFileDetails(p0); }
+      public static int ISteamApps_GetLaunchCommandLine(MemorySegment p0, int p1) { return Steam.API.ISteamApps_GetLaunchCommandLine(p0, p1); }
+      public static byte ISteamApps_BIsSubscribedFromFamilySharing() { return Steam.API.ISteamApps_BIsSubscribedFromFamilySharing(); }
+      public static byte ISteamApps_BIsTimedTrial(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamApps_BIsTimedTrial(p0, p1); }
+      public static byte ISteamApps_SetDlcContext(int p0) { return Steam.API.ISteamApps_SetDlcContext(p0); }
+      public static int ISteamApps_GetNumBetas(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamApps_GetNumBetas(p0, p1); }
+      public static byte ISteamApps_GetBetaInfo(int p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, int p4, MemorySegment p5, int p6, MemorySegment p7) { return Steam.API.ISteamApps_GetBetaInfo(p0, p1, p2, p3, p4, p5, p6, p7); }
+      public static byte ISteamApps_SetActiveBeta(String p0) { return Steam.API.ISteamApps_SetActiveBeta(p0); }
+      public static void ISteamApps_SetGamePerformanceSetting(int p0) { Steam.API.ISteamApps_SetGamePerformanceSetting(p0); }
+      public static void ISteamApps_SetGameRenderResolution(int p0, int p1) { Steam.API.ISteamApps_SetGameRenderResolution(p0, p1); }
+      public static byte ISteamNetworking_SendP2PPacket(long p0, MemorySegment p1, int p2, int p3, int p4) { return Steam.API.ISteamNetworking_SendP2PPacket(p0, p1, p2, p3, p4); }
+      public static byte ISteamNetworking_IsP2PPacketAvailable(MemorySegment p0, int p1) { return Steam.API.ISteamNetworking_IsP2PPacketAvailable(p0, p1); }
+      public static byte ISteamNetworking_ReadP2PPacket(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3, int p4) { return Steam.API.ISteamNetworking_ReadP2PPacket(p0, p1, p2, p3, p4); }
+      public static byte ISteamNetworking_AcceptP2PSessionWithUser(long p0) { return Steam.API.ISteamNetworking_AcceptP2PSessionWithUser(p0); }
+      public static byte ISteamNetworking_CloseP2PSessionWithUser(long p0) { return Steam.API.ISteamNetworking_CloseP2PSessionWithUser(p0); }
+      public static byte ISteamNetworking_CloseP2PChannelWithUser(long p0, int p1) { return Steam.API.ISteamNetworking_CloseP2PChannelWithUser(p0, p1); }
+      public static byte ISteamNetworking_GetP2PSessionState(long p0, MemorySegment p1) { return Steam.API.ISteamNetworking_GetP2PSessionState(p0, p1); }
+      public static byte ISteamNetworking_AllowP2PPacketRelay(byte p0) { return Steam.API.ISteamNetworking_AllowP2PPacketRelay(p0); }
+      public static int ISteamNetworking_CreateListenSocket(int p0, MemorySegment p1, short p2, byte p3) { return Steam.API.ISteamNetworking_CreateListenSocket(p0, p1, p2, p3); }
+      public static int ISteamNetworking_CreateP2PConnectionSocket(long p0, int p1, int p2, byte p3) { return Steam.API.ISteamNetworking_CreateP2PConnectionSocket(p0, p1, p2, p3); }
+      public static int ISteamNetworking_CreateConnectionSocket(MemorySegment p0, short p1, int p2) { return Steam.API.ISteamNetworking_CreateConnectionSocket(p0, p1, p2); }
+      public static byte ISteamNetworking_DestroySocket(int p0, byte p1) { return Steam.API.ISteamNetworking_DestroySocket(p0, p1); }
+      public static byte ISteamNetworking_DestroyListenSocket(int p0, byte p1) { return Steam.API.ISteamNetworking_DestroyListenSocket(p0, p1); }
+      public static byte ISteamNetworking_SendDataOnSocket(int p0, MemorySegment p1, int p2, byte p3) { return Steam.API.ISteamNetworking_SendDataOnSocket(p0, p1, p2, p3); }
+      public static byte ISteamNetworking_IsDataAvailableOnSocket(int p0, MemorySegment p1) { return Steam.API.ISteamNetworking_IsDataAvailableOnSocket(p0, p1); }
+      public static byte ISteamNetworking_RetrieveDataFromSocket(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamNetworking_RetrieveDataFromSocket(p0, p1, p2, p3); }
+      public static byte ISteamNetworking_IsDataAvailable(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworking_IsDataAvailable(p0, p1, p2); }
+      public static byte ISteamNetworking_RetrieveData(int p0, MemorySegment p1, int p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamNetworking_RetrieveData(p0, p1, p2, p3, p4); }
+      public static byte ISteamNetworking_GetSocketInfo(int p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamNetworking_GetSocketInfo(p0, p1, p2, p3, p4); }
+      public static byte ISteamNetworking_GetListenSocketInfo(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworking_GetListenSocketInfo(p0, p1, p2); }
+      public static int ISteamNetworking_GetSocketConnectionType(int p0) { return Steam.API.ISteamNetworking_GetSocketConnectionType(p0); }
+      public static int ISteamNetworking_GetMaxPacketSize(int p0) { return Steam.API.ISteamNetworking_GetMaxPacketSize(p0); }
+      public static int ISteamScreenshots_WriteScreenshot(MemorySegment p0, int p1, int p2, int p3) { return Steam.API.ISteamScreenshots_WriteScreenshot(p0, p1, p2, p3); }
+      public static int ISteamScreenshots_AddScreenshotToLibrary(String p0, String p1, int p2, int p3) { return Steam.API.ISteamScreenshots_AddScreenshotToLibrary(p0, p1, p2, p3); }
+      public static void ISteamScreenshots_TriggerScreenshot() { Steam.API.ISteamScreenshots_TriggerScreenshot(); }
+      public static void ISteamScreenshots_HookScreenshots(byte p0) { Steam.API.ISteamScreenshots_HookScreenshots(p0); }
+      public static byte ISteamScreenshots_SetLocation(int p0, String p1) { return Steam.API.ISteamScreenshots_SetLocation(p0, p1); }
+      public static byte ISteamScreenshots_TagUser(int p0, long p1) { return Steam.API.ISteamScreenshots_TagUser(p0, p1); }
+      public static byte ISteamScreenshots_TagPublishedFile(int p0, long p1) { return Steam.API.ISteamScreenshots_TagPublishedFile(p0, p1); }
+      public static byte ISteamScreenshots_IsScreenshotsHooked() { return Steam.API.ISteamScreenshots_IsScreenshotsHooked(); }
+      public static int ISteamScreenshots_AddVRScreenshotToLibrary(int p0, String p1, String p2) { return Steam.API.ISteamScreenshots_AddVRScreenshotToLibrary(p0, p1, p2); }
+      public static byte ISteamMusic_BIsEnabled() { return Steam.API.ISteamMusic_BIsEnabled(); }
+      public static byte ISteamMusic_BIsPlaying() { return Steam.API.ISteamMusic_BIsPlaying(); }
+      public static int ISteamMusic_GetPlaybackStatus() { return Steam.API.ISteamMusic_GetPlaybackStatus(); }
+      public static void ISteamMusic_Play() { Steam.API.ISteamMusic_Play(); }
+      public static void ISteamMusic_Pause() { Steam.API.ISteamMusic_Pause(); }
+      public static void ISteamMusic_PlayPrevious() { Steam.API.ISteamMusic_PlayPrevious(); }
+      public static void ISteamMusic_PlayNext() { Steam.API.ISteamMusic_PlayNext(); }
+      public static void ISteamMusic_SetVolume(float p0) { Steam.API.ISteamMusic_SetVolume(p0); }
+      public static float ISteamMusic_GetVolume() { return Steam.API.ISteamMusic_GetVolume(); }
+      public static int ISteamHTTP_CreateHTTPRequest(int p0, String p1) { return Steam.API.ISteamHTTP_CreateHTTPRequest(p0, p1); }
+      public static byte ISteamHTTP_SetHTTPRequestContextValue(int p0, long p1) { return Steam.API.ISteamHTTP_SetHTTPRequestContextValue(p0, p1); }
+      public static byte ISteamHTTP_SetHTTPRequestNetworkActivityTimeout(int p0, int p1) { return Steam.API.ISteamHTTP_SetHTTPRequestNetworkActivityTimeout(p0, p1); }
+      public static byte ISteamHTTP_SetHTTPRequestHeaderValue(int p0, String p1, String p2) { return Steam.API.ISteamHTTP_SetHTTPRequestHeaderValue(p0, p1, p2); }
+      public static byte ISteamHTTP_SetHTTPRequestGetOrPostParameter(int p0, String p1, String p2) { return Steam.API.ISteamHTTP_SetHTTPRequestGetOrPostParameter(p0, p1, p2); }
+      public static byte ISteamHTTP_SendHTTPRequest(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_SendHTTPRequest(p0, p1); }
+      public static byte ISteamHTTP_SendHTTPRequestAndStreamResponse(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_SendHTTPRequestAndStreamResponse(p0, p1); }
+      public static byte ISteamHTTP_DeferHTTPRequest(int p0) { return Steam.API.ISteamHTTP_DeferHTTPRequest(p0); }
+      public static byte ISteamHTTP_PrioritizeHTTPRequest(int p0) { return Steam.API.ISteamHTTP_PrioritizeHTTPRequest(p0); }
+      public static byte ISteamHTTP_GetHTTPResponseHeaderSize(int p0, String p1, MemorySegment p2) { return Steam.API.ISteamHTTP_GetHTTPResponseHeaderSize(p0, p1, p2); }
+      public static byte ISteamHTTP_GetHTTPResponseHeaderValue(int p0, String p1, MemorySegment p2, int p3) { return Steam.API.ISteamHTTP_GetHTTPResponseHeaderValue(p0, p1, p2, p3); }
+      public static byte ISteamHTTP_GetHTTPResponseBodySize(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_GetHTTPResponseBodySize(p0, p1); }
+      public static byte ISteamHTTP_GetHTTPResponseBodyData(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamHTTP_GetHTTPResponseBodyData(p0, p1, p2); }
+      public static byte ISteamHTTP_GetHTTPStreamingResponseBodyData(int p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamHTTP_GetHTTPStreamingResponseBodyData(p0, p1, p2, p3); }
+      public static byte ISteamHTTP_ReleaseHTTPRequest(int p0) { return Steam.API.ISteamHTTP_ReleaseHTTPRequest(p0); }
+      public static byte ISteamHTTP_GetHTTPDownloadProgressPct(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_GetHTTPDownloadProgressPct(p0, p1); }
+      public static byte ISteamHTTP_SetHTTPRequestRawPostBody(int p0, String p1, MemorySegment p2, int p3) { return Steam.API.ISteamHTTP_SetHTTPRequestRawPostBody(p0, p1, p2, p3); }
+      public static int ISteamHTTP_CreateCookieContainer(byte p0) { return Steam.API.ISteamHTTP_CreateCookieContainer(p0); }
+      public static byte ISteamHTTP_ReleaseCookieContainer(int p0) { return Steam.API.ISteamHTTP_ReleaseCookieContainer(p0); }
+      public static byte ISteamHTTP_SetCookie(int p0, String p1, String p2, String p3) { return Steam.API.ISteamHTTP_SetCookie(p0, p1, p2, p3); }
+      public static byte ISteamHTTP_SetHTTPRequestCookieContainer(int p0, int p1) { return Steam.API.ISteamHTTP_SetHTTPRequestCookieContainer(p0, p1); }
+      public static byte ISteamHTTP_SetHTTPRequestUserAgentInfo(int p0, String p1) { return Steam.API.ISteamHTTP_SetHTTPRequestUserAgentInfo(p0, p1); }
+      public static byte ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate(int p0, byte p1) { return Steam.API.ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate(p0, p1); }
+      public static byte ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS(int p0, int p1) { return Steam.API.ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS(p0, p1); }
+      public static byte ISteamHTTP_GetHTTPRequestWasTimedOut(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_GetHTTPRequestWasTimedOut(p0, p1); }
+      public static byte ISteamInput_Init(byte p0) { return Steam.API.ISteamInput_Init(p0); }
+      public static byte ISteamInput_Shutdown() { return Steam.API.ISteamInput_Shutdown(); }
+      public static byte ISteamInput_SetInputActionManifestFilePath(String p0) { return Steam.API.ISteamInput_SetInputActionManifestFilePath(p0); }
+      public static void ISteamInput_RunFrame(byte p0) { Steam.API.ISteamInput_RunFrame(p0); }
+      public static byte ISteamInput_BWaitForData(byte p0, int p1) { return Steam.API.ISteamInput_BWaitForData(p0, p1); }
+      public static byte ISteamInput_BNewDataAvailable() { return Steam.API.ISteamInput_BNewDataAvailable(); }
+      public static int ISteamInput_GetConnectedControllers(MemorySegment p0) { return Steam.API.ISteamInput_GetConnectedControllers(p0); }
+      public static void ISteamInput_EnableDeviceCallbacks() { Steam.API.ISteamInput_EnableDeviceCallbacks(); }
+      public static void ISteamInput_EnableActionEventCallbacks(MemorySegment p0) { Steam.API.ISteamInput_EnableActionEventCallbacks(p0); }
+      public static long ISteamInput_GetActionSetHandle(String p0) { return Steam.API.ISteamInput_GetActionSetHandle(p0); }
+      public static void ISteamInput_ActivateActionSet(long p0, long p1) { Steam.API.ISteamInput_ActivateActionSet(p0, p1); }
+      public static long ISteamInput_GetCurrentActionSet(long p0) { return Steam.API.ISteamInput_GetCurrentActionSet(p0); }
+      public static void ISteamInput_ActivateActionSetLayer(long p0, long p1) { Steam.API.ISteamInput_ActivateActionSetLayer(p0, p1); }
+      public static void ISteamInput_DeactivateActionSetLayer(long p0, long p1) { Steam.API.ISteamInput_DeactivateActionSetLayer(p0, p1); }
+      public static void ISteamInput_DeactivateAllActionSetLayers(long p0) { Steam.API.ISteamInput_DeactivateAllActionSetLayers(p0); }
+      public static int ISteamInput_GetActiveActionSetLayers(long p0, MemorySegment p1) { return Steam.API.ISteamInput_GetActiveActionSetLayers(p0, p1); }
+      public static long ISteamInput_GetDigitalActionHandle(String p0) { return Steam.API.ISteamInput_GetDigitalActionHandle(p0); }
+      public static void ISteamInput_GetDigitalActionData(long p0, long p1, MemorySegment p2) { Steam.API.ISteamInput_GetDigitalActionData(p0, p1, p2); }
+      public static int ISteamInput_GetDigitalActionOrigins(long p0, long p1, long p2, MemorySegment p3) { return Steam.API.ISteamInput_GetDigitalActionOrigins(p0, p1, p2, p3); }
+      public static String ISteamInput_GetStringForDigitalActionName(long p0) { return Steam.API.ISteamInput_GetStringForDigitalActionName(p0); }
+      public static long ISteamInput_GetAnalogActionHandle(String p0) { return Steam.API.ISteamInput_GetAnalogActionHandle(p0); }
+      public static void ISteamInput_GetAnalogActionData(long p0, long p1, MemorySegment p2) { Steam.API.ISteamInput_GetAnalogActionData(p0, p1, p2); }
+      public static int ISteamInput_GetAnalogActionOrigins(long p0, long p1, long p2, MemorySegment p3) { return Steam.API.ISteamInput_GetAnalogActionOrigins(p0, p1, p2, p3); }
+      public static String ISteamInput_GetGlyphPNGForActionOrigin(int p0, int p1, int p2) { return Steam.API.ISteamInput_GetGlyphPNGForActionOrigin(p0, p1, p2); }
+      public static String ISteamInput_GetGlyphSVGForActionOrigin(int p0, int p1) { return Steam.API.ISteamInput_GetGlyphSVGForActionOrigin(p0, p1); }
+      public static String ISteamInput_GetGlyphForActionOrigin_Legacy(int p0) { return Steam.API.ISteamInput_GetGlyphForActionOrigin_Legacy(p0); }
+      public static String ISteamInput_GetStringForActionOrigin(int p0) { return Steam.API.ISteamInput_GetStringForActionOrigin(p0); }
+      public static String ISteamInput_GetStringForAnalogActionName(long p0) { return Steam.API.ISteamInput_GetStringForAnalogActionName(p0); }
+      public static void ISteamInput_StopAnalogActionMomentum(long p0, long p1) { Steam.API.ISteamInput_StopAnalogActionMomentum(p0, p1); }
+      public static void ISteamInput_GetMotionData(long p0, MemorySegment p1) { Steam.API.ISteamInput_GetMotionData(p0, p1); }
+      public static void ISteamInput_TriggerVibration(long p0, short p1, short p2) { Steam.API.ISteamInput_TriggerVibration(p0, p1, p2); }
+      public static void ISteamInput_TriggerVibrationExtended(long p0, short p1, short p2, short p3, short p4) { Steam.API.ISteamInput_TriggerVibrationExtended(p0, p1, p2, p3, p4); }
+      public static void ISteamInput_TriggerSimpleHapticEvent(long p0, int p1, byte p2, byte p3, byte p4, byte p5) { Steam.API.ISteamInput_TriggerSimpleHapticEvent(p0, p1, p2, p3, p4, p5); }
+      public static void ISteamInput_SetLEDColor(long p0, byte p1, byte p2, byte p3, int p4) { Steam.API.ISteamInput_SetLEDColor(p0, p1, p2, p3, p4); }
+      public static void ISteamInput_Legacy_TriggerHapticPulse(long p0, int p1, short p2) { Steam.API.ISteamInput_Legacy_TriggerHapticPulse(p0, p1, p2); }
+      public static void ISteamInput_Legacy_TriggerRepeatedHapticPulse(long p0, int p1, short p2, short p3, short p4, int p5) { Steam.API.ISteamInput_Legacy_TriggerRepeatedHapticPulse(p0, p1, p2, p3, p4, p5); }
+      public static byte ISteamInput_ShowBindingPanel(long p0) { return Steam.API.ISteamInput_ShowBindingPanel(p0); }
+      public static int ISteamInput_GetInputTypeForHandle(long p0) { return Steam.API.ISteamInput_GetInputTypeForHandle(p0); }
+      public static long ISteamInput_GetControllerForGamepadIndex(int p0) { return Steam.API.ISteamInput_GetControllerForGamepadIndex(p0); }
+      public static int ISteamInput_GetGamepadIndexForController(long p0) { return Steam.API.ISteamInput_GetGamepadIndexForController(p0); }
+      public static String ISteamInput_GetStringForXboxOrigin(int p0) { return Steam.API.ISteamInput_GetStringForXboxOrigin(p0); }
+      public static String ISteamInput_GetGlyphForXboxOrigin(int p0) { return Steam.API.ISteamInput_GetGlyphForXboxOrigin(p0); }
+      public static int ISteamInput_GetActionOriginFromXboxOrigin(long p0, int p1) { return Steam.API.ISteamInput_GetActionOriginFromXboxOrigin(p0, p1); }
+      public static int ISteamInput_TranslateActionOrigin(int p0, int p1) { return Steam.API.ISteamInput_TranslateActionOrigin(p0, p1); }
+      public static byte ISteamInput_GetDeviceBindingRevision(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInput_GetDeviceBindingRevision(p0, p1, p2); }
+      public static int ISteamInput_GetRemotePlaySessionID(long p0) { return Steam.API.ISteamInput_GetRemotePlaySessionID(p0); }
+      public static short ISteamInput_GetSessionInputConfigurationSettings() { return Steam.API.ISteamInput_GetSessionInputConfigurationSettings(); }
+      public static void ISteamInput_SetDualSenseTriggerEffect(long p0, MemorySegment p1) { Steam.API.ISteamInput_SetDualSenseTriggerEffect(p0, p1); }
+      public static byte ISteamController_Init() { return Steam.API.ISteamController_Init(); }
+      public static byte ISteamController_Shutdown() { return Steam.API.ISteamController_Shutdown(); }
+      public static void ISteamController_RunFrame() { Steam.API.ISteamController_RunFrame(); }
+      public static int ISteamController_GetConnectedControllers(MemorySegment p0) { return Steam.API.ISteamController_GetConnectedControllers(p0); }
+      public static long ISteamController_GetActionSetHandle(String p0) { return Steam.API.ISteamController_GetActionSetHandle(p0); }
+      public static void ISteamController_ActivateActionSet(long p0, long p1) { Steam.API.ISteamController_ActivateActionSet(p0, p1); }
+      public static long ISteamController_GetCurrentActionSet(long p0) { return Steam.API.ISteamController_GetCurrentActionSet(p0); }
+      public static void ISteamController_ActivateActionSetLayer(long p0, long p1) { Steam.API.ISteamController_ActivateActionSetLayer(p0, p1); }
+      public static void ISteamController_DeactivateActionSetLayer(long p0, long p1) { Steam.API.ISteamController_DeactivateActionSetLayer(p0, p1); }
+      public static void ISteamController_DeactivateAllActionSetLayers(long p0) { Steam.API.ISteamController_DeactivateAllActionSetLayers(p0); }
+      public static int ISteamController_GetActiveActionSetLayers(long p0, MemorySegment p1) { return Steam.API.ISteamController_GetActiveActionSetLayers(p0, p1); }
+      public static long ISteamController_GetDigitalActionHandle(String p0) { return Steam.API.ISteamController_GetDigitalActionHandle(p0); }
+      public static void ISteamController_GetDigitalActionData(long p0, long p1, MemorySegment p2) { Steam.API.ISteamController_GetDigitalActionData(p0, p1, p2); }
+      public static int ISteamController_GetDigitalActionOrigins(long p0, long p1, long p2, MemorySegment p3) { return Steam.API.ISteamController_GetDigitalActionOrigins(p0, p1, p2, p3); }
+      public static long ISteamController_GetAnalogActionHandle(String p0) { return Steam.API.ISteamController_GetAnalogActionHandle(p0); }
+      public static void ISteamController_GetAnalogActionData(long p0, long p1, MemorySegment p2) { Steam.API.ISteamController_GetAnalogActionData(p0, p1, p2); }
+      public static int ISteamController_GetAnalogActionOrigins(long p0, long p1, long p2, MemorySegment p3) { return Steam.API.ISteamController_GetAnalogActionOrigins(p0, p1, p2, p3); }
+      public static String ISteamController_GetGlyphForActionOrigin(int p0) { return Steam.API.ISteamController_GetGlyphForActionOrigin(p0); }
+      public static String ISteamController_GetStringForActionOrigin(int p0) { return Steam.API.ISteamController_GetStringForActionOrigin(p0); }
+      public static void ISteamController_StopAnalogActionMomentum(long p0, long p1) { Steam.API.ISteamController_StopAnalogActionMomentum(p0, p1); }
+      public static void ISteamController_GetMotionData(long p0, MemorySegment p1) { Steam.API.ISteamController_GetMotionData(p0, p1); }
+      public static void ISteamController_TriggerHapticPulse(long p0, int p1, short p2) { Steam.API.ISteamController_TriggerHapticPulse(p0, p1, p2); }
+      public static void ISteamController_TriggerRepeatedHapticPulse(long p0, int p1, short p2, short p3, short p4, int p5) { Steam.API.ISteamController_TriggerRepeatedHapticPulse(p0, p1, p2, p3, p4, p5); }
+      public static void ISteamController_TriggerVibration(long p0, short p1, short p2) { Steam.API.ISteamController_TriggerVibration(p0, p1, p2); }
+      public static void ISteamController_SetLEDColor(long p0, byte p1, byte p2, byte p3, int p4) { Steam.API.ISteamController_SetLEDColor(p0, p1, p2, p3, p4); }
+      public static byte ISteamController_ShowBindingPanel(long p0) { return Steam.API.ISteamController_ShowBindingPanel(p0); }
+      public static int ISteamController_GetInputTypeForHandle(long p0) { return Steam.API.ISteamController_GetInputTypeForHandle(p0); }
+      public static long ISteamController_GetControllerForGamepadIndex(int p0) { return Steam.API.ISteamController_GetControllerForGamepadIndex(p0); }
+      public static int ISteamController_GetGamepadIndexForController(long p0) { return Steam.API.ISteamController_GetGamepadIndexForController(p0); }
+      public static String ISteamController_GetStringForXboxOrigin(int p0) { return Steam.API.ISteamController_GetStringForXboxOrigin(p0); }
+      public static String ISteamController_GetGlyphForXboxOrigin(int p0) { return Steam.API.ISteamController_GetGlyphForXboxOrigin(p0); }
+      public static int ISteamController_GetActionOriginFromXboxOrigin(long p0, int p1) { return Steam.API.ISteamController_GetActionOriginFromXboxOrigin(p0, p1); }
+      public static int ISteamController_TranslateActionOrigin(int p0, int p1) { return Steam.API.ISteamController_TranslateActionOrigin(p0, p1); }
+      public static byte ISteamController_GetControllerBindingRevision(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamController_GetControllerBindingRevision(p0, p1, p2); }
+      public static long ISteamUGC_CreateQueryUserUGCRequest(int p0, int p1, int p2, int p3, int p4, int p5, int p6) { return Steam.API.ISteamUGC_CreateQueryUserUGCRequest(p0, p1, p2, p3, p4, p5, p6); }
+      public static long ISteamUGC_CreateQueryAllUGCRequestPage(int p0, int p1, int p2, int p3, int p4) { return Steam.API.ISteamUGC_CreateQueryAllUGCRequestPage(p0, p1, p2, p3, p4); }
+      public static long ISteamUGC_CreateQueryAllUGCRequestCursor(int p0, int p1, int p2, int p3, String p4) { return Steam.API.ISteamUGC_CreateQueryAllUGCRequestCursor(p0, p1, p2, p3, p4); }
+      public static long ISteamUGC_CreateQueryUGCDetailsRequest(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_CreateQueryUGCDetailsRequest(p0, p1); }
+      public static long ISteamUGC_SendQueryUGCRequest(long p0) { return Steam.API.ISteamUGC_SendQueryUGCRequest(p0); }
+      public static byte ISteamUGC_GetQueryUGCResult(long p0, int p1, MemorySegment p2) { return Steam.API.ISteamUGC_GetQueryUGCResult(p0, p1, p2); }
+      public static int ISteamUGC_GetQueryUGCNumTags(long p0, int p1) { return Steam.API.ISteamUGC_GetQueryUGCNumTags(p0, p1); }
+      public static byte ISteamUGC_GetQueryUGCTag(long p0, int p1, int p2, MemorySegment p3, int p4) { return Steam.API.ISteamUGC_GetQueryUGCTag(p0, p1, p2, p3, p4); }
+      public static byte ISteamUGC_GetQueryUGCTagDisplayName(long p0, int p1, int p2, MemorySegment p3, int p4) { return Steam.API.ISteamUGC_GetQueryUGCTagDisplayName(p0, p1, p2, p3, p4); }
+      public static byte ISteamUGC_GetQueryUGCPreviewURL(long p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamUGC_GetQueryUGCPreviewURL(p0, p1, p2, p3); }
+      public static byte ISteamUGC_GetQueryUGCMetadata(long p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamUGC_GetQueryUGCMetadata(p0, p1, p2, p3); }
+      public static byte ISteamUGC_GetQueryUGCChildren(long p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamUGC_GetQueryUGCChildren(p0, p1, p2, p3); }
+      public static byte ISteamUGC_GetQueryUGCStatistic(long p0, int p1, int p2, MemorySegment p3) { return Steam.API.ISteamUGC_GetQueryUGCStatistic(p0, p1, p2, p3); }
+      public static int ISteamUGC_GetQueryUGCNumAdditionalPreviews(long p0, int p1) { return Steam.API.ISteamUGC_GetQueryUGCNumAdditionalPreviews(p0, p1); }
+      public static byte ISteamUGC_GetQueryUGCAdditionalPreview(long p0, int p1, int p2, MemorySegment p3, int p4, MemorySegment p5, int p6, MemorySegment p7) { return Steam.API.ISteamUGC_GetQueryUGCAdditionalPreview(p0, p1, p2, p3, p4, p5, p6, p7); }
+      public static int ISteamUGC_GetQueryUGCNumKeyValueTags(long p0, int p1) { return Steam.API.ISteamUGC_GetQueryUGCNumKeyValueTags(p0, p1); }
+      public static byte ISteamUGC_GetQueryUGCKeyValueTag(long p0, int p1, int p2, MemorySegment p3, int p4, MemorySegment p5, int p6) { return Steam.API.ISteamUGC_GetQueryUGCKeyValueTag(p0, p1, p2, p3, p4, p5, p6); }
+      public static byte ISteamUGC_GetQueryFirstUGCKeyValueTag(long p0, int p1, String p2, MemorySegment p3, int p4) { return Steam.API.ISteamUGC_GetQueryFirstUGCKeyValueTag(p0, p1, p2, p3, p4); }
+      public static int ISteamUGC_GetNumSupportedGameVersions(long p0, int p1) { return Steam.API.ISteamUGC_GetNumSupportedGameVersions(p0, p1); }
+      public static byte ISteamUGC_GetSupportedGameVersionData(long p0, int p1, int p2, MemorySegment p3, MemorySegment p4, int p5) { return Steam.API.ISteamUGC_GetSupportedGameVersionData(p0, p1, p2, p3, p4, p5); }
+      public static int ISteamUGC_GetQueryUGCContentDescriptors(long p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamUGC_GetQueryUGCContentDescriptors(p0, p1, p2, p3); }
+      public static byte ISteamUGC_ReleaseQueryUGCRequest(long p0) { return Steam.API.ISteamUGC_ReleaseQueryUGCRequest(p0); }
+      public static byte ISteamUGC_AddRequiredTag(long p0, String p1) { return Steam.API.ISteamUGC_AddRequiredTag(p0, p1); }
+      public static byte ISteamUGC_AddRequiredTagGroup(long p0, MemorySegment p1) { return Steam.API.ISteamUGC_AddRequiredTagGroup(p0, p1); }
+      public static byte ISteamUGC_AddExcludedTag(long p0, String p1) { return Steam.API.ISteamUGC_AddExcludedTag(p0, p1); }
+      public static byte ISteamUGC_SetReturnOnlyIDs(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnOnlyIDs(p0, p1); }
+      public static byte ISteamUGC_SetReturnKeyValueTags(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnKeyValueTags(p0, p1); }
+      public static byte ISteamUGC_SetReturnLongDescription(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnLongDescription(p0, p1); }
+      public static byte ISteamUGC_SetReturnMetadata(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnMetadata(p0, p1); }
+      public static byte ISteamUGC_SetReturnChildren(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnChildren(p0, p1); }
+      public static byte ISteamUGC_SetReturnAdditionalPreviews(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnAdditionalPreviews(p0, p1); }
+      public static byte ISteamUGC_SetReturnTotalOnly(long p0, byte p1) { return Steam.API.ISteamUGC_SetReturnTotalOnly(p0, p1); }
+      public static byte ISteamUGC_SetReturnPlaytimeStats(long p0, int p1) { return Steam.API.ISteamUGC_SetReturnPlaytimeStats(p0, p1); }
+      public static byte ISteamUGC_SetLanguage(long p0, String p1) { return Steam.API.ISteamUGC_SetLanguage(p0, p1); }
+      public static byte ISteamUGC_SetAllowCachedResponse(long p0, int p1) { return Steam.API.ISteamUGC_SetAllowCachedResponse(p0, p1); }
+      public static byte ISteamUGC_SetAdminQuery(long p0, byte p1) { return Steam.API.ISteamUGC_SetAdminQuery(p0, p1); }
+      public static byte ISteamUGC_SetCloudFileNameFilter(long p0, String p1) { return Steam.API.ISteamUGC_SetCloudFileNameFilter(p0, p1); }
+      public static byte ISteamUGC_SetMatchAnyTag(long p0, byte p1) { return Steam.API.ISteamUGC_SetMatchAnyTag(p0, p1); }
+      public static byte ISteamUGC_SetSearchText(long p0, String p1) { return Steam.API.ISteamUGC_SetSearchText(p0, p1); }
+      public static byte ISteamUGC_SetRankedByTrendDays(long p0, int p1) { return Steam.API.ISteamUGC_SetRankedByTrendDays(p0, p1); }
+      public static byte ISteamUGC_SetTimeCreatedDateRange(long p0, int p1, int p2) { return Steam.API.ISteamUGC_SetTimeCreatedDateRange(p0, p1, p2); }
+      public static byte ISteamUGC_SetTimeUpdatedDateRange(long p0, int p1, int p2) { return Steam.API.ISteamUGC_SetTimeUpdatedDateRange(p0, p1, p2); }
+      public static byte ISteamUGC_AddRequiredKeyValueTag(long p0, String p1, String p2) { return Steam.API.ISteamUGC_AddRequiredKeyValueTag(p0, p1, p2); }
+      public static long ISteamUGC_RequestUGCDetails(long p0, int p1) { return Steam.API.ISteamUGC_RequestUGCDetails(p0, p1); }
+      public static long ISteamUGC_CreateItem(int p0, int p1) { return Steam.API.ISteamUGC_CreateItem(p0, p1); }
+      public static long ISteamUGC_StartItemUpdate(int p0, long p1) { return Steam.API.ISteamUGC_StartItemUpdate(p0, p1); }
+      public static byte ISteamUGC_SetItemTitle(long p0, String p1) { return Steam.API.ISteamUGC_SetItemTitle(p0, p1); }
+      public static byte ISteamUGC_SetItemDescription(long p0, String p1) { return Steam.API.ISteamUGC_SetItemDescription(p0, p1); }
+      public static byte ISteamUGC_SetItemUpdateLanguage(long p0, String p1) { return Steam.API.ISteamUGC_SetItemUpdateLanguage(p0, p1); }
+      public static byte ISteamUGC_SetItemMetadata(long p0, String p1) { return Steam.API.ISteamUGC_SetItemMetadata(p0, p1); }
+      public static byte ISteamUGC_SetItemVisibility(long p0, int p1) { return Steam.API.ISteamUGC_SetItemVisibility(p0, p1); }
+      public static byte ISteamUGC_SetItemTags(long p0, MemorySegment p1, byte p2) { return Steam.API.ISteamUGC_SetItemTags(p0, p1, p2); }
+      public static byte ISteamUGC_SetItemContent(long p0, String p1) { return Steam.API.ISteamUGC_SetItemContent(p0, p1); }
+      public static byte ISteamUGC_SetItemPreview(long p0, String p1) { return Steam.API.ISteamUGC_SetItemPreview(p0, p1); }
+      public static byte ISteamUGC_SetAllowLegacyUpload(long p0, byte p1) { return Steam.API.ISteamUGC_SetAllowLegacyUpload(p0, p1); }
+      public static byte ISteamUGC_RemoveAllItemKeyValueTags(long p0) { return Steam.API.ISteamUGC_RemoveAllItemKeyValueTags(p0); }
+      public static byte ISteamUGC_RemoveItemKeyValueTags(long p0, String p1) { return Steam.API.ISteamUGC_RemoveItemKeyValueTags(p0, p1); }
+      public static byte ISteamUGC_AddItemKeyValueTag(long p0, String p1, String p2) { return Steam.API.ISteamUGC_AddItemKeyValueTag(p0, p1, p2); }
+      public static byte ISteamUGC_AddItemPreviewFile(long p0, String p1, int p2) { return Steam.API.ISteamUGC_AddItemPreviewFile(p0, p1, p2); }
+      public static byte ISteamUGC_AddItemPreviewVideo(long p0, String p1) { return Steam.API.ISteamUGC_AddItemPreviewVideo(p0, p1); }
+      public static byte ISteamUGC_UpdateItemPreviewFile(long p0, int p1, String p2) { return Steam.API.ISteamUGC_UpdateItemPreviewFile(p0, p1, p2); }
+      public static byte ISteamUGC_UpdateItemPreviewVideo(long p0, int p1, String p2) { return Steam.API.ISteamUGC_UpdateItemPreviewVideo(p0, p1, p2); }
+      public static byte ISteamUGC_RemoveItemPreview(long p0, int p1) { return Steam.API.ISteamUGC_RemoveItemPreview(p0, p1); }
+      public static byte ISteamUGC_AddContentDescriptor(long p0, int p1) { return Steam.API.ISteamUGC_AddContentDescriptor(p0, p1); }
+      public static byte ISteamUGC_RemoveContentDescriptor(long p0, int p1) { return Steam.API.ISteamUGC_RemoveContentDescriptor(p0, p1); }
+      public static byte ISteamUGC_SetRequiredGameVersions(long p0, String p1, String p2) { return Steam.API.ISteamUGC_SetRequiredGameVersions(p0, p1, p2); }
+      public static long ISteamUGC_SubmitItemUpdate(long p0, String p1) { return Steam.API.ISteamUGC_SubmitItemUpdate(p0, p1); }
+      public static int ISteamUGC_GetItemUpdateProgress(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUGC_GetItemUpdateProgress(p0, p1, p2); }
+      public static long ISteamUGC_SetUserItemVote(long p0, byte p1) { return Steam.API.ISteamUGC_SetUserItemVote(p0, p1); }
+      public static long ISteamUGC_GetUserItemVote(long p0) { return Steam.API.ISteamUGC_GetUserItemVote(p0); }
+      public static long ISteamUGC_AddItemToFavorites(int p0, long p1) { return Steam.API.ISteamUGC_AddItemToFavorites(p0, p1); }
+      public static long ISteamUGC_RemoveItemFromFavorites(int p0, long p1) { return Steam.API.ISteamUGC_RemoveItemFromFavorites(p0, p1); }
+      public static long ISteamUGC_SubscribeItem(long p0) { return Steam.API.ISteamUGC_SubscribeItem(p0); }
+      public static long ISteamUGC_UnsubscribeItem(long p0) { return Steam.API.ISteamUGC_UnsubscribeItem(p0); }
+      public static int ISteamUGC_GetNumSubscribedItems(byte p0) { return Steam.API.ISteamUGC_GetNumSubscribedItems(p0); }
+      public static int ISteamUGC_GetSubscribedItems(MemorySegment p0, int p1, byte p2) { return Steam.API.ISteamUGC_GetSubscribedItems(p0, p1, p2); }
+      public static int ISteamUGC_GetItemState(long p0) { return Steam.API.ISteamUGC_GetItemState(p0); }
+      public static byte ISteamUGC_GetItemInstallInfo(long p0, MemorySegment p1, MemorySegment p2, int p3, MemorySegment p4) { return Steam.API.ISteamUGC_GetItemInstallInfo(p0, p1, p2, p3, p4); }
+      public static byte ISteamUGC_GetItemDownloadInfo(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUGC_GetItemDownloadInfo(p0, p1, p2); }
+      public static byte ISteamUGC_DownloadItem(long p0, byte p1) { return Steam.API.ISteamUGC_DownloadItem(p0, p1); }
+      public static byte ISteamUGC_BInitWorkshopForGameServer(int p0, String p1) { return Steam.API.ISteamUGC_BInitWorkshopForGameServer(p0, p1); }
+      public static void ISteamUGC_SuspendDownloads(byte p0) { Steam.API.ISteamUGC_SuspendDownloads(p0); }
+      public static long ISteamUGC_StartPlaytimeTracking(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_StartPlaytimeTracking(p0, p1); }
+      public static long ISteamUGC_StopPlaytimeTracking(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_StopPlaytimeTracking(p0, p1); }
+      public static long ISteamUGC_StopPlaytimeTrackingForAllItems() { return Steam.API.ISteamUGC_StopPlaytimeTrackingForAllItems(); }
+      public static long ISteamUGC_AddDependency(long p0, long p1) { return Steam.API.ISteamUGC_AddDependency(p0, p1); }
+      public static long ISteamUGC_RemoveDependency(long p0, long p1) { return Steam.API.ISteamUGC_RemoveDependency(p0, p1); }
+      public static long ISteamUGC_AddAppDependency(long p0, int p1) { return Steam.API.ISteamUGC_AddAppDependency(p0, p1); }
+      public static long ISteamUGC_RemoveAppDependency(long p0, int p1) { return Steam.API.ISteamUGC_RemoveAppDependency(p0, p1); }
+      public static long ISteamUGC_GetAppDependencies(long p0) { return Steam.API.ISteamUGC_GetAppDependencies(p0); }
+      public static long ISteamUGC_DeleteItem(long p0) { return Steam.API.ISteamUGC_DeleteItem(p0); }
+      public static byte ISteamUGC_ShowWorkshopEULA() { return Steam.API.ISteamUGC_ShowWorkshopEULA(); }
+      public static long ISteamUGC_GetWorkshopEULAStatus() { return Steam.API.ISteamUGC_GetWorkshopEULAStatus(); }
+      public static int ISteamUGC_GetUserContentDescriptorPreferences(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_GetUserContentDescriptorPreferences(p0, p1); }
+      public static byte ISteamUGC_SetItemsDisabledLocally(MemorySegment p0, int p1, byte p2) { return Steam.API.ISteamUGC_SetItemsDisabledLocally(p0, p1, p2); }
+      public static byte ISteamUGC_SetSubscriptionsLoadOrder(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_SetSubscriptionsLoadOrder(p0, p1); }
+      public static byte ISteamUGC_MarkDownloadedItemAsUnused(long p0) { return Steam.API.ISteamUGC_MarkDownloadedItemAsUnused(p0); }
+      public static int ISteamUGC_GetNumDownloadedItems() { return Steam.API.ISteamUGC_GetNumDownloadedItems(); }
+      public static int ISteamUGC_GetDownloadedItems(MemorySegment p0, int p1) { return Steam.API.ISteamUGC_GetDownloadedItems(p0, p1); }
+      public static byte ISteamHTMLSurface_Init() { return Steam.API.ISteamHTMLSurface_Init(); }
+      public static byte ISteamHTMLSurface_Shutdown() { return Steam.API.ISteamHTMLSurface_Shutdown(); }
+      public static long ISteamHTMLSurface_CreateBrowser(String p0, String p1) { return Steam.API.ISteamHTMLSurface_CreateBrowser(p0, p1); }
+      public static void ISteamHTMLSurface_RemoveBrowser(int p0) { Steam.API.ISteamHTMLSurface_RemoveBrowser(p0); }
+      public static void ISteamHTMLSurface_LoadURL(int p0, String p1, String p2) { Steam.API.ISteamHTMLSurface_LoadURL(p0, p1, p2); }
+      public static void ISteamHTMLSurface_SetSize(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_SetSize(p0, p1, p2); }
+      public static void ISteamHTMLSurface_StopLoad(int p0) { Steam.API.ISteamHTMLSurface_StopLoad(p0); }
+      public static void ISteamHTMLSurface_Reload(int p0) { Steam.API.ISteamHTMLSurface_Reload(p0); }
+      public static void ISteamHTMLSurface_GoBack(int p0) { Steam.API.ISteamHTMLSurface_GoBack(p0); }
+      public static void ISteamHTMLSurface_GoForward(int p0) { Steam.API.ISteamHTMLSurface_GoForward(p0); }
+      public static void ISteamHTMLSurface_AddHeader(int p0, String p1, String p2) { Steam.API.ISteamHTMLSurface_AddHeader(p0, p1, p2); }
+      public static void ISteamHTMLSurface_ExecuteJavascript(int p0, String p1) { Steam.API.ISteamHTMLSurface_ExecuteJavascript(p0, p1); }
+      public static void ISteamHTMLSurface_MouseUp(int p0, int p1) { Steam.API.ISteamHTMLSurface_MouseUp(p0, p1); }
+      public static void ISteamHTMLSurface_MouseDown(int p0, int p1) { Steam.API.ISteamHTMLSurface_MouseDown(p0, p1); }
+      public static void ISteamHTMLSurface_MouseDoubleClick(int p0, int p1) { Steam.API.ISteamHTMLSurface_MouseDoubleClick(p0, p1); }
+      public static void ISteamHTMLSurface_MouseMove(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_MouseMove(p0, p1, p2); }
+      public static void ISteamHTMLSurface_MouseWheel(int p0, int p1) { Steam.API.ISteamHTMLSurface_MouseWheel(p0, p1); }
+      public static void ISteamHTMLSurface_KeyDown(int p0, int p1, int p2, byte p3) { Steam.API.ISteamHTMLSurface_KeyDown(p0, p1, p2, p3); }
+      public static void ISteamHTMLSurface_KeyUp(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_KeyUp(p0, p1, p2); }
+      public static void ISteamHTMLSurface_KeyChar(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_KeyChar(p0, p1, p2); }
+      public static void ISteamHTMLSurface_SetHorizontalScroll(int p0, int p1) { Steam.API.ISteamHTMLSurface_SetHorizontalScroll(p0, p1); }
+      public static void ISteamHTMLSurface_SetVerticalScroll(int p0, int p1) { Steam.API.ISteamHTMLSurface_SetVerticalScroll(p0, p1); }
+      public static void ISteamHTMLSurface_SetKeyFocus(int p0, byte p1) { Steam.API.ISteamHTMLSurface_SetKeyFocus(p0, p1); }
+      public static void ISteamHTMLSurface_ViewSource(int p0) { Steam.API.ISteamHTMLSurface_ViewSource(p0); }
+      public static void ISteamHTMLSurface_CopyToClipboard(int p0) { Steam.API.ISteamHTMLSurface_CopyToClipboard(p0); }
+      public static void ISteamHTMLSurface_PasteFromClipboard(int p0) { Steam.API.ISteamHTMLSurface_PasteFromClipboard(p0); }
+      public static void ISteamHTMLSurface_Find(int p0, String p1, byte p2, byte p3) { Steam.API.ISteamHTMLSurface_Find(p0, p1, p2, p3); }
+      public static void ISteamHTMLSurface_StopFind(int p0) { Steam.API.ISteamHTMLSurface_StopFind(p0); }
+      public static void ISteamHTMLSurface_GetLinkAtPosition(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_GetLinkAtPosition(p0, p1, p2); }
+      public static void ISteamHTMLSurface_SetCookie(String p0, String p1, String p2, String p3, int p4, byte p5, byte p6) { Steam.API.ISteamHTMLSurface_SetCookie(p0, p1, p2, p3, p4, p5, p6); }
+      public static void ISteamHTMLSurface_SetPageScaleFactor(int p0, float p1, int p2, int p3) { Steam.API.ISteamHTMLSurface_SetPageScaleFactor(p0, p1, p2, p3); }
+      public static void ISteamHTMLSurface_SetBackgroundMode(int p0, byte p1) { Steam.API.ISteamHTMLSurface_SetBackgroundMode(p0, p1); }
+      public static void ISteamHTMLSurface_SetDPIScalingFactor(int p0, float p1) { Steam.API.ISteamHTMLSurface_SetDPIScalingFactor(p0, p1); }
+      public static void ISteamHTMLSurface_OpenDeveloperTools(int p0) { Steam.API.ISteamHTMLSurface_OpenDeveloperTools(p0); }
+      public static void ISteamHTMLSurface_AllowStartRequest(int p0, byte p1) { Steam.API.ISteamHTMLSurface_AllowStartRequest(p0, p1); }
+      public static void ISteamHTMLSurface_JSDialogResponse(int p0, byte p1) { Steam.API.ISteamHTMLSurface_JSDialogResponse(p0, p1); }
+      public static void ISteamHTMLSurface_FileLoadDialogResponse(int p0, MemorySegment p1) { Steam.API.ISteamHTMLSurface_FileLoadDialogResponse(p0, p1); }
+      public static int ISteamInventory_GetResultStatus(int p0) { return Steam.API.ISteamInventory_GetResultStatus(p0); }
+      public static byte ISteamInventory_GetResultItems(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInventory_GetResultItems(p0, p1, p2); }
+      public static byte ISteamInventory_GetResultItemProperty(int p0, int p1, String p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamInventory_GetResultItemProperty(p0, p1, p2, p3, p4); }
+      public static int ISteamInventory_GetResultTimestamp(int p0) { return Steam.API.ISteamInventory_GetResultTimestamp(p0); }
+      public static byte ISteamInventory_CheckResultSteamID(int p0, long p1) { return Steam.API.ISteamInventory_CheckResultSteamID(p0, p1); }
+      public static void ISteamInventory_DestroyResult(int p0) { Steam.API.ISteamInventory_DestroyResult(p0); }
+      public static byte ISteamInventory_GetAllItems(MemorySegment p0) { return Steam.API.ISteamInventory_GetAllItems(p0); }
+      public static byte ISteamInventory_GetItemsByID(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamInventory_GetItemsByID(p0, p1, p2); }
+      public static byte ISteamInventory_SerializeResult(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInventory_SerializeResult(p0, p1, p2); }
+      public static byte ISteamInventory_DeserializeResult(MemorySegment p0, MemorySegment p1, int p2, byte p3) { return Steam.API.ISteamInventory_DeserializeResult(p0, p1, p2, p3); }
+      public static byte ISteamInventory_GenerateItems(MemorySegment p0, MemorySegment p1, MemorySegment p2, int p3) { return Steam.API.ISteamInventory_GenerateItems(p0, p1, p2, p3); }
+      public static byte ISteamInventory_GrantPromoItems(MemorySegment p0) { return Steam.API.ISteamInventory_GrantPromoItems(p0); }
+      public static byte ISteamInventory_AddPromoItem(MemorySegment p0, int p1) { return Steam.API.ISteamInventory_AddPromoItem(p0, p1); }
+      public static byte ISteamInventory_AddPromoItems(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamInventory_AddPromoItems(p0, p1, p2); }
+      public static byte ISteamInventory_ConsumeItem(MemorySegment p0, long p1, int p2) { return Steam.API.ISteamInventory_ConsumeItem(p0, p1, p2); }
+      public static byte ISteamInventory_ExchangeItems(MemorySegment p0, MemorySegment p1, MemorySegment p2, int p3, MemorySegment p4, MemorySegment p5, int p6) { return Steam.API.ISteamInventory_ExchangeItems(p0, p1, p2, p3, p4, p5, p6); }
+      public static byte ISteamInventory_TransferItemQuantity(MemorySegment p0, long p1, int p2, long p3) { return Steam.API.ISteamInventory_TransferItemQuantity(p0, p1, p2, p3); }
+      public static void ISteamInventory_SendItemDropHeartbeat() { Steam.API.ISteamInventory_SendItemDropHeartbeat(); }
+      public static byte ISteamInventory_TriggerItemDrop(MemorySegment p0, int p1) { return Steam.API.ISteamInventory_TriggerItemDrop(p0, p1); }
+      public static byte ISteamInventory_TradeItems(MemorySegment p0, long p1, MemorySegment p2, MemorySegment p3, int p4, MemorySegment p5, MemorySegment p6, int p7) { return Steam.API.ISteamInventory_TradeItems(p0, p1, p2, p3, p4, p5, p6, p7); }
+      public static byte ISteamInventory_LoadItemDefinitions() { return Steam.API.ISteamInventory_LoadItemDefinitions(); }
+      public static byte ISteamInventory_GetItemDefinitionIDs(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamInventory_GetItemDefinitionIDs(p0, p1); }
+      public static byte ISteamInventory_GetItemDefinitionProperty(int p0, String p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamInventory_GetItemDefinitionProperty(p0, p1, p2, p3); }
+      public static long ISteamInventory_RequestEligiblePromoItemDefinitionsIDs(long p0) { return Steam.API.ISteamInventory_RequestEligiblePromoItemDefinitionsIDs(p0); }
+      public static byte ISteamInventory_GetEligiblePromoItemDefinitionIDs(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInventory_GetEligiblePromoItemDefinitionIDs(p0, p1, p2); }
+      public static long ISteamInventory_StartPurchase(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamInventory_StartPurchase(p0, p1, p2); }
+      public static long ISteamInventory_RequestPrices() { return Steam.API.ISteamInventory_RequestPrices(); }
+      public static int ISteamInventory_GetNumItemsWithPrices() { return Steam.API.ISteamInventory_GetNumItemsWithPrices(); }
+      public static byte ISteamInventory_GetItemsWithPrices(MemorySegment p0, MemorySegment p1, MemorySegment p2, int p3) { return Steam.API.ISteamInventory_GetItemsWithPrices(p0, p1, p2, p3); }
+      public static byte ISteamInventory_GetItemPrice(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInventory_GetItemPrice(p0, p1, p2); }
+      public static long ISteamInventory_StartUpdateProperties() { return Steam.API.ISteamInventory_StartUpdateProperties(); }
+      public static byte ISteamInventory_RemoveProperty(long p0, long p1, String p2) { return Steam.API.ISteamInventory_RemoveProperty(p0, p1, p2); }
+      public static byte ISteamInventory_SetPropertyString(long p0, long p1, String p2, String p3) { return Steam.API.ISteamInventory_SetPropertyString(p0, p1, p2, p3); }
+      public static byte ISteamInventory_SetPropertyBool(long p0, long p1, String p2, byte p3) { return Steam.API.ISteamInventory_SetPropertyBool(p0, p1, p2, p3); }
+      public static byte ISteamInventory_SetPropertyInt64(long p0, long p1, String p2, long p3) { return Steam.API.ISteamInventory_SetPropertyInt64(p0, p1, p2, p3); }
+      public static byte ISteamInventory_SetPropertyFloat(long p0, long p1, String p2, float p3) { return Steam.API.ISteamInventory_SetPropertyFloat(p0, p1, p2, p3); }
+      public static byte ISteamInventory_SubmitUpdateProperties(long p0, MemorySegment p1) { return Steam.API.ISteamInventory_SubmitUpdateProperties(p0, p1); }
+      public static byte ISteamInventory_InspectItem(MemorySegment p0, String p1) { return Steam.API.ISteamInventory_InspectItem(p0, p1); }
+      public static void ISteamTimeline_SetTimelineTooltip(String p0, float p1) { Steam.API.ISteamTimeline_SetTimelineTooltip(p0, p1); }
+      public static void ISteamTimeline_ClearTimelineTooltip(float p0) { Steam.API.ISteamTimeline_ClearTimelineTooltip(p0); }
+      public static void ISteamTimeline_SetTimelineGameMode(int p0) { Steam.API.ISteamTimeline_SetTimelineGameMode(p0); }
+      public static long ISteamTimeline_AddInstantaneousTimelineEvent(String p0, String p1, String p2, int p3, float p4, int p5) { return Steam.API.ISteamTimeline_AddInstantaneousTimelineEvent(p0, p1, p2, p3, p4, p5); }
+      public static long ISteamTimeline_AddRangeTimelineEvent(String p0, String p1, String p2, int p3, float p4, float p5, int p6) { return Steam.API.ISteamTimeline_AddRangeTimelineEvent(p0, p1, p2, p3, p4, p5, p6); }
+      public static long ISteamTimeline_StartRangeTimelineEvent(String p0, String p1, String p2, int p3, float p4, int p5) { return Steam.API.ISteamTimeline_StartRangeTimelineEvent(p0, p1, p2, p3, p4, p5); }
+      public static void ISteamTimeline_UpdateRangeTimelineEvent(long p0, String p1, String p2, String p3, int p4, int p5) { Steam.API.ISteamTimeline_UpdateRangeTimelineEvent(p0, p1, p2, p3, p4, p5); }
+      public static void ISteamTimeline_EndRangeTimelineEvent(long p0, float p1) { Steam.API.ISteamTimeline_EndRangeTimelineEvent(p0, p1); }
+      public static void ISteamTimeline_RemoveTimelineEvent(long p0) { Steam.API.ISteamTimeline_RemoveTimelineEvent(p0); }
+      public static long ISteamTimeline_DoesEventRecordingExist(long p0) { return Steam.API.ISteamTimeline_DoesEventRecordingExist(p0); }
+      public static void ISteamTimeline_StartGamePhase() { Steam.API.ISteamTimeline_StartGamePhase(); }
+      public static void ISteamTimeline_EndGamePhase() { Steam.API.ISteamTimeline_EndGamePhase(); }
+      public static void ISteamTimeline_SetGamePhaseID(String p0) { Steam.API.ISteamTimeline_SetGamePhaseID(p0); }
+      public static long ISteamTimeline_DoesGamePhaseRecordingExist(String p0) { return Steam.API.ISteamTimeline_DoesGamePhaseRecordingExist(p0); }
+      public static void ISteamTimeline_AddGamePhaseTag(String p0, String p1, String p2, int p3) { Steam.API.ISteamTimeline_AddGamePhaseTag(p0, p1, p2, p3); }
+      public static void ISteamTimeline_SetGamePhaseAttribute(String p0, String p1, int p2) { Steam.API.ISteamTimeline_SetGamePhaseAttribute(p0, p1, p2); }
+      public static void ISteamTimeline_OpenOverlayToGamePhase(String p0) { Steam.API.ISteamTimeline_OpenOverlayToGamePhase(p0); }
+      public static void ISteamTimeline_OpenOverlayToTimelineEvent(long p0) { Steam.API.ISteamTimeline_OpenOverlayToTimelineEvent(p0); }
+      public static void ISteamVideo_GetVideoURL(int p0) { Steam.API.ISteamVideo_GetVideoURL(p0); }
+      public static byte ISteamVideo_IsBroadcasting(MemorySegment p0) { return Steam.API.ISteamVideo_IsBroadcasting(p0); }
+      public static void ISteamVideo_GetOPFSettings(int p0) { Steam.API.ISteamVideo_GetOPFSettings(p0); }
+      public static byte ISteamVideo_GetOPFStringForApp(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamVideo_GetOPFStringForApp(p0, p1, p2); }
+      public static byte ISteamParentalSettings_BIsParentalLockEnabled() { return Steam.API.ISteamParentalSettings_BIsParentalLockEnabled(); }
+      public static byte ISteamParentalSettings_BIsParentalLockLocked() { return Steam.API.ISteamParentalSettings_BIsParentalLockLocked(); }
+      public static byte ISteamParentalSettings_BIsAppBlocked(int p0) { return Steam.API.ISteamParentalSettings_BIsAppBlocked(p0); }
+      public static byte ISteamParentalSettings_BIsAppInBlockList(int p0) { return Steam.API.ISteamParentalSettings_BIsAppInBlockList(p0); }
+      public static byte ISteamParentalSettings_BIsFeatureBlocked(int p0) { return Steam.API.ISteamParentalSettings_BIsFeatureBlocked(p0); }
+      public static byte ISteamParentalSettings_BIsFeatureInBlockList(int p0) { return Steam.API.ISteamParentalSettings_BIsFeatureInBlockList(p0); }
+      public static int ISteamRemotePlay_GetSessionCount() { return Steam.API.ISteamRemotePlay_GetSessionCount(); }
+      public static int ISteamRemotePlay_GetSessionID(int p0) { return Steam.API.ISteamRemotePlay_GetSessionID(p0); }
+      public static byte ISteamRemotePlay_BSessionRemotePlayTogether(int p0) { return Steam.API.ISteamRemotePlay_BSessionRemotePlayTogether(p0); }
+      public static long ISteamRemotePlay_GetSessionSteamID(int p0) { return Steam.API.ISteamRemotePlay_GetSessionSteamID(p0); }
+      public static int ISteamRemotePlay_GetSessionGuestID(int p0) { return Steam.API.ISteamRemotePlay_GetSessionGuestID(p0); }
+      public static int ISteamRemotePlay_GetSmallSessionAvatar(int p0) { return Steam.API.ISteamRemotePlay_GetSmallSessionAvatar(p0); }
+      public static int ISteamRemotePlay_GetMediumSessionAvatar(int p0) { return Steam.API.ISteamRemotePlay_GetMediumSessionAvatar(p0); }
+      public static int ISteamRemotePlay_GetLargeSessionAvatar(int p0) { return Steam.API.ISteamRemotePlay_GetLargeSessionAvatar(p0); }
+      public static String ISteamRemotePlay_GetSessionClientName(int p0) { return Steam.API.ISteamRemotePlay_GetSessionClientName(p0); }
+      public static int ISteamRemotePlay_GetSessionClientFormFactor(int p0) { return Steam.API.ISteamRemotePlay_GetSessionClientFormFactor(p0); }
+      public static byte ISteamRemotePlay_BGetSessionClientResolution(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamRemotePlay_BGetSessionClientResolution(p0, p1, p2); }
+      public static byte ISteamRemotePlay_ShowRemotePlayTogetherUI() { return Steam.API.ISteamRemotePlay_ShowRemotePlayTogetherUI(); }
+      public static byte ISteamRemotePlay_BSendRemotePlayTogetherInvite(long p0) { return Steam.API.ISteamRemotePlay_BSendRemotePlayTogetherInvite(p0); }
+      public static byte ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput() { return Steam.API.ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput(); }
+      public static void ISteamRemotePlay_DisableRemotePlayTogetherDirectInput() { Steam.API.ISteamRemotePlay_DisableRemotePlayTogetherDirectInput(); }
+      public static int ISteamRemotePlay_GetInput(MemorySegment p0, int p1) { return Steam.API.ISteamRemotePlay_GetInput(p0, p1); }
+      public static void ISteamRemotePlay_SetMouseVisibility(int p0, byte p1) { Steam.API.ISteamRemotePlay_SetMouseVisibility(p0, p1); }
+      public static void ISteamRemotePlay_SetMousePosition(int p0, float p1, float p2) { Steam.API.ISteamRemotePlay_SetMousePosition(p0, p1, p2); }
+      public static int ISteamRemotePlay_CreateMouseCursor(int p0, int p1, int p2, int p3, MemorySegment p4, int p5) { return Steam.API.ISteamRemotePlay_CreateMouseCursor(p0, p1, p2, p3, p4, p5); }
+      public static void ISteamRemotePlay_SetMouseCursor(int p0, int p1) { Steam.API.ISteamRemotePlay_SetMouseCursor(p0, p1); }
+      public static int ISteamNetworkingMessages_SendMessageToUser(MemorySegment p0, MemorySegment p1, int p2, int p3, int p4) { return Steam.API.ISteamNetworkingMessages_SendMessageToUser(p0, p1, p2, p3, p4); }
+      public static int ISteamNetworkingMessages_ReceiveMessagesOnChannel(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingMessages_ReceiveMessagesOnChannel(p0, p1, p2); }
+      public static byte ISteamNetworkingMessages_AcceptSessionWithUser(MemorySegment p0) { return Steam.API.ISteamNetworkingMessages_AcceptSessionWithUser(p0); }
+      public static byte ISteamNetworkingMessages_CloseSessionWithUser(MemorySegment p0) { return Steam.API.ISteamNetworkingMessages_CloseSessionWithUser(p0); }
+      public static byte ISteamNetworkingMessages_CloseChannelWithUser(MemorySegment p0, int p1) { return Steam.API.ISteamNetworkingMessages_CloseChannelWithUser(p0, p1); }
+      public static int ISteamNetworkingMessages_GetSessionConnectionInfo(MemorySegment p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworkingMessages_GetSessionConnectionInfo(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_CreateListenSocketIP(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_CreateListenSocketIP(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_ConnectByIPAddress(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_ConnectByIPAddress(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_CreateListenSocketP2P(int p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_CreateListenSocketP2P(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_ConnectP2P(MemorySegment p0, int p1, int p2, MemorySegment p3) { return Steam.API.ISteamNetworkingSockets_ConnectP2P(p0, p1, p2, p3); }
+      public static int ISteamNetworkingSockets_AcceptConnection(int p0) { return Steam.API.ISteamNetworkingSockets_AcceptConnection(p0); }
+      public static byte ISteamNetworkingSockets_CloseConnection(int p0, int p1, String p2, byte p3) { return Steam.API.ISteamNetworkingSockets_CloseConnection(p0, p1, p2, p3); }
+      public static byte ISteamNetworkingSockets_CloseListenSocket(int p0) { return Steam.API.ISteamNetworkingSockets_CloseListenSocket(p0); }
+      public static byte ISteamNetworkingSockets_SetConnectionUserData(int p0, long p1) { return Steam.API.ISteamNetworkingSockets_SetConnectionUserData(p0, p1); }
+      public static long ISteamNetworkingSockets_GetConnectionUserData(int p0) { return Steam.API.ISteamNetworkingSockets_GetConnectionUserData(p0); }
+      public static void ISteamNetworkingSockets_SetConnectionName(int p0, String p1) { Steam.API.ISteamNetworkingSockets_SetConnectionName(p0, p1); }
+      public static byte ISteamNetworkingSockets_GetConnectionName(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingSockets_GetConnectionName(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_SendMessageToConnection(int p0, MemorySegment p1, int p2, int p3, MemorySegment p4) { return Steam.API.ISteamNetworkingSockets_SendMessageToConnection(p0, p1, p2, p3, p4); }
+      public static void ISteamNetworkingSockets_SendMessages(int p0, MemorySegment p1, MemorySegment p2, byte p3) { Steam.API.ISteamNetworkingSockets_SendMessages(p0, p1, p2, p3); }
+      public static int ISteamNetworkingSockets_FlushMessagesOnConnection(int p0) { return Steam.API.ISteamNetworkingSockets_FlushMessagesOnConnection(p0); }
+      public static int ISteamNetworkingSockets_ReceiveMessagesOnConnection(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingSockets_ReceiveMessagesOnConnection(p0, p1, p2); }
+      public static byte ISteamNetworkingSockets_GetConnectionInfo(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingSockets_GetConnectionInfo(p0, p1); }
+      public static int ISteamNetworkingSockets_GetConnectionRealTimeStatus(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamNetworkingSockets_GetConnectionRealTimeStatus(p0, p1, p2, p3); }
+      public static int ISteamNetworkingSockets_GetDetailedConnectionStatus(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingSockets_GetDetailedConnectionStatus(p0, p1, p2); }
+      public static byte ISteamNetworkingSockets_GetListenSocketAddress(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingSockets_GetListenSocketAddress(p0, p1); }
+      public static byte ISteamNetworkingSockets_CreateSocketPair(MemorySegment p0, MemorySegment p1, byte p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamNetworkingSockets_CreateSocketPair(p0, p1, p2, p3, p4); }
+      public static int ISteamNetworkingSockets_ConfigureConnectionLanes(int p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamNetworkingSockets_ConfigureConnectionLanes(p0, p1, p2, p3); }
+      public static byte ISteamNetworkingSockets_GetIdentity(MemorySegment p0) { return Steam.API.ISteamNetworkingSockets_GetIdentity(p0); }
+      public static int ISteamNetworkingSockets_InitAuthentication() { return Steam.API.ISteamNetworkingSockets_InitAuthentication(); }
+      public static int ISteamNetworkingSockets_GetAuthenticationStatus(MemorySegment p0) { return Steam.API.ISteamNetworkingSockets_GetAuthenticationStatus(p0); }
+      public static int ISteamNetworkingSockets_CreatePollGroup() { return Steam.API.ISteamNetworkingSockets_CreatePollGroup(); }
+      public static byte ISteamNetworkingSockets_DestroyPollGroup(int p0) { return Steam.API.ISteamNetworkingSockets_DestroyPollGroup(p0); }
+      public static byte ISteamNetworkingSockets_SetConnectionPollGroup(int p0, int p1) { return Steam.API.ISteamNetworkingSockets_SetConnectionPollGroup(p0, p1); }
+      public static int ISteamNetworkingSockets_ReceiveMessagesOnPollGroup(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingSockets_ReceiveMessagesOnPollGroup(p0, p1, p2); }
+      public static byte ISteamNetworkingSockets_ReceivedRelayAuthTicket(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_ReceivedRelayAuthTicket(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_FindRelayAuthTicketForServer(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_FindRelayAuthTicketForServer(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_ConnectToHostedDedicatedServer(MemorySegment p0, int p1, int p2, MemorySegment p3) { return Steam.API.ISteamNetworkingSockets_ConnectToHostedDedicatedServer(p0, p1, p2, p3); }
+      public static short ISteamNetworkingSockets_GetHostedDedicatedServerPort() { return Steam.API.ISteamNetworkingSockets_GetHostedDedicatedServerPort(); }
+      public static int ISteamNetworkingSockets_GetHostedDedicatedServerPOPID() { return Steam.API.ISteamNetworkingSockets_GetHostedDedicatedServerPOPID(); }
+      public static int ISteamNetworkingSockets_GetHostedDedicatedServerAddress(MemorySegment p0) { return Steam.API.ISteamNetworkingSockets_GetHostedDedicatedServerAddress(p0); }
+      public static int ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket(int p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_GetGameCoordinatorServerLogin(MemorySegment p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_GetGameCoordinatorServerLogin(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_ConnectP2PCustomSignaling(MemorySegment p0, MemorySegment p1, int p2, int p3, MemorySegment p4) { return Steam.API.ISteamNetworkingSockets_ConnectP2PCustomSignaling(p0, p1, p2, p3, p4); }
+      public static byte ISteamNetworkingSockets_ReceivedP2PCustomSignal(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_ReceivedP2PCustomSignal(p0, p1, p2); }
+      public static byte ISteamNetworkingSockets_GetCertificateRequest(MemorySegment p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_GetCertificateRequest(p0, p1, p2); }
+      public static byte ISteamNetworkingSockets_SetCertificate(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_SetCertificate(p0, p1, p2); }
+      public static void ISteamNetworkingSockets_ResetIdentity(MemorySegment p0) { Steam.API.ISteamNetworkingSockets_ResetIdentity(p0); }
+      public static void ISteamNetworkingSockets_RunCallbacks() { Steam.API.ISteamNetworkingSockets_RunCallbacks(); }
+      public static byte ISteamNetworkingSockets_BeginAsyncRequestFakeIP(int p0) { return Steam.API.ISteamNetworkingSockets_BeginAsyncRequestFakeIP(p0); }
+      public static void ISteamNetworkingSockets_GetFakeIP(int p0, MemorySegment p1) { Steam.API.ISteamNetworkingSockets_GetFakeIP(p0, p1); }
+      public static int ISteamNetworkingSockets_CreateListenSocketP2PFakeIP(int p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_CreateListenSocketP2PFakeIP(p0, p1, p2); }
+      public static int ISteamNetworkingSockets_GetRemoteFakeIPForConnection(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingSockets_GetRemoteFakeIPForConnection(p0, p1); }
+      public static MemorySegment ISteamNetworkingSockets_CreateFakeUDPPort(int p0) { return Steam.API.ISteamNetworkingSockets_CreateFakeUDPPort(p0); }
+      public static MemorySegment ISteamNetworkingUtils_AllocateMessage(int p0) { return Steam.API.ISteamNetworkingUtils_AllocateMessage(p0); }
+      public static void ISteamNetworkingUtils_InitRelayNetworkAccess() { Steam.API.ISteamNetworkingUtils_InitRelayNetworkAccess(); }
+      public static int ISteamNetworkingUtils_GetRelayNetworkStatus(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_GetRelayNetworkStatus(p0); }
+      public static float ISteamNetworkingUtils_GetLocalPingLocation(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_GetLocalPingLocation(p0); }
+      public static int ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations(p0, p1); }
+      public static int ISteamNetworkingUtils_EstimatePingTimeFromLocalHost(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_EstimatePingTimeFromLocalHost(p0); }
+      public static void ISteamNetworkingUtils_ConvertPingLocationToString(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamNetworkingUtils_ConvertPingLocationToString(p0, p1, p2); }
+      public static byte ISteamNetworkingUtils_ParsePingLocationString(String p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_ParsePingLocationString(p0, p1); }
+      public static byte ISteamNetworkingUtils_CheckPingDataUpToDate(float p0) { return Steam.API.ISteamNetworkingUtils_CheckPingDataUpToDate(p0); }
+      public static int ISteamNetworkingUtils_GetPingToDataCenter(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_GetPingToDataCenter(p0, p1); }
+      public static int ISteamNetworkingUtils_GetDirectPingToPOP(int p0) { return Steam.API.ISteamNetworkingUtils_GetDirectPingToPOP(p0); }
+      public static int ISteamNetworkingUtils_GetPOPCount() { return Steam.API.ISteamNetworkingUtils_GetPOPCount(); }
+      public static int ISteamNetworkingUtils_GetPOPList(MemorySegment p0, int p1) { return Steam.API.ISteamNetworkingUtils_GetPOPList(p0, p1); }
+      public static long ISteamNetworkingUtils_GetLocalTimestamp() { return Steam.API.ISteamNetworkingUtils_GetLocalTimestamp(); }
+      public static void ISteamNetworkingUtils_SetDebugOutputFunction(int p0, MemorySegment p1) { Steam.API.ISteamNetworkingUtils_SetDebugOutputFunction(p0, p1); }
+      public static byte ISteamNetworkingUtils_IsFakeIPv4(int p0) { return Steam.API.ISteamNetworkingUtils_IsFakeIPv4(p0); }
+      public static int ISteamNetworkingUtils_GetIPv4FakeIPType(int p0) { return Steam.API.ISteamNetworkingUtils_GetIPv4FakeIPType(p0); }
+      public static int ISteamNetworkingUtils_GetRealIdentityForFakeIP(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_GetRealIdentityForFakeIP(p0, p1); }
+      public static byte ISteamNetworkingUtils_SetGlobalConfigValueInt32(int p0, int p1) { return Steam.API.ISteamNetworkingUtils_SetGlobalConfigValueInt32(p0, p1); }
+      public static byte ISteamNetworkingUtils_SetGlobalConfigValueFloat(int p0, float p1) { return Steam.API.ISteamNetworkingUtils_SetGlobalConfigValueFloat(p0, p1); }
+      public static byte ISteamNetworkingUtils_SetGlobalConfigValueString(int p0, String p1) { return Steam.API.ISteamNetworkingUtils_SetGlobalConfigValueString(p0, p1); }
+      public static byte ISteamNetworkingUtils_SetGlobalConfigValuePtr(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_SetGlobalConfigValuePtr(p0, p1); }
+      public static byte ISteamNetworkingUtils_SetConnectionConfigValueInt32(int p0, int p1, int p2) { return Steam.API.ISteamNetworkingUtils_SetConnectionConfigValueInt32(p0, p1, p2); }
+      public static byte ISteamNetworkingUtils_SetConnectionConfigValueFloat(int p0, int p1, float p2) { return Steam.API.ISteamNetworkingUtils_SetConnectionConfigValueFloat(p0, p1, p2); }
+      public static byte ISteamNetworkingUtils_SetConnectionConfigValueString(int p0, int p1, String p2) { return Steam.API.ISteamNetworkingUtils_SetConnectionConfigValueString(p0, p1, p2); }
+      public static byte ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged(p0); }
+      public static byte ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged(p0); }
+      public static byte ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged(p0); }
+      public static byte ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult(p0); }
+      public static byte ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest(p0); }
+      public static byte ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed(p0); }
+      public static byte ISteamNetworkingUtils_SetConfigValue(int p0, int p1, MemorySegment p2, int p3, MemorySegment p4) { return Steam.API.ISteamNetworkingUtils_SetConfigValue(p0, p1, p2, p3, p4); }
+      public static byte ISteamNetworkingUtils_SetConfigValueStruct(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingUtils_SetConfigValueStruct(p0, p1, p2); }
+      public static int ISteamNetworkingUtils_GetConfigValue(int p0, int p1, MemorySegment p2, MemorySegment p3, MemorySegment p4, MemorySegment p5) { return Steam.API.ISteamNetworkingUtils_GetConfigValue(p0, p1, p2, p3, p4, p5); }
+      public static String ISteamNetworkingUtils_GetConfigValueInfo(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworkingUtils_GetConfigValueInfo(p0, p1, p2); }
+      public static int ISteamNetworkingUtils_IterateGenericEditableConfigValues(int p0, byte p1) { return Steam.API.ISteamNetworkingUtils_IterateGenericEditableConfigValues(p0, p1); }
+      public static void ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString(MemorySegment p0, MemorySegment p1, int p2, byte p3) { Steam.API.ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString(p0, p1, p2, p3); }
+      public static byte ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString(MemorySegment p0, String p1) { return Steam.API.ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString(p0, p1); }
+      public static int ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType(p0); }
+      public static void ISteamNetworkingUtils_SteamNetworkingIdentity_ToString(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamNetworkingUtils_SteamNetworkingIdentity_ToString(p0, p1, p2); }
+      public static byte ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString(MemorySegment p0, String p1) { return Steam.API.ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString(p0, p1); }
+      public static void ISteamGameServer_SetProduct(String p0) { Steam.API.ISteamGameServer_SetProduct(p0); }
+      public static void ISteamGameServer_SetGameDescription(String p0) { Steam.API.ISteamGameServer_SetGameDescription(p0); }
+      public static void ISteamGameServer_SetModDir(String p0) { Steam.API.ISteamGameServer_SetModDir(p0); }
+      public static void ISteamGameServer_SetDedicatedServer(byte p0) { Steam.API.ISteamGameServer_SetDedicatedServer(p0); }
+      public static void ISteamGameServer_LogOn(String p0) { Steam.API.ISteamGameServer_LogOn(p0); }
+      public static void ISteamGameServer_LogOnAnonymous() { Steam.API.ISteamGameServer_LogOnAnonymous(); }
+      public static void ISteamGameServer_LogOff() { Steam.API.ISteamGameServer_LogOff(); }
+      public static byte ISteamGameServer_BLoggedOn() { return Steam.API.ISteamGameServer_BLoggedOn(); }
+      public static byte ISteamGameServer_BSecure() { return Steam.API.ISteamGameServer_BSecure(); }
+      public static long ISteamGameServer_GetSteamID() { return Steam.API.ISteamGameServer_GetSteamID(); }
+      public static byte ISteamGameServer_WasRestartRequested() { return Steam.API.ISteamGameServer_WasRestartRequested(); }
+      public static void ISteamGameServer_SetMaxPlayerCount(int p0) { Steam.API.ISteamGameServer_SetMaxPlayerCount(p0); }
+      public static void ISteamGameServer_SetBotPlayerCount(int p0) { Steam.API.ISteamGameServer_SetBotPlayerCount(p0); }
+      public static void ISteamGameServer_SetServerName(String p0) { Steam.API.ISteamGameServer_SetServerName(p0); }
+      public static void ISteamGameServer_SetMapName(String p0) { Steam.API.ISteamGameServer_SetMapName(p0); }
+      public static void ISteamGameServer_SetPasswordProtected(byte p0) { Steam.API.ISteamGameServer_SetPasswordProtected(p0); }
+      public static void ISteamGameServer_SetSpectatorPort(short p0) { Steam.API.ISteamGameServer_SetSpectatorPort(p0); }
+      public static void ISteamGameServer_SetSpectatorServerName(String p0) { Steam.API.ISteamGameServer_SetSpectatorServerName(p0); }
+      public static void ISteamGameServer_ClearAllKeyValues() { Steam.API.ISteamGameServer_ClearAllKeyValues(); }
+      public static void ISteamGameServer_SetKeyValue(String p0, String p1) { Steam.API.ISteamGameServer_SetKeyValue(p0, p1); }
+      public static void ISteamGameServer_SetGameTags(String p0) { Steam.API.ISteamGameServer_SetGameTags(p0); }
+      public static void ISteamGameServer_SetGameData(String p0) { Steam.API.ISteamGameServer_SetGameData(p0); }
+      public static void ISteamGameServer_SetRegion(String p0) { Steam.API.ISteamGameServer_SetRegion(p0); }
+      public static void ISteamGameServer_SetAdvertiseServerActive(byte p0) { Steam.API.ISteamGameServer_SetAdvertiseServerActive(p0); }
+      public static int ISteamGameServer_GetAuthSessionTicket(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamGameServer_GetAuthSessionTicket(p0, p1, p2, p3); }
+      public static int ISteamGameServer_BeginAuthSession(MemorySegment p0, int p1, long p2) { return Steam.API.ISteamGameServer_BeginAuthSession(p0, p1, p2); }
+      public static void ISteamGameServer_EndAuthSession(long p0) { Steam.API.ISteamGameServer_EndAuthSession(p0); }
+      public static void ISteamGameServer_CancelAuthTicket(int p0) { Steam.API.ISteamGameServer_CancelAuthTicket(p0); }
+      public static int ISteamGameServer_UserHasLicenseForApp(long p0, int p1) { return Steam.API.ISteamGameServer_UserHasLicenseForApp(p0, p1); }
+      public static byte ISteamGameServer_RequestUserGroupStatus(long p0, long p1) { return Steam.API.ISteamGameServer_RequestUserGroupStatus(p0, p1); }
+      public static void ISteamGameServer_GetGameplayStats() { Steam.API.ISteamGameServer_GetGameplayStats(); }
+      public static long ISteamGameServer_GetServerReputation() { return Steam.API.ISteamGameServer_GetServerReputation(); }
+      public static void ISteamGameServer_GetPublicIP(MemorySegment p0) { Steam.API.ISteamGameServer_GetPublicIP(p0); }
+      public static byte ISteamGameServer_HandleIncomingPacket(MemorySegment p0, int p1, int p2, short p3) { return Steam.API.ISteamGameServer_HandleIncomingPacket(p0, p1, p2, p3); }
+      public static int ISteamGameServer_GetNextOutgoingPacket(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamGameServer_GetNextOutgoingPacket(p0, p1, p2, p3); }
+      public static long ISteamGameServer_AssociateWithClan(long p0) { return Steam.API.ISteamGameServer_AssociateWithClan(p0); }
+      public static long ISteamGameServer_ComputeNewPlayerCompatibility(long p0) { return Steam.API.ISteamGameServer_ComputeNewPlayerCompatibility(p0); }
+      public static byte ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED(p0, p1, p2, p3); }
+      public static long ISteamGameServer_CreateUnauthenticatedUserConnection() { return Steam.API.ISteamGameServer_CreateUnauthenticatedUserConnection(); }
+      public static void ISteamGameServer_SendUserDisconnect_DEPRECATED(long p0) { Steam.API.ISteamGameServer_SendUserDisconnect_DEPRECATED(p0); }
+      public static byte ISteamGameServer_BUpdateUserData(long p0, String p1, int p2) { return Steam.API.ISteamGameServer_BUpdateUserData(p0, p1, p2); }
+      public static long ISteamGameServerStats_RequestUserStats(long p0) { return Steam.API.ISteamGameServerStats_RequestUserStats(p0); }
+      public static byte ISteamGameServerStats_GetUserStatInt32(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamGameServerStats_GetUserStatInt32(p0, p1, p2); }
+      public static byte ISteamGameServerStats_GetUserStatFloat(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamGameServerStats_GetUserStatFloat(p0, p1, p2); }
+      public static byte ISteamGameServerStats_GetUserAchievement(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamGameServerStats_GetUserAchievement(p0, p1, p2); }
+      public static byte ISteamGameServerStats_SetUserStatInt32(long p0, String p1, int p2) { return Steam.API.ISteamGameServerStats_SetUserStatInt32(p0, p1, p2); }
+      public static byte ISteamGameServerStats_SetUserStatFloat(long p0, String p1, float p2) { return Steam.API.ISteamGameServerStats_SetUserStatFloat(p0, p1, p2); }
+      public static byte ISteamGameServerStats_UpdateUserAvgRateStat(long p0, String p1, float p2, double p3) { return Steam.API.ISteamGameServerStats_UpdateUserAvgRateStat(p0, p1, p2, p3); }
+      public static byte ISteamGameServerStats_SetUserAchievement(long p0, String p1) { return Steam.API.ISteamGameServerStats_SetUserAchievement(p0, p1); }
+      public static byte ISteamGameServerStats_ClearUserAchievement(long p0, String p1) { return Steam.API.ISteamGameServerStats_ClearUserAchievement(p0, p1); }
+      public static long ISteamGameServerStats_StoreUserStats(long p0) { return Steam.API.ISteamGameServerStats_StoreUserStats(p0); }
+      public static void ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort(MemorySegment p0) { Steam.API.ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort(p0); }
+      public static int ISteamNetworkingFakeUDPPort_SendMessageToFakeIP(MemorySegment p0, MemorySegment p1, MemorySegment p2, int p3, int p4) { return Steam.API.ISteamNetworkingFakeUDPPort_SendMessageToFakeIP(p0, p1, p2, p3, p4); }
+      public static int ISteamNetworkingFakeUDPPort_ReceiveMessages(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingFakeUDPPort_ReceiveMessages(p0, p1, p2); }
+      public static void ISteamNetworkingFakeUDPPort_ScheduleCleanup(MemorySegment p0, MemorySegment p1) { Steam.API.ISteamNetworkingFakeUDPPort_ScheduleCleanup(p0, p1); }
+      public static byte SteamIPAddress_t_IsSet(MemorySegment p0) { return Steam.API.SteamIPAddress_t_IsSet(p0); }
+      public static void MatchMakingKeyValuePair_t_Construct(MemorySegment p0) { Steam.API.MatchMakingKeyValuePair_t_Construct(p0); }
+      public static void servernetadr_t_Construct(MemorySegment p0) { Steam.API.servernetadr_t_Construct(p0); }
+      public static void servernetadr_t_Init(MemorySegment p0, int p1, short p2, short p3) { Steam.API.servernetadr_t_Init(p0, p1, p2, p3); }
+      public static short servernetadr_t_GetQueryPort(MemorySegment p0) { return Steam.API.servernetadr_t_GetQueryPort(p0); }
+      public static void servernetadr_t_SetQueryPort(MemorySegment p0, short p1) { Steam.API.servernetadr_t_SetQueryPort(p0, p1); }
+      public static short servernetadr_t_GetConnectionPort(MemorySegment p0) { return Steam.API.servernetadr_t_GetConnectionPort(p0); }
+      public static void servernetadr_t_SetConnectionPort(MemorySegment p0, short p1) { Steam.API.servernetadr_t_SetConnectionPort(p0, p1); }
+      public static int servernetadr_t_GetIP(MemorySegment p0) { return Steam.API.servernetadr_t_GetIP(p0); }
+      public static void servernetadr_t_SetIP(MemorySegment p0, int p1) { Steam.API.servernetadr_t_SetIP(p0, p1); }
+      public static String servernetadr_t_GetConnectionAddressString(MemorySegment p0) { return Steam.API.servernetadr_t_GetConnectionAddressString(p0); }
+      public static String servernetadr_t_GetQueryAddressString(MemorySegment p0) { return Steam.API.servernetadr_t_GetQueryAddressString(p0); }
+      public static byte servernetadr_t_IsLessThan(MemorySegment p0, MemorySegment p1) { return Steam.API.servernetadr_t_IsLessThan(p0, p1); }
+      public static void servernetadr_t_Assign(MemorySegment p0, MemorySegment p1) { Steam.API.servernetadr_t_Assign(p0, p1); }
+      public static byte servernetadr_t_IsEqualTo(MemorySegment p0, MemorySegment p1) { return Steam.API.servernetadr_t_IsEqualTo(p0, p1); }
+      public static void gameserveritem_t_Construct(MemorySegment p0) { Steam.API.gameserveritem_t_Construct(p0); }
+      public static String gameserveritem_t_GetName(MemorySegment p0) { return Steam.API.gameserveritem_t_GetName(p0); }
+      public static void gameserveritem_t_SetName(MemorySegment p0, String p1) { Steam.API.gameserveritem_t_SetName(p0, p1); }
+      public static byte gameserveritem_t_IsEqualTo(MemorySegment p0, MemorySegment p1) { return Steam.API.gameserveritem_t_IsEqualTo(p0, p1); }
+      public static void SteamNetworkingIPAddr_Clear(MemorySegment p0) { Steam.API.SteamNetworkingIPAddr_Clear(p0); }
+      public static byte SteamNetworkingIPAddr_IsIPv6AllZeros(MemorySegment p0) { return Steam.API.SteamNetworkingIPAddr_IsIPv6AllZeros(p0); }
+      public static void SteamNetworkingIPAddr_SetIPv6(MemorySegment p0, MemorySegment p1, short p2) { Steam.API.SteamNetworkingIPAddr_SetIPv6(p0, p1, p2); }
+      public static void SteamNetworkingIPAddr_SetIPv4(MemorySegment p0, int p1, short p2) { Steam.API.SteamNetworkingIPAddr_SetIPv4(p0, p1, p2); }
+      public static byte SteamNetworkingIPAddr_IsIPv4(MemorySegment p0) { return Steam.API.SteamNetworkingIPAddr_IsIPv4(p0); }
+      public static int SteamNetworkingIPAddr_GetIPv4(MemorySegment p0) { return Steam.API.SteamNetworkingIPAddr_GetIPv4(p0); }
+      public static void SteamNetworkingIPAddr_SetIPv6LocalHost(MemorySegment p0, short p1) { Steam.API.SteamNetworkingIPAddr_SetIPv6LocalHost(p0, p1); }
+      public static byte SteamNetworkingIPAddr_IsLocalHost(MemorySegment p0) { return Steam.API.SteamNetworkingIPAddr_IsLocalHost(p0); }
+      public static void SteamNetworkingIPAddr_ToString(MemorySegment p0, MemorySegment p1, int p2, byte p3) { Steam.API.SteamNetworkingIPAddr_ToString(p0, p1, p2, p3); }
+      public static byte SteamNetworkingIPAddr_ParseString(MemorySegment p0, String p1) { return Steam.API.SteamNetworkingIPAddr_ParseString(p0, p1); }
+      public static byte SteamNetworkingIPAddr_IsEqualTo(MemorySegment p0, MemorySegment p1) { return Steam.API.SteamNetworkingIPAddr_IsEqualTo(p0, p1); }
+      public static int SteamNetworkingIPAddr_GetFakeIPType(MemorySegment p0) { return Steam.API.SteamNetworkingIPAddr_GetFakeIPType(p0); }
+      public static byte SteamNetworkingIPAddr_IsFakeIP(MemorySegment p0) { return Steam.API.SteamNetworkingIPAddr_IsFakeIP(p0); }
+      public static void SteamNetworkingIdentity_Clear(MemorySegment p0) { Steam.API.SteamNetworkingIdentity_Clear(p0); }
+      public static byte SteamNetworkingIdentity_IsInvalid(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_IsInvalid(p0); }
+      public static void SteamNetworkingIdentity_SetSteamID(MemorySegment p0, long p1) { Steam.API.SteamNetworkingIdentity_SetSteamID(p0, p1); }
+      public static long SteamNetworkingIdentity_GetSteamID(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_GetSteamID(p0); }
+      public static void SteamNetworkingIdentity_SetSteamID64(MemorySegment p0, long p1) { Steam.API.SteamNetworkingIdentity_SetSteamID64(p0, p1); }
+      public static long SteamNetworkingIdentity_GetSteamID64(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_GetSteamID64(p0); }
+      public static byte SteamNetworkingIdentity_SetXboxPairwiseID(MemorySegment p0, String p1) { return Steam.API.SteamNetworkingIdentity_SetXboxPairwiseID(p0, p1); }
+      public static String SteamNetworkingIdentity_GetXboxPairwiseID(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_GetXboxPairwiseID(p0); }
+      public static void SteamNetworkingIdentity_SetPSNID(MemorySegment p0, long p1) { Steam.API.SteamNetworkingIdentity_SetPSNID(p0, p1); }
+      public static long SteamNetworkingIdentity_GetPSNID(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_GetPSNID(p0); }
+      public static void SteamNetworkingIdentity_SetIPAddr(MemorySegment p0, MemorySegment p1) { Steam.API.SteamNetworkingIdentity_SetIPAddr(p0, p1); }
+      public static MemorySegment SteamNetworkingIdentity_GetIPAddr(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_GetIPAddr(p0); }
+      public static void SteamNetworkingIdentity_SetIPv4Addr(MemorySegment p0, int p1, short p2) { Steam.API.SteamNetworkingIdentity_SetIPv4Addr(p0, p1, p2); }
+      public static int SteamNetworkingIdentity_GetIPv4(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_GetIPv4(p0); }
+      public static int SteamNetworkingIdentity_GetFakeIPType(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_GetFakeIPType(p0); }
+      public static byte SteamNetworkingIdentity_IsFakeIP(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_IsFakeIP(p0); }
+      public static void SteamNetworkingIdentity_SetLocalHost(MemorySegment p0) { Steam.API.SteamNetworkingIdentity_SetLocalHost(p0); }
+      public static byte SteamNetworkingIdentity_IsLocalHost(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_IsLocalHost(p0); }
+      public static byte SteamNetworkingIdentity_SetGenericString(MemorySegment p0, String p1) { return Steam.API.SteamNetworkingIdentity_SetGenericString(p0, p1); }
+      public static String SteamNetworkingIdentity_GetGenericString(MemorySegment p0) { return Steam.API.SteamNetworkingIdentity_GetGenericString(p0); }
+      public static byte SteamNetworkingIdentity_SetGenericBytes(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.SteamNetworkingIdentity_SetGenericBytes(p0, p1, p2); }
+      public static MemorySegment SteamNetworkingIdentity_GetGenericBytes(MemorySegment p0, MemorySegment p1) { return Steam.API.SteamNetworkingIdentity_GetGenericBytes(p0, p1); }
+      public static byte SteamNetworkingIdentity_IsEqualTo(MemorySegment p0, MemorySegment p1) { return Steam.API.SteamNetworkingIdentity_IsEqualTo(p0, p1); }
+      public static void SteamNetworkingIdentity_ToString(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.SteamNetworkingIdentity_ToString(p0, p1, p2); }
+      public static byte SteamNetworkingIdentity_ParseString(MemorySegment p0, String p1) { return Steam.API.SteamNetworkingIdentity_ParseString(p0, p1); }
+      public static void SteamNetworkingMessage_t_Release(MemorySegment p0) { Steam.API.SteamNetworkingMessage_t_Release(p0); }
+      public static void SteamNetworkingConfigValue_t_SetInt32(MemorySegment p0, int p1, int p2) { Steam.API.SteamNetworkingConfigValue_t_SetInt32(p0, p1, p2); }
+      public static void SteamNetworkingConfigValue_t_SetInt64(MemorySegment p0, int p1, long p2) { Steam.API.SteamNetworkingConfigValue_t_SetInt64(p0, p1, p2); }
+      public static void SteamNetworkingConfigValue_t_SetFloat(MemorySegment p0, int p1, float p2) { Steam.API.SteamNetworkingConfigValue_t_SetFloat(p0, p1, p2); }
+      public static void SteamNetworkingConfigValue_t_SetPtr(MemorySegment p0, int p1, MemorySegment p2) { Steam.API.SteamNetworkingConfigValue_t_SetPtr(p0, p1, p2); }
+      public static void SteamNetworkingConfigValue_t_SetString(MemorySegment p0, int p1, MemorySegment p2) { Steam.API.SteamNetworkingConfigValue_t_SetString(p0, p1, p2); }
+      public static void SteamDatagramHostedAddress_Clear(MemorySegment p0) { Steam.API.SteamDatagramHostedAddress_Clear(p0); }
+      public static int SteamDatagramHostedAddress_GetPopID(MemorySegment p0) { return Steam.API.SteamDatagramHostedAddress_GetPopID(p0); }
+      public static void SteamDatagramHostedAddress_SetDevAddress(MemorySegment p0, int p1, short p2, int p3) { Steam.API.SteamDatagramHostedAddress_SetDevAddress(p0, p1, p2, p3); }
+    }
+    public static final class Client {
+      public static int CreateSteamPipe() { return Steam.API.ISteamClient_CreateSteamPipe(); }
+      public static byte BReleaseSteamPipe(int p0) { return Steam.API.ISteamClient_BReleaseSteamPipe(p0); }
+      public static int ConnectToGlobalUser(int p0) { return Steam.API.ISteamClient_ConnectToGlobalUser(p0); }
+      public static int CreateLocalUser(MemorySegment p0, int p1) { return Steam.API.ISteamClient_CreateLocalUser(p0, p1); }
+      public static void ReleaseUser(int p0, int p1) { Steam.API.ISteamClient_ReleaseUser(p0, p1); }
+      public static MemorySegment GetISteamUser(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamUser(p0, p1, p2); }
+      public static MemorySegment GetISteamGameServer(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamGameServer(p0, p1, p2); }
+      public static void SetLocalIPBinding(MemorySegment p0, short p1) { Steam.API.ISteamClient_SetLocalIPBinding(p0, p1); }
+      public static MemorySegment GetISteamFriends(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamFriends(p0, p1, p2); }
+      public static MemorySegment GetISteamUtils(int p0, String p1) { return Steam.API.ISteamClient_GetISteamUtils(p0, p1); }
+      public static MemorySegment GetISteamMatchmaking(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamMatchmaking(p0, p1, p2); }
+      public static MemorySegment GetISteamMatchmakingServers(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamMatchmakingServers(p0, p1, p2); }
+      public static MemorySegment GetISteamGenericInterface(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamGenericInterface(p0, p1, p2); }
+      public static MemorySegment GetISteamUserStats(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamUserStats(p0, p1, p2); }
+      public static MemorySegment GetISteamGameServerStats(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamGameServerStats(p0, p1, p2); }
+      public static MemorySegment GetISteamApps(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamApps(p0, p1, p2); }
+      public static MemorySegment GetISteamNetworking(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamNetworking(p0, p1, p2); }
+      public static MemorySegment GetISteamRemoteStorage(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamRemoteStorage(p0, p1, p2); }
+      public static MemorySegment GetISteamScreenshots(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamScreenshots(p0, p1, p2); }
+      public static int GetIPCCallCount() { return Steam.API.ISteamClient_GetIPCCallCount(); }
+      public static void SetWarningMessageHook(MemorySegment p0) { Steam.API.ISteamClient_SetWarningMessageHook(p0); }
+      public static byte BShutdownIfAllPipesClosed() { return Steam.API.ISteamClient_BShutdownIfAllPipesClosed(); }
+      public static MemorySegment GetISteamHTTP(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamHTTP(p0, p1, p2); }
+      public static MemorySegment GetISteamController(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamController(p0, p1, p2); }
+      public static MemorySegment GetISteamUGC(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamUGC(p0, p1, p2); }
+      public static MemorySegment GetISteamMusic(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamMusic(p0, p1, p2); }
+      public static MemorySegment GetISteamHTMLSurface(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamHTMLSurface(p0, p1, p2); }
+      public static MemorySegment GetISteamInventory(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamInventory(p0, p1, p2); }
+      public static MemorySegment GetISteamVideo(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamVideo(p0, p1, p2); }
+      public static MemorySegment GetISteamParentalSettings(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamParentalSettings(p0, p1, p2); }
+      public static MemorySegment GetISteamInput(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamInput(p0, p1, p2); }
+      public static MemorySegment GetISteamParties(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamParties(p0, p1, p2); }
+      public static MemorySegment GetISteamRemotePlay(int p0, int p1, String p2) { return Steam.API.ISteamClient_GetISteamRemotePlay(p0, p1, p2); }
+    }
+    public static final class User {
+      public static int GetHSteamUser() { return Steam.API.ISteamUser_GetHSteamUser(); }
+      public static byte BLoggedOn() { return Steam.API.ISteamUser_BLoggedOn(); }
+      public static long GetSteamID() { return Steam.API.ISteamUser_GetSteamID(); }
+      public static int InitiateGameConnection_DEPRECATED(MemorySegment p0, int p1, long p2, int p3, short p4, byte p5) { return Steam.API.ISteamUser_InitiateGameConnection_DEPRECATED(p0, p1, p2, p3, p4, p5); }
+      public static void TerminateGameConnection_DEPRECATED(int p0, short p1) { Steam.API.ISteamUser_TerminateGameConnection_DEPRECATED(p0, p1); }
+      public static void TrackAppUsageEvent(long p0, int p1, String p2) { Steam.API.ISteamUser_TrackAppUsageEvent(p0, p1, p2); }
+      public static byte GetUserDataFolder(MemorySegment p0, int p1) { return Steam.API.ISteamUser_GetUserDataFolder(p0, p1); }
+      public static void StartVoiceRecording() { Steam.API.ISteamUser_StartVoiceRecording(); }
+      public static void StopVoiceRecording() { Steam.API.ISteamUser_StopVoiceRecording(); }
+      public static int GetAvailableVoice(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamUser_GetAvailableVoice(p0, p1, p2); }
+      public static int GetVoice(byte p0, MemorySegment p1, int p2, MemorySegment p3, byte p4, MemorySegment p5, int p6, MemorySegment p7, int p8) { return Steam.API.ISteamUser_GetVoice(p0, p1, p2, p3, p4, p5, p6, p7, p8); }
+      public static int DecompressVoice(MemorySegment p0, int p1, MemorySegment p2, int p3, MemorySegment p4, int p5) { return Steam.API.ISteamUser_DecompressVoice(p0, p1, p2, p3, p4, p5); }
+      public static int GetVoiceOptimalSampleRate() { return Steam.API.ISteamUser_GetVoiceOptimalSampleRate(); }
+      public static int GetAuthSessionTicket(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamUser_GetAuthSessionTicket(p0, p1, p2, p3); }
+      public static int GetAuthTicketForWebApi(String p0) { return Steam.API.ISteamUser_GetAuthTicketForWebApi(p0); }
+      public static int BeginAuthSession(MemorySegment p0, int p1, long p2) { return Steam.API.ISteamUser_BeginAuthSession(p0, p1, p2); }
+      public static void EndAuthSession(long p0) { Steam.API.ISteamUser_EndAuthSession(p0); }
+      public static void CancelAuthTicket(int p0) { Steam.API.ISteamUser_CancelAuthTicket(p0); }
+      public static int UserHasLicenseForApp(long p0, int p1) { return Steam.API.ISteamUser_UserHasLicenseForApp(p0, p1); }
+      public static byte BIsBehindNAT() { return Steam.API.ISteamUser_BIsBehindNAT(); }
+      public static void AdvertiseGame(long p0, int p1, short p2) { Steam.API.ISteamUser_AdvertiseGame(p0, p1, p2); }
+      public static long RequestEncryptedAppTicket(MemorySegment p0, int p1) { return Steam.API.ISteamUser_RequestEncryptedAppTicket(p0, p1); }
+      public static byte GetEncryptedAppTicket(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamUser_GetEncryptedAppTicket(p0, p1, p2); }
+      public static int GetGameBadgeLevel(int p0, byte p1) { return Steam.API.ISteamUser_GetGameBadgeLevel(p0, p1); }
+      public static int GetPlayerSteamLevel() { return Steam.API.ISteamUser_GetPlayerSteamLevel(); }
+      public static long RequestStoreAuthURL(String p0) { return Steam.API.ISteamUser_RequestStoreAuthURL(p0); }
+      public static byte BIsPhoneVerified() { return Steam.API.ISteamUser_BIsPhoneVerified(); }
+      public static byte BIsTwoFactorEnabled() { return Steam.API.ISteamUser_BIsTwoFactorEnabled(); }
+      public static byte BIsPhoneIdentifying() { return Steam.API.ISteamUser_BIsPhoneIdentifying(); }
+      public static byte BIsPhoneRequiringVerification() { return Steam.API.ISteamUser_BIsPhoneRequiringVerification(); }
+      public static long GetMarketEligibility() { return Steam.API.ISteamUser_GetMarketEligibility(); }
+      public static long GetDurationControl() { return Steam.API.ISteamUser_GetDurationControl(); }
+      public static byte BSetDurationControlOnlineState(int p0) { return Steam.API.ISteamUser_BSetDurationControlOnlineState(p0); }
+    }
+    public static final class Friends {
+      public static String GetPersonaName() { return Steam.API.ISteamFriends_GetPersonaName(); }
+      public static int GetPersonaState() { return Steam.API.ISteamFriends_GetPersonaState(); }
+      public static int GetFriendCount(int p0) { return Steam.API.ISteamFriends_GetFriendCount(p0); }
+      public static int GetFriendCount() { return GetFriendCount(4); }
+      public static long GetFriendByIndex(int p0, int p1) { return Steam.API.ISteamFriends_GetFriendByIndex(p0, p1); }
+      public static int GetFriendRelationship(long p0) { return Steam.API.ISteamFriends_GetFriendRelationship(p0); }
+      public static int GetFriendPersonaState(long p0) { return Steam.API.ISteamFriends_GetFriendPersonaState(p0); }
+      public static String GetFriendPersonaName(long p0) { return Steam.API.ISteamFriends_GetFriendPersonaName(p0); }
+      public static byte GetFriendGamePlayed(long p0, MemorySegment p1) { return Steam.API.ISteamFriends_GetFriendGamePlayed(p0, p1); }
+      public static String GetFriendPersonaNameHistory(long p0, int p1) { return Steam.API.ISteamFriends_GetFriendPersonaNameHistory(p0, p1); }
+      public static int GetFriendSteamLevel(long p0) { return Steam.API.ISteamFriends_GetFriendSteamLevel(p0); }
+      public static String GetPlayerNickname(long p0) { return Steam.API.ISteamFriends_GetPlayerNickname(p0); }
+      public static int GetFriendsGroupCount() { return Steam.API.ISteamFriends_GetFriendsGroupCount(); }
+      public static short GetFriendsGroupIDByIndex(int p0) { return Steam.API.ISteamFriends_GetFriendsGroupIDByIndex(p0); }
+      public static String GetFriendsGroupName(short p0) { return Steam.API.ISteamFriends_GetFriendsGroupName(p0); }
+      public static int GetFriendsGroupMembersCount(short p0) { return Steam.API.ISteamFriends_GetFriendsGroupMembersCount(p0); }
+      public static void GetFriendsGroupMembersList(short p0, MemorySegment p1, int p2) { Steam.API.ISteamFriends_GetFriendsGroupMembersList(p0, p1, p2); }
+      public static byte HasFriend(long p0, int p1) { return Steam.API.ISteamFriends_HasFriend(p0, p1); }
+      public static int GetClanCount() { return Steam.API.ISteamFriends_GetClanCount(); }
+      public static long GetClanByIndex(int p0) { return Steam.API.ISteamFriends_GetClanByIndex(p0); }
+      public static String GetClanName(long p0) { return Steam.API.ISteamFriends_GetClanName(p0); }
+      public static String GetClanTag(long p0) { return Steam.API.ISteamFriends_GetClanTag(p0); }
+      public static byte GetClanActivityCounts(long p0, MemorySegment p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamFriends_GetClanActivityCounts(p0, p1, p2, p3); }
+      public static long DownloadClanActivityCounts(MemorySegment p0, int p1) { return Steam.API.ISteamFriends_DownloadClanActivityCounts(p0, p1); }
+      public static int GetFriendCountFromSource(long p0) { return Steam.API.ISteamFriends_GetFriendCountFromSource(p0); }
+      public static long GetFriendFromSourceByIndex(long p0, int p1) { return Steam.API.ISteamFriends_GetFriendFromSourceByIndex(p0, p1); }
+      public static byte IsUserInSource(long p0, long p1) { return Steam.API.ISteamFriends_IsUserInSource(p0, p1); }
+      public static void SetInGameVoiceSpeaking(long p0, byte p1) { Steam.API.ISteamFriends_SetInGameVoiceSpeaking(p0, p1); }
+      public static void ActivateGameOverlayToUser(String p0, long p1) { Steam.API.ISteamFriends_ActivateGameOverlayToUser(p0, p1); }
+      public static void ActivateGameOverlayToWebPage(String p0, int p1) { Steam.API.ISteamFriends_ActivateGameOverlayToWebPage(p0, p1); }
+      public static void ActivateGameOverlayToStore(int p0, int p1) { Steam.API.ISteamFriends_ActivateGameOverlayToStore(p0, p1); }
+      public static void SetPlayedWith(long p0) { Steam.API.ISteamFriends_SetPlayedWith(p0); }
+      public static void ActivateGameOverlayInviteDialog(long p0) { Steam.API.ISteamFriends_ActivateGameOverlayInviteDialog(p0); }
+      public static int GetSmallFriendAvatar(long p0) { return Steam.API.ISteamFriends_GetSmallFriendAvatar(p0); }
+      public static int GetMediumFriendAvatar(long p0) { return Steam.API.ISteamFriends_GetMediumFriendAvatar(p0); }
+      public static int GetLargeFriendAvatar(long p0) { return Steam.API.ISteamFriends_GetLargeFriendAvatar(p0); }
+      public static byte RequestUserInformation(long p0, byte p1) { return Steam.API.ISteamFriends_RequestUserInformation(p0, p1); }
+      public static long RequestClanOfficerList(long p0) { return Steam.API.ISteamFriends_RequestClanOfficerList(p0); }
+      public static long GetClanOwner(long p0) { return Steam.API.ISteamFriends_GetClanOwner(p0); }
+      public static int GetClanOfficerCount(long p0) { return Steam.API.ISteamFriends_GetClanOfficerCount(p0); }
+      public static long GetClanOfficerByIndex(long p0, int p1) { return Steam.API.ISteamFriends_GetClanOfficerByIndex(p0, p1); }
+      public static byte SetRichPresence(String p0, String p1) { return Steam.API.ISteamFriends_SetRichPresence(p0, p1); }
+      public static void ClearRichPresence() { Steam.API.ISteamFriends_ClearRichPresence(); }
+      public static String GetFriendRichPresence(long p0, String p1) { return Steam.API.ISteamFriends_GetFriendRichPresence(p0, p1); }
+      public static int GetFriendRichPresenceKeyCount(long p0) { return Steam.API.ISteamFriends_GetFriendRichPresenceKeyCount(p0); }
+      public static String GetFriendRichPresenceKeyByIndex(long p0, int p1) { return Steam.API.ISteamFriends_GetFriendRichPresenceKeyByIndex(p0, p1); }
+      public static void RequestFriendRichPresence(long p0) { Steam.API.ISteamFriends_RequestFriendRichPresence(p0); }
+      public static byte InviteUserToGame(long p0, String p1) { return Steam.API.ISteamFriends_InviteUserToGame(p0, p1); }
+      public static int GetCoplayFriendCount() { return Steam.API.ISteamFriends_GetCoplayFriendCount(); }
+      public static long GetCoplayFriend(int p0) { return Steam.API.ISteamFriends_GetCoplayFriend(p0); }
+      public static int GetFriendCoplayTime(long p0) { return Steam.API.ISteamFriends_GetFriendCoplayTime(p0); }
+      public static int GetFriendCoplayGame(long p0) { return Steam.API.ISteamFriends_GetFriendCoplayGame(p0); }
+      public static long JoinClanChatRoom(long p0) { return Steam.API.ISteamFriends_JoinClanChatRoom(p0); }
+      public static byte LeaveClanChatRoom(long p0) { return Steam.API.ISteamFriends_LeaveClanChatRoom(p0); }
+      public static int GetClanChatMemberCount(long p0) { return Steam.API.ISteamFriends_GetClanChatMemberCount(p0); }
+      public static long GetChatMemberByIndex(long p0, int p1) { return Steam.API.ISteamFriends_GetChatMemberByIndex(p0, p1); }
+      public static byte SendClanChatMessage(long p0, String p1) { return Steam.API.ISteamFriends_SendClanChatMessage(p0, p1); }
+      public static int GetClanChatMessage(long p0, int p1, MemorySegment p2, int p3, MemorySegment p4, MemorySegment p5) { return Steam.API.ISteamFriends_GetClanChatMessage(p0, p1, p2, p3, p4, p5); }
+      public static byte IsClanChatAdmin(long p0, long p1) { return Steam.API.ISteamFriends_IsClanChatAdmin(p0, p1); }
+      public static byte IsClanChatWindowOpenInSteam(long p0) { return Steam.API.ISteamFriends_IsClanChatWindowOpenInSteam(p0); }
+      public static byte OpenClanChatWindowInSteam(long p0) { return Steam.API.ISteamFriends_OpenClanChatWindowInSteam(p0); }
+      public static byte CloseClanChatWindowInSteam(long p0) { return Steam.API.ISteamFriends_CloseClanChatWindowInSteam(p0); }
+      public static byte SetListenForFriendsMessages(byte p0) { return Steam.API.ISteamFriends_SetListenForFriendsMessages(p0); }
+      public static byte ReplyToFriendMessage(long p0, String p1) { return Steam.API.ISteamFriends_ReplyToFriendMessage(p0, p1); }
+      public static int GetFriendMessage(long p0, int p1, MemorySegment p2, int p3, MemorySegment p4) { return Steam.API.ISteamFriends_GetFriendMessage(p0, p1, p2, p3, p4); }
+      public static long GetFollowerCount(long p0) { return Steam.API.ISteamFriends_GetFollowerCount(p0); }
+      public static long IsFollowing(long p0) { return Steam.API.ISteamFriends_IsFollowing(p0); }
+      public static long EnumerateFollowingList(int p0) { return Steam.API.ISteamFriends_EnumerateFollowingList(p0); }
+      public static byte IsClanPublic(long p0) { return Steam.API.ISteamFriends_IsClanPublic(p0); }
+      public static byte IsClanOfficialGameGroup(long p0) { return Steam.API.ISteamFriends_IsClanOfficialGameGroup(p0); }
+      public static int GetNumChatsWithUnreadPriorityMessages() { return Steam.API.ISteamFriends_GetNumChatsWithUnreadPriorityMessages(); }
+      public static void ActivateGameOverlayRemotePlayTogetherInviteDialog(long p0) { Steam.API.ISteamFriends_ActivateGameOverlayRemotePlayTogetherInviteDialog(p0); }
+      public static byte RegisterProtocolInOverlayBrowser(String p0) { return Steam.API.ISteamFriends_RegisterProtocolInOverlayBrowser(p0); }
+      public static void ActivateGameOverlayInviteDialogConnectString(String p0) { Steam.API.ISteamFriends_ActivateGameOverlayInviteDialogConnectString(p0); }
+      public static long RequestEquippedProfileItems(long p0) { return Steam.API.ISteamFriends_RequestEquippedProfileItems(p0); }
+      public static byte BHasEquippedProfileItem(long p0, int p1) { return Steam.API.ISteamFriends_BHasEquippedProfileItem(p0, p1); }
+      public static String GetProfileItemPropertyString(long p0, int p1, int p2) { return Steam.API.ISteamFriends_GetProfileItemPropertyString(p0, p1, p2); }
+      public static int GetProfileItemPropertyUint(long p0, int p1, int p2) { return Steam.API.ISteamFriends_GetProfileItemPropertyUint(p0, p1, p2); }
+    }
+    public static final class Overlay {
+      public static void Open(String p0) { Steam.API.ISteamFriends_ActivateGameOverlay(p0); }
+    }
+    public static final class Utils {
+      public static int GetSecondsSinceAppActive() { return Steam.API.ISteamUtils_GetSecondsSinceAppActive(); }
+      public static int GetSecondsSinceComputerActive() { return Steam.API.ISteamUtils_GetSecondsSinceComputerActive(); }
+      public static int GetConnectedUniverse() { return Steam.API.ISteamUtils_GetConnectedUniverse(); }
+      public static int GetServerRealTime() { return Steam.API.ISteamUtils_GetServerRealTime(); }
+      public static String GetIPCountry() { return Steam.API.ISteamUtils_GetIPCountry(); }
+      public static byte GetImageSize(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamUtils_GetImageSize(p0, p1, p2); }
+      public static byte GetImageRGBA(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamUtils_GetImageRGBA(p0, p1, p2); }
+      public static byte GetCurrentBatteryPower() { return Steam.API.ISteamUtils_GetCurrentBatteryPower(); }
+      public static int GetAppID() { return Steam.API.ISteamUtils_GetAppID(); }
+      public static void SetOverlayNotificationPosition(int p0) { Steam.API.ISteamUtils_SetOverlayNotificationPosition(p0); }
+      public static byte IsAPICallCompleted(long p0, MemorySegment p1) { return Steam.API.ISteamUtils_IsAPICallCompleted(p0, p1); }
+      public static int GetAPICallFailureReason(long p0) { return Steam.API.ISteamUtils_GetAPICallFailureReason(p0); }
+      public static byte GetAPICallResult(long p0, MemorySegment p1, int p2, int p3, MemorySegment p4) { return Steam.API.ISteamUtils_GetAPICallResult(p0, p1, p2, p3, p4); }
+      public static int GetIPCCallCount() { return Steam.API.ISteamUtils_GetIPCCallCount(); }
+      public static void SetWarningMessageHook(MemorySegment p0) { Steam.API.ISteamUtils_SetWarningMessageHook(p0); }
+      public static byte IsOverlayEnabled() { return Steam.API.ISteamUtils_IsOverlayEnabled(); }
+      public static byte BOverlayNeedsPresent() { return Steam.API.ISteamUtils_BOverlayNeedsPresent(); }
+      public static long CheckFileSignature(String p0) { return Steam.API.ISteamUtils_CheckFileSignature(p0); }
+      public static byte ShowGamepadTextInput(int p0, int p1, String p2, int p3, String p4) { return Steam.API.ISteamUtils_ShowGamepadTextInput(p0, p1, p2, p3, p4); }
+      public static int GetEnteredGamepadTextLength() { return Steam.API.ISteamUtils_GetEnteredGamepadTextLength(); }
+      public static byte GetEnteredGamepadTextInput(MemorySegment p0, int p1) { return Steam.API.ISteamUtils_GetEnteredGamepadTextInput(p0, p1); }
+      public static String GetSteamUILanguage() { return Steam.API.ISteamUtils_GetSteamUILanguage(); }
+      public static byte IsSteamRunningInVR() { return Steam.API.ISteamUtils_IsSteamRunningInVR(); }
+      public static void SetOverlayNotificationInset(int p0, int p1) { Steam.API.ISteamUtils_SetOverlayNotificationInset(p0, p1); }
+      public static byte IsSteamInBigPictureMode() { return Steam.API.ISteamUtils_IsSteamInBigPictureMode(); }
+      public static void StartVRDashboard() { Steam.API.ISteamUtils_StartVRDashboard(); }
+      public static byte IsVRHeadsetStreamingEnabled() { return Steam.API.ISteamUtils_IsVRHeadsetStreamingEnabled(); }
+      public static void SetVRHeadsetStreamingEnabled(byte p0) { Steam.API.ISteamUtils_SetVRHeadsetStreamingEnabled(p0); }
+      public static byte IsSteamChinaLauncher() { return Steam.API.ISteamUtils_IsSteamChinaLauncher(); }
+      public static byte InitFilterText(int p0) { return Steam.API.ISteamUtils_InitFilterText(p0); }
+      public static int FilterText(int p0, long p1, String p2, MemorySegment p3, int p4) { return Steam.API.ISteamUtils_FilterText(p0, p1, p2, p3, p4); }
+      public static int GetIPv6ConnectivityState(int p0) { return Steam.API.ISteamUtils_GetIPv6ConnectivityState(p0); }
+      public static byte ShowFloatingGamepadTextInput(int p0, int p1, int p2, int p3, int p4) { return Steam.API.ISteamUtils_ShowFloatingGamepadTextInput(p0, p1, p2, p3, p4); }
+      public static void SetGameLauncherMode(byte p0) { Steam.API.ISteamUtils_SetGameLauncherMode(p0); }
+      public static byte DismissFloatingGamepadTextInput() { return Steam.API.ISteamUtils_DismissFloatingGamepadTextInput(); }
+      public static byte DismissGamepadTextInput() { return Steam.API.ISteamUtils_DismissGamepadTextInput(); }
+      public static int IsRunningOnSteamHardware() { return Steam.API.ISteamUtils_IsRunningOnSteamHardware(); }
+      public static int GetSteamHardwareDefaultConfig() { return Steam.API.ISteamUtils_GetSteamHardwareDefaultConfig(); }
+      public static byte IsRunningUnderProton() { return Steam.API.ISteamUtils_IsRunningUnderProton(); }
+    }
+    public static final class Matchmaking {
+      public static int GetFavoriteGameCount() { return Steam.API.ISteamMatchmaking_GetFavoriteGameCount(); }
+      public static byte GetFavoriteGame(int p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, MemorySegment p4, MemorySegment p5, MemorySegment p6) { return Steam.API.ISteamMatchmaking_GetFavoriteGame(p0, p1, p2, p3, p4, p5, p6); }
+      public static int AddFavoriteGame(int p0, int p1, short p2, short p3, int p4, int p5) { return Steam.API.ISteamMatchmaking_AddFavoriteGame(p0, p1, p2, p3, p4, p5); }
+      public static byte RemoveFavoriteGame(int p0, int p1, short p2, short p3, int p4) { return Steam.API.ISteamMatchmaking_RemoveFavoriteGame(p0, p1, p2, p3, p4); }
+      public static long RequestLobbyList() { return Steam.API.ISteamMatchmaking_RequestLobbyList(); }
+      public static void AddRequestLobbyListStringFilter(String p0, String p1, int p2) { Steam.API.ISteamMatchmaking_AddRequestLobbyListStringFilter(p0, p1, p2); }
+      public static void AddRequestLobbyListNumericalFilter(String p0, int p1, int p2) { Steam.API.ISteamMatchmaking_AddRequestLobbyListNumericalFilter(p0, p1, p2); }
+      public static void AddRequestLobbyListNearValueFilter(String p0, int p1) { Steam.API.ISteamMatchmaking_AddRequestLobbyListNearValueFilter(p0, p1); }
+      public static void AddRequestLobbyListFilterSlotsAvailable(int p0) { Steam.API.ISteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable(p0); }
+      public static void AddRequestLobbyListDistanceFilter(int p0) { Steam.API.ISteamMatchmaking_AddRequestLobbyListDistanceFilter(p0); }
+      public static void AddRequestLobbyListResultCountFilter(int p0) { Steam.API.ISteamMatchmaking_AddRequestLobbyListResultCountFilter(p0); }
+      public static void AddRequestLobbyListCompatibleMembersFilter(long p0) { Steam.API.ISteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter(p0); }
+      public static long GetLobbyByIndex(int p0) { return Steam.API.ISteamMatchmaking_GetLobbyByIndex(p0); }
+      public static long CreateLobby(int p0, int p1) { return Steam.API.ISteamMatchmaking_CreateLobby(p0, p1); }
+      public static long JoinLobby(long p0) { return Steam.API.ISteamMatchmaking_JoinLobby(p0); }
+      public static void LeaveLobby(long p0) { Steam.API.ISteamMatchmaking_LeaveLobby(p0); }
+      public static byte InviteUserToLobby(long p0, long p1) { return Steam.API.ISteamMatchmaking_InviteUserToLobby(p0, p1); }
+      public static int GetNumLobbyMembers(long p0) { return Steam.API.ISteamMatchmaking_GetNumLobbyMembers(p0); }
+      public static long GetLobbyMemberByIndex(long p0, int p1) { return Steam.API.ISteamMatchmaking_GetLobbyMemberByIndex(p0, p1); }
+      public static String GetLobbyData(long p0, String p1) { return Steam.API.ISteamMatchmaking_GetLobbyData(p0, p1); }
+      public static byte SetLobbyData(long p0, String p1, String p2) { return Steam.API.ISteamMatchmaking_SetLobbyData(p0, p1, p2); }
+      public static int GetLobbyDataCount(long p0) { return Steam.API.ISteamMatchmaking_GetLobbyDataCount(p0); }
+      public static byte GetLobbyDataByIndex(long p0, int p1, MemorySegment p2, int p3, MemorySegment p4, int p5) { return Steam.API.ISteamMatchmaking_GetLobbyDataByIndex(p0, p1, p2, p3, p4, p5); }
+      public static byte DeleteLobbyData(long p0, String p1) { return Steam.API.ISteamMatchmaking_DeleteLobbyData(p0, p1); }
+      public static String GetLobbyMemberData(long p0, long p1, String p2) { return Steam.API.ISteamMatchmaking_GetLobbyMemberData(p0, p1, p2); }
+      public static void SetLobbyMemberData(long p0, String p1, String p2) { Steam.API.ISteamMatchmaking_SetLobbyMemberData(p0, p1, p2); }
+      public static byte SendLobbyChatMsg(long p0, MemorySegment p1, int p2) { return Steam.API.ISteamMatchmaking_SendLobbyChatMsg(p0, p1, p2); }
+      public static int GetLobbyChatEntry(long p0, int p1, MemorySegment p2, MemorySegment p3, int p4, MemorySegment p5) { return Steam.API.ISteamMatchmaking_GetLobbyChatEntry(p0, p1, p2, p3, p4, p5); }
+      public static byte RequestLobbyData(long p0) { return Steam.API.ISteamMatchmaking_RequestLobbyData(p0); }
+      public static void SetLobbyGameServer(long p0, int p1, short p2, long p3) { Steam.API.ISteamMatchmaking_SetLobbyGameServer(p0, p1, p2, p3); }
+      public static byte GetLobbyGameServer(long p0, MemorySegment p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamMatchmaking_GetLobbyGameServer(p0, p1, p2, p3); }
+      public static byte SetLobbyMemberLimit(long p0, int p1) { return Steam.API.ISteamMatchmaking_SetLobbyMemberLimit(p0, p1); }
+      public static int GetLobbyMemberLimit(long p0) { return Steam.API.ISteamMatchmaking_GetLobbyMemberLimit(p0); }
+      public static byte SetLobbyType(long p0, int p1) { return Steam.API.ISteamMatchmaking_SetLobbyType(p0, p1); }
+      public static byte SetLobbyJoinable(long p0, byte p1) { return Steam.API.ISteamMatchmaking_SetLobbyJoinable(p0, p1); }
+      public static long GetLobbyOwner(long p0) { return Steam.API.ISteamMatchmaking_GetLobbyOwner(p0); }
+      public static byte SetLobbyOwner(long p0, long p1) { return Steam.API.ISteamMatchmaking_SetLobbyOwner(p0, p1); }
+      public static byte SetLinkedLobby(long p0, long p1) { return Steam.API.ISteamMatchmaking_SetLinkedLobby(p0, p1); }
+    }
+    public static final class MatchmakingServerListResponse {
+      public static void ServerResponded(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamMatchmakingServerListResponse_ServerResponded(p0, p1, p2); }
+      public static void ServerFailedToRespond(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamMatchmakingServerListResponse_ServerFailedToRespond(p0, p1, p2); }
+      public static void RefreshComplete(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamMatchmakingServerListResponse_RefreshComplete(p0, p1, p2); }
+    }
+    public static final class MatchmakingPingResponse {
+      public static void ServerResponded(MemorySegment p0, MemorySegment p1) { Steam.API.ISteamMatchmakingPingResponse_ServerResponded(p0, p1); }
+      public static void ServerFailedToRespond(MemorySegment p0) { Steam.API.ISteamMatchmakingPingResponse_ServerFailedToRespond(p0); }
+    }
+    public static final class MatchmakingPlayersResponse {
+      public static void AddPlayerToList(MemorySegment p0, String p1, int p2, float p3) { Steam.API.ISteamMatchmakingPlayersResponse_AddPlayerToList(p0, p1, p2, p3); }
+      public static void PlayersFailedToRespond(MemorySegment p0) { Steam.API.ISteamMatchmakingPlayersResponse_PlayersFailedToRespond(p0); }
+      public static void PlayersRefreshComplete(MemorySegment p0) { Steam.API.ISteamMatchmakingPlayersResponse_PlayersRefreshComplete(p0); }
+    }
+    public static final class MatchmakingRulesResponse {
+      public static void RulesResponded(MemorySegment p0, String p1, String p2) { Steam.API.ISteamMatchmakingRulesResponse_RulesResponded(p0, p1, p2); }
+      public static void RulesFailedToRespond(MemorySegment p0) { Steam.API.ISteamMatchmakingRulesResponse_RulesFailedToRespond(p0); }
+      public static void RulesRefreshComplete(MemorySegment p0) { Steam.API.ISteamMatchmakingRulesResponse_RulesRefreshComplete(p0); }
+    }
+    public static final class MatchmakingServerFriendsResponse {
+      public static void AddFriendToList(MemorySegment p0, long p1, String p2, byte p3) { Steam.API.ISteamMatchmakingServerFriendsResponse_AddFriendToList(p0, p1, p2, p3); }
+      public static void FriendsFailedToRespond(MemorySegment p0) { Steam.API.ISteamMatchmakingServerFriendsResponse_FriendsFailedToRespond(p0); }
+      public static void FriendsRefreshComplete(MemorySegment p0) { Steam.API.ISteamMatchmakingServerFriendsResponse_FriendsRefreshComplete(p0); }
+    }
+    public static final class MatchmakingServers {
+      public static MemorySegment RequestInternetServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestInternetServerList(p0, p1, p2, p3); }
+      public static MemorySegment RequestLANServerList(int p0, MemorySegment p1) { return Steam.API.ISteamMatchmakingServers_RequestLANServerList(p0, p1); }
+      public static MemorySegment RequestFriendsServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestFriendsServerList(p0, p1, p2, p3); }
+      public static MemorySegment RequestFavoritesServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestFavoritesServerList(p0, p1, p2, p3); }
+      public static MemorySegment RequestHistoryServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestHistoryServerList(p0, p1, p2, p3); }
+      public static MemorySegment RequestSpectatorServerList(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamMatchmakingServers_RequestSpectatorServerList(p0, p1, p2, p3); }
+      public static void ReleaseRequest(MemorySegment p0) { Steam.API.ISteamMatchmakingServers_ReleaseRequest(p0); }
+      public static MemorySegment GetServerDetails(MemorySegment p0, int p1) { return Steam.API.ISteamMatchmakingServers_GetServerDetails(p0, p1); }
+      public static void CancelQuery(MemorySegment p0) { Steam.API.ISteamMatchmakingServers_CancelQuery(p0); }
+      public static void RefreshQuery(MemorySegment p0) { Steam.API.ISteamMatchmakingServers_RefreshQuery(p0); }
+      public static byte IsRefreshing(MemorySegment p0) { return Steam.API.ISteamMatchmakingServers_IsRefreshing(p0); }
+      public static int GetServerCount(MemorySegment p0) { return Steam.API.ISteamMatchmakingServers_GetServerCount(p0); }
+      public static void RefreshServer(MemorySegment p0, int p1) { Steam.API.ISteamMatchmakingServers_RefreshServer(p0, p1); }
+      public static int PingServer(int p0, short p1, MemorySegment p2) { return Steam.API.ISteamMatchmakingServers_PingServer(p0, p1, p2); }
+      public static int PlayerDetails(int p0, short p1, MemorySegment p2) { return Steam.API.ISteamMatchmakingServers_PlayerDetails(p0, p1, p2); }
+      public static int ServerRules(int p0, short p1, MemorySegment p2) { return Steam.API.ISteamMatchmakingServers_ServerRules(p0, p1, p2); }
+      public static int ServerFriends(int p0, short p1, MemorySegment p2) { return Steam.API.ISteamMatchmakingServers_ServerFriends(p0, p1, p2); }
+      public static void CancelServerQuery(int p0) { Steam.API.ISteamMatchmakingServers_CancelServerQuery(p0); }
+    }
+    public static final class Parties {
+      public static int GetNumActiveBeacons() { return Steam.API.ISteamParties_GetNumActiveBeacons(); }
+      public static long GetBeaconByIndex(int p0) { return Steam.API.ISteamParties_GetBeaconByIndex(p0); }
+      public static byte GetBeaconDetails(long p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, int p4) { return Steam.API.ISteamParties_GetBeaconDetails(p0, p1, p2, p3, p4); }
+      public static long JoinParty(long p0) { return Steam.API.ISteamParties_JoinParty(p0); }
+      public static byte GetNumAvailableBeaconLocations(MemorySegment p0) { return Steam.API.ISteamParties_GetNumAvailableBeaconLocations(p0); }
+      public static byte GetAvailableBeaconLocations(MemorySegment p0, int p1) { return Steam.API.ISteamParties_GetAvailableBeaconLocations(p0, p1); }
+      public static long CreateBeacon(int p0, MemorySegment p1, String p2, String p3) { return Steam.API.ISteamParties_CreateBeacon(p0, p1, p2, p3); }
+      public static void OnReservationCompleted(long p0, long p1) { Steam.API.ISteamParties_OnReservationCompleted(p0, p1); }
+      public static void CancelReservation(long p0, long p1) { Steam.API.ISteamParties_CancelReservation(p0, p1); }
+      public static long ChangeNumOpenSlots(long p0, int p1) { return Steam.API.ISteamParties_ChangeNumOpenSlots(p0, p1); }
+      public static byte DestroyBeacon(long p0) { return Steam.API.ISteamParties_DestroyBeacon(p0); }
+      public static byte GetBeaconLocationData(MemorySegment p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamParties_GetBeaconLocationData(p0, p1, p2, p3); }
+    }
+    public static final class Networking {
+      public static byte SendP2PPacket(long p0, MemorySegment p1, int p2, int p3, int p4) { return Steam.API.ISteamNetworking_SendP2PPacket(p0, p1, p2, p3, p4); }
+      public static byte IsP2PPacketAvailable(MemorySegment p0, int p1) { return Steam.API.ISteamNetworking_IsP2PPacketAvailable(p0, p1); }
+      public static byte ReadP2PPacket(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3, int p4) { return Steam.API.ISteamNetworking_ReadP2PPacket(p0, p1, p2, p3, p4); }
+      public static byte AcceptP2PSessionWithUser(long p0) { return Steam.API.ISteamNetworking_AcceptP2PSessionWithUser(p0); }
+      public static byte CloseP2PSessionWithUser(long p0) { return Steam.API.ISteamNetworking_CloseP2PSessionWithUser(p0); }
+      public static byte CloseP2PChannelWithUser(long p0, int p1) { return Steam.API.ISteamNetworking_CloseP2PChannelWithUser(p0, p1); }
+      public static byte GetP2PSessionState(long p0, MemorySegment p1) { return Steam.API.ISteamNetworking_GetP2PSessionState(p0, p1); }
+      public static byte AllowP2PPacketRelay(byte p0) { return Steam.API.ISteamNetworking_AllowP2PPacketRelay(p0); }
+      public static int CreateListenSocket(int p0, MemorySegment p1, short p2, byte p3) { return Steam.API.ISteamNetworking_CreateListenSocket(p0, p1, p2, p3); }
+      public static int CreateP2PConnectionSocket(long p0, int p1, int p2, byte p3) { return Steam.API.ISteamNetworking_CreateP2PConnectionSocket(p0, p1, p2, p3); }
+      public static int CreateConnectionSocket(MemorySegment p0, short p1, int p2) { return Steam.API.ISteamNetworking_CreateConnectionSocket(p0, p1, p2); }
+      public static byte DestroySocket(int p0, byte p1) { return Steam.API.ISteamNetworking_DestroySocket(p0, p1); }
+      public static byte DestroyListenSocket(int p0, byte p1) { return Steam.API.ISteamNetworking_DestroyListenSocket(p0, p1); }
+      public static byte SendDataOnSocket(int p0, MemorySegment p1, int p2, byte p3) { return Steam.API.ISteamNetworking_SendDataOnSocket(p0, p1, p2, p3); }
+      public static byte IsDataAvailableOnSocket(int p0, MemorySegment p1) { return Steam.API.ISteamNetworking_IsDataAvailableOnSocket(p0, p1); }
+      public static byte RetrieveDataFromSocket(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamNetworking_RetrieveDataFromSocket(p0, p1, p2, p3); }
+      public static byte IsDataAvailable(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworking_IsDataAvailable(p0, p1, p2); }
+      public static byte RetrieveData(int p0, MemorySegment p1, int p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamNetworking_RetrieveData(p0, p1, p2, p3, p4); }
+      public static byte GetSocketInfo(int p0, MemorySegment p1, MemorySegment p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamNetworking_GetSocketInfo(p0, p1, p2, p3, p4); }
+      public static byte GetListenSocketInfo(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworking_GetListenSocketInfo(p0, p1, p2); }
+      public static int GetSocketConnectionType(int p0) { return Steam.API.ISteamNetworking_GetSocketConnectionType(p0); }
+      public static int GetMaxPacketSize(int p0) { return Steam.API.ISteamNetworking_GetMaxPacketSize(p0); }
+    }
+    public static final class Screenshots {
+      public static int WriteScreenshot(MemorySegment p0, int p1, int p2, int p3) { return Steam.API.ISteamScreenshots_WriteScreenshot(p0, p1, p2, p3); }
+      public static int AddScreenshotToLibrary(String p0, String p1, int p2, int p3) { return Steam.API.ISteamScreenshots_AddScreenshotToLibrary(p0, p1, p2, p3); }
+      public static void TriggerScreenshot() { Steam.API.ISteamScreenshots_TriggerScreenshot(); }
+      public static void HookScreenshots(byte p0) { Steam.API.ISteamScreenshots_HookScreenshots(p0); }
+      public static byte SetLocation(int p0, String p1) { return Steam.API.ISteamScreenshots_SetLocation(p0, p1); }
+      public static byte TagUser(int p0, long p1) { return Steam.API.ISteamScreenshots_TagUser(p0, p1); }
+      public static byte TagPublishedFile(int p0, long p1) { return Steam.API.ISteamScreenshots_TagPublishedFile(p0, p1); }
+      public static byte IsScreenshotsHooked() { return Steam.API.ISteamScreenshots_IsScreenshotsHooked(); }
+      public static int AddVRScreenshotToLibrary(int p0, String p1, String p2) { return Steam.API.ISteamScreenshots_AddVRScreenshotToLibrary(p0, p1, p2); }
+    }
+    public static final class Music {
+      public static byte BIsEnabled() { return Steam.API.ISteamMusic_BIsEnabled(); }
+      public static byte BIsPlaying() { return Steam.API.ISteamMusic_BIsPlaying(); }
+      public static int GetPlaybackStatus() { return Steam.API.ISteamMusic_GetPlaybackStatus(); }
+      public static void Play() { Steam.API.ISteamMusic_Play(); }
+      public static void Pause() { Steam.API.ISteamMusic_Pause(); }
+      public static void PlayPrevious() { Steam.API.ISteamMusic_PlayPrevious(); }
+      public static void PlayNext() { Steam.API.ISteamMusic_PlayNext(); }
+      public static void SetVolume(float p0) { Steam.API.ISteamMusic_SetVolume(p0); }
+      public static float GetVolume() { return Steam.API.ISteamMusic_GetVolume(); }
+    }
+    public static final class HTTP {
+      public static int CreateHTTPRequest(int p0, String p1) { return Steam.API.ISteamHTTP_CreateHTTPRequest(p0, p1); }
+      public static byte SetHTTPRequestContextValue(int p0, long p1) { return Steam.API.ISteamHTTP_SetHTTPRequestContextValue(p0, p1); }
+      public static byte SetHTTPRequestNetworkActivityTimeout(int p0, int p1) { return Steam.API.ISteamHTTP_SetHTTPRequestNetworkActivityTimeout(p0, p1); }
+      public static byte SetHTTPRequestHeaderValue(int p0, String p1, String p2) { return Steam.API.ISteamHTTP_SetHTTPRequestHeaderValue(p0, p1, p2); }
+      public static byte SetHTTPRequestGetOrPostParameter(int p0, String p1, String p2) { return Steam.API.ISteamHTTP_SetHTTPRequestGetOrPostParameter(p0, p1, p2); }
+      public static byte SendHTTPRequest(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_SendHTTPRequest(p0, p1); }
+      public static byte SendHTTPRequestAndStreamResponse(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_SendHTTPRequestAndStreamResponse(p0, p1); }
+      public static byte DeferHTTPRequest(int p0) { return Steam.API.ISteamHTTP_DeferHTTPRequest(p0); }
+      public static byte PrioritizeHTTPRequest(int p0) { return Steam.API.ISteamHTTP_PrioritizeHTTPRequest(p0); }
+      public static byte GetHTTPResponseHeaderSize(int p0, String p1, MemorySegment p2) { return Steam.API.ISteamHTTP_GetHTTPResponseHeaderSize(p0, p1, p2); }
+      public static byte GetHTTPResponseHeaderValue(int p0, String p1, MemorySegment p2, int p3) { return Steam.API.ISteamHTTP_GetHTTPResponseHeaderValue(p0, p1, p2, p3); }
+      public static byte GetHTTPResponseBodySize(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_GetHTTPResponseBodySize(p0, p1); }
+      public static byte GetHTTPResponseBodyData(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamHTTP_GetHTTPResponseBodyData(p0, p1, p2); }
+      public static byte GetHTTPStreamingResponseBodyData(int p0, int p1, MemorySegment p2, int p3) { return Steam.API.ISteamHTTP_GetHTTPStreamingResponseBodyData(p0, p1, p2, p3); }
+      public static byte ReleaseHTTPRequest(int p0) { return Steam.API.ISteamHTTP_ReleaseHTTPRequest(p0); }
+      public static byte GetHTTPDownloadProgressPct(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_GetHTTPDownloadProgressPct(p0, p1); }
+      public static byte SetHTTPRequestRawPostBody(int p0, String p1, MemorySegment p2, int p3) { return Steam.API.ISteamHTTP_SetHTTPRequestRawPostBody(p0, p1, p2, p3); }
+      public static int CreateCookieContainer(byte p0) { return Steam.API.ISteamHTTP_CreateCookieContainer(p0); }
+      public static byte ReleaseCookieContainer(int p0) { return Steam.API.ISteamHTTP_ReleaseCookieContainer(p0); }
+      public static byte SetCookie(int p0, String p1, String p2, String p3) { return Steam.API.ISteamHTTP_SetCookie(p0, p1, p2, p3); }
+      public static byte SetHTTPRequestCookieContainer(int p0, int p1) { return Steam.API.ISteamHTTP_SetHTTPRequestCookieContainer(p0, p1); }
+      public static byte SetHTTPRequestUserAgentInfo(int p0, String p1) { return Steam.API.ISteamHTTP_SetHTTPRequestUserAgentInfo(p0, p1); }
+      public static byte SetHTTPRequestRequiresVerifiedCertificate(int p0, byte p1) { return Steam.API.ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate(p0, p1); }
+      public static byte SetHTTPRequestAbsoluteTimeoutMS(int p0, int p1) { return Steam.API.ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS(p0, p1); }
+      public static byte GetHTTPRequestWasTimedOut(int p0, MemorySegment p1) { return Steam.API.ISteamHTTP_GetHTTPRequestWasTimedOut(p0, p1); }
+    }
+    public static final class Input {
+      public static byte Init(byte p0) { return Steam.API.ISteamInput_Init(p0); }
+      public static byte Shutdown() { return Steam.API.ISteamInput_Shutdown(); }
+      public static byte SetInputActionManifestFilePath(String p0) { return Steam.API.ISteamInput_SetInputActionManifestFilePath(p0); }
+      public static void RunFrame(byte p0) { Steam.API.ISteamInput_RunFrame(p0); }
+      public static byte BWaitForData(byte p0, int p1) { return Steam.API.ISteamInput_BWaitForData(p0, p1); }
+      public static byte BNewDataAvailable() { return Steam.API.ISteamInput_BNewDataAvailable(); }
+      public static int GetConnectedControllers(MemorySegment p0) { return Steam.API.ISteamInput_GetConnectedControllers(p0); }
+      public static void EnableDeviceCallbacks() { Steam.API.ISteamInput_EnableDeviceCallbacks(); }
+      public static void EnableActionEventCallbacks(MemorySegment p0) { Steam.API.ISteamInput_EnableActionEventCallbacks(p0); }
+      public static long GetActionSetHandle(String p0) { return Steam.API.ISteamInput_GetActionSetHandle(p0); }
+      public static void ActivateActionSet(long p0, long p1) { Steam.API.ISteamInput_ActivateActionSet(p0, p1); }
+      public static long GetCurrentActionSet(long p0) { return Steam.API.ISteamInput_GetCurrentActionSet(p0); }
+      public static void ActivateActionSetLayer(long p0, long p1) { Steam.API.ISteamInput_ActivateActionSetLayer(p0, p1); }
+      public static void DeactivateActionSetLayer(long p0, long p1) { Steam.API.ISteamInput_DeactivateActionSetLayer(p0, p1); }
+      public static void DeactivateAllActionSetLayers(long p0) { Steam.API.ISteamInput_DeactivateAllActionSetLayers(p0); }
+      public static int GetActiveActionSetLayers(long p0, MemorySegment p1) { return Steam.API.ISteamInput_GetActiveActionSetLayers(p0, p1); }
+      public static long GetDigitalActionHandle(String p0) { return Steam.API.ISteamInput_GetDigitalActionHandle(p0); }
+      public static void GetDigitalActionData(long p0, long p1, MemorySegment p2) { Steam.API.ISteamInput_GetDigitalActionData(p0, p1, p2); }
+      public static int GetDigitalActionOrigins(long p0, long p1, long p2, MemorySegment p3) { return Steam.API.ISteamInput_GetDigitalActionOrigins(p0, p1, p2, p3); }
+      public static String GetStringForDigitalActionName(long p0) { return Steam.API.ISteamInput_GetStringForDigitalActionName(p0); }
+      public static long GetAnalogActionHandle(String p0) { return Steam.API.ISteamInput_GetAnalogActionHandle(p0); }
+      public static void GetAnalogActionData(long p0, long p1, MemorySegment p2) { Steam.API.ISteamInput_GetAnalogActionData(p0, p1, p2); }
+      public static int GetAnalogActionOrigins(long p0, long p1, long p2, MemorySegment p3) { return Steam.API.ISteamInput_GetAnalogActionOrigins(p0, p1, p2, p3); }
+      public static String GetGlyphPNGForActionOrigin(int p0, int p1, int p2) { return Steam.API.ISteamInput_GetGlyphPNGForActionOrigin(p0, p1, p2); }
+      public static String GetGlyphSVGForActionOrigin(int p0, int p1) { return Steam.API.ISteamInput_GetGlyphSVGForActionOrigin(p0, p1); }
+      public static String GetGlyphForActionOrigin_Legacy(int p0) { return Steam.API.ISteamInput_GetGlyphForActionOrigin_Legacy(p0); }
+      public static String GetStringForActionOrigin(int p0) { return Steam.API.ISteamInput_GetStringForActionOrigin(p0); }
+      public static String GetStringForAnalogActionName(long p0) { return Steam.API.ISteamInput_GetStringForAnalogActionName(p0); }
+      public static void StopAnalogActionMomentum(long p0, long p1) { Steam.API.ISteamInput_StopAnalogActionMomentum(p0, p1); }
+      public static void GetMotionData(long p0, MemorySegment p1) { Steam.API.ISteamInput_GetMotionData(p0, p1); }
+      public static void TriggerVibration(long p0, short p1, short p2) { Steam.API.ISteamInput_TriggerVibration(p0, p1, p2); }
+      public static void TriggerVibrationExtended(long p0, short p1, short p2, short p3, short p4) { Steam.API.ISteamInput_TriggerVibrationExtended(p0, p1, p2, p3, p4); }
+      public static void TriggerSimpleHapticEvent(long p0, int p1, byte p2, byte p3, byte p4, byte p5) { Steam.API.ISteamInput_TriggerSimpleHapticEvent(p0, p1, p2, p3, p4, p5); }
+      public static void SetLEDColor(long p0, byte p1, byte p2, byte p3, int p4) { Steam.API.ISteamInput_SetLEDColor(p0, p1, p2, p3, p4); }
+      public static void Legacy_TriggerHapticPulse(long p0, int p1, short p2) { Steam.API.ISteamInput_Legacy_TriggerHapticPulse(p0, p1, p2); }
+      public static void Legacy_TriggerRepeatedHapticPulse(long p0, int p1, short p2, short p3, short p4, int p5) { Steam.API.ISteamInput_Legacy_TriggerRepeatedHapticPulse(p0, p1, p2, p3, p4, p5); }
+      public static byte ShowBindingPanel(long p0) { return Steam.API.ISteamInput_ShowBindingPanel(p0); }
+      public static int GetInputTypeForHandle(long p0) { return Steam.API.ISteamInput_GetInputTypeForHandle(p0); }
+      public static long GetControllerForGamepadIndex(int p0) { return Steam.API.ISteamInput_GetControllerForGamepadIndex(p0); }
+      public static int GetGamepadIndexForController(long p0) { return Steam.API.ISteamInput_GetGamepadIndexForController(p0); }
+      public static String GetStringForXboxOrigin(int p0) { return Steam.API.ISteamInput_GetStringForXboxOrigin(p0); }
+      public static String GetGlyphForXboxOrigin(int p0) { return Steam.API.ISteamInput_GetGlyphForXboxOrigin(p0); }
+      public static int GetActionOriginFromXboxOrigin(long p0, int p1) { return Steam.API.ISteamInput_GetActionOriginFromXboxOrigin(p0, p1); }
+      public static int TranslateActionOrigin(int p0, int p1) { return Steam.API.ISteamInput_TranslateActionOrigin(p0, p1); }
+      public static byte GetDeviceBindingRevision(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInput_GetDeviceBindingRevision(p0, p1, p2); }
+      public static int GetRemotePlaySessionID(long p0) { return Steam.API.ISteamInput_GetRemotePlaySessionID(p0); }
+      public static short GetSessionInputConfigurationSettings() { return Steam.API.ISteamInput_GetSessionInputConfigurationSettings(); }
+      public static void SetDualSenseTriggerEffect(long p0, MemorySegment p1) { Steam.API.ISteamInput_SetDualSenseTriggerEffect(p0, p1); }
+    }
+    public static final class Controller {
+      public static byte Init() { return Steam.API.ISteamController_Init(); }
+      public static byte Shutdown() { return Steam.API.ISteamController_Shutdown(); }
+      public static void RunFrame() { Steam.API.ISteamController_RunFrame(); }
+      public static int GetConnectedControllers(MemorySegment p0) { return Steam.API.ISteamController_GetConnectedControllers(p0); }
+      public static long GetActionSetHandle(String p0) { return Steam.API.ISteamController_GetActionSetHandle(p0); }
+      public static void ActivateActionSet(long p0, long p1) { Steam.API.ISteamController_ActivateActionSet(p0, p1); }
+      public static long GetCurrentActionSet(long p0) { return Steam.API.ISteamController_GetCurrentActionSet(p0); }
+      public static void ActivateActionSetLayer(long p0, long p1) { Steam.API.ISteamController_ActivateActionSetLayer(p0, p1); }
+      public static void DeactivateActionSetLayer(long p0, long p1) { Steam.API.ISteamController_DeactivateActionSetLayer(p0, p1); }
+      public static void DeactivateAllActionSetLayers(long p0) { Steam.API.ISteamController_DeactivateAllActionSetLayers(p0); }
+      public static int GetActiveActionSetLayers(long p0, MemorySegment p1) { return Steam.API.ISteamController_GetActiveActionSetLayers(p0, p1); }
+      public static long GetDigitalActionHandle(String p0) { return Steam.API.ISteamController_GetDigitalActionHandle(p0); }
+      public static void GetDigitalActionData(long p0, long p1, MemorySegment p2) { Steam.API.ISteamController_GetDigitalActionData(p0, p1, p2); }
+      public static int GetDigitalActionOrigins(long p0, long p1, long p2, MemorySegment p3) { return Steam.API.ISteamController_GetDigitalActionOrigins(p0, p1, p2, p3); }
+      public static long GetAnalogActionHandle(String p0) { return Steam.API.ISteamController_GetAnalogActionHandle(p0); }
+      public static void GetAnalogActionData(long p0, long p1, MemorySegment p2) { Steam.API.ISteamController_GetAnalogActionData(p0, p1, p2); }
+      public static int GetAnalogActionOrigins(long p0, long p1, long p2, MemorySegment p3) { return Steam.API.ISteamController_GetAnalogActionOrigins(p0, p1, p2, p3); }
+      public static String GetGlyphForActionOrigin(int p0) { return Steam.API.ISteamController_GetGlyphForActionOrigin(p0); }
+      public static String GetStringForActionOrigin(int p0) { return Steam.API.ISteamController_GetStringForActionOrigin(p0); }
+      public static void StopAnalogActionMomentum(long p0, long p1) { Steam.API.ISteamController_StopAnalogActionMomentum(p0, p1); }
+      public static void GetMotionData(long p0, MemorySegment p1) { Steam.API.ISteamController_GetMotionData(p0, p1); }
+      public static void TriggerHapticPulse(long p0, int p1, short p2) { Steam.API.ISteamController_TriggerHapticPulse(p0, p1, p2); }
+      public static void TriggerRepeatedHapticPulse(long p0, int p1, short p2, short p3, short p4, int p5) { Steam.API.ISteamController_TriggerRepeatedHapticPulse(p0, p1, p2, p3, p4, p5); }
+      public static void TriggerVibration(long p0, short p1, short p2) { Steam.API.ISteamController_TriggerVibration(p0, p1, p2); }
+      public static void SetLEDColor(long p0, byte p1, byte p2, byte p3, int p4) { Steam.API.ISteamController_SetLEDColor(p0, p1, p2, p3, p4); }
+      public static byte ShowBindingPanel(long p0) { return Steam.API.ISteamController_ShowBindingPanel(p0); }
+      public static int GetInputTypeForHandle(long p0) { return Steam.API.ISteamController_GetInputTypeForHandle(p0); }
+      public static long GetControllerForGamepadIndex(int p0) { return Steam.API.ISteamController_GetControllerForGamepadIndex(p0); }
+      public static int GetGamepadIndexForController(long p0) { return Steam.API.ISteamController_GetGamepadIndexForController(p0); }
+      public static String GetStringForXboxOrigin(int p0) { return Steam.API.ISteamController_GetStringForXboxOrigin(p0); }
+      public static String GetGlyphForXboxOrigin(int p0) { return Steam.API.ISteamController_GetGlyphForXboxOrigin(p0); }
+      public static int GetActionOriginFromXboxOrigin(long p0, int p1) { return Steam.API.ISteamController_GetActionOriginFromXboxOrigin(p0, p1); }
+      public static int TranslateActionOrigin(int p0, int p1) { return Steam.API.ISteamController_TranslateActionOrigin(p0, p1); }
+      public static byte GetControllerBindingRevision(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamController_GetControllerBindingRevision(p0, p1, p2); }
+    }
+    public static final class HTMLSurface {
+      public static byte Init() { return Steam.API.ISteamHTMLSurface_Init(); }
+      public static byte Shutdown() { return Steam.API.ISteamHTMLSurface_Shutdown(); }
+      public static long CreateBrowser(String p0, String p1) { return Steam.API.ISteamHTMLSurface_CreateBrowser(p0, p1); }
+      public static void RemoveBrowser(int p0) { Steam.API.ISteamHTMLSurface_RemoveBrowser(p0); }
+      public static void LoadURL(int p0, String p1, String p2) { Steam.API.ISteamHTMLSurface_LoadURL(p0, p1, p2); }
+      public static void SetSize(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_SetSize(p0, p1, p2); }
+      public static void StopLoad(int p0) { Steam.API.ISteamHTMLSurface_StopLoad(p0); }
+      public static void Reload(int p0) { Steam.API.ISteamHTMLSurface_Reload(p0); }
+      public static void GoBack(int p0) { Steam.API.ISteamHTMLSurface_GoBack(p0); }
+      public static void GoForward(int p0) { Steam.API.ISteamHTMLSurface_GoForward(p0); }
+      public static void AddHeader(int p0, String p1, String p2) { Steam.API.ISteamHTMLSurface_AddHeader(p0, p1, p2); }
+      public static void ExecuteJavascript(int p0, String p1) { Steam.API.ISteamHTMLSurface_ExecuteJavascript(p0, p1); }
+      public static void MouseUp(int p0, int p1) { Steam.API.ISteamHTMLSurface_MouseUp(p0, p1); }
+      public static void MouseDown(int p0, int p1) { Steam.API.ISteamHTMLSurface_MouseDown(p0, p1); }
+      public static void MouseDoubleClick(int p0, int p1) { Steam.API.ISteamHTMLSurface_MouseDoubleClick(p0, p1); }
+      public static void MouseMove(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_MouseMove(p0, p1, p2); }
+      public static void MouseWheel(int p0, int p1) { Steam.API.ISteamHTMLSurface_MouseWheel(p0, p1); }
+      public static void KeyDown(int p0, int p1, int p2, byte p3) { Steam.API.ISteamHTMLSurface_KeyDown(p0, p1, p2, p3); }
+      public static void KeyUp(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_KeyUp(p0, p1, p2); }
+      public static void KeyChar(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_KeyChar(p0, p1, p2); }
+      public static void SetHorizontalScroll(int p0, int p1) { Steam.API.ISteamHTMLSurface_SetHorizontalScroll(p0, p1); }
+      public static void SetVerticalScroll(int p0, int p1) { Steam.API.ISteamHTMLSurface_SetVerticalScroll(p0, p1); }
+      public static void SetKeyFocus(int p0, byte p1) { Steam.API.ISteamHTMLSurface_SetKeyFocus(p0, p1); }
+      public static void ViewSource(int p0) { Steam.API.ISteamHTMLSurface_ViewSource(p0); }
+      public static void CopyToClipboard(int p0) { Steam.API.ISteamHTMLSurface_CopyToClipboard(p0); }
+      public static void PasteFromClipboard(int p0) { Steam.API.ISteamHTMLSurface_PasteFromClipboard(p0); }
+      public static void Find(int p0, String p1, byte p2, byte p3) { Steam.API.ISteamHTMLSurface_Find(p0, p1, p2, p3); }
+      public static void StopFind(int p0) { Steam.API.ISteamHTMLSurface_StopFind(p0); }
+      public static void GetLinkAtPosition(int p0, int p1, int p2) { Steam.API.ISteamHTMLSurface_GetLinkAtPosition(p0, p1, p2); }
+      public static void SetCookie(String p0, String p1, String p2, String p3, int p4, byte p5, byte p6) { Steam.API.ISteamHTMLSurface_SetCookie(p0, p1, p2, p3, p4, p5, p6); }
+      public static void SetPageScaleFactor(int p0, float p1, int p2, int p3) { Steam.API.ISteamHTMLSurface_SetPageScaleFactor(p0, p1, p2, p3); }
+      public static void SetBackgroundMode(int p0, byte p1) { Steam.API.ISteamHTMLSurface_SetBackgroundMode(p0, p1); }
+      public static void SetDPIScalingFactor(int p0, float p1) { Steam.API.ISteamHTMLSurface_SetDPIScalingFactor(p0, p1); }
+      public static void OpenDeveloperTools(int p0) { Steam.API.ISteamHTMLSurface_OpenDeveloperTools(p0); }
+      public static void AllowStartRequest(int p0, byte p1) { Steam.API.ISteamHTMLSurface_AllowStartRequest(p0, p1); }
+      public static void JSDialogResponse(int p0, byte p1) { Steam.API.ISteamHTMLSurface_JSDialogResponse(p0, p1); }
+      public static void FileLoadDialogResponse(int p0, MemorySegment p1) { Steam.API.ISteamHTMLSurface_FileLoadDialogResponse(p0, p1); }
+    }
+    public static final class Inventory {
+      public static int GetResultStatus(int p0) { return Steam.API.ISteamInventory_GetResultStatus(p0); }
+      public static byte GetResultItems(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInventory_GetResultItems(p0, p1, p2); }
+      public static byte GetResultItemProperty(int p0, int p1, String p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamInventory_GetResultItemProperty(p0, p1, p2, p3, p4); }
+      public static int GetResultTimestamp(int p0) { return Steam.API.ISteamInventory_GetResultTimestamp(p0); }
+      public static byte CheckResultSteamID(int p0, long p1) { return Steam.API.ISteamInventory_CheckResultSteamID(p0, p1); }
+      public static void DestroyResult(int p0) { Steam.API.ISteamInventory_DestroyResult(p0); }
+      public static byte GetAllItems(MemorySegment p0) { return Steam.API.ISteamInventory_GetAllItems(p0); }
+      public static byte GetItemsByID(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamInventory_GetItemsByID(p0, p1, p2); }
+      public static byte SerializeResult(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInventory_SerializeResult(p0, p1, p2); }
+      public static byte DeserializeResult(MemorySegment p0, MemorySegment p1, int p2, byte p3) { return Steam.API.ISteamInventory_DeserializeResult(p0, p1, p2, p3); }
+      public static byte GenerateItems(MemorySegment p0, MemorySegment p1, MemorySegment p2, int p3) { return Steam.API.ISteamInventory_GenerateItems(p0, p1, p2, p3); }
+      public static byte GrantPromoItems(MemorySegment p0) { return Steam.API.ISteamInventory_GrantPromoItems(p0); }
+      public static byte AddPromoItem(MemorySegment p0, int p1) { return Steam.API.ISteamInventory_AddPromoItem(p0, p1); }
+      public static byte AddPromoItems(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamInventory_AddPromoItems(p0, p1, p2); }
+      public static byte ConsumeItem(MemorySegment p0, long p1, int p2) { return Steam.API.ISteamInventory_ConsumeItem(p0, p1, p2); }
+      public static byte ExchangeItems(MemorySegment p0, MemorySegment p1, MemorySegment p2, int p3, MemorySegment p4, MemorySegment p5, int p6) { return Steam.API.ISteamInventory_ExchangeItems(p0, p1, p2, p3, p4, p5, p6); }
+      public static byte TransferItemQuantity(MemorySegment p0, long p1, int p2, long p3) { return Steam.API.ISteamInventory_TransferItemQuantity(p0, p1, p2, p3); }
+      public static void SendItemDropHeartbeat() { Steam.API.ISteamInventory_SendItemDropHeartbeat(); }
+      public static byte TriggerItemDrop(MemorySegment p0, int p1) { return Steam.API.ISteamInventory_TriggerItemDrop(p0, p1); }
+      public static byte TradeItems(MemorySegment p0, long p1, MemorySegment p2, MemorySegment p3, int p4, MemorySegment p5, MemorySegment p6, int p7) { return Steam.API.ISteamInventory_TradeItems(p0, p1, p2, p3, p4, p5, p6, p7); }
+      public static byte LoadItemDefinitions() { return Steam.API.ISteamInventory_LoadItemDefinitions(); }
+      public static byte GetItemDefinitionIDs(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamInventory_GetItemDefinitionIDs(p0, p1); }
+      public static byte GetItemDefinitionProperty(int p0, String p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamInventory_GetItemDefinitionProperty(p0, p1, p2, p3); }
+      public static long RequestEligiblePromoItemDefinitionsIDs(long p0) { return Steam.API.ISteamInventory_RequestEligiblePromoItemDefinitionsIDs(p0); }
+      public static byte GetEligiblePromoItemDefinitionIDs(long p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInventory_GetEligiblePromoItemDefinitionIDs(p0, p1, p2); }
+      public static long StartPurchase(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamInventory_StartPurchase(p0, p1, p2); }
+      public static long RequestPrices() { return Steam.API.ISteamInventory_RequestPrices(); }
+      public static int GetNumItemsWithPrices() { return Steam.API.ISteamInventory_GetNumItemsWithPrices(); }
+      public static byte GetItemsWithPrices(MemorySegment p0, MemorySegment p1, MemorySegment p2, int p3) { return Steam.API.ISteamInventory_GetItemsWithPrices(p0, p1, p2, p3); }
+      public static byte GetItemPrice(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamInventory_GetItemPrice(p0, p1, p2); }
+      public static long StartUpdateProperties() { return Steam.API.ISteamInventory_StartUpdateProperties(); }
+      public static byte RemoveProperty(long p0, long p1, String p2) { return Steam.API.ISteamInventory_RemoveProperty(p0, p1, p2); }
+      public static byte SetPropertyString(long p0, long p1, String p2, String p3) { return Steam.API.ISteamInventory_SetPropertyString(p0, p1, p2, p3); }
+      public static byte SetPropertyBool(long p0, long p1, String p2, byte p3) { return Steam.API.ISteamInventory_SetPropertyBool(p0, p1, p2, p3); }
+      public static byte SetPropertyInt64(long p0, long p1, String p2, long p3) { return Steam.API.ISteamInventory_SetPropertyInt64(p0, p1, p2, p3); }
+      public static byte SetPropertyFloat(long p0, long p1, String p2, float p3) { return Steam.API.ISteamInventory_SetPropertyFloat(p0, p1, p2, p3); }
+      public static byte SubmitUpdateProperties(long p0, MemorySegment p1) { return Steam.API.ISteamInventory_SubmitUpdateProperties(p0, p1); }
+      public static byte InspectItem(MemorySegment p0, String p1) { return Steam.API.ISteamInventory_InspectItem(p0, p1); }
+    }
+    public static final class Timeline {
+      public static void SetTimelineTooltip(String p0, float p1) { Steam.API.ISteamTimeline_SetTimelineTooltip(p0, p1); }
+      public static void ClearTimelineTooltip(float p0) { Steam.API.ISteamTimeline_ClearTimelineTooltip(p0); }
+      public static void SetTimelineGameMode(int p0) { Steam.API.ISteamTimeline_SetTimelineGameMode(p0); }
+      public static long AddInstantaneousTimelineEvent(String p0, String p1, String p2, int p3, float p4, int p5) { return Steam.API.ISteamTimeline_AddInstantaneousTimelineEvent(p0, p1, p2, p3, p4, p5); }
+      public static long AddRangeTimelineEvent(String p0, String p1, String p2, int p3, float p4, float p5, int p6) { return Steam.API.ISteamTimeline_AddRangeTimelineEvent(p0, p1, p2, p3, p4, p5, p6); }
+      public static long StartRangeTimelineEvent(String p0, String p1, String p2, int p3, float p4, int p5) { return Steam.API.ISteamTimeline_StartRangeTimelineEvent(p0, p1, p2, p3, p4, p5); }
+      public static void UpdateRangeTimelineEvent(long p0, String p1, String p2, String p3, int p4, int p5) { Steam.API.ISteamTimeline_UpdateRangeTimelineEvent(p0, p1, p2, p3, p4, p5); }
+      public static void EndRangeTimelineEvent(long p0, float p1) { Steam.API.ISteamTimeline_EndRangeTimelineEvent(p0, p1); }
+      public static void RemoveTimelineEvent(long p0) { Steam.API.ISteamTimeline_RemoveTimelineEvent(p0); }
+      public static long DoesEventRecordingExist(long p0) { return Steam.API.ISteamTimeline_DoesEventRecordingExist(p0); }
+      public static void StartGamePhase() { Steam.API.ISteamTimeline_StartGamePhase(); }
+      public static void EndGamePhase() { Steam.API.ISteamTimeline_EndGamePhase(); }
+      public static void SetGamePhaseID(String p0) { Steam.API.ISteamTimeline_SetGamePhaseID(p0); }
+      public static long DoesGamePhaseRecordingExist(String p0) { return Steam.API.ISteamTimeline_DoesGamePhaseRecordingExist(p0); }
+      public static void AddGamePhaseTag(String p0, String p1, String p2, int p3) { Steam.API.ISteamTimeline_AddGamePhaseTag(p0, p1, p2, p3); }
+      public static void SetGamePhaseAttribute(String p0, String p1, int p2) { Steam.API.ISteamTimeline_SetGamePhaseAttribute(p0, p1, p2); }
+      public static void OpenOverlayToGamePhase(String p0) { Steam.API.ISteamTimeline_OpenOverlayToGamePhase(p0); }
+      public static void OpenOverlayToTimelineEvent(long p0) { Steam.API.ISteamTimeline_OpenOverlayToTimelineEvent(p0); }
+    }
+    public static final class Video {
+      public static void GetVideoURL(int p0) { Steam.API.ISteamVideo_GetVideoURL(p0); }
+      public static byte IsBroadcasting(MemorySegment p0) { return Steam.API.ISteamVideo_IsBroadcasting(p0); }
+      public static void GetOPFSettings(int p0) { Steam.API.ISteamVideo_GetOPFSettings(p0); }
+      public static byte GetOPFStringForApp(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamVideo_GetOPFStringForApp(p0, p1, p2); }
+    }
+    public static final class ParentalSettings {
+      public static byte BIsParentalLockEnabled() { return Steam.API.ISteamParentalSettings_BIsParentalLockEnabled(); }
+      public static byte BIsParentalLockLocked() { return Steam.API.ISteamParentalSettings_BIsParentalLockLocked(); }
+      public static byte BIsAppBlocked(int p0) { return Steam.API.ISteamParentalSettings_BIsAppBlocked(p0); }
+      public static byte BIsAppInBlockList(int p0) { return Steam.API.ISteamParentalSettings_BIsAppInBlockList(p0); }
+      public static byte BIsFeatureBlocked(int p0) { return Steam.API.ISteamParentalSettings_BIsFeatureBlocked(p0); }
+      public static byte BIsFeatureInBlockList(int p0) { return Steam.API.ISteamParentalSettings_BIsFeatureInBlockList(p0); }
+    }
+    public static final class RemotePlay {
+      public static int GetSessionCount() { return Steam.API.ISteamRemotePlay_GetSessionCount(); }
+      public static int GetSessionID(int p0) { return Steam.API.ISteamRemotePlay_GetSessionID(p0); }
+      public static byte BSessionRemotePlayTogether(int p0) { return Steam.API.ISteamRemotePlay_BSessionRemotePlayTogether(p0); }
+      public static long GetSessionSteamID(int p0) { return Steam.API.ISteamRemotePlay_GetSessionSteamID(p0); }
+      public static int GetSessionGuestID(int p0) { return Steam.API.ISteamRemotePlay_GetSessionGuestID(p0); }
+      public static int GetSmallSessionAvatar(int p0) { return Steam.API.ISteamRemotePlay_GetSmallSessionAvatar(p0); }
+      public static int GetMediumSessionAvatar(int p0) { return Steam.API.ISteamRemotePlay_GetMediumSessionAvatar(p0); }
+      public static int GetLargeSessionAvatar(int p0) { return Steam.API.ISteamRemotePlay_GetLargeSessionAvatar(p0); }
+      public static String GetSessionClientName(int p0) { return Steam.API.ISteamRemotePlay_GetSessionClientName(p0); }
+      public static int GetSessionClientFormFactor(int p0) { return Steam.API.ISteamRemotePlay_GetSessionClientFormFactor(p0); }
+      public static byte BGetSessionClientResolution(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamRemotePlay_BGetSessionClientResolution(p0, p1, p2); }
+      public static byte ShowRemotePlayTogetherUI() { return Steam.API.ISteamRemotePlay_ShowRemotePlayTogetherUI(); }
+      public static byte BSendRemotePlayTogetherInvite(long p0) { return Steam.API.ISteamRemotePlay_BSendRemotePlayTogetherInvite(p0); }
+      public static byte BEnableRemotePlayTogetherDirectInput() { return Steam.API.ISteamRemotePlay_BEnableRemotePlayTogetherDirectInput(); }
+      public static void DisableRemotePlayTogetherDirectInput() { Steam.API.ISteamRemotePlay_DisableRemotePlayTogetherDirectInput(); }
+      public static int GetInput(MemorySegment p0, int p1) { return Steam.API.ISteamRemotePlay_GetInput(p0, p1); }
+      public static void SetMouseVisibility(int p0, byte p1) { Steam.API.ISteamRemotePlay_SetMouseVisibility(p0, p1); }
+      public static void SetMousePosition(int p0, float p1, float p2) { Steam.API.ISteamRemotePlay_SetMousePosition(p0, p1, p2); }
+      public static int CreateMouseCursor(int p0, int p1, int p2, int p3, MemorySegment p4, int p5) { return Steam.API.ISteamRemotePlay_CreateMouseCursor(p0, p1, p2, p3, p4, p5); }
+      public static void SetMouseCursor(int p0, int p1) { Steam.API.ISteamRemotePlay_SetMouseCursor(p0, p1); }
+    }
+    public static final class NetworkingMessages {
+      public static int SendMessageToUser(MemorySegment p0, MemorySegment p1, int p2, int p3, int p4) { return Steam.API.ISteamNetworkingMessages_SendMessageToUser(p0, p1, p2, p3, p4); }
+      public static int ReceiveMessagesOnChannel(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingMessages_ReceiveMessagesOnChannel(p0, p1, p2); }
+      public static byte AcceptSessionWithUser(MemorySegment p0) { return Steam.API.ISteamNetworkingMessages_AcceptSessionWithUser(p0); }
+      public static byte CloseSessionWithUser(MemorySegment p0) { return Steam.API.ISteamNetworkingMessages_CloseSessionWithUser(p0); }
+      public static byte CloseChannelWithUser(MemorySegment p0, int p1) { return Steam.API.ISteamNetworkingMessages_CloseChannelWithUser(p0, p1); }
+      public static int GetSessionConnectionInfo(MemorySegment p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworkingMessages_GetSessionConnectionInfo(p0, p1, p2); }
+    }
+    public static final class NetworkingSockets {
+      public static int CreateListenSocketIP(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_CreateListenSocketIP(p0, p1, p2); }
+      public static int ConnectByIPAddress(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_ConnectByIPAddress(p0, p1, p2); }
+      public static int CreateListenSocketP2P(int p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_CreateListenSocketP2P(p0, p1, p2); }
+      public static int ConnectP2P(MemorySegment p0, int p1, int p2, MemorySegment p3) { return Steam.API.ISteamNetworkingSockets_ConnectP2P(p0, p1, p2, p3); }
+      public static int AcceptConnection(int p0) { return Steam.API.ISteamNetworkingSockets_AcceptConnection(p0); }
+      public static byte CloseConnection(int p0, int p1, String p2, byte p3) { return Steam.API.ISteamNetworkingSockets_CloseConnection(p0, p1, p2, p3); }
+      public static byte CloseListenSocket(int p0) { return Steam.API.ISteamNetworkingSockets_CloseListenSocket(p0); }
+      public static byte SetConnectionUserData(int p0, long p1) { return Steam.API.ISteamNetworkingSockets_SetConnectionUserData(p0, p1); }
+      public static long GetConnectionUserData(int p0) { return Steam.API.ISteamNetworkingSockets_GetConnectionUserData(p0); }
+      public static void SetConnectionName(int p0, String p1) { Steam.API.ISteamNetworkingSockets_SetConnectionName(p0, p1); }
+      public static byte GetConnectionName(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingSockets_GetConnectionName(p0, p1, p2); }
+      public static int SendMessageToConnection(int p0, MemorySegment p1, int p2, int p3, MemorySegment p4) { return Steam.API.ISteamNetworkingSockets_SendMessageToConnection(p0, p1, p2, p3, p4); }
+      public static void SendMessages(int p0, MemorySegment p1, MemorySegment p2, byte p3) { Steam.API.ISteamNetworkingSockets_SendMessages(p0, p1, p2, p3); }
+      public static int FlushMessagesOnConnection(int p0) { return Steam.API.ISteamNetworkingSockets_FlushMessagesOnConnection(p0); }
+      public static int ReceiveMessagesOnConnection(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingSockets_ReceiveMessagesOnConnection(p0, p1, p2); }
+      public static byte GetConnectionInfo(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingSockets_GetConnectionInfo(p0, p1); }
+      public static int GetConnectionRealTimeStatus(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamNetworkingSockets_GetConnectionRealTimeStatus(p0, p1, p2, p3); }
+      public static int GetDetailedConnectionStatus(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingSockets_GetDetailedConnectionStatus(p0, p1, p2); }
+      public static byte GetListenSocketAddress(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingSockets_GetListenSocketAddress(p0, p1); }
+      public static byte CreateSocketPair(MemorySegment p0, MemorySegment p1, byte p2, MemorySegment p3, MemorySegment p4) { return Steam.API.ISteamNetworkingSockets_CreateSocketPair(p0, p1, p2, p3, p4); }
+      public static int ConfigureConnectionLanes(int p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamNetworkingSockets_ConfigureConnectionLanes(p0, p1, p2, p3); }
+      public static byte GetIdentity(MemorySegment p0) { return Steam.API.ISteamNetworkingSockets_GetIdentity(p0); }
+      public static int InitAuthentication() { return Steam.API.ISteamNetworkingSockets_InitAuthentication(); }
+      public static int GetAuthenticationStatus(MemorySegment p0) { return Steam.API.ISteamNetworkingSockets_GetAuthenticationStatus(p0); }
+      public static int CreatePollGroup() { return Steam.API.ISteamNetworkingSockets_CreatePollGroup(); }
+      public static byte DestroyPollGroup(int p0) { return Steam.API.ISteamNetworkingSockets_DestroyPollGroup(p0); }
+      public static byte SetConnectionPollGroup(int p0, int p1) { return Steam.API.ISteamNetworkingSockets_SetConnectionPollGroup(p0, p1); }
+      public static int ReceiveMessagesOnPollGroup(int p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingSockets_ReceiveMessagesOnPollGroup(p0, p1, p2); }
+      public static byte ReceivedRelayAuthTicket(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_ReceivedRelayAuthTicket(p0, p1, p2); }
+      public static int FindRelayAuthTicketForServer(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_FindRelayAuthTicketForServer(p0, p1, p2); }
+      public static int ConnectToHostedDedicatedServer(MemorySegment p0, int p1, int p2, MemorySegment p3) { return Steam.API.ISteamNetworkingSockets_ConnectToHostedDedicatedServer(p0, p1, p2, p3); }
+      public static short GetHostedDedicatedServerPort() { return Steam.API.ISteamNetworkingSockets_GetHostedDedicatedServerPort(); }
+      public static int GetHostedDedicatedServerPOPID() { return Steam.API.ISteamNetworkingSockets_GetHostedDedicatedServerPOPID(); }
+      public static int GetHostedDedicatedServerAddress(MemorySegment p0) { return Steam.API.ISteamNetworkingSockets_GetHostedDedicatedServerAddress(p0); }
+      public static int CreateHostedDedicatedServerListenSocket(int p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_CreateHostedDedicatedServerListenSocket(p0, p1, p2); }
+      public static int GetGameCoordinatorServerLogin(MemorySegment p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_GetGameCoordinatorServerLogin(p0, p1, p2); }
+      public static int ConnectP2PCustomSignaling(MemorySegment p0, MemorySegment p1, int p2, int p3, MemorySegment p4) { return Steam.API.ISteamNetworkingSockets_ConnectP2PCustomSignaling(p0, p1, p2, p3, p4); }
+      public static byte ReceivedP2PCustomSignal(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_ReceivedP2PCustomSignal(p0, p1, p2); }
+      public static byte GetCertificateRequest(MemorySegment p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_GetCertificateRequest(p0, p1, p2); }
+      public static byte SetCertificate(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_SetCertificate(p0, p1, p2); }
+      public static void ResetIdentity(MemorySegment p0) { Steam.API.ISteamNetworkingSockets_ResetIdentity(p0); }
+      public static void RunCallbacks() { Steam.API.ISteamNetworkingSockets_RunCallbacks(); }
+      public static byte BeginAsyncRequestFakeIP(int p0) { return Steam.API.ISteamNetworkingSockets_BeginAsyncRequestFakeIP(p0); }
+      public static void GetFakeIP(int p0, MemorySegment p1) { Steam.API.ISteamNetworkingSockets_GetFakeIP(p0, p1); }
+      public static int CreateListenSocketP2PFakeIP(int p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingSockets_CreateListenSocketP2PFakeIP(p0, p1, p2); }
+      public static int GetRemoteFakeIPForConnection(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingSockets_GetRemoteFakeIPForConnection(p0, p1); }
+      public static MemorySegment CreateFakeUDPPort(int p0) { return Steam.API.ISteamNetworkingSockets_CreateFakeUDPPort(p0); }
+    }
+    public static final class NetworkingUtils {
+      public static MemorySegment AllocateMessage(int p0) { return Steam.API.ISteamNetworkingUtils_AllocateMessage(p0); }
+      public static void InitRelayNetworkAccess() { Steam.API.ISteamNetworkingUtils_InitRelayNetworkAccess(); }
+      public static int GetRelayNetworkStatus(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_GetRelayNetworkStatus(p0); }
+      public static float GetLocalPingLocation(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_GetLocalPingLocation(p0); }
+      public static int EstimatePingTimeBetweenTwoLocations(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_EstimatePingTimeBetweenTwoLocations(p0, p1); }
+      public static int EstimatePingTimeFromLocalHost(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_EstimatePingTimeFromLocalHost(p0); }
+      public static void ConvertPingLocationToString(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamNetworkingUtils_ConvertPingLocationToString(p0, p1, p2); }
+      public static byte ParsePingLocationString(String p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_ParsePingLocationString(p0, p1); }
+      public static byte CheckPingDataUpToDate(float p0) { return Steam.API.ISteamNetworkingUtils_CheckPingDataUpToDate(p0); }
+      public static int GetPingToDataCenter(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_GetPingToDataCenter(p0, p1); }
+      public static int GetDirectPingToPOP(int p0) { return Steam.API.ISteamNetworkingUtils_GetDirectPingToPOP(p0); }
+      public static int GetPOPCount() { return Steam.API.ISteamNetworkingUtils_GetPOPCount(); }
+      public static int GetPOPList(MemorySegment p0, int p1) { return Steam.API.ISteamNetworkingUtils_GetPOPList(p0, p1); }
+      public static long GetLocalTimestamp() { return Steam.API.ISteamNetworkingUtils_GetLocalTimestamp(); }
+      public static void SetDebugOutputFunction(int p0, MemorySegment p1) { Steam.API.ISteamNetworkingUtils_SetDebugOutputFunction(p0, p1); }
+      public static byte IsFakeIPv4(int p0) { return Steam.API.ISteamNetworkingUtils_IsFakeIPv4(p0); }
+      public static int GetIPv4FakeIPType(int p0) { return Steam.API.ISteamNetworkingUtils_GetIPv4FakeIPType(p0); }
+      public static int GetRealIdentityForFakeIP(MemorySegment p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_GetRealIdentityForFakeIP(p0, p1); }
+      public static byte SetGlobalConfigValueInt32(int p0, int p1) { return Steam.API.ISteamNetworkingUtils_SetGlobalConfigValueInt32(p0, p1); }
+      public static byte SetGlobalConfigValueFloat(int p0, float p1) { return Steam.API.ISteamNetworkingUtils_SetGlobalConfigValueFloat(p0, p1); }
+      public static byte SetGlobalConfigValueString(int p0, String p1) { return Steam.API.ISteamNetworkingUtils_SetGlobalConfigValueString(p0, p1); }
+      public static byte SetGlobalConfigValuePtr(int p0, MemorySegment p1) { return Steam.API.ISteamNetworkingUtils_SetGlobalConfigValuePtr(p0, p1); }
+      public static byte SetConnectionConfigValueInt32(int p0, int p1, int p2) { return Steam.API.ISteamNetworkingUtils_SetConnectionConfigValueInt32(p0, p1, p2); }
+      public static byte SetConnectionConfigValueFloat(int p0, int p1, float p2) { return Steam.API.ISteamNetworkingUtils_SetConnectionConfigValueFloat(p0, p1, p2); }
+      public static byte SetConnectionConfigValueString(int p0, int p1, String p2) { return Steam.API.ISteamNetworkingUtils_SetConnectionConfigValueString(p0, p1, p2); }
+      public static byte SetGlobalCallback_SteamNetConnectionStatusChanged(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_SteamNetConnectionStatusChanged(p0); }
+      public static byte SetGlobalCallback_SteamNetAuthenticationStatusChanged(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_SteamNetAuthenticationStatusChanged(p0); }
+      public static byte SetGlobalCallback_SteamRelayNetworkStatusChanged(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_SteamRelayNetworkStatusChanged(p0); }
+      public static byte SetGlobalCallback_FakeIPResult(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_FakeIPResult(p0); }
+      public static byte SetGlobalCallback_MessagesSessionRequest(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionRequest(p0); }
+      public static byte SetGlobalCallback_MessagesSessionFailed(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SetGlobalCallback_MessagesSessionFailed(p0); }
+      public static byte SetConfigValue(int p0, int p1, MemorySegment p2, int p3, MemorySegment p4) { return Steam.API.ISteamNetworkingUtils_SetConfigValue(p0, p1, p2, p3, p4); }
+      public static byte SetConfigValueStruct(MemorySegment p0, int p1, MemorySegment p2) { return Steam.API.ISteamNetworkingUtils_SetConfigValueStruct(p0, p1, p2); }
+      public static int GetConfigValue(int p0, int p1, MemorySegment p2, MemorySegment p3, MemorySegment p4, MemorySegment p5) { return Steam.API.ISteamNetworkingUtils_GetConfigValue(p0, p1, p2, p3, p4, p5); }
+      public static String GetConfigValueInfo(int p0, MemorySegment p1, MemorySegment p2) { return Steam.API.ISteamNetworkingUtils_GetConfigValueInfo(p0, p1, p2); }
+      public static int IterateGenericEditableConfigValues(int p0, byte p1) { return Steam.API.ISteamNetworkingUtils_IterateGenericEditableConfigValues(p0, p1); }
+      public static void SteamNetworkingIPAddr_ToString(MemorySegment p0, MemorySegment p1, int p2, byte p3) { Steam.API.ISteamNetworkingUtils_SteamNetworkingIPAddr_ToString(p0, p1, p2, p3); }
+      public static byte SteamNetworkingIPAddr_ParseString(MemorySegment p0, String p1) { return Steam.API.ISteamNetworkingUtils_SteamNetworkingIPAddr_ParseString(p0, p1); }
+      public static int SteamNetworkingIPAddr_GetFakeIPType(MemorySegment p0) { return Steam.API.ISteamNetworkingUtils_SteamNetworkingIPAddr_GetFakeIPType(p0); }
+      public static void SteamNetworkingIdentity_ToString(MemorySegment p0, MemorySegment p1, int p2) { Steam.API.ISteamNetworkingUtils_SteamNetworkingIdentity_ToString(p0, p1, p2); }
+      public static byte SteamNetworkingIdentity_ParseString(MemorySegment p0, String p1) { return Steam.API.ISteamNetworkingUtils_SteamNetworkingIdentity_ParseString(p0, p1); }
+    }
+    public static final class GameServer {
+      public static void SetProduct(String p0) { Steam.API.ISteamGameServer_SetProduct(p0); }
+      public static void SetGameDescription(String p0) { Steam.API.ISteamGameServer_SetGameDescription(p0); }
+      public static void SetModDir(String p0) { Steam.API.ISteamGameServer_SetModDir(p0); }
+      public static void SetDedicatedServer(byte p0) { Steam.API.ISteamGameServer_SetDedicatedServer(p0); }
+      public static void LogOn(String p0) { Steam.API.ISteamGameServer_LogOn(p0); }
+      public static void LogOnAnonymous() { Steam.API.ISteamGameServer_LogOnAnonymous(); }
+      public static void LogOff() { Steam.API.ISteamGameServer_LogOff(); }
+      public static byte BLoggedOn() { return Steam.API.ISteamGameServer_BLoggedOn(); }
+      public static byte BSecure() { return Steam.API.ISteamGameServer_BSecure(); }
+      public static long GetSteamID() { return Steam.API.ISteamGameServer_GetSteamID(); }
+      public static byte WasRestartRequested() { return Steam.API.ISteamGameServer_WasRestartRequested(); }
+      public static void SetMaxPlayerCount(int p0) { Steam.API.ISteamGameServer_SetMaxPlayerCount(p0); }
+      public static void SetBotPlayerCount(int p0) { Steam.API.ISteamGameServer_SetBotPlayerCount(p0); }
+      public static void SetServerName(String p0) { Steam.API.ISteamGameServer_SetServerName(p0); }
+      public static void SetMapName(String p0) { Steam.API.ISteamGameServer_SetMapName(p0); }
+      public static void SetPasswordProtected(byte p0) { Steam.API.ISteamGameServer_SetPasswordProtected(p0); }
+      public static void SetSpectatorPort(short p0) { Steam.API.ISteamGameServer_SetSpectatorPort(p0); }
+      public static void SetSpectatorServerName(String p0) { Steam.API.ISteamGameServer_SetSpectatorServerName(p0); }
+      public static void ClearAllKeyValues() { Steam.API.ISteamGameServer_ClearAllKeyValues(); }
+      public static void SetKeyValue(String p0, String p1) { Steam.API.ISteamGameServer_SetKeyValue(p0, p1); }
+      public static void SetGameTags(String p0) { Steam.API.ISteamGameServer_SetGameTags(p0); }
+      public static void SetGameData(String p0) { Steam.API.ISteamGameServer_SetGameData(p0); }
+      public static void SetRegion(String p0) { Steam.API.ISteamGameServer_SetRegion(p0); }
+      public static void SetAdvertiseServerActive(byte p0) { Steam.API.ISteamGameServer_SetAdvertiseServerActive(p0); }
+      public static int GetAuthSessionTicket(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamGameServer_GetAuthSessionTicket(p0, p1, p2, p3); }
+      public static int BeginAuthSession(MemorySegment p0, int p1, long p2) { return Steam.API.ISteamGameServer_BeginAuthSession(p0, p1, p2); }
+      public static void EndAuthSession(long p0) { Steam.API.ISteamGameServer_EndAuthSession(p0); }
+      public static void CancelAuthTicket(int p0) { Steam.API.ISteamGameServer_CancelAuthTicket(p0); }
+      public static int UserHasLicenseForApp(long p0, int p1) { return Steam.API.ISteamGameServer_UserHasLicenseForApp(p0, p1); }
+      public static byte RequestUserGroupStatus(long p0, long p1) { return Steam.API.ISteamGameServer_RequestUserGroupStatus(p0, p1); }
+      public static void GetGameplayStats() { Steam.API.ISteamGameServer_GetGameplayStats(); }
+      public static long GetServerReputation() { return Steam.API.ISteamGameServer_GetServerReputation(); }
+      public static void GetPublicIP(MemorySegment p0) { Steam.API.ISteamGameServer_GetPublicIP(p0); }
+      public static byte HandleIncomingPacket(MemorySegment p0, int p1, int p2, short p3) { return Steam.API.ISteamGameServer_HandleIncomingPacket(p0, p1, p2, p3); }
+      public static int GetNextOutgoingPacket(MemorySegment p0, int p1, MemorySegment p2, MemorySegment p3) { return Steam.API.ISteamGameServer_GetNextOutgoingPacket(p0, p1, p2, p3); }
+      public static long AssociateWithClan(long p0) { return Steam.API.ISteamGameServer_AssociateWithClan(p0); }
+      public static long ComputeNewPlayerCompatibility(long p0) { return Steam.API.ISteamGameServer_ComputeNewPlayerCompatibility(p0); }
+      public static byte SendUserConnectAndAuthenticate_DEPRECATED(int p0, MemorySegment p1, int p2, MemorySegment p3) { return Steam.API.ISteamGameServer_SendUserConnectAndAuthenticate_DEPRECATED(p0, p1, p2, p3); }
+      public static long CreateUnauthenticatedUserConnection() { return Steam.API.ISteamGameServer_CreateUnauthenticatedUserConnection(); }
+      public static void SendUserDisconnect_DEPRECATED(long p0) { Steam.API.ISteamGameServer_SendUserDisconnect_DEPRECATED(p0); }
+      public static byte BUpdateUserData(long p0, String p1, int p2) { return Steam.API.ISteamGameServer_BUpdateUserData(p0, p1, p2); }
+    }
+    public static final class GameServerStats {
+      public static long RequestUserStats(long p0) { return Steam.API.ISteamGameServerStats_RequestUserStats(p0); }
+      public static byte GetUserStatInt32(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamGameServerStats_GetUserStatInt32(p0, p1, p2); }
+      public static byte GetUserStatFloat(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamGameServerStats_GetUserStatFloat(p0, p1, p2); }
+      public static byte GetUserAchievement(long p0, String p1, MemorySegment p2) { return Steam.API.ISteamGameServerStats_GetUserAchievement(p0, p1, p2); }
+      public static byte SetUserStatInt32(long p0, String p1, int p2) { return Steam.API.ISteamGameServerStats_SetUserStatInt32(p0, p1, p2); }
+      public static byte SetUserStatFloat(long p0, String p1, float p2) { return Steam.API.ISteamGameServerStats_SetUserStatFloat(p0, p1, p2); }
+      public static byte UpdateUserAvgRateStat(long p0, String p1, float p2, double p3) { return Steam.API.ISteamGameServerStats_UpdateUserAvgRateStat(p0, p1, p2, p3); }
+      public static byte SetUserAchievement(long p0, String p1) { return Steam.API.ISteamGameServerStats_SetUserAchievement(p0, p1); }
+      public static byte ClearUserAchievement(long p0, String p1) { return Steam.API.ISteamGameServerStats_ClearUserAchievement(p0, p1); }
+      public static long StoreUserStats(long p0) { return Steam.API.ISteamGameServerStats_StoreUserStats(p0); }
+    }
+    public static final class NetworkingFakeUDPPort {
+      public static void DestroyFakeUDPPort(MemorySegment p0) { Steam.API.ISteamNetworkingFakeUDPPort_DestroyFakeUDPPort(p0); }
+      public static int SendMessageToFakeIP(MemorySegment p0, MemorySegment p1, MemorySegment p2, int p3, int p4) { return Steam.API.ISteamNetworkingFakeUDPPort_SendMessageToFakeIP(p0, p1, p2, p3, p4); }
+      public static int ReceiveMessages(MemorySegment p0, MemorySegment p1, int p2) { return Steam.API.ISteamNetworkingFakeUDPPort_ReceiveMessages(p0, p1, p2); }
+      public static void ScheduleCleanup(MemorySegment p0, MemorySegment p1) { Steam.API.ISteamNetworkingFakeUDPPort_ScheduleCleanup(p0, p1); }
+    }
+  }
+  public static final class Web {
+    public static final class Authentication {
+      public static String BeginAuthSessionViaCredentials(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IAuthenticationService_BeginAuthSessionViaCredentials_v1, fields, key, partner); }
+      public static String BeginAuthSessionViaCredentials() { return BeginAuthSessionViaCredentials(java.util.Map.of(), "", false); }
+      public static String BeginAuthSessionViaQR(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IAuthenticationService_BeginAuthSessionViaQR_v1, fields, key, partner); }
+      public static String BeginAuthSessionViaQR() { return BeginAuthSessionViaQR(java.util.Map.of(), "", false); }
+      public static String GetAuthSessionInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IAuthenticationService_GetAuthSessionInfo_v1, fields, key, partner); }
+      public static String GetAuthSessionInfo() { return GetAuthSessionInfo(java.util.Map.of(), "", false); }
+      public static String GetAuthSessionRiskInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IAuthenticationService_GetAuthSessionRiskInfo_v1, fields, key, partner); }
+      public static String GetAuthSessionRiskInfo() { return GetAuthSessionRiskInfo(java.util.Map.of(), "", false); }
+      public static String GetPasswordRSAPublicKey(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IAuthenticationService_GetPasswordRSAPublicKey_v1, fields, key, partner); }
+      public static String GetPasswordRSAPublicKey() { return GetPasswordRSAPublicKey(java.util.Map.of(), "", false); }
+      public static String NotifyRiskQuizResults(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IAuthenticationService_NotifyRiskQuizResults_v1, fields, key, partner); }
+      public static String NotifyRiskQuizResults() { return NotifyRiskQuizResults(java.util.Map.of(), "", false); }
+      public static String PollAuthSessionStatus(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IAuthenticationService_PollAuthSessionStatus_v1, fields, key, partner); }
+      public static String PollAuthSessionStatus() { return PollAuthSessionStatus(java.util.Map.of(), "", false); }
+      public static String UpdateAuthSessionWithMobileConfirmation(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IAuthenticationService_UpdateAuthSessionWithMobileConfirmation_v1, fields, key, partner); }
+      public static String UpdateAuthSessionWithMobileConfirmation() { return UpdateAuthSessionWithMobileConfirmation(java.util.Map.of(), "", false); }
+      public static String UpdateAuthSessionWithSteamGuardCode(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IAuthenticationService_UpdateAuthSessionWithSteamGuardCode_v1, fields, key, partner); }
+      public static String UpdateAuthSessionWithSteamGuardCode() { return UpdateAuthSessionWithSteamGuardCode(java.util.Map.of(), "", false); }
+    }
+    public static final class Broadcast {
+      public static String PostGameDataFrame(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IBroadcastService_PostGameDataFrame_v1, fields, key, partner); }
+      public static String PostGameDataFrame() { return PostGameDataFrame(java.util.Map.of(), "", false); }
+      public static String PostGameDataFrameRTMP(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IBroadcastService_PostGameDataFrameRTMP_v1, fields, key, partner); }
+      public static String PostGameDataFrameRTMP() { return PostGameDataFrameRTMP(java.util.Map.of(), "", false); }
+    }
+    public static final class CheatReporting {
+      public static String EndSecureMultiplayerSession(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ICheatReportingService_EndSecureMultiplayerSession_v1, fields, key, partner); }
+      public static String EndSecureMultiplayerSession() { return EndSecureMultiplayerSession(java.util.Map.of(), "", false); }
+      public static String GetCheatingReports(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ICheatReportingService_GetCheatingReports_v1, fields, key, partner); }
+      public static String GetCheatingReports() { return GetCheatingReports(java.util.Map.of(), "", false); }
+      public static String RemovePlayerGameBan(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ICheatReportingService_RemovePlayerGameBan_v1, fields, key, partner); }
+      public static String RemovePlayerGameBan() { return RemovePlayerGameBan(java.util.Map.of(), "", false); }
+      public static String ReportPlayerCheating(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ICheatReportingService_ReportPlayerCheating_v1, fields, key, partner); }
+      public static String ReportPlayerCheating() { return ReportPlayerCheating(java.util.Map.of(), "", false); }
+      public static String RequestPlayerGameBan(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ICheatReportingService_RequestPlayerGameBan_v1, fields, key, partner); }
+      public static String RequestPlayerGameBan() { return RequestPlayerGameBan(java.util.Map.of(), "", false); }
+      public static String RequestVacStatusForUser(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ICheatReportingService_RequestVacStatusForUser_v1, fields, key, partner); }
+      public static String RequestVacStatusForUser() { return RequestVacStatusForUser(java.util.Map.of(), "", false); }
+      public static String StartSecureMultiplayerSession(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ICheatReportingService_StartSecureMultiplayerSession_v1, fields, key, partner); }
+      public static String StartSecureMultiplayerSession() { return StartSecureMultiplayerSession(java.util.Map.of(), "", false); }
+    }
+    public static final class ClientStats_1046930 {
+      public static String ReportEvent(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IClientStats_1046930_ReportEvent_v1, fields, key, partner); }
+      public static String ReportEvent() { return ReportEvent(java.util.Map.of(), "", false); }
+    }
+    public static final class ContentServerDirectory {
+      public static String GetCDNForVideo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IContentServerDirectoryService_GetCDNForVideo_v1, fields, key, partner); }
+      public static String GetCDNForVideo() { return GetCDNForVideo(java.util.Map.of(), "", false); }
+      public static String GetClientUpdateHosts(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IContentServerDirectoryService_GetClientUpdateHosts_v1, fields, key, partner); }
+      public static String GetClientUpdateHosts() { return GetClientUpdateHosts(java.util.Map.of(), "", false); }
+      public static String GetDepotPatchInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IContentServerDirectoryService_GetDepotPatchInfo_v1, fields, key, partner); }
+      public static String GetDepotPatchInfo() { return GetDepotPatchInfo(java.util.Map.of(), "", false); }
+      public static String GetServersForSteamPipe(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IContentServerDirectoryService_GetServersForSteamPipe_v1, fields, key, partner); }
+      public static String GetServersForSteamPipe() { return GetServersForSteamPipe(java.util.Map.of(), "", false); }
+      public static String PickSingleContentServer(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IContentServerDirectoryService_PickSingleContentServer_v1, fields, key, partner); }
+      public static String PickSingleContentServer() { return PickSingleContentServer(java.util.Map.of(), "", false); }
+    }
+    public static final class EconMarket {
+      public static String CancelAppListingsForUser(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconMarketService_CancelAppListingsForUser_v1, fields, key, partner); }
+      public static String CancelAppListingsForUser() { return CancelAppListingsForUser(java.util.Map.of(), "", false); }
+      public static String GetAssetID(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconMarketService_GetAssetID_v1, fields, key, partner); }
+      public static String GetAssetID() { return GetAssetID(java.util.Map.of(), "", false); }
+      public static String GetMarketEligibility(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconMarketService_GetMarketEligibility_v1, fields, key, partner); }
+      public static String GetMarketEligibility() { return GetMarketEligibility(java.util.Map.of(), "", false); }
+      public static String GetPopular(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconMarketService_GetPopular_v1, fields, key, partner); }
+      public static String GetPopular() { return GetPopular(java.util.Map.of(), "", false); }
+    }
+    public static final class Econ {
+      public static String FlushAssetAppearanceCache(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconService_FlushAssetAppearanceCache_v1, fields, key, partner); }
+      public static String FlushAssetAppearanceCache() { return FlushAssetAppearanceCache(java.util.Map.of(), "", false); }
+      public static String FlushContextCache(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconService_FlushContextCache_v1, fields, key, partner); }
+      public static String FlushContextCache() { return FlushContextCache(java.util.Map.of(), "", false); }
+      public static String FlushInventoryCache(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconService_FlushInventoryCache_v1, fields, key, partner); }
+      public static String FlushInventoryCache() { return FlushInventoryCache(java.util.Map.of(), "", false); }
+      public static String GetTradeHistory(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconService_GetTradeHistory_v1, fields, key, partner); }
+      public static String GetTradeHistory() { return GetTradeHistory(java.util.Map.of(), "", false); }
+      public static String GetTradeOffer(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconService_GetTradeOffer_v1, fields, key, partner); }
+      public static String GetTradeOffer() { return GetTradeOffer(java.util.Map.of(), "", false); }
+      public static String GetTradeOffers(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconService_GetTradeOffers_v1, fields, key, partner); }
+      public static String GetTradeOffers() { return GetTradeOffers(java.util.Map.of(), "", false); }
+      public static String GetTradeOffersSummary(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IEconService_GetTradeOffersSummary_v1, fields, key, partner); }
+      public static String GetTradeOffersSummary() { return GetTradeOffersSummary(java.util.Map.of(), "", false); }
+    }
+    public static final class GCVersion_1046930 {
+      public static String GetClientVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_1046930_GetClientVersion_v1, fields, key, partner); }
+      public static String GetClientVersion() { return GetClientVersion(java.util.Map.of(), "", false); }
+      public static String GetServerVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_1046930_GetServerVersion_v1, fields, key, partner); }
+      public static String GetServerVersion() { return GetServerVersion(java.util.Map.of(), "", false); }
+    }
+    public static final class GCVersion_1269260 {
+      public static String GetClientVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_1269260_GetClientVersion_v1, fields, key, partner); }
+      public static String GetClientVersion() { return GetClientVersion(java.util.Map.of(), "", false); }
+      public static String GetServerVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_1269260_GetServerVersion_v1, fields, key, partner); }
+      public static String GetServerVersion() { return GetServerVersion(java.util.Map.of(), "", false); }
+    }
+    public static final class GCVersion_1422450 {
+      public static String GetClientVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_1422450_GetClientVersion_v1, fields, key, partner); }
+      public static String GetClientVersion() { return GetClientVersion(java.util.Map.of(), "", false); }
+      public static String GetServerVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_1422450_GetServerVersion_v1, fields, key, partner); }
+      public static String GetServerVersion() { return GetServerVersion(java.util.Map.of(), "", false); }
+    }
+    public static final class GCVersion_440 {
+      public static String GetClientVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_440_GetClientVersion_v1, fields, key, partner); }
+      public static String GetClientVersion() { return GetClientVersion(java.util.Map.of(), "", false); }
+      public static String GetServerVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_440_GetServerVersion_v1, fields, key, partner); }
+      public static String GetServerVersion() { return GetServerVersion(java.util.Map.of(), "", false); }
+    }
+    public static final class GCVersion_570 {
+      public static String GetClientVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_570_GetClientVersion_v1, fields, key, partner); }
+      public static String GetClientVersion() { return GetClientVersion(java.util.Map.of(), "", false); }
+      public static String GetServerVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_570_GetServerVersion_v1, fields, key, partner); }
+      public static String GetServerVersion() { return GetServerVersion(java.util.Map.of(), "", false); }
+    }
+    public static final class GCVersion_583950 {
+      public static String GetClientVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_583950_GetClientVersion_v1, fields, key, partner); }
+      public static String GetClientVersion() { return GetClientVersion(java.util.Map.of(), "", false); }
+      public static String GetServerVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_583950_GetServerVersion_v1, fields, key, partner); }
+      public static String GetServerVersion() { return GetServerVersion(java.util.Map.of(), "", false); }
+    }
+    public static final class GCVersion_730 {
+      public static String GetServerVersion(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGCVersion_730_GetServerVersion_v1, fields, key, partner); }
+      public static String GetServerVersion() { return GetServerVersion(java.util.Map.of(), "", false); }
+    }
+    public static final class GameInventory {
+      public static String GetHistoryCommandDetails(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameInventory_GetHistoryCommandDetails_v1, fields, key, partner); }
+      public static String GetHistoryCommandDetails() { return GetHistoryCommandDetails(java.util.Map.of(), "", false); }
+      public static String GetUserHistory(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameInventory_GetUserHistory_v1, fields, key, partner); }
+      public static String GetUserHistory() { return GetUserHistory(java.util.Map.of(), "", false); }
+      public static String HistoryExecuteCommands(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameInventory_HistoryExecuteCommands_v1, fields, key, partner); }
+      public static String HistoryExecuteCommands() { return HistoryExecuteCommands(java.util.Map.of(), "", false); }
+      public static String SupportGetAssetHistory(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameInventory_SupportGetAssetHistory_v1, fields, key, partner); }
+      public static String SupportGetAssetHistory() { return SupportGetAssetHistory(java.util.Map.of(), "", false); }
+      public static String UpdateItemDefs(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameInventory_UpdateItemDefs_v1, fields, key, partner); }
+      public static String UpdateItemDefs() { return UpdateItemDefs(java.util.Map.of(), "", false); }
+    }
+    public static final class GameNotifications {
+      public static String CreateSession(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_CreateSession_v1, fields, key, partner); }
+      public static String CreateSession() { return CreateSession(java.util.Map.of(), "", false); }
+      public static String DeleteSession(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_DeleteSession_v1, fields, key, partner); }
+      public static String DeleteSession() { return DeleteSession(java.util.Map.of(), "", false); }
+      public static String DeleteSessionBatch(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_DeleteSessionBatch_v1, fields, key, partner); }
+      public static String DeleteSessionBatch() { return DeleteSessionBatch(java.util.Map.of(), "", false); }
+      public static String EnumerateSessionsForApp(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_EnumerateSessionsForApp_v1, fields, key, partner); }
+      public static String EnumerateSessionsForApp() { return EnumerateSessionsForApp(java.util.Map.of(), "", false); }
+      public static String GetSessionDetailsForApp(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_GetSessionDetailsForApp_v1, fields, key, partner); }
+      public static String GetSessionDetailsForApp() { return GetSessionDetailsForApp(java.util.Map.of(), "", false); }
+      public static String RequestNotifications(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_RequestNotifications_v1, fields, key, partner); }
+      public static String RequestNotifications() { return RequestNotifications(java.util.Map.of(), "", false); }
+      public static String UpdateSession(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_UpdateSession_v1, fields, key, partner); }
+      public static String UpdateSession() { return UpdateSession(java.util.Map.of(), "", false); }
+      public static String UserCreateSession(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_UserCreateSession_v1, fields, key, partner); }
+      public static String UserCreateSession() { return UserCreateSession(java.util.Map.of(), "", false); }
+      public static String UserDeleteSession(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_UserDeleteSession_v1, fields, key, partner); }
+      public static String UserDeleteSession() { return UserDeleteSession(java.util.Map.of(), "", false); }
+      public static String UserUpdateSession(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameNotificationsService_UserUpdateSession_v1, fields, key, partner); }
+      public static String UserUpdateSession() { return UserUpdateSession(java.util.Map.of(), "", false); }
+    }
+    public static final class GameServers {
+      public static String CreateAccount(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameServersService_CreateAccount_v1, fields, key, partner); }
+      public static String CreateAccount() { return CreateAccount(java.util.Map.of(), "", false); }
+      public static String DeleteAccount(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameServersService_DeleteAccount_v1, fields, key, partner); }
+      public static String DeleteAccount() { return DeleteAccount(java.util.Map.of(), "", false); }
+      public static String GetAccountList(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameServersService_GetAccountList_v1, fields, key, partner); }
+      public static String GetAccountList() { return GetAccountList(java.util.Map.of(), "", false); }
+      public static String GetAccountPublicInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameServersService_GetAccountPublicInfo_v1, fields, key, partner); }
+      public static String GetAccountPublicInfo() { return GetAccountPublicInfo(java.util.Map.of(), "", false); }
+      public static String GetServerIPsBySteamID(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameServersService_GetServerIPsBySteamID_v1, fields, key, partner); }
+      public static String GetServerIPsBySteamID() { return GetServerIPsBySteamID(java.util.Map.of(), "", false); }
+      public static String GetServerSteamIDsByIP(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameServersService_GetServerSteamIDsByIP_v1, fields, key, partner); }
+      public static String GetServerSteamIDsByIP() { return GetServerSteamIDsByIP(java.util.Map.of(), "", false); }
+      public static String QueryLoginToken(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameServersService_QueryLoginToken_v1, fields, key, partner); }
+      public static String QueryLoginToken() { return QueryLoginToken(java.util.Map.of(), "", false); }
+      public static String ResetLoginToken(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameServersService_ResetLoginToken_v1, fields, key, partner); }
+      public static String ResetLoginToken() { return ResetLoginToken(java.util.Map.of(), "", false); }
+      public static String SetMemo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IGameServersService_SetMemo_v1, fields, key, partner); }
+      public static String SetMemo() { return SetMemo(java.util.Map.of(), "", false); }
+    }
+    public static final class HelpRequestLogs {
+      public static String GetApplicationLogDemand(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IHelpRequestLogsService_GetApplicationLogDemand_v1, fields, key, partner); }
+      public static String GetApplicationLogDemand() { return GetApplicationLogDemand(java.util.Map.of(), "", false); }
+      public static String UploadUserApplicationLog(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IHelpRequestLogsService_UploadUserApplicationLog_v1, fields, key, partner); }
+      public static String UploadUserApplicationLog() { return UploadUserApplicationLog(java.util.Map.of(), "", false); }
+    }
+    public static final class Inventory {
+      public static String AddItem(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_AddItem_v1, fields, key, partner); }
+      public static String AddItem() { return AddItem(java.util.Map.of(), "", false); }
+      public static String AddPromoItem(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_AddPromoItem_v1, fields, key, partner); }
+      public static String AddPromoItem() { return AddPromoItem(java.util.Map.of(), "", false); }
+      public static String Consolidate(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_Consolidate_v1, fields, key, partner); }
+      public static String Consolidate() { return Consolidate(java.util.Map.of(), "", false); }
+      public static String ConsumeItem(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_ConsumeItem_v1, fields, key, partner); }
+      public static String ConsumeItem() { return ConsumeItem(java.util.Map.of(), "", false); }
+      public static String ExchangeItem(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_ExchangeItem_v1, fields, key, partner); }
+      public static String ExchangeItem() { return ExchangeItem(java.util.Map.of(), "", false); }
+      public static String GetInventory(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_GetInventory_v1, fields, key, partner); }
+      public static String GetInventory() { return GetInventory(java.util.Map.of(), "", false); }
+      public static String GetItemDefs(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_GetItemDefs_v1, fields, key, partner); }
+      public static String GetItemDefs() { return GetItemDefs(java.util.Map.of(), "", false); }
+      public static String GetPriceSheet(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_GetPriceSheet_v1, fields, key, partner); }
+      public static String GetPriceSheet() { return GetPriceSheet(java.util.Map.of(), "", false); }
+      public static String GetQuantity(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_GetQuantity_v1, fields, key, partner); }
+      public static String GetQuantity() { return GetQuantity(java.util.Map.of(), "", false); }
+      public static String ModifyItems(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IInventoryService_ModifyItems_v1, fields, key, partner); }
+      public static String ModifyItems() { return ModifyItems(java.util.Map.of(), "", false); }
+    }
+    public static final class LobbyMatchmaking {
+      public static String CreateLobby(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ILobbyMatchmakingService_CreateLobby_v1, fields, key, partner); }
+      public static String CreateLobby() { return CreateLobby(java.util.Map.of(), "", false); }
+      public static String GetLobbyData(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ILobbyMatchmakingService_GetLobbyData_v1, fields, key, partner); }
+      public static String GetLobbyData() { return GetLobbyData(java.util.Map.of(), "", false); }
+      public static String RemoveUserFromLobby(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ILobbyMatchmakingService_RemoveUserFromLobby_v1, fields, key, partner); }
+      public static String RemoveUserFromLobby() { return RemoveUserFromLobby(java.util.Map.of(), "", false); }
+    }
+    public static final class PartnerFinancials {
+      public static String GetAppWishlistReporting(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPartnerFinancialsService_GetAppWishlistReporting_v1, fields, key, partner); }
+      public static String GetAppWishlistReporting() { return GetAppWishlistReporting(java.util.Map.of(), "", false); }
+      public static String GetChangedDatesForPartner(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPartnerFinancialsService_GetChangedDatesForPartner_v1, fields, key, partner); }
+      public static String GetChangedDatesForPartner() { return GetChangedDatesForPartner(java.util.Map.of(), "", false); }
+      public static String GetDetailedSales(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPartnerFinancialsService_GetDetailedSales_v1, fields, key, partner); }
+      public static String GetDetailedSales() { return GetDetailedSales(java.util.Map.of(), "", false); }
+    }
+    public static final class Player {
+      public static String GetBadges(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPlayerService_GetBadges_v1, fields, key, partner); }
+      public static String GetBadges() { return GetBadges(java.util.Map.of(), "", false); }
+      public static String GetCommunityBadgeProgress(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPlayerService_GetCommunityBadgeProgress_v1, fields, key, partner); }
+      public static String GetCommunityBadgeProgress() { return GetCommunityBadgeProgress(java.util.Map.of(), "", false); }
+      public static String GetOwnedGames(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPlayerService_GetOwnedGames_v1, fields, key, partner); }
+      public static String GetOwnedGames() { return GetOwnedGames(java.util.Map.of(), "", false); }
+      public static String GetRecentlyPlayedGames(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPlayerService_GetRecentlyPlayedGames_v1, fields, key, partner); }
+      public static String GetRecentlyPlayedGames() { return GetRecentlyPlayedGames(java.util.Map.of(), "", false); }
+      public static String GetSingleGamePlaytime(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPlayerService_GetSingleGamePlaytime_v1, fields, key, partner); }
+      public static String GetSingleGamePlaytime() { return GetSingleGamePlaytime(java.util.Map.of(), "", false); }
+      public static String GetSteamLevel(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPlayerService_GetSteamLevel_v1, fields, key, partner); }
+      public static String GetSteamLevel() { return GetSteamLevel(java.util.Map.of(), "", false); }
+      public static String RecordOfflinePlaytime(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPlayerService_RecordOfflinePlaytime_v1, fields, key, partner); }
+      public static String RecordOfflinePlaytime() { return RecordOfflinePlaytime(java.util.Map.of(), "", false); }
+    }
+    public static final class Portal2Leaderboards_620 {
+      public static String GetBucketizedData(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPortal2Leaderboards_620_GetBucketizedData_v1, fields, key, partner); }
+      public static String GetBucketizedData() { return GetBucketizedData(java.util.Map.of(), "", false); }
+    }
+    public static final class PublishedFileModeration {
+      public static String GetAllApprovalRequests(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileModerationService_GetAllApprovalRequests_v1, fields, key, partner); }
+      public static String GetAllApprovalRequests() { return GetAllApprovalRequests(java.util.Map.of(), "", false); }
+      public static String ProcessApprovalRequest(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileModerationService_ProcessApprovalRequest_v1, fields, key, partner); }
+      public static String ProcessApprovalRequest() { return ProcessApprovalRequest(java.util.Map.of(), "", false); }
+    }
+    public static final class PublishedFile {
+      public static String Delete(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileService_Delete_v1, fields, key, partner); }
+      public static String Delete() { return Delete(java.util.Map.of(), "", false); }
+      public static String GetUserVoteSummary(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileService_GetUserVoteSummary_v1, fields, key, partner); }
+      public static String GetUserVoteSummary() { return GetUserVoteSummary(java.util.Map.of(), "", false); }
+      public static String QueryFiles(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileService_QueryFiles_v1, fields, key, partner); }
+      public static String QueryFiles() { return QueryFiles(java.util.Map.of(), "", false); }
+      public static String SetDeveloperMetadata(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileService_SetDeveloperMetadata_v1, fields, key, partner); }
+      public static String SetDeveloperMetadata() { return SetDeveloperMetadata(java.util.Map.of(), "", false); }
+      public static String UpdateAppUGCBan(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileService_UpdateAppUGCBan_v1, fields, key, partner); }
+      public static String UpdateAppUGCBan() { return UpdateAppUGCBan(java.util.Map.of(), "", false); }
+      public static String UpdateBanStatus(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileService_UpdateBanStatus_v1, fields, key, partner); }
+      public static String UpdateBanStatus() { return UpdateBanStatus(java.util.Map.of(), "", false); }
+      public static String UpdateIncompatibleStatus(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileService_UpdateIncompatibleStatus_v1, fields, key, partner); }
+      public static String UpdateIncompatibleStatus() { return UpdateIncompatibleStatus(java.util.Map.of(), "", false); }
+      public static String UpdateTags(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IPublishedFileService_UpdateTags_v1, fields, key, partner); }
+      public static String UpdateTags() { return UpdateTags(java.util.Map.of(), "", false); }
+    }
+    public static final class Apps {
+      public static String GetAppBetas(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_GetAppBetas_v1, fields, key, partner); }
+      public static String GetAppBetas() { return GetAppBetas(java.util.Map.of(), "", false); }
+      public static String GetAppBuilds(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_GetAppBuilds_v1, fields, key, partner); }
+      public static String GetAppBuilds() { return GetAppBuilds(java.util.Map.of(), "", false); }
+      public static String GetAppDepotVersions(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_GetAppDepotVersions_v1, fields, key, partner); }
+      public static String GetAppDepotVersions() { return GetAppDepotVersions(java.util.Map.of(), "", false); }
+      public static String GetAppList(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_GetAppList_v2, fields, key, partner); }
+      public static String GetAppList() { return GetAppList(java.util.Map.of(), "", false); }
+      public static String GetPartnerAppListForWebAPIKey(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_GetPartnerAppListForWebAPIKey_v2, fields, key, partner); }
+      public static String GetPartnerAppListForWebAPIKey() { return GetPartnerAppListForWebAPIKey(java.util.Map.of(), "", false); }
+      public static String GetPlayersBanned(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_GetPlayersBanned_v1, fields, key, partner); }
+      public static String GetPlayersBanned() { return GetPlayersBanned(java.util.Map.of(), "", false); }
+      public static String GetSDRConfig(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_GetSDRConfig_v1, fields, key, partner); }
+      public static String GetSDRConfig() { return GetSDRConfig(java.util.Map.of(), "", false); }
+      public static String GetServerList(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_GetServerList_v1, fields, key, partner); }
+      public static String GetServerList() { return GetServerList(java.util.Map.of(), "", false); }
+      public static String GetServersAtAddress(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_GetServersAtAddress_v1, fields, key, partner); }
+      public static String GetServersAtAddress() { return GetServersAtAddress(java.util.Map.of(), "", false); }
+      public static String SetAppBuildLive(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_SetAppBuildLive_v2, fields, key, partner); }
+      public static String SetAppBuildLive() { return SetAppBuildLive(java.util.Map.of(), "", false); }
+      public static String UpToDateCheck(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamApps_UpToDateCheck_v1, fields, key, partner); }
+      public static String UpToDateCheck() { return UpToDateCheck(java.util.Map.of(), "", false); }
+    }
+    public static final class SteamBroadcast {
+      public static String PlayerStats(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamBroadcast_PlayerStats_v1, fields, key, partner); }
+      public static String PlayerStats() { return PlayerStats(java.util.Map.of(), "", false); }
+      public static String ViewerHeartbeat(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamBroadcast_ViewerHeartbeat_v1, fields, key, partner); }
+      public static String ViewerHeartbeat() { return ViewerHeartbeat(java.util.Map.of(), "", false); }
+    }
+    public static final class Community {
+      public static String ReportAbuse(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamCommunity_ReportAbuse_v1, fields, key, partner); }
+      public static String ReportAbuse() { return ReportAbuse(java.util.Map.of(), "", false); }
+    }
+    public static final class Directory {
+      public static String GetCMList(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamDirectory_GetCMList_v1, fields, key, partner); }
+      public static String GetCMList() { return GetCMList(java.util.Map.of(), "", false); }
+      public static String GetCMListForConnect(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamDirectory_GetCMListForConnect_v1, fields, key, partner); }
+      public static String GetCMListForConnect() { return GetCMListForConnect(java.util.Map.of(), "", false); }
+      public static String GetSteamPipeDomains(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamDirectory_GetSteamPipeDomains_v1, fields, key, partner); }
+      public static String GetSteamPipeDomains() { return GetSteamPipeDomains(java.util.Map.of(), "", false); }
+    }
+    public static final class Economy {
+      public static String CanTrade(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamEconomy_CanTrade_v1, fields, key, partner); }
+      public static String CanTrade() { return CanTrade(java.util.Map.of(), "", false); }
+      public static String FinalizeAssetTransaction(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamEconomy_FinalizeAssetTransaction_v1, fields, key, partner); }
+      public static String FinalizeAssetTransaction() { return FinalizeAssetTransaction(java.util.Map.of(), "", false); }
+      public static String GetAssetClassInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamEconomy_GetAssetClassInfo_v1, fields, key, partner); }
+      public static String GetAssetClassInfo() { return GetAssetClassInfo(java.util.Map.of(), "", false); }
+      public static String GetAssetPrices(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamEconomy_GetAssetPrices_v1, fields, key, partner); }
+      public static String GetAssetPrices() { return GetAssetPrices(java.util.Map.of(), "", false); }
+      public static String GetExportedAssetsForUser(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamEconomy_GetExportedAssetsForUser_v1, fields, key, partner); }
+      public static String GetExportedAssetsForUser() { return GetExportedAssetsForUser(java.util.Map.of(), "", false); }
+      public static String GetMarketPrices(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamEconomy_GetMarketPrices_v1, fields, key, partner); }
+      public static String GetMarketPrices() { return GetMarketPrices(java.util.Map.of(), "", false); }
+      public static String StartAssetTransaction(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamEconomy_StartAssetTransaction_v1, fields, key, partner); }
+      public static String StartAssetTransaction() { return StartAssetTransaction(java.util.Map.of(), "", false); }
+      public static String StartTrade(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamEconomy_StartTrade_v1, fields, key, partner); }
+      public static String StartTrade() { return StartTrade(java.util.Map.of(), "", false); }
+    }
+    public static final class GameServerStats {
+      public static String GetGameServerPlayerStatsForGame(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamGameServerStats_GetGameServerPlayerStatsForGame_v1, fields, key, partner); }
+      public static String GetGameServerPlayerStatsForGame() { return GetGameServerPlayerStatsForGame(java.util.Map.of(), "", false); }
+    }
+    public static final class Leaderboards {
+      public static String DeleteLeaderboard(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamLeaderboards_DeleteLeaderboard_v1, fields, key, partner); }
+      public static String DeleteLeaderboard() { return DeleteLeaderboard(java.util.Map.of(), "", false); }
+      public static String DeleteLeaderboardScore(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamLeaderboards_DeleteLeaderboardScore_v1, fields, key, partner); }
+      public static String DeleteLeaderboardScore() { return DeleteLeaderboardScore(java.util.Map.of(), "", false); }
+      public static String FindOrCreateLeaderboard(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamLeaderboards_FindOrCreateLeaderboard_v2, fields, key, partner); }
+      public static String FindOrCreateLeaderboard() { return FindOrCreateLeaderboard(java.util.Map.of(), "", false); }
+      public static String GetLeaderboardEntries(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamLeaderboards_GetLeaderboardEntries_v1, fields, key, partner); }
+      public static String GetLeaderboardEntries() { return GetLeaderboardEntries(java.util.Map.of(), "", false); }
+      public static String GetLeaderboardsForGame(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamLeaderboards_GetLeaderboardsForGame_v2, fields, key, partner); }
+      public static String GetLeaderboardsForGame() { return GetLeaderboardsForGame(java.util.Map.of(), "", false); }
+      public static String ResetLeaderboard(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamLeaderboards_ResetLeaderboard_v1, fields, key, partner); }
+      public static String ResetLeaderboard() { return ResetLeaderboard(java.util.Map.of(), "", false); }
+      public static String SetLeaderboardScore(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamLeaderboards_SetLeaderboardScore_v1, fields, key, partner); }
+      public static String SetLeaderboardScore() { return SetLeaderboardScore(java.util.Map.of(), "", false); }
+    }
+    public static final class MicroTxn {
+      public static String AdjustAgreement(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_AdjustAgreement_v1, fields, key, partner); }
+      public static String AdjustAgreement() { return AdjustAgreement(java.util.Map.of(), "", false); }
+      public static String CancelAgreement(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_CancelAgreement_v1, fields, key, partner); }
+      public static String CancelAgreement() { return CancelAgreement(java.util.Map.of(), "", false); }
+      public static String FinalizeTxn(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_FinalizeTxn_v2, fields, key, partner); }
+      public static String FinalizeTxn() { return FinalizeTxn(java.util.Map.of(), "", false); }
+      public static String GetReport(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_GetReport_v5, fields, key, partner); }
+      public static String GetReport() { return GetReport(java.util.Map.of(), "", false); }
+      public static String GetUserAgreementInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_GetUserAgreementInfo_v2, fields, key, partner); }
+      public static String GetUserAgreementInfo() { return GetUserAgreementInfo(java.util.Map.of(), "", false); }
+      public static String GetUserInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_GetUserInfo_v2, fields, key, partner); }
+      public static String GetUserInfo() { return GetUserInfo(java.util.Map.of(), "", false); }
+      public static String InitTxn(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_InitTxn_v3, fields, key, partner); }
+      public static String InitTxn() { return InitTxn(java.util.Map.of(), "", false); }
+      public static String ProcessAgreement(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_ProcessAgreement_v1, fields, key, partner); }
+      public static String ProcessAgreement() { return ProcessAgreement(java.util.Map.of(), "", false); }
+      public static String QueryTxn(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_QueryTxn_v3, fields, key, partner); }
+      public static String QueryTxn() { return QueryTxn(java.util.Map.of(), "", false); }
+      public static String RefundTxn(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxn_RefundTxn_v2, fields, key, partner); }
+      public static String RefundTxn() { return RefundTxn(java.util.Map.of(), "", false); }
+    }
+    public static final class MicroTxnSandbox {
+      public static String AdjustAgreement(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_AdjustAgreement_v1, fields, key, partner); }
+      public static String AdjustAgreement() { return AdjustAgreement(java.util.Map.of(), "", false); }
+      public static String CancelAgreement(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_CancelAgreement_v1, fields, key, partner); }
+      public static String CancelAgreement() { return CancelAgreement(java.util.Map.of(), "", false); }
+      public static String FinalizeTxn(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_FinalizeTxn_v2, fields, key, partner); }
+      public static String FinalizeTxn() { return FinalizeTxn(java.util.Map.of(), "", false); }
+      public static String GetReport(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_GetReport_v5, fields, key, partner); }
+      public static String GetReport() { return GetReport(java.util.Map.of(), "", false); }
+      public static String GetUserAgreementInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_GetUserAgreementInfo_v2, fields, key, partner); }
+      public static String GetUserAgreementInfo() { return GetUserAgreementInfo(java.util.Map.of(), "", false); }
+      public static String GetUserInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_GetUserInfo_v2, fields, key, partner); }
+      public static String GetUserInfo() { return GetUserInfo(java.util.Map.of(), "", false); }
+      public static String InitTxn(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_InitTxn_v3, fields, key, partner); }
+      public static String InitTxn() { return InitTxn(java.util.Map.of(), "", false); }
+      public static String ProcessAgreement(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_ProcessAgreement_v1, fields, key, partner); }
+      public static String ProcessAgreement() { return ProcessAgreement(java.util.Map.of(), "", false); }
+      public static String QueryTxn(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_QueryTxn_v3, fields, key, partner); }
+      public static String QueryTxn() { return QueryTxn(java.util.Map.of(), "", false); }
+      public static String RefundTxn(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamMicroTxnSandbox_RefundTxn_v2, fields, key, partner); }
+      public static String RefundTxn() { return RefundTxn(java.util.Map.of(), "", false); }
+    }
+    public static final class News {
+      public static String GetNewsForAppV1(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamNews_GetNewsForApp_v1, fields, key, partner); }
+      public static String GetNewsForAppV1() { return GetNewsForAppV1(java.util.Map.of(), "", false); }
+      public static String GetNewsForApp(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamNews_GetNewsForApp_v2, fields, key, partner); }
+      public static String GetNewsForApp() { return GetNewsForApp(java.util.Map.of(), "", false); }
+      public static String GetNewsForAppAuthed(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamNews_GetNewsForAppAuthed_v2, fields, key, partner); }
+      public static String GetNewsForAppAuthed() { return GetNewsForAppAuthed(java.util.Map.of(), "", false); }
+    }
+    public static final class PublishedItemSearch {
+      public static String RankedByPublicationOrder(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamPublishedItemSearch_RankedByPublicationOrder_v1, fields, key, partner); }
+      public static String RankedByPublicationOrder() { return RankedByPublicationOrder(java.util.Map.of(), "", false); }
+      public static String RankedByTrend(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamPublishedItemSearch_RankedByTrend_v1, fields, key, partner); }
+      public static String RankedByTrend() { return RankedByTrend(java.util.Map.of(), "", false); }
+      public static String RankedByVote(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamPublishedItemSearch_RankedByVote_v1, fields, key, partner); }
+      public static String RankedByVote() { return RankedByVote(java.util.Map.of(), "", false); }
+      public static String ResultSetSummary(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamPublishedItemSearch_ResultSetSummary_v1, fields, key, partner); }
+      public static String ResultSetSummary() { return ResultSetSummary(java.util.Map.of(), "", false); }
+    }
+    public static final class PublishedItemVoting {
+      public static String ItemVoteSummary(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamPublishedItemVoting_ItemVoteSummary_v1, fields, key, partner); }
+      public static String ItemVoteSummary() { return ItemVoteSummary(java.util.Map.of(), "", false); }
+      public static String UserVoteSummary(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamPublishedItemVoting_UserVoteSummary_v1, fields, key, partner); }
+      public static String UserVoteSummary() { return UserVoteSummary(java.util.Map.of(), "", false); }
+    }
+    public static final class RemoteStorage {
+      public static String EnumerateUserSubscribedFiles(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamRemoteStorage_EnumerateUserSubscribedFiles_v1, fields, key, partner); }
+      public static String EnumerateUserSubscribedFiles() { return EnumerateUserSubscribedFiles(java.util.Map.of(), "", false); }
+      public static String GetCollectionDetails(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamRemoteStorage_GetCollectionDetails_v1, fields, key, partner); }
+      public static String GetCollectionDetails() { return GetCollectionDetails(java.util.Map.of(), "", false); }
+      public static String GetPublishedFileDetails(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamRemoteStorage_GetPublishedFileDetails_v1, fields, key, partner); }
+      public static String GetPublishedFileDetails() { return GetPublishedFileDetails(java.util.Map.of(), "", false); }
+      public static String GetUGCFileDetails(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamRemoteStorage_GetUGCFileDetails_v1, fields, key, partner); }
+      public static String GetUGCFileDetails() { return GetUGCFileDetails(java.util.Map.of(), "", false); }
+      public static String SetUGCUsedByGC(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamRemoteStorage_SetUGCUsedByGC_v1, fields, key, partner); }
+      public static String SetUGCUsedByGC() { return SetUGCUsedByGC(java.util.Map.of(), "", false); }
+      public static String SubscribePublishedFile(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamRemoteStorage_SubscribePublishedFile_v1, fields, key, partner); }
+      public static String SubscribePublishedFile() { return SubscribePublishedFile(java.util.Map.of(), "", false); }
+      public static String UnsubscribePublishedFile(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamRemoteStorage_UnsubscribePublishedFile_v1, fields, key, partner); }
+      public static String UnsubscribePublishedFile() { return UnsubscribePublishedFile(java.util.Map.of(), "", false); }
+    }
+    public static final class User {
+      public static String CheckAppOwnership(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUser_CheckAppOwnership_v4, fields, key, partner); }
+      public static String CheckAppOwnership() { return CheckAppOwnership(java.util.Map.of(), "", false); }
+      public static String GetAppPriceInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUser_GetAppPriceInfo_v1, fields, key, partner); }
+      public static String GetAppPriceInfo() { return GetAppPriceInfo(java.util.Map.of(), "", false); }
+      public static String GetDeletedSteamIDs(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUser_GetDeletedSteamIDs_v1, fields, key, partner); }
+      public static String GetDeletedSteamIDs() { return GetDeletedSteamIDs(java.util.Map.of(), "", false); }
+      public static String GetFriendList(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUser_GetFriendList_v1, fields, key, partner); }
+      public static String GetFriendList() { return GetFriendList(java.util.Map.of(), "", false); }
+      public static String GetPlayerBans(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUser_GetPlayerBans_v1, fields, key, partner); }
+      public static String GetPlayerBans() { return GetPlayerBans(java.util.Map.of(), "", false); }
+      public static String GetPlayerSummaries(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUser_GetPlayerSummaries_v2, fields, key, partner); }
+      public static String GetPlayerSummaries() { return GetPlayerSummaries(java.util.Map.of(), "", false); }
+      public static String GetPublisherAppOwnership(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUser_GetPublisherAppOwnership_v4, fields, key, partner); }
+      public static String GetPublisherAppOwnership() { return GetPublisherAppOwnership(java.util.Map.of(), "", false); }
+      public static String GetUserGroupList(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUser_GetUserGroupList_v1, fields, key, partner); }
+      public static String GetUserGroupList() { return GetUserGroupList(java.util.Map.of(), "", false); }
+      public static String ResolveVanityURL(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUser_ResolveVanityURL_v1, fields, key, partner); }
+      public static String ResolveVanityURL() { return ResolveVanityURL(java.util.Map.of(), "", false); }
+    }
+    public static final class UserAuth {
+      public static String AuthenticateUser(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserAuth_AuthenticateUser_v1, fields, key, partner); }
+      public static String AuthenticateUser() { return AuthenticateUser(java.util.Map.of(), "", false); }
+      public static String AuthenticateUserTicket(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserAuth_AuthenticateUserTicket_v1, fields, key, partner); }
+      public static String AuthenticateUserTicket() { return AuthenticateUserTicket(java.util.Map.of(), "", false); }
+    }
+    public static final class UserOAuth {
+      public static String GetTokenDetails(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserOAuth_GetTokenDetails_v1, fields, key, partner); }
+      public static String GetTokenDetails() { return GetTokenDetails(java.util.Map.of(), "", false); }
+    }
+    public static final class UserStats {
+      public static String GetGlobalAchievementPercentagesForAppV1(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserStats_GetGlobalAchievementPercentagesForApp_v1, fields, key, partner); }
+      public static String GetGlobalAchievementPercentagesForAppV1() { return GetGlobalAchievementPercentagesForAppV1(java.util.Map.of(), "", false); }
+      public static String GetGlobalAchievementPercentagesForApp(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserStats_GetGlobalAchievementPercentagesForApp_v2, fields, key, partner); }
+      public static String GetGlobalAchievementPercentagesForApp() { return GetGlobalAchievementPercentagesForApp(java.util.Map.of(), "", false); }
+      public static String GetGlobalStatsForGame(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserStats_GetGlobalStatsForGame_v1, fields, key, partner); }
+      public static String GetGlobalStatsForGame() { return GetGlobalStatsForGame(java.util.Map.of(), "", false); }
+      public static String GetNumberOfCurrentPlayers(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserStats_GetNumberOfCurrentPlayers_v1, fields, key, partner); }
+      public static String GetNumberOfCurrentPlayers() { return GetNumberOfCurrentPlayers(java.util.Map.of(), "", false); }
+      public static String GetPlayerAchievements(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserStats_GetPlayerAchievements_v1, fields, key, partner); }
+      public static String GetPlayerAchievements() { return GetPlayerAchievements(java.util.Map.of(), "", false); }
+      public static String GetSchemaForGame(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserStats_GetSchemaForGame_v2, fields, key, partner); }
+      public static String GetSchemaForGame() { return GetSchemaForGame(java.util.Map.of(), "", false); }
+      public static String GetUserStatsForGame(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserStats_GetUserStatsForGame_v2, fields, key, partner); }
+      public static String GetUserStatsForGame() { return GetUserStatsForGame(java.util.Map.of(), "", false); }
+      public static String SetUserStatsForGame(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamUserStats_SetUserStatsForGame_v1, fields, key, partner); }
+      public static String SetUserStatsForGame() { return SetUserStatsForGame(java.util.Map.of(), "", false); }
+    }
+    public static final class Utils {
+      public static String GetServerInfo(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamWebAPIUtil_GetServerInfo_v1, fields, key, partner); }
+      public static String GetServerInfo() { return GetServerInfo(java.util.Map.of(), "", false); }
+      public static String GetSupportedAPIList(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ISteamWebAPIUtil_GetSupportedAPIList_v1, fields, key, partner); }
+      public static String GetSupportedAPIList() { return GetSupportedAPIList(java.util.Map.of(), "", false); }
+    }
+    public static final class Store {
+      public static String GetAppList(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IStoreService_GetAppList_v1, fields, key, partner); }
+      public static String GetAppList() { return GetAppList(java.util.Map.of(), "", false); }
+      public static String GetGamesFollowed(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IStoreService_GetGamesFollowed_v1, fields, key, partner); }
+      public static String GetGamesFollowed() { return GetGamesFollowed(java.util.Map.of(), "", false); }
+      public static String GetGamesFollowedCount(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IStoreService_GetGamesFollowedCount_v1, fields, key, partner); }
+      public static String GetGamesFollowedCount() { return GetGamesFollowedCount(java.util.Map.of(), "", false); }
+      public static String GetRecommendedTagsForUser(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IStoreService_GetRecommendedTagsForUser_v1, fields, key, partner); }
+      public static String GetRecommendedTagsForUser() { return GetRecommendedTagsForUser(java.util.Map.of(), "", false); }
+    }
+    public static final class TFSystem_440 {
+      public static String GetWorldStatus(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.ITFSystem_440_GetWorldStatus_v1, fields, key, partner); }
+      public static String GetWorldStatus() { return GetWorldStatus(java.util.Map.of(), "", false); }
+    }
+    public static final class UserReviews {
+      public static String GetAppReviews(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IUserReviewsService_GetAppReviews_v1, fields, key, partner); }
+      public static String GetAppReviews() { return GetAppReviews(java.util.Map.of(), "", false); }
+    }
+    public static final class Wishlist {
+      public static String GetWishlist(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IWishlistService_GetWishlist_v1, fields, key, partner); }
+      public static String GetWishlist() { return GetWishlist(java.util.Map.of(), "", false); }
+      public static String GetWishlistItemCount(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IWishlistService_GetWishlistItemCount_v1, fields, key, partner); }
+      public static String GetWishlistItemCount() { return GetWishlistItemCount(java.util.Map.of(), "", false); }
+      public static String GetWishlistSortedFiltered(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IWishlistService_GetWishlistSortedFiltered_v1, fields, key, partner); }
+      public static String GetWishlistSortedFiltered() { return GetWishlistSortedFiltered(java.util.Map.of(), "", false); }
+    }
+    public static final class Workshop {
+      public static String GetFinalizedContributors(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IWorkshopService_GetFinalizedContributors_v1, fields, key, partner); }
+      public static String GetFinalizedContributors() { return GetFinalizedContributors(java.util.Map.of(), "", false); }
+      public static String GetItemDailyRevenue(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IWorkshopService_GetItemDailyRevenue_v1, fields, key, partner); }
+      public static String GetItemDailyRevenue() { return GetItemDailyRevenue(java.util.Map.of(), "", false); }
+      public static String PopulateItemDescriptions(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IWorkshopService_PopulateItemDescriptions_v1, fields, key, partner); }
+      public static String PopulateItemDescriptions() { return PopulateItemDescriptions(java.util.Map.of(), "", false); }
+      public static String SetItemPaymentRules(java.util.Map<String,String> fields, String key, boolean partner) { return Client.request(org.opensteamworks.Web.IWorkshopService_SetItemPaymentRules_v1, fields, key, partner); }
+      public static String SetItemPaymentRules() { return SetItemPaymentRules(java.util.Map.of(), "", false); }
+    }
+  }
+  public static final class Protocol {
+    public static SteamProtocol Open() throws java.io.IOException { return new SteamProtocol(); }
+    public static String Request(SteamProtocol client, String json) throws java.io.IOException { return client.request(json); }
+    public static void Close(SteamProtocol client) throws java.io.IOException { client.close(); }
+  }
 }

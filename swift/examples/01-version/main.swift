@@ -1,3 +1,3 @@
 import OpenSteamworks
 
-print(osw_Version())
+print(Steam.Session.Version())

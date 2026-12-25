@@ -1,5 +1,5 @@
 import 'package:opensteamworks/opensteamworks.dart';
 
 void main() {
-  print(native().Version());
+  print(Steam.Session.Version());
 }

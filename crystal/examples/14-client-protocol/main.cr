@@ -1,15 +1,15 @@
 require "../../src/protocol"
 
-client = SteamProtocol.open
+client = Steam::Protocol.open
 raise "Cannot start worker" if client.null?
 begin
-  puts String.new(SteamProtocol.request(client, %({"method":"catalog","service":"PublishedFile"})))
-  puts String.new(SteamProtocol.request(client, %({"method":"describe","operation":"PublishedFile.Vote"})))
-  puts String.new(SteamProtocol.request(client, %({"method":"catalog","service":"GameServerClient"})))
+  puts String.new(Steam::Protocol.request(client, %({"method":"Steam.Protocol.Catalog","service":"PublishedFile"})))
+  puts String.new(Steam::Protocol.request(client, %({"method":"Steam.Protocol.Describe","operation":"PublishedFile.Vote"})))
+  puts String.new(Steam::Protocol.request(client, %({"method":"Steam.Protocol.Catalog","service":"GameServerClient"})))
   if ENV["OPENSTEAMWORKS_PROTOCOL_LIVE"]? == "1"
-    puts String.new(SteamProtocol.request(client, %({"method":"connect","mode":"anonymous"})))
-    puts String.new(SteamProtocol.request(client, %({"method":"app","appId":480})))
+    puts String.new(Steam::Protocol.request(client, %({"method":"Steam.Protocol.Connect","mode":"anonymous"})))
+    puts String.new(Steam::Protocol.request(client, %({"method":"Steam.Protocol.App","appId":480})))
   end
 ensure
-  SteamProtocol.close(client)
+  Steam::Protocol.close(client)
 end

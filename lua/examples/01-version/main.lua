@@ -1,2 +1,2 @@
-local steam = require("native")
-print(steam.Version())
+local Steam = require("SteamAPI")
+print(Steam.Session.Version())

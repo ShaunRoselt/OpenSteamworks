@@ -1,2 +1,2 @@
-local steam = require("opensteamworks")
-print(steam.Version())
+local Steam = require("SteamAPI")
+print(Steam.Session.Version())

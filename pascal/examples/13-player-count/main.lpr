@@ -1,17 +1,16 @@
 program PlayerCountDemo;
 {$mode objfpc}{$H+}{$codepage utf8}
 
-uses SysUtils, OpenSteamworks, OpenSteamworksNative, OpenSteamworksWeb;
+uses SysUtils, SteamAPI;
 
 var
-  Session: TSteamSession;
   requestId: UInt64;
 begin
-  Session := TSteamSession.Create;
+  Steam.Session.Init();
   try
-    requestId := ISteamUserStats_GetNumberOfCurrentPlayers();
-    WriteLn('Current players: ', WaitForPlayerCount(requestId, 10000));
+    requestId := Steam.Session.Stats.GetCurrentPlayers();
+    WriteLn('Current players: ', Steam.Session.Stats.WaitForPlayerCount(requestId, 10000));
   finally
-    Session.Free;
+    Steam.Session.Shutdown();
   end;
 end.

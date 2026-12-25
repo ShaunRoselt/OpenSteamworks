@@ -2,6 +2,8 @@
 
 The checked-in bindings are generated. Applications need the built libraries and their runtime dependencies. Regeneration is only needed for binding changes. This project uses the official [Steamworks SDK binding model](https://partner.steamgames.com/doc/sdk/api) and the [Steam Web API](https://partner.steamgames.com/doc/webapi_overview).
 
+The [Steam entry point](steam.md) is generated from `javascript/api.json` and `protocol/contract.json`. Define shared aliases in `tools/steam_api.py`. Regenerate with `python3 tools/generate_steam.py` after updating either file. The full SDK generator includes this step. The language READMEs embed the actual first three programs.
+
 ## Build
 
 Set STEAMWORKS_SDK to a private, extracted SDK 1.65 folder outside the repository. It should contain public/steam/steam_api.json. Use Python 3.14 or newer for generation.
@@ -83,6 +85,7 @@ For server deployments only, use the optional `opensteamtickets` component. Each
 The first three examples in each language supply the introductory tutorial snippets. [tools/lessons.py](../tools/lessons.py) defines the game lesson titles, commands and explanations. [tools/game_examples.py](../tools/game_examples.py) renders lessons 4–13 using each language's player session and the API signatures. The [additional lesson renderer](../tools/more_examples.py) also supplies the initial three programs for the seven bindings listed above. Edit those sources first. [Framework lessons](../tools/framework_lessons.py) reuse those recipes and omit optional writes. Add framework entry points to the [launcher registry](../tools/frameworks.py). Regenerate the lessons before updating the tutorials.
 
 ```sh
+python3 tools/generate_steam.py
 python3 tools/game_examples.py
 python3 tools/framework_lessons.py
 python3 tools/tutorials.py

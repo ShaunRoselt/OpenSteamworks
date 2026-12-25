@@ -1,14 +1,13 @@
-require_relative '../../opensteamworks'
+require_relative '../../steam'
 
-steam = OpenSteamworks.native
-raise steam.Error unless steam.Init.zero?
+raise Steam.Session.Error unless Steam.Session.Init.zero?
 begin
-  count = steam.ISteamFriends_GetFriendCount(4)
+  count = Steam.Session.Friends.GetFriendCount(4)
   puts "Friends: #{count}"
   if count > 0
-    friend_id = steam.ISteamFriends_GetFriendByIndex(0, 4)
-    puts "First friend: #{steam.ISteamFriends_GetFriendPersonaName(friend_id)}"
+    friend_id = Steam.Session.Friends.GetFriendByIndex(0, 4)
+    puts "First friend: #{Steam.Session.Friends.GetFriendPersonaName(friend_id)}"
   end
 ensure
-  steam.Shutdown
+  Steam.Session.Shutdown
 end
