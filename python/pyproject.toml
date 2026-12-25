@@ -9,5 +9,8 @@ requires-python = ">=3.14"
 description = "Steamworks SDK and Steam Web API bindings"
 license = "MIT"
 
+[tool.setuptools]
+packages = ["opensteamworks"]
+
 [tool.setuptools.package-data]
 opensteamworks = ["api.json", "steam.json", "*.pyi", "py.typed"]
