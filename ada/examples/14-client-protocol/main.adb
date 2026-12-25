@@ -18,6 +18,7 @@ begin
    end if;
    Show ("{""method"":""catalog"",""service"":""PublishedFile""}");
    Show ("{""method"":""describe"",""operation"":""PublishedFile.Vote""}");
+   Show ("{""method"":""catalog"",""service"":""GameServerClient""}");
    if Ada.Environment_Variables.Value ("OPENSTEAMWORKS_PROTOCOL_LIVE", "") = "1" then
       Show ("{""method"":""connect"",""mode"":""anonymous""}");
       Show ("{""method"":""app"",""appId"":480}");

@@ -1,6 +1,6 @@
 # Steam client operation index
 
-The [client guide](client-protocol.md) explains setup, authorization and examples. This index lists 487 named calls and 64 incoming notifications. Higher-level helpers are listed separately in the guide.
+The [client guide](client-protocol.md) explains setup, authorization and examples. This index lists 599 named calls, 81 notifications and 3 requests from Steam that the app can answer. The guide covers higher-level helpers.
 
 Pass the exact operation name as `method`. Put its arguments inside `params`. With `describe` you can inspect field names, nested records, enum values and array types offline. 64-bit values use decimal strings. Bytes use standard base64. Read the [typed records](../protocol/operations.d.mts) for the full field list.
 
@@ -12,61 +12,82 @@ A one-way send reports local dispatch. It does not establish server acceptance. 
 
 ## Coverage
 
-The [pinned Steam declarations](https://github.com/SteamTracking/Protobufs/tree/b0fca8fcaa149fefd36969c0437227f67edb00ad/steam) contain 669 unified methods in the Steam client service files. This build maps 433 outgoing calls and 51 incoming events from that snapshot. An additional 12 declarations come from the connection provider and 55 use older numeric message IDs. Incoming events are counted separately.
+The [pinned Steam declarations](https://github.com/SteamTracking/Protobufs/tree/b0fca8fcaa149fefd36969c0437227f67edb00ad/steam) contain 669 unified methods in the Steam client service files. This build maps 545 outgoing calls, 68 one-way notifications and 3 incoming requests from that snapshot. The QR provider handles 2 methods. The other 51 have indexed signatures only. The binding also supports 12 provider declarations and 55 older messages with numeric IDs.
 
-The 185 remaining declarations are outside this binding. They include internal service and test operations, device and account administration, publisher services, credential and login internals, and other operations without a supported public app flow. Login uses its own QR approval flow. Other network packets and game-specific coordinator messages are outside this inventory.
+These counts describe the protocol bindings. Steam checks permissions at runtime. A mapping does not guarantee that a particular account can use it. Game-specific coordinator protocols are outside this inventory.
 
-<details><summary>Unmapped declarations by service</summary>
+Use `describe` with `"event":true` to inspect incoming messages. For an **Incoming** request, use [reply](client-protocol.md#answer-a-request-from-steam) with its request ID. **Owner** means the client supplies the approved Steam ID. **Filtered** means only the application fields in the generated records are available.
 
-- AccountHardware (1)
-- Authentication (14)
-- AuthenticationSupport (5)
-- Broadcast (4)
-- BroadcastClient (2)
-- ChatRoom (1)
-- Cloud (3)
-- CloudClient (1)
-- CommentModeration (1)
-- Community (4)
-- ContentBuilder (6)
-- ContentServerDirectory (4)
-- Credentials (5)
-- DepotContentDetection (1)
-- Econ (2)
-- EconMarket (1)
-- EmbeddedClient (1)
-- FamilyGroups (8)
-- FileVerification (2)
-- FriendMessages (1)
-- GameServerClient (1)
-- GameServers (1)
-- Inventory (3)
-- MarketingMessages (12)
-- Offline (2)
-- Parental (12)
-- ParentalClient (3)
-- PartnerApps (11)
-- Player (2)
-- PublishedFile (3)
-- RemoteClient (13)
-- RemoteClientSteamClient (9)
-- Secrets (1)
-- Shader (4)
-- SiteLicense (5)
-- SiteManagerClient (2)
-- Store (8)
-- TestExternalPrivilege (1)
-- TestServerFromClient (6)
-- TestSteamClient (2)
-- TimedTrial (2)
-- TwoFactor (8)
-- UserAccount (7)
+The client filters 30 declarations. See [filtered records](client-protocol.md#filtered-records) for details.
 
-</details>
+### Provider-managed sign-in
+
+These aliases use the same local QR approval as the regular helpers. No sign-in credentials are accepted or returned.
+
+- `Authentication.BeginAuthSessionViaQR` uses `connect` in QR mode.
+- `Authentication.PollAuthSessionStatus` uses `status` for the same QR account.
+
+### Restricted declarations
+
+These names can be inspected with `describe`. Sending them directly returns `restricted`. They have no application dispatcher or payload codec.
+
+| Name | Direction | Reason |
+| --- | --- | --- |
+| `Authentication.BeginAuthSessionViaCredentials` | request | Sign-in and session management stay with Steam and the QR provider. |
+| `Authentication.GenerateAccessTokenForApp` | request | Sign-in and session management stay with Steam and the QR provider. |
+| `Authentication.GetAuthSessionInfo` | request | Sign-in and session management stay with Steam and the QR provider. |
+| `Authentication.GetAuthSessionRiskInfo` | request | Sign-in and session management stay with Steam and the QR provider. |
+| `Authentication.GetPasswordRSAPublicKey` | request | Sign-in and session management stay with Steam and the QR provider. |
+| `Authentication.NotifyRiskQuizResults` | send | Sign-in and session management stay with Steam and the QR provider. |
+| `Authentication.RevokeRefreshToken` | request | Sign-in and session management stay with Steam and the QR provider. |
+| `Authentication.RevokeToken` | request | Sign-in and session management stay with Steam and the QR provider. |
+| `Authentication.UpdateAuthSessionWithMobileConfirmation` | request | Sign-in and session management stay with Steam and the QR provider. |
+| `Authentication.UpdateAuthSessionWithSteamGuardCode` | request | Sign-in and session management stay with Steam and the QR provider. |
+| `AuthenticationSupport.GetTokenHistory` | request | Requires Steam account support access. |
+| `AuthenticationSupport.MarkTokenCompromised` | request | Requires Steam account support access. |
+| `AuthenticationSupport.QueryRefreshTokenByID` | request | Requires Steam account support access. |
+| `AuthenticationSupport.QueryRefreshTokensByAccount` | request | Requires Steam account support access. |
+| `AuthenticationSupport.RevokeToken` | request | Requires Steam account support access. |
+| `Cloud.GetClientEncryptionKey` | request | The client does not export encryption keys. |
+| `Credentials.GetAccountAuthSecret` | request | Email validation, Guard codes and account secrets stay in Steam. |
+| `Credentials.SteamGuardPhishingReport` | request | Email validation, Guard codes and account secrets stay in Steam. |
+| `Credentials.ValidateEmailAddress` | request | Email validation, Guard codes and account secrets stay in Steam. |
+| `Econ.ClientGetItemShopOverlayAuthURL` | request | Requires the Steam overlay sign-in flow. |
+| `EmbeddedClient.AuthorizeCurrentDevice` | request | Device authorization belongs to Steam. |
+| `FamilyGroups.ClearCooldownSkip` | request | Family overrides and rollbacks require Steam administration. |
+| `FamilyGroups.ForceAcceptInvite` | request | Family overrides and rollbacks require Steam administration. |
+| `FamilyGroups.RollbackFamilyGroup` | request | Family overrides and rollbacks require Steam administration. |
+| `FamilyGroups.SetFamilyCooldownOverrides` | request | Family overrides and rollbacks require Steam administration. |
+| `Offline.GetOfflineLogonTicket` | request | The online client does not export offline login tickets. |
+| `Offline.GetUnsignedOfflineLogonTicket` | request | The online client does not export offline login tickets. |
+| `Parental.DisableParentalSettings` | request | PIN verification, changes and recovery stay in Steam Families. |
+| `Parental.EnableParentalSettings` | request | PIN verification, changes and recovery stay in Steam Families. |
+| `Parental.RequestRecoveryCode` | request | PIN verification, changes and recovery stay in Steam Families. |
+| `Parental.SetParentalSettings` | request | PIN verification, changes and recovery stay in Steam Families. |
+| `Parental.ValidatePassword` | request | PIN verification, changes and recovery stay in Steam Families. |
+| `Parental.ValidateToken` | request | PIN verification, changes and recovery stay in Steam Families. |
+| `RemoteClient.AllocateRelayServer` | request | Requires a paired device transport with its own handshake. |
+| `RemoteClient.GetPairingInfo` | request | Requires a paired device transport with its own handshake. |
+| `RemoteClient.NotifyReplyPacket` | send | Requires a paired device transport with its own handshake. |
+| `RemoteClient.SendSteamBroadcastPacket` | send | Requires a paired device transport with its own handshake. |
+| `RemoteClient.SendSteamToSteamPacket` | send | Requires a paired device transport with its own handshake. |
+| `Secrets.KeyEscrow` | request | The client does not handle key escrow. |
+| `TestExternalPrivilege.CallClient` | request | Internal privilege test. |
+| `TestServerFromClient.ClientCallAuthed1` | request | Internal authorization test. |
+| `TestServerFromClient.ClientCallAuthed2` | request | Internal authorization test. |
+| `TestServerFromClient.ClientCallAuthed3` | request | Internal authorization test. |
+| `TestServerFromClient.ClientCallAuthed4` | request | Internal authorization test. |
+| `TimedTrial.ResetPlaytime` | request | Trial resets require Steam administration. |
+| `TwoFactor.AddAuthenticator` | request | Authenticator setup and recovery require Steam Guard. |
+| `TwoFactor.FinalizeAddAuthenticator` | request | Authenticator setup and recovery require Steam Guard. |
+| `TwoFactor.RemoveAuthenticator` | request | Authenticator setup and recovery require Steam Guard. |
+| `TwoFactor.RemoveAuthenticatorViaChallengeContinue` | request | Authenticator setup and recovery require Steam Guard. |
+| `TwoFactor.RemoveAuthenticatorViaChallengeStart` | request | Authenticator setup and recovery require Steam Guard. |
+| `TwoFactor.UpdateTokenVersion` | request | Authenticator setup and recovery require Steam Guard. |
 
 ## Services
 
-[AccountHardware](#accounthardware) · [AccountHardwarePromotions](#accounthardwarepromotions) · [Broadcast](#broadcast) · [BroadcastClient](#broadcastclient) · [Chat](#chat) · [ChatRoom](#chatroom) · [ChatRoomClient](#chatroomclient) · [ChatUsability](#chatusability) · [ChatUsabilityClient](#chatusabilityclient) · [Clan](#clan) · [ClanChatRooms](#clanchatrooms) · [Client](#client) · [ClientMetrics](#clientmetrics) · [Cloud](#cloud) · [CloudClient](#cloudclient) · [CloudGaming](#cloudgaming) · [Community](#community) · [CommunityLinkFilter](#communitylinkfilter) · [ContentServerDirectory](#contentserverdirectory) · [DataPublisher](#datapublisher) · [Econ](#econ) · [FamilyGroups](#familygroups) · [FamilyGroupsClient](#familygroupsclient) · [FovasVideo](#fovasvideo) · [FriendMessages](#friendmessages) · [FriendMessagesClient](#friendmessagesclient) · [FriendsList](#friendslist) · [FriendsListClient](#friendslistclient) · [GameNetworking](#gamenetworking) · [GameNotifications](#gamenotifications) · [GameNotificationsClient](#gamenotificationsclient) · [GameRecordingClip](#gamerecordingclip) · [GameServers](#gameservers) · [Inventory](#inventory) · [InventoryClient](#inventoryclient) · [LobbyMatchmakingLegacy](#lobbymatchmakinglegacy) · [MarketingMessages](#marketingmessages) · [Parental](#parental) · [ParentalClient](#parentalclient) · [Parties](#parties) · [Player](#player) · [PlayerClient](#playerclient) · [PublishedFile](#publishedfile) · [PublishedFileClient](#publishedfileclient) · [QueuedMatchmaking](#queuedmatchmaking) · [QueuedMatchmakingGameHost](#queuedmatchmakinggamehost) · [RemoteClient](#remoteclient) · [Shader](#shader) · [SteamNotification](#steamnotification) · [SteamNotificationClient](#steamnotificationclient) · [SteamTV](#steamtv) · [Store](#store) · [StoreBrowse](#storebrowse) · [StoreClient](#storeclient) · [TimedTrial](#timedtrial) · [UserAccount](#useraccount) · [ValveHWSurvey](#valvehwsurvey) · [Video](#video) · [VideoClient](#videoclient) · [VideoClip](#videoclip) · [Workshop](#workshop)
+[AccountHardware](#accounthardware) · [AccountHardwarePromotions](#accounthardwarepromotions) · [Authentication](#authentication) · [Broadcast](#broadcast) · [BroadcastClient](#broadcastclient) · [Chat](#chat) · [ChatRoom](#chatroom) · [ChatRoomClient](#chatroomclient) · [ChatUsability](#chatusability) · [ChatUsabilityClient](#chatusabilityclient) · [Clan](#clan) · [ClanChatRooms](#clanchatrooms) · [Client](#client) · [ClientMetrics](#clientmetrics) · [Cloud](#cloud) · [CloudClient](#cloudclient) · [CloudGaming](#cloudgaming) · [CommentModeration](#commentmoderation) · [Community](#community) · [CommunityLinkFilter](#communitylinkfilter) · [ContentBuilder](#contentbuilder) · [ContentServerDirectory](#contentserverdirectory) · [Credentials](#credentials) · [DataPublisher](#datapublisher) · [DepotContentDetection](#depotcontentdetection) · [Econ](#econ) · [EconMarket](#econmarket) · [FamilyGroups](#familygroups) · [FamilyGroupsClient](#familygroupsclient) · [FileVerification](#fileverification) · [FovasVideo](#fovasvideo) · [FriendMessages](#friendmessages) · [FriendMessagesClient](#friendmessagesclient) · [FriendsList](#friendslist) · [FriendsListClient](#friendslistclient) · [GameNetworking](#gamenetworking) · [GameNotifications](#gamenotifications) · [GameNotificationsClient](#gamenotificationsclient) · [GameRecordingClip](#gamerecordingclip) · [GameServerClient](#gameserverclient) · [GameServers](#gameservers) · [Inventory](#inventory) · [InventoryClient](#inventoryclient) · [LobbyMatchmakingLegacy](#lobbymatchmakinglegacy) · [MarketingMessages](#marketingmessages) · [Parental](#parental) · [ParentalClient](#parentalclient) · [Parties](#parties) · [PartnerApps](#partnerapps) · [Player](#player) · [PlayerClient](#playerclient) · [PublishedFile](#publishedfile) · [PublishedFileClient](#publishedfileclient) · [QueuedMatchmaking](#queuedmatchmaking) · [QueuedMatchmakingGameHost](#queuedmatchmakinggamehost) · [RemoteClient](#remoteclient) · [RemoteClientSteamClient](#remoteclientsteamclient) · [Shader](#shader) · [SiteLicense](#sitelicense) · [SiteManagerClient](#sitemanagerclient) · [SteamNotification](#steamnotification) · [SteamNotificationClient](#steamnotificationclient) · [SteamTV](#steamtv) · [Store](#store) · [StoreBrowse](#storebrowse) · [StoreClient](#storeclient) · [TestServerFromClient](#testserverfromclient) · [TestSteamClient](#teststeamclient) · [TimedTrial](#timedtrial) · [TwoFactor](#twofactor) · [UserAccount](#useraccount) · [ValveHWSurvey](#valvehwsurvey) · [Video](#video) · [VideoClient](#videoclient) · [VideoClip](#videoclip) · [Workshop](#workshop)
 
 ### AccountHardware
 
@@ -79,6 +100,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `AccountHardware.GetSavedHardwareList` | Request | `CAccountHardware_GetSavedHardwareList_Request` | `CAccountHardware_GetSavedHardwareList_Response` |
 | `AccountHardware.GetSteamDeckComponents` | Request | `CAccountHardware_GetSteamDeckComponents_Request` | `CAccountHardware_GetSteamDeckComponents_Response` |
 | `AccountHardware.ManageSavedHardware` | Request | `CAccountHardware_ManageSavedHardware_Request` | `CAccountHardware_ManageSavedHardware_Response` |
+| `AccountHardware.QueryAccountsRegisteredToController` | Request | `CAccountHardware_QueryAccountsRegisteredToSerial_Request` | `CAccountHardware_QueryAccountsRegisteredToSerial_Response` |
 | `AccountHardware.RegisterSteamController` | Request | `CAccountHardware_RegisterSteamController_Request` | `CAccountHardware_RegisterSteamController_Response` |
 | `AccountHardware.RegisterSteamMachine` | Request | `CAccountHardware_RegisterSteamMachine_Request` | `CAccountHardware_RegisterSteamMachine_Response` |
 | `AccountHardware.RegisterValveIndexComponent` | Request | `CAccountHardware_RegisterValveIndexComponent_Request` | `CAccountHardware_RegisterValveIndexComponent_Response` |
@@ -94,10 +116,18 @@ The 185 remaining declarations are outside this binding. They include internal s
 | --- | --- | --- | --- |
 | `AccountHardwarePromotions.RedeemFramePromoPackage` | Request | `CAccountHardwarePromotions_RedeemFramePromoPackage_Request` | `CAccountHardwarePromotions_RedeemFramePromoPackage_Response` |
 
+### Authentication
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `Authentication.EnumerateTokens` | Request **Filtered** | `CAuthentication_RefreshToken_Enumerate_Request` | `CAuthentication_RefreshToken_Enumerate_Response` |
+| `Authentication.GetAuthSessionsForAccount` | Request **Filtered** | `CAuthentication_GetAuthSessionsForAccount_Request` | `OpenSteamworksSessionCount` |
+
 ### Broadcast
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `Broadcast.BeginBroadcastSession` | Request **confirm** **Filtered** | `CBroadcast_BeginBroadcastSession_Request` | `CBroadcast_BeginBroadcastSession_Response` |
 | `Broadcast.EndBroadcastSession` | Request | `CBroadcast_EndBroadcastSession_Request` | `CBroadcast_EndBroadcastSession_Response` |
 | `Broadcast.GetBroadcastChatInfo` | Request | `CBroadcast_GetBroadcastChatInfo_Request` | `CBroadcast_GetBroadcastChatInfo_Response` |
 | `Broadcast.GetBroadcastChatUserNames` | Request | `CBroadcast_GetBroadcastChatUserNames_Request` | `CBroadcast_GetBroadcastChatUserNames_Response` |
@@ -107,6 +137,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Broadcast.GetBroadcastViewerStats` | Request | `CBroadcast_GetBroadcastViewerStats_Request` | `CBroadcast_GetBroadcastViewerStats_Response` |
 | `Broadcast.GetBuildClipStatus` | Request | `CBroadcast_GetBuildClipStatus_Request` | `CBroadcast_GetBuildClipStatus_Response` |
 | `Broadcast.GetClipDetails` | Request | `CBroadcast_GetClipDetails_Request` | `CBroadcast_GetClipDetails_Response` |
+| `Broadcast.GetRTMPInfo` | Request **Owner** **Filtered** | `CBroadcast_GetRTMPInfo_Request` | `CBroadcast_GetRTMPInfo_Response` |
 | `Broadcast.HeartbeatBroadcast` | Send | `CBroadcast_HeartbeatBroadcast_Notification` | — |
 | `Broadcast.InviteToBroadcast` | Request | `CBroadcast_InviteToBroadcast_Request` | `CBroadcast_InviteToBroadcast_Response` |
 | `Broadcast.MuteBroadcastChatUser` | Request | `CBroadcast_MuteBroadcastChatUser_Request` | `CBroadcast_MuteBroadcastChatUser_Response` |
@@ -117,6 +148,8 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Broadcast.RemoveUserChatText` | Request | `CBroadcast_RemoveUserChatText_Request` | `CBroadcast_RemoveUserChatText_Response` |
 | `Broadcast.SendBroadcastStateToServer` | Request | `CBroadcast_SendBroadcastStateToServer_Request` | `CBroadcast_SendBroadcastStateToServer_Response` |
 | `Broadcast.SetClipDetails` | Request | `CBroadcast_SetClipDetails_Request` | `CBroadcast_SetClipDetails_Response` |
+| `Broadcast.SetRTMPInfo` | Request **confirm** **Owner** **Filtered** | `CBroadcast_SetRTMPInfo_Request` | `CBroadcast_SetRTMPInfo_Response` |
+| `Broadcast.StartBroadcastUpload` | Request **confirm** **Filtered** | `CBroadcast_StartBroadcastUpload_Request` | `CBroadcast_StartBroadcastUpload_Response` |
 | `Broadcast.StartBuildClip` | Request | `CBroadcast_StartBuildClip_Request` | `CBroadcast_StartBuildClip_Response` |
 | `Broadcast.StopWatchingBroadcast` | Send | `CBroadcast_StopWatchingBroadcast_Notification` | — |
 | `Broadcast.UpdateChatMessageFlair` | Request | `CBroadcast_UpdateChatMessageFlair_Request` | `CBroadcast_UpdateChatMessageFlair_Response` |
@@ -135,6 +168,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 | --- | --- | --- | --- |
 | `BroadcastClient.NotifyBroadcastChannelLive` | Event | `CBroadcast_BroadcastChannelLive_Notification` | — |
 | `BroadcastClient.NotifyBroadcastStatus` | Event | `CBroadcast_BroadcastStatus_Notification` | — |
+| `BroadcastClient.NotifyBroadcastUploadStarted` | Event | `CBroadcast_BroadcastUploadStarted_Notification` | — |
 | `BroadcastClient.NotifyBroadcastViewerState` | Event | `CBroadcast_BroadcastViewerState_Notification` | — |
 | `BroadcastClient.NotifySessionClosed` | Event | `CBroadcast_SessionClosed_Notification` | — |
 | `BroadcastClient.NotifyStopBroadcastUpload` | Event | `CBroadcast_StopBroadcastUpload_Notification` | — |
@@ -144,6 +178,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `BroadcastClient.NotifyWebRTCNeedTURNServer` | Event | `CBroadcast_WebRTCNeedTURNServer_Notification` | — |
 | `BroadcastClient.NotifyWebRTCSetAnswer` | Event | `CBroadcast_WebRTCSetAnswer_Notification` | — |
 | `BroadcastClient.NotifyWebRTCStart` | Event | `CBroadcast_WebRTCStart_Notification` | — |
+| `BroadcastClient.SendThumbnailToRelay` | Event | `CBroadcast_SendThumbnailToRelay_Notification` | — |
 
 ### Chat
 
@@ -196,6 +231,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `ChatRoom.ReorderRole` | Request | `CChatRoom_ReorderRole_Request` | `CChatRoom_ReorderRole_Response` |
 | `ChatRoom.ReplaceRoleActions` | Request | `CChatRoom_ReplaceRoleActions_Request` | `CChatRoom_ReplaceRoleActions_Response` |
 | `ChatRoom.ReportMessage` | Request | `CChatRoom_ReportMessage_Request` | `CChatRoom_ReportMessage_Response` |
+| `ChatRoom.ResolveReport` | Request **confirm** **Filtered** | `CChatRoom_ResolveReport_Request` | `CChatRoom_ResolveReport_Response` |
 | `ChatRoom.RevokeInviteToGroup` | Request | `CChatRoom_RevokeInvite_Request` | `CChatRoom_RevokeInvite_Response` |
 | `ChatRoom.SaveChatRoomGroup` | Request | `CChatRoom_SaveChatRoomGroup_Request` | `CChatRoom_SaveChatRoomGroup_Response` |
 | `ChatRoom.SearchMembers` | Request | `CChatRoom_SearchMembers_Request` | `CChatRoom_SearchMembers_Response` |
@@ -349,6 +385,8 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Cloud.ClientDeleteFile` | Request **confirm** | `CCloud_ClientDeleteFile_Request` | `CCloud_ClientDeleteFile_Response` |
 | `Cloud.ClientFileDownload` | Request | `CCloud_ClientFileDownload_Request` | `CCloud_ClientFileDownload_Response` |
 | `Cloud.ClientGetAppQuotaUsage` | Request | `CCloud_ClientGetAppQuotaUsage_Request` | `CCloud_ClientGetAppQuotaUsage_Response` |
+| `Cloud.ClientLogUploadCheck` | Send | `CCloud_ClientLogUploadCheck_Notification` | — |
+| `Cloud.ClientLogUploadComplete` | Send **confirm** | `CCloud_ClientLogUploadComplete_Notification` | — |
 | `Cloud.CommitHTTPUpload` | Request | `CCloud_CommitHTTPUpload_Request` | `CCloud_CommitHTTPUpload_Response` |
 | `Cloud.CommitUGCUpload` | Request | `CCloud_CommitUGCUpload_Request` | `CCloud_CommitUGCUpload_Response` |
 | `Cloud.CompleteAppUploadBatch` | Send | `CCloud_CompleteAppUploadBatch_Notification` | — |
@@ -370,6 +408,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `CloudClient.ClientLogUploadRequest` | Event | `CCloud_ClientLogUploadRequest_Notification` | — |
 | `CloudClient.NotifyAppStateChange` | Event | `CCloud_AppCloudStateChange_Notification` | — |
 
 ### CloudGaming
@@ -377,6 +416,12 @@ The 185 remaining declarations are outside this binding. They include internal s
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
 | `CloudGaming.GetTimeRemaining` | Request | `CCloudGaming_GetTimeRemaining_Request` | `CCloudGaming_GetTimeRemaining_Response` |
+
+### CommentModeration
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `CommentModeration.UpdateCommentReportState` | Request **confirm** **Filtered** | `CCommentModeration_UpdateCommentReportState_Request` | `CCommentModeration_UpdateCommentReportState_Response` |
 
 ### Community
 
@@ -391,6 +436,8 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Community.GetAvatarHistory` | Request | `CCommunity_GetAvatarHistory_Request` | `CCommunity_GetAvatarHistory_Response` |
 | `Community.GetBestEventsForUser` | Request | `CCommunity_GetBestEventsForUser_Request` | `CCommunity_GetBestEventsForUser_Response` |
 | `Community.GetClanAnnouncementVoteForUser` | Request | `CCommunity_GetClanAnnouncementVoteForUser_Request` | `CCommunity_GetClanAnnouncementVoteForUser_Response` |
+| `Community.GetClanCrowdInMetadata` | Request | `CCommunity_GetClanCrowdInMetadata_Request` | `CCommunity_GetClanCrowdInMetadata_Response` |
+| `Community.GetClanEventCrowdInMetadata` | Request | `CCommunity_GetClanEventCrowdInMetadata_Request` | `CCommunity_GetClanEventCrowdInMetadata_Response` |
 | `Community.GetClanLocGroupImages` | Request | `CCommunity_GetClanLocGroupImages_Request` | `CCommunity_GetClanLocGroupImages_Response` |
 | `Community.GetClanMetadata` | Request | `CCommunity_GetClanMetadata_Request` | `CCommunity_GetClanMetadata_Response` |
 | `Community.GetComment` | Request | `CCommunity_GetComment_Request` | `CCommunity_GetComment_Response` |
@@ -406,6 +453,8 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Community.PostCommentToThread` | Request | `CCommunity_PostCommentToThread_Request` | `CCommunity_PostCommentToThread_Response` |
 | `Community.RateClanAnnouncement` | Request | `CCommunity_RateClanAnnouncement_Request` | `CCommunity_RateClanAnnouncement_Response` |
 | `Community.RateCommentThread` | Request | `CCommunity_RateCommentThread_Request` | `CCommunity_RateCommentThread_Response` |
+| `Community.SanctionComment` | Request **confirm** **Filtered** | `CCommunity_SanctionComment_Request` | `CCommunity_SanctionComment_Response` |
+| `Community.SetRecommendationBotReviewStatus` | Request **confirm** | `CCommunity_SetRecommendationBotReviewStatus_Request` | `CCommunity_SetRecommendationBotReviewStatus_Response` |
 | `Community.VerifyClanMembership` | Request | `CCommunity_VerifyClanMembership_Request` | `CCommunity_VerifyClanMembership_Response` |
 
 ### CommunityLinkFilter
@@ -416,13 +465,35 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `CommunityLinkFilter.GetLinkFilterHashes` | Request | `CCommunity_GetLinkFilterHashes_Request` | `CCommunity_GetLinkFilterHashes_Response` |
 | `CommunityLinkFilter.GetLinkFilterListVersion` | Request | `CCommunity_GetLinkFilterListVersion_Request` | `CCommunity_GetLinkFilterListVersion_Response` |
 
+### ContentBuilder
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `ContentBuilder.CommitAppBuild` | Request **confirm** | `CContentBuilder_CommitAppBuild_Request` | `CContentBuilder_CommitAppBuild_Response` |
+| `ContentBuilder.FinishDepotUpload` | Request **confirm** | `CContentBuilder_FinishDepotUpload_Request` | `CContentBuilder_FinishDepotUpload_Response` |
+| `ContentBuilder.GetMissingDepotChunks` | Request | `CContentBuilder_GetMissingDepotChunks_Request` | `CContentBuilder_GetMissingDepotChunks_Response` |
+| `ContentBuilder.InitDepotBuild` | Request **confirm** **Filtered** | `CContentBuilder_InitDepotBuild_Request` | `CContentBuilder_InitDepotBuild_Response` |
+| `ContentBuilder.SignInstallScript` | Request **confirm** | `CContentBuilder_SignInstallScript_Request` | `CContentBuilder_SignInstallScript_Response` |
+| `ContentBuilder.StartDepotUpload` | Request **confirm** | `CContentBuilder_StartDepotUpload_Request` | `CContentBuilder_StartDepotUpload_Response` |
+
 ### ContentServerDirectory
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `ContentServerDirectory.GetCDNAuthToken` | Request | `CContentServerDirectory_GetCDNAuthToken_Request` | `CContentServerDirectory_GetCDNAuthToken_Response` |
 | `ContentServerDirectory.GetClientUpdateHosts` | Request | `CContentServerDirectory_GetClientUpdateHosts_Request` | `CContentServerDirectory_GetClientUpdateHosts_Response` |
 | `ContentServerDirectory.GetDepotPatchInfo` | Request | `CContentServerDirectory_GetDepotPatchInfo_Request` | `CContentServerDirectory_GetDepotPatchInfo_Response` |
+| `ContentServerDirectory.GetManifestRequestCode` | Request **Filtered** | `CContentServerDirectory_GetManifestRequestCode_Request` | `CContentServerDirectory_GetManifestRequestCode_Response` |
+| `ContentServerDirectory.GetPeerContentInfo` | Request **Owner** | `CContentServerDirectory_GetPeerContentInfo_Request` | `CContentServerDirectory_GetPeerContentInfo_Response` |
 | `ContentServerDirectory.GetServersForSteamPipe` | Request | `CContentServerDirectory_GetServersForSteamPipe_Request` | `CContentServerDirectory_GetServersForSteamPipe_Response` |
+| `ContentServerDirectory.RequestPeerContentServer` | Request **Owner** | `CContentServerDirectory_RequestPeerContentServer_Request` | `CContentServerDirectory_RequestPeerContentServer_Response` |
+
+### Credentials
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `Credentials.GetCredentialChangeTimeDetails` | Request | `CCredentials_LastCredentialChangeTime_Request` | `CCredentials_LastCredentialChangeTime_Response` |
+| `Credentials.GetSteamGuardDetails` | Request **Filtered** | `CCredentials_GetSteamGuardDetails_Request` | `CCredentials_GetSteamGuardDetails_Response` |
 
 ### DataPublisher
 
@@ -434,6 +505,12 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `DataPublisher.GetVRDeviceInfo` | Request | `CDataPublisher_GetVRDeviceInfo_Request` | `CDataPublisher_GetVRDeviceInfo_Response` |
 | `DataPublisher.SetVRDeviceInfoAggregationReference` | Request | `CDataPublisher_SetVRDeviceInfoAggregationReference_Request` | `CDataPublisher_SetVRDeviceInfoAggregationReference_Response` |
 
+### DepotContentDetection
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `DepotContentDetection.GetAllDetectedAppContent` | Request | `CDepotContentDetection_GetAllDetectedAppContent_Request` | `CDepotContentDetection_GetAllDetectedAppContent_Response` |
+
 ### Econ
 
 | Name | Direction | Input or notification record | Result |
@@ -441,12 +518,21 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Econ.GetAssetClassInfo` | Request | `CEcon_GetAssetClassInfo_Request` | `CEcon_GetAssetClassInfo_Response` |
 | `Econ.GetAssetPropertySchema` | Request | `CEcon_GetAssetPropertySchema_Request` | `CEcon_GetAssetPropertySchema_Response` |
 | `Econ.GetInventoryItemsWithDescriptions` | Request | `CEcon_GetInventoryItemsWithDescriptions_Request` | `CEcon_GetInventoryItemsWithDescriptions_Response` |
+| `Econ.GetTradeOfferAccessToken` | Request **confirm** | `CEcon_GetTradeOfferAccessToken_Request` | `CEcon_GetTradeOfferAccessToken_Response` |
+
+### EconMarket
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `EconMarket.IsMarketplaceAllowed` | Request **Filtered** | `CEconMarket_IsMarketplaceAllowed_Request` | `CEconMarket_IsMarketplaceAllowed_Response` |
 
 ### FamilyGroups
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
 | `FamilyGroups.CancelFamilyGroupInvite` | Request | `CFamilyGroups_CancelFamilyGroupInvite_Request` | `CFamilyGroups_CancelFamilyGroupInvite_Response` |
+| `FamilyGroups.ConfirmInviteToFamilyGroup` | Request **confirm** | `CFamilyGroups_ConfirmInviteToFamilyGroup_Request` | `CFamilyGroups_ConfirmInviteToFamilyGroup_Response` |
+| `FamilyGroups.ConfirmJoinFamilyGroup` | Request **confirm** | `CFamilyGroups_ConfirmJoinFamilyGroup_Request` | `CFamilyGroups_ConfirmJoinFamilyGroup_Response` |
 | `FamilyGroups.CreateFamilyGroup` | Request | `CFamilyGroups_CreateFamilyGroup_Request` | `CFamilyGroups_CreateFamilyGroup_Response` |
 | `FamilyGroups.DeleteFamilyGroup` | Request **confirm** | `CFamilyGroups_DeleteFamilyGroup_Request` | `CFamilyGroups_DeleteFamilyGroup_Response` |
 | `FamilyGroups.GetChangeLog` | Request | `CFamilyGroups_GetChangeLog_Request` | `CFamilyGroups_GetChangeLog_Response` |
@@ -457,12 +543,14 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `FamilyGroups.GetPreferredLenders` | Request | `CFamilyGroups_GetPreferredLenders_Request` | `CFamilyGroups_GetPreferredLenders_Response` |
 | `FamilyGroups.GetPurchaseRequests` | Request | `CFamilyGroups_GetPurchaseRequests_Request` | `CFamilyGroups_GetPurchaseRequests_Response` |
 | `FamilyGroups.GetSharedLibraryApps` | Request | `CFamilyGroups_GetSharedLibraryApps_Request` | `CFamilyGroups_GetSharedLibraryApps_Response` |
+| `FamilyGroups.GetUsersSharingDevice` | Request | `CFamilyGroups_GetUsersSharingDevice_Request` | `CFamilyGroups_GetUsersSharingDevice_Response` |
 | `FamilyGroups.InviteToFamilyGroup` | Request | `CFamilyGroups_InviteToFamilyGroup_Request` | `CFamilyGroups_InviteToFamilyGroup_Response` |
 | `FamilyGroups.JoinFamilyGroup` | Request | `CFamilyGroups_JoinFamilyGroup_Request` | `CFamilyGroups_JoinFamilyGroup_Response` |
 | `FamilyGroups.ModifyFamilyGroupDetails` | Request | `CFamilyGroups_ModifyFamilyGroupDetails_Request` | `CFamilyGroups_ModifyFamilyGroupDetails_Response` |
 | `FamilyGroups.RemoveFromFamilyGroup` | Request | `CFamilyGroups_RemoveFromFamilyGroup_Request` | `CFamilyGroups_RemoveFromFamilyGroup_Response` |
 | `FamilyGroups.RequestPurchase` | Request | `CFamilyGroups_RequestPurchase_Request` | `CFamilyGroups_RequestPurchase_Response` |
 | `FamilyGroups.ResendInvitationToFamilyGroup` | Request | `CFamilyGroups_ResendInvitationToFamilyGroup_Request` | `CFamilyGroups_ResendInvitationToFamilyGroup_Response` |
+| `FamilyGroups.RespondToRequestedPurchase` | Request **confirm** | `CFamilyGroups_RespondToRequestedPurchase_Request` | `CFamilyGroups_RespondToRequestedPurchase_Response` |
 | `FamilyGroups.SetPreferredLender` | Request | `CFamilyGroups_SetPreferredLender_Request` | `CFamilyGroups_SetPreferredLender_Response` |
 | `FamilyGroups.UndeleteFamilyGroup` | Request | `CFamilyGroups_UndeleteFamilyGroup_Request` | `CFamilyGroups_UndeleteFamilyGroup_Response` |
 
@@ -473,6 +561,13 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `FamilyGroupsClient.NotifyGroupChanged` | Event | `CFamilyGroupsClient_GroupChanged_Notification` | — |
 | `FamilyGroupsClient.NotifyInviteStatus` | Event | `CFamilyGroupsClient_InviteStatus_Notification` | — |
 | `FamilyGroupsClient.NotifyRunningApps` | Event | `CFamilyGroupsClient_NotifyRunningApps_Notification` | — |
+
+### FileVerification
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `FileVerification.SignatureCheck` | Request | `CFileVerification_SignatureCheck_Request` | `CFileVerification_SignatureCheck_Response` |
+| `FileVerification.SteamServiceCheck` | Request | `CFileVerification_SteamServiceCheck_Request` | `CFileVerification_SteamServiceCheck_Response` |
 
 ### FovasVideo
 
@@ -491,6 +586,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `FriendMessages.GetRecentMessages` | Request | `CFriendMessages_GetRecentMessages_Request` | `CFriendMessages_GetRecentMessages_Response` |
 | `FriendMessages.IsInFriendsUIBeta` | Request | `CFriendMessages_IsInFriendsUIBeta_Request` | `CFriendMessages_IsInFriendsUIBeta_Response` |
 | `FriendMessages.ReportMessage` | Request | `CFriendMessages_ReportMessage_Request` | `CFriendMessages_ReportMessage_Response` |
+| `FriendMessages.ResolveReport` | Request **confirm** **Filtered** | `CFriendMessages_ResolveReport_Request` | `CFriendMessages_ResolveReport_Response` |
 | `FriendMessages.SendMessage` | Request | `CFriendMessages_SendMessage_Request` | `CFriendMessages_SendMessage_Response` |
 | `FriendMessages.UpdateMessageReaction` | Request | `CFriendMessages_UpdateMessageReaction_Request` | `CFriendMessages_UpdateMessageReaction_Response` |
 
@@ -551,6 +647,12 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `GameRecordingClip.DeleteSharedClip` | Request **confirm** | `CGameRecording_DeleteSharedClip_Request` | `CGameRecording_DeleteSharedClip_Response` |
 | `GameRecordingClip.GetSingleSharedClip` | Request | `CGameRecording_GetSingleSharedClip_Request` | `CGameRecording_GetSingleSharedClip_Response` |
 
+### GameServerClient
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `GameServerClient.QueryServerData` | Incoming | `GameServerClient_QueryServerData_Request` | `GameServerClient_QueryServerData_Response` |
+
 ### GameServers
 
 | Name | Direction | Input or notification record | Result |
@@ -563,6 +665,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `GameServers.QueryByFakeIP` | Request | `CGameServers_QueryByFakeIP_Request` | `CGameServers_GameServerQuery_Response` |
 | `GameServers.QueryListedServer` | Request | `CGameServers_QueryListedServer_Request` | `CGameServers_GameServerQuery_Response` |
 | `GameServers.ReportServerPingReply` | Send | `CGameServers_ReportServerPingReply_Notification` | — |
+| `GameServers.RestrictPlayersToSteamClan` | Request **confirm** | `CGameServers_RestrictPlayersToSteamClan_Request` | `CGameServers_RestrictPlayersToSteamClan_Response` |
 
 ### Inventory
 
@@ -571,6 +674,9 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Inventory.AddPromoItem` | Request | `CInventory_AddItem_Request` | `CInventory_Response` |
 | `Inventory.CombineItemStacks` | Request | `CInventory_CombineItemStacks_Request` | `CInventory_Response` |
 | `Inventory.ConsumeItem` | Request **confirm** | `CInventory_ConsumeItem_Request` | `CInventory_Response` |
+| `Inventory.ConsumePlaytime` | Request **confirm** | `CInventory_ConsumePlaytime_Request` | `CInventory_Response` |
+| `Inventory.DevGenerateItem` | Request **confirm** | `CInventory_AddItem_Request` | `CInventory_Response` |
+| `Inventory.DevSetNextDrop` | Request **confirm** | `CInventory_DevSetNextDrop_Request` | `CInventory_Response` |
 | `Inventory.ExchangeItem` | Request **confirm** | `CInventory_ExchangeItem_Request` | `CInventory_Response` |
 | `Inventory.GetEligiblePromoItemDefIDs` | Request | `CInventory_GetEligiblePromoItemDefIDs_Request` | `CInventory_GetEligiblePromoItemDefIDs_Response` |
 | `Inventory.GetInventory` | Request | `CInventory_GetInventory_Request` | `CInventory_Response` |
@@ -598,22 +704,40 @@ The 185 remaining declarations are outside this binding. They include internal s
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `MarketingMessages.CreateMarketingMessage` | Request **confirm** | `CMarketingMessages_CreateMarketingMessage_Request` | `CMarketingMessages_CreateMarketingMessage_Response` |
+| `MarketingMessages.DeleteMarketingMessage` | Request **confirm** | `CMarketingMessages_DeleteMarketingMessage_Request` | `CMarketingMessages_DeleteMarketingMessage_Response` |
 | `MarketingMessages.DoesUserHavePendingMarketingMessages` | Request | `CMarketingMessages_DoesUserHavePendingMarketingMessages_Request` | `CMarketingMessages_DoesUserHavePendingMarketingMessages_Response` |
+| `MarketingMessages.FindMarketingMessages` | Request | `CMarketingMessages_FindMarketingMessages_Request` | `CMarketingMessages_FindMarketingMessages_Response` |
 | `MarketingMessages.GetActiveMarketingMessages` | Request | `CMarketingMessages_GetActiveMarketingMessages_Request` | `CMarketingMessages_GetActiveMarketingMessages_Response` |
 | `MarketingMessages.GetDisplayMarketingMessage` | Request | `CMarketingMessages_GetDisplayMarketingMessage_Request` | `CMarketingMessages_GetDisplayMarketingMessage_Response` |
+| `MarketingMessages.GetDisplayMarketingMessageAdmin` | Request | `CMarketingMessages_GetDisplayMarketingMessage_Request` | `CMarketingMessages_GetDisplayMarketingMessage_Response` |
 | `MarketingMessages.GetDisplayMarketingMessageForUser` | Request | `CMarketingMessages_GetDisplayMarketingMessage_Request` | `CMarketingMessages_GetDisplayMarketingMessage_Response` |
 | `MarketingMessages.GetMarketingMessage` | Request | `CMarketingMessages_GetMarketingMessage_Request` | `CMarketingMessages_GetMarketingMessage_Response` |
+| `MarketingMessages.GetMarketingMessageClickedStats` | Request | `CMarketingMessages_GetMarketingMessageClickedStats_Request` | `CMarketingMessages_GetMarketingMessageClickedStats_Response` |
+| `MarketingMessages.GetMarketingMessageViewerStats` | Request | `CMarketingMessages_GetMarketingMessageViewerStats_Request` | `CMarketingMessages_GetMarketingMessageViewerStats_Response` |
 | `MarketingMessages.GetMarketingMessagesForApps` | Request | `CMarketingMessage_GetMarketingMessagesForApps_Request` | `CMarketingMessage_GetMarketingMessagesForApps_Response` |
+| `MarketingMessages.GetMarketingMessagesForPartner` | Request | `CMarketingMessage_GetMarketingMessagesForPartner_Request` | `CMarketingMessage_GetMarketingMessagesForPartner_Response` |
 | `MarketingMessages.GetMarketingMessagesForUser` | Request | `CMarketingMessages_GetMarketingMessagesForUser_Request` | `CMarketingMessages_GetMarketingMessagesForUser_Response` |
+| `MarketingMessages.GetMarketingMessagesViewerRangeStats` | Request | `CMarketingMessages_GetMarketingMessagesViewerRangeStats_Request` | `CMarketingMessages_GetMarketingMessagesViewerRangeStats_Response` |
+| `MarketingMessages.GetPartnerMessagePreview` | Request | `CMarketingMessages_GetPartnerMessagePreview_Request` | `CMarketingMessages_GetPartnerMessagePreview_Response` |
+| `MarketingMessages.GetPartnerReadyToPublishMessages` | Request | `CMarketingMessages_GetPartnerReadyToPublishMessages_Request` | `CMarketingMessages_GetPartnerReadyToPublishMessages_Response` |
 | `MarketingMessages.GetPastMarketingMessages` | Request | `CMarketingMessages_GetPastMarketingMessages_Request` | `CMarketingMessages_GetPastMarketingMessages_Response` |
 | `MarketingMessages.MarkMessageClicked` | Send | `CMarketingMessages_MarkMessageClicked_Notification` | — |
 | `MarketingMessages.MarkMessageSeen` | Send | `CMarketingMessages_MarkMessageSeen_Notification` | — |
+| `MarketingMessages.PublishPartnerMessage` | Request **confirm** | `CMarketingMessages_PartnerPublishMessage_Request` | `CMarketingMessages_PartnerPublishMessage_Response` |
+| `MarketingMessages.UpdateMarketingMessage` | Request **confirm** | `CMarketingMessages_UpdateMarketingMessage_Request` | `CMarketingMessages_UpdateMarketingMessage_Response` |
 
 ### Parental
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `Parental.ApproveFeatureAccess` | Request **confirm** | `CParental_ApproveFeatureAccess_Request` | `CParental_ApproveFeatureAccess_Response` |
+| `Parental.ApprovePlaytime` | Request **confirm** | `CParental_ApprovePlaytime_Request` | `CParental_ApprovePlaytime_Response` |
+| `Parental.GetParentalSettings` | Request **Filtered** | `CParental_GetParentalSettings_Request` | `CParental_GetParentalSettings_Response` |
 | `Parental.GetRequests` | Request | `CParental_GetRequests_Request` | `CParental_GetRequests_Response` |
+| `Parental.GetSignedParentalSettings` | Request **Filtered** | `CParental_GetSignedParentalSettings_Request` | `CParental_GetSignedParentalSettings_Response` |
+| `Parental.LockClient` | Request **confirm** **Filtered** | `CParental_LockClient_Request` | `CParental_LockClient_Response` |
+| `Parental.ReportPlaytimeAndNotify` | Request **confirm** | `CParental_ReportPlaytimeAndNotify_Request` | `CParental_ReportPlaytimeAndNotify_Response` |
 | `Parental.RequestFeatureAccess` | Request | `CParental_RequestFeatureAccess_Request` | `CParental_RequestFeatureAccess_Response` |
 | `Parental.RequestPlaytime` | Request | `CParental_RequestPlaytime_Request` | `CParental_RequestPlaytime_Response` |
 
@@ -621,7 +745,10 @@ The 185 remaining declarations are outside this binding. They include internal s
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `ParentalClient.NotifyLock` | Event **Filtered** | `CParental_ParentalLock_Notification` | — |
 | `ParentalClient.NotifyPlaytimeUsed` | Event | `CParental_PlaytimeUsed_Notification` | — |
+| `ParentalClient.NotifySettingsChange` | Event **Filtered** | `CParental_ParentalSettingsChange_Notification` | — |
+| `ParentalClient.NotifyUnlock` | Event **Filtered** | `CParental_ParentalUnlock_Notification` | — |
 
 ### Parties
 
@@ -634,10 +761,27 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Parties.JoinParty` | Request | `CParties_JoinParty_Request` | `CParties_JoinParty_Response` |
 | `Parties.OnReservationCompleted` | Request | `CParties_OnReservationCompleted_Request` | `CParties_OnReservationCompleted_Response` |
 
+### PartnerApps
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `PartnerApps.Download` | Request | `CPartnerApps_Download_Request` | `CPartnerApps_Download_Response` |
+| `PartnerApps.FindDRMUploads` | Request | `CPartnerApps_FindDRMUploads_Request` | `CPartnerApps_FindDRMUploads_Response` |
+| `PartnerApps.FinishUploadCEGUpload` | Request **confirm** | `CPartnerApps_FinishUpload_Request` | `CPartnerApps_FinishUpload_Response` |
+| `PartnerApps.FinishUploadDRMUpload` | Request **confirm** | `CPartnerApps_FinishUploadLegacyDRM_Request` | `CPartnerApps_FinishUploadLegacyDRM_Response` |
+| `PartnerApps.FinishUploadDepotUpload` | Request **confirm** | `CPartnerApps_FinishUploadDepot_Request` | `CPartnerApps_FinishUploadDepot_Response` |
+| `PartnerApps.FinishUploadKVSign` | Request **confirm** | `CPartnerApps_FinishUpload_Request` | `CPartnerApps_FinishUploadKVSign_Response` |
+| `PartnerApps.GetDepotBuildResult` | Request | `CPartnerApps_GetDepotBuildResult_Request` | `CPartnerApps_GetDepotBuildResult_Response` |
+| `PartnerApps.RequestCEGUploadToken` | Request **confirm** | `CPartnerApps_RequestUploadToken_Request` | `CPartnerApps_RequestUploadToken_Response` |
+| `PartnerApps.RequestDRMUploadToken` | Request **confirm** | `CPartnerApps_RequestUploadToken_Request` | `CPartnerApps_RequestUploadToken_Response` |
+| `PartnerApps.RequestDepotUploadToken` | Request **confirm** | `CPartnerApps_RequestUploadToken_Request` | `CPartnerApps_RequestUploadToken_Response` |
+| `PartnerApps.RequestKVSignUploadToken` | Request **confirm** | `CPartnerApps_RequestUploadToken_Request` | `CPartnerApps_RequestUploadToken_Response` |
+
 ### Player
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `Player.AcceptSSA` | Request **confirm** | `CPlayer_AcceptSSA_Request` | `CPlayer_AcceptSSA_Response` |
 | `Player.AddFriend` | Request | `CPlayer_AddFriend_Request` | `CPlayer_AddFriend_Response` |
 | `Player.ClientGetLastPlayedTimes` | Request | `CPlayer_GetLastPlayedTimes_Request` | `CPlayer_GetLastPlayedTimes_Response` |
 | `Player.DeletePostedStatus` | Request | `CPlayer_DeletePostedStatus_Request` | `CPlayer_DeletePostedStatus_Response` |
@@ -680,6 +824,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Player.GetUserStats` | Request | `CPlayer_GetUserStats_Request` | `CPlayer_GetUserStats_Response` |
 | `Player.IgnoreFriend` | Request | `CPlayer_IgnoreFriend_Request` | `CPlayer_IgnoreFriend_Response` |
 | `Player.PostStatusToFriends` | Request | `CPlayer_PostStatusToFriends_Request` | `CPlayer_PostStatusToFriends_Response` |
+| `Player.RecordDisconnectedPlaytime` | Request **confirm** | `CPlayer_RecordDisconnectedPlaytime_Request` | `CPlayer_RecordDisconnectedPlaytime_Response` |
 | `Player.RemoveFriend` | Request | `CPlayer_RemoveFriend_Request` | `CPlayer_RemoveFriend_Response` |
 | `Player.SetAnimatedAvatar` | Request | `CPlayer_SetAnimatedAvatar_Request` | `CPlayer_SetAnimatedAvatar_Response` |
 | `Player.SetAvatarFrame` | Request | `CPlayer_SetAvatarFrame_Request` | `CPlayer_SetAvatarFrame_Response` |
@@ -711,6 +856,7 @@ The 185 remaining declarations are outside this binding. They include internal s
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `PublishedFile.AcquitPublishedFile` | Request **confirm** | `CPublishedFile_AcquitPublishedFile_Request` | `CPublishedFile_AcquitPublishedFile_Response` |
 | `PublishedFile.AddAppRelationship` | Request | `CPublishedFile_AddAppRelationship_Request` | `CPublishedFile_AddAppRelationship_Response` |
 | `PublishedFile.AddChild` | Request | `CPublishedFile_AddChild_Request` | `CPublishedFile_AddChild_Response` |
 | `PublishedFile.AreFilesInSubscriptionList` | Request | `CPublishedFile_AreFilesInSubscriptionList_Request` | `CPublishedFile_AreFilesInSubscriptionList_Response` |
@@ -733,7 +879,9 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `PublishedFile.RefreshVotingQueue` | Request | `CPublishedFile_RefreshVotingQueue_Request` | `CPublishedFile_RefreshVotingQueue_Response` |
 | `PublishedFile.RemoveAppRelationship` | Request | `CPublishedFile_RemoveAppRelationship_Request` | `CPublishedFile_RemoveAppRelationship_Response` |
 | `PublishedFile.RemoveChild` | Request | `CPublishedFile_RemoveChild_Request` | `CPublishedFile_RemoveChild_Response` |
+| `PublishedFile.SanctionPublishedFile` | Request **confirm** | `CPublishedFile_SanctionPublishedFile_Request` | `CPublishedFile_SanctionPublishedFile_Response` |
 | `PublishedFile.SetCollectionChildren` | Request | `CPublishedFile_SetCollectionChildren_Request` | `CPublishedFile_SetCollectionChildren_Response` |
+| `PublishedFile.SetPlaytimeForControllerConfigs` | Request **confirm** | `CPublishedFile_SetPlaytimeForControllerConfigs_Request` | `CPublishedFile_SetPlaytimeForControllerConfigs_Response` |
 | `PublishedFile.SetSubscriptionListFromCollection` | Request | `CPublishedFile_SetSubscriptionListFromCollection_Request` | `CPublishedFile_SetSubscriptionListFromCollection_Response` |
 | `PublishedFile.StartPlaytimeTracking` | Request | `CPublishedFile_StartPlaytimeTracking_Request` | `CPublishedFile_StartPlaytimeTracking_Response` |
 | `PublishedFile.StopPlaytimeTracking` | Request | `CPublishedFile_StopPlaytimeTracking_Request` | `CPublishedFile_StopPlaytimeTracking_Response` |
@@ -770,7 +918,29 @@ The 185 remaining declarations are outside this binding. They include internal s
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `RemoteClient.AllocateSDR` | Request | `CRemoteClient_AllocateSDR_Request` | `CRemoteClient_AllocateSDR_Response` |
+| `RemoteClient.CreateRemotePlayTogetherInvitation` | Request **confirm** | `CRemoteClient_CreateRemotePlayTogetherInvitation_Request` | `CRemoteClient_CreateRemotePlayTogetherInvitation_Response` |
+| `RemoteClient.DeleteRemotePlayTogetherInvitation` | Request **confirm** | `CRemoteClient_DeleteRemotePlayTogetherInvitation_Request` | `CRemoteClient_DeleteRemotePlayTogetherInvitation_Response` |
 | `RemoteClient.GetRecentClients` | Request | `CRemoteClient_GetRecentClients_Request` | `CRemoteClient_GetRecentClients_Response` |
+| `RemoteClient.MarkTaskComplete` | Request **confirm** | `CRemoteClient_MarkTaskComplete_Request` | `CRemoteClient_MarkTaskComplete_Response` |
+| `RemoteClient.NotifyOnline` | Send **confirm** **Owner** | `CRemoteClient_Online_Notification` | — |
+| `RemoteClient.SendRemotePlaySessionStarted` | Request **confirm** | `CRemotePlay_SessionStarted_Request` | `CRemotePlay_SessionStarted_Response` |
+| `RemoteClient.SendRemotePlaySessionStopped` | Send **confirm** | `CRemotePlay_SessionStopped_Notification` | — |
+| `RemoteClient.SendRemotePlayTogetherPacket` | Send **confirm** | `CRemotePlayTogether_Notification` | — |
+
+### RemoteClientSteamClient
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `RemoteClientSteamClient.NotifyDisableSteamBroadcast` | Event | `CRemoteClient_DisableSteamBroadcast_Notification` | — |
+| `RemoteClientSteamClient.NotifyEnableSteamBroadcast` | Event | `CRemoteClient_EnableSteamBroadcast_Notification` | — |
+| `RemoteClientSteamClient.NotifyRegisterStatusUpdate` | Event **Filtered** | `CRemoteClient_RegisterStatusUpdate_Notification` | — |
+| `RemoteClientSteamClient.NotifyRemotePacket` | Event **Filtered** | `CRemoteClient_RemotePacket_Notification` | — |
+| `RemoteClientSteamClient.NotifyRemotePlayTogetherPacket` | Event | `CRemotePlayTogether_Notification` | — |
+| `RemoteClientSteamClient.NotifySteamBroadcastPacket` | Event **Filtered** | `CRemoteClient_SteamBroadcast_Notification` | — |
+| `RemoteClientSteamClient.NotifySteamToSteamPacket` | Event **Filtered** | `CRemoteClient_SteamToSteam_Notification` | — |
+| `RemoteClientSteamClient.NotifyTaskList` | Event | `CRemoteClient_TaskList_Notification` | — |
+| `RemoteClientSteamClient.NotifyUnregisterStatusUpdate` | Event **Filtered** | `CRemoteClient_UnregisterStatusUpdate_Notification` | — |
 
 ### Shader
 
@@ -779,6 +949,27 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Shader.GetBucketManifest` | Request | `CShader_GetBucketManifest_Request` | `CShader_GetBucketManifest_Response` |
 | `Shader.GetShaderReportingCadence` | Request | `CShader_GetShaderReportingCadence_Request` | `CShader_GetShaderReportingCadence_Response` |
 | `Shader.GetStaleBucket` | Request | `CShader_GetStaleBucket_Request` | `CShader_GetStaleBucket_Response` |
+| `Shader.RegisterShader` | Request **confirm** | `CShader_RegisterShader_Request` | `CShader_RegisterShader_Response` |
+| `Shader.ReportBucketProcessingComplete` | Request **confirm** | `CShader_ReportBucketProcessingComplete_Request` | `CShader_ReportBucketProcessingComplete_Response` |
+| `Shader.ReportExternalBuild` | Request **confirm** | `CShader_ReportExternalBuild_Request` | `CShader_ReportExternalBuild_Response` |
+| `Shader.SendShader` | Request **confirm** | `CShader_SendShader_Request` | `CShader_SendShader_Response` |
+
+### SiteLicense
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `SiteLicense.ClientGetAvailableSeats` | Request | `CSiteLicense_ClientGetAvailableSeats_Request` | `CSiteLicense_ClientGetAvailableSeats_Response` |
+| `SiteLicense.ClientSeatCheckout` | Request **confirm** | `CSiteLicense_ClientSeatCheckout_Request` | `CSiteLicense_ClientSeatCheckout_Response` |
+| `SiteLicense.InitiateAssociation` | Request **confirm** **Filtered** | `CSiteLicense_InitiateAssociation_Request` | `CSiteLicense_InitiateAssociation_Response` |
+| `SiteLicense.LCSAssociateUser` | Request **confirm** | `CSiteLicense_LCSAssociateUser_Request` | `CSiteLicense_LCSAssociateUser_Response` |
+| `SiteLicense.LCSAuthenticate` | Request | `CSiteLicense_LCSAuthenticate_Request` | `CSiteLicense_LCSAuthenticate_Response` |
+
+### SiteManagerClient
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `SiteManagerClient.ClientSeatCheckoutNotification` | Event | `CSiteLicense_ClientSeatCheckout_Notification` | — |
+| `SiteManagerClient.IncomingClient` | Incoming **Filtered** | `CSiteManagerClient_IncomingClient_Request` | `CSiteManagerClient_IncomingClient_Response` |
 
 ### SteamNotification
 
@@ -836,6 +1027,8 @@ The 185 remaining declarations are outside this binding. They include internal s
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
+| `Store.DeleteReservationPositionMessage` | Request **confirm** | `CStore_DeleteReservationPositionMessage_Request` | `CStore_DeleteReservationPositionMessage_Response` |
+| `Store.GetAllReservationPositionMessages` | Request | `CStore_GetAllReservationPositionMessages_Request` | `CStore_GetAllReservationPositionMessages_Response` |
 | `Store.GetDiscoveryQueue` | Request | `CStore_GetDiscoveryQueue_Request` | `CStore_GetDiscoveryQueue_Response` |
 | `Store.GetDiscoveryQueueSettings` | Request | `CStore_GetDiscoveryQueueSettings_Request` | `CStore_GetDiscoveryQueueSettings_Response` |
 | `Store.GetDiscoveryQueueSkippedApps` | Request | `CStore_GetDiscoveryQueueSkippedApps_Request` | `CStore_GetDiscoveryQueueSkippedApps_Response` |
@@ -849,10 +1042,16 @@ The 185 remaining declarations are outside this binding. They include internal s
 | `Store.GetTrendingAppsAmongFriends` | Request | `CStore_GetTrendingAppsAmongFriends_Request` | `CStore_GetTrendingAppsAmongFriends_Response` |
 | `Store.GetUserGameInterestState` | Request | `CStore_GetUserGameInterestState_Request` | `CStore_GetUserGameInterestState_Response` |
 | `Store.GetWishlistDemoEmailStatus` | Request | `CStore_GetWishlistDemoEmailStatus_Request` | `CStore_GetWishlistDemoEmailStatus_Response` |
+| `Store.MigratePartnerLinkTracking` | Send **confirm** | `CStore_MigratePartnerLinkTracking_Notification` | — |
+| `Store.QueueWishlistDemoEmailToFire` | Request **confirm** | `CStore_QueueWishlistDemoEmailToFire_Request` | `CStore_QueueWishlistDemoEmailToFire_Response` |
+| `Store.RegisterCDKey` | Request **confirm** | `CStore_RegisterCDKey_Request` | `CStore_RegisterCDKey_Response` |
+| `Store.ReloadAllReservationPositionMessages` | Send **confirm** | `CStore_ReloadAllReservationPositionMessages_Notification` | — |
 | `Store.ReportApp` | Request | `CStore_ReportApp_Request` | `CStore_ReportApp_Response` |
 | `Store.SetCompatibilityFeedback` | Request | `CSteamDeckCompatibility_SetFeedback_Request` | `CSteamDeckCompatibility_SetFeedback_Response` |
+| `Store.SetReservationPositionMessage` | Request **confirm** | `CStore_SetReservationPositionMessage_Request` | `CStore_SetReservationPositionMessage_Response` |
 | `Store.ShouldPromptForCompatibilityFeedback` | Request | `CSteamDeckCompatibility_ShouldPrompt_Request` | `CSteamDeckCompatibility_ShouldPrompt_Response` |
 | `Store.SkipDiscoveryQueueItem` | Request | `CStore_SkipDiscoveryQueueItem_Request` | `CStore_SkipDiscoveryQueueItem_Response` |
+| `Store.UpdatePackageReservations` | Request **confirm** | `CStore_UpdatePackageReservations_Request` | `CStore_UpdatePackageReservations_Response` |
 
 ### StoreBrowse
 
@@ -872,22 +1071,51 @@ The 185 remaining declarations are outside this binding. They include internal s
 | --- | --- | --- | --- |
 | `StoreClient.NotifyStorePreferencesChanged` | Event | `CStore_StorePreferencesChanged_Notification` | — |
 
+### TestServerFromClient
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `TestServerFromClient.MessageToServer` | Request | `CMsgTest_MessageToServer_Request` | `CMsgTest_MessageToServer_Response` |
+| `TestServerFromClient.NotifyServer` | Send | `CMsgTest_NotifyServer_Notification` | — |
+
+### TestSteamClient
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `TestSteamClient.MessageToClient` | Incoming | `CMsgTest_MessageToClient_Request` | `CMsgTest_MessageToClient_Response` |
+| `TestSteamClient.NotifyClient` | Event | `CMsgTest_NotifyClient_Notification` | — |
+
 ### TimedTrial
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
 | `TimedTrial.GetTimeRemaining` | Request | `CTimedTrial_GetTimeRemaining_Request` | `CTimedTrial_GetTimeRemaining_Response` |
+| `TimedTrial.RecordPlaytime` | Request **confirm** | `CTimedTrial_RecordPlaytime_Request` | `CTimedTrial_RecordPlaytime_Response` |
+
+### TwoFactor
+
+| Name | Direction | Input or notification record | Result |
+| --- | --- | --- | --- |
+| `TwoFactor.QueryStatus` | Request **Owner** **Filtered** | `CTwoFactor_Status_Request` | `CTwoFactor_Status_Response` |
+| `TwoFactor.QueryTime` | Request | `CTwoFactor_Time_Request` | `CTwoFactor_Time_Response` |
 
 ### UserAccount
 
 | Name | Direction | Input or notification record | Result |
 | --- | --- | --- | --- |
 | `UserAccount.CancelLicenseForApp` | Request **confirm** | `CUserAccount_CancelLicenseForApp_Request` | `CUserAccount_CancelLicenseForApp_Response` |
+| `UserAccount.CreateFriendInviteToken` | Request **confirm** | `CUserAccount_CreateFriendInviteToken_Request` | `CUserAccount_CreateFriendInviteToken_Response` |
 | `UserAccount.GetAccountLinkStatus` | Request | `CUserAccount_GetAccountLinkStatus_Request` | `CUserAccount_GetAccountLinkStatus_Response` |
 | `UserAccount.GetAvailableValveDiscountPromotions` | Request | `CUserAccount_GetAvailableValveDiscountPromotions_Request` | `CUserAccount_GetAvailableValveDiscountPromotions_Response` |
 | `UserAccount.GetClientWalletDetails` | Request | `CUserAccount_GetClientWalletDetails_Request` | `CUserAccount_GetWalletDetails_Response` |
+| `UserAccount.GetFriendInviteTokens` | Request | `CUserAccount_GetFriendInviteTokens_Request` | `CUserAccount_GetFriendInviteTokens_Response` |
+| `UserAccount.GetOptOutEmailOptions` | Request **Filtered** | `CUserAccount_GetOptOutEmailOptions_Request` | `CUserAccount_GetOptOutEmailOptions_Response` |
 | `UserAccount.GetUserCountry` | Request | `CUserAccount_GetUserCountry_Request` | `CUserAccount_GetUserCountry_Response` |
+| `UserAccount.RedeemFriendInviteToken` | Request **confirm** | `CUserAccount_RedeemFriendInviteToken_Request` | `CUserAccount_RedeemFriendInviteToken_Response` |
 | `UserAccount.RegisterCompatTool` | Request | `CUserAccount_RegisterCompatTool_Request` | `CUserAccount_RegisterCompatTool_Response` |
+| `UserAccount.RevokeFriendInviteToken` | Request **confirm** | `CUserAccount_RevokeFriendInviteToken_Request` | `CUserAccount_RevokeFriendInviteToken_Response` |
+| `UserAccount.SetOptOutEmailOptions` | Request **confirm** **Filtered** | `CUserAccount_SetOptOutEmailOptions_Request` | `CUserAccount_SetOptOutEmailOptions_Response` |
+| `UserAccount.ViewFriendInviteToken` | Request | `CUserAccount_ViewFriendInviteToken_Request` | `CUserAccount_ViewFriendInviteToken_Response` |
 
 ### ValveHWSurvey
 

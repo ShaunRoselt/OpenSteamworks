@@ -1,5 +1,9 @@
+import { randomUUID } from 'node:crypto'
 import {
   anonymous,
+  isManaged,
+  isRestricted,
+  managedMethods,
   callService,
   catalog,
   describe,
@@ -37,6 +41,8 @@ export const methods = Object.freeze([
   'catalog',
   'describe',
   'listen',
+  'reply',
+  ...managedMethods,
   'players',
   'friendsPlaying',
   'productChanges',
@@ -137,7 +143,10 @@ class Account {
     this.ready.promise.catch(() => {})
     this.client = transport.client()
     this.selected = selected
-    this.unsubscribe = watch(this.client, this.selected, (type, data) => this.event(type, data))
+    this.pending = new Map()
+    this.unsubscribe = watch(this.client, this.selected, (type, data, prepare) =>
+      this.event(type, data, prepare),
+    )
     this.listen()
   }
   get stopped() {
@@ -153,17 +162,34 @@ class Account {
       ...(this.failure ? { error: this.failure } : {}),
     }
   }
-  event(type, data = {}) {
+  forget(id) {
+    const entry = this.pending.get(id)
+    if (!entry) return
+    clearTimeout(entry.timer)
+    this.pending.delete(id)
+  }
+  event(type, data = {}, prepare) {
     if (this.stopped) return
+    if (prepare && (this.phase !== 'online' || this.pending.size >= 64)) {
+      this.dropped++
+      return
+    }
     const item = { type, ...data }
+    if (prepare) item.requestId = randomUUID()
     const size = Buffer.byteLength(JSON.stringify(item))
     if (size > maxQueueBytes) {
       this.dropped++
       return
     }
     while (this.queue.length === maxEvents || this.bytes + size > maxQueueBytes) {
-      this.bytes -= this.queue.shift().size
+      const removed = this.queue.shift()
+      this.forget(removed.item.requestId)
+      this.bytes -= removed.size
       this.dropped++
+    }
+    if (prepare) {
+      const timer = setTimeout(() => this.forget(item.requestId), 20000).unref()
+      this.pending.set(item.requestId, { name: item.name, prepare, timer })
     }
     this.queue.push({ item, size })
     this.bytes += size
@@ -175,6 +201,7 @@ class Account {
     this.phase = error ? 'failed' : 'offline'
     if (error) this.failure = errorInfo(error)
     this.event('state', this.status())
+    for (const id of this.pending.keys()) this.forget(id)
     this.unsubscribe()
     this.abort.abort()
     this.ready.reject(error ?? new Problem('disconnected', 'Connection closed'))
@@ -260,11 +287,15 @@ class Account {
     const { method } = req
     if (method === 'status') return this.status()
     if (method === 'events') {
-      const dropped = this.dropped
-      const events = this.queue.splice(0, number(req.limit ?? 50, 1, 100)).map(({ item, size }) => {
+      const count = number(req.limit ?? 50, 1, 100)
+      const events = []
+      let dropped = this.dropped
+      while (this.queue.length && events.length < count) {
+        const { item, size } = this.queue.shift()
         this.bytes -= size
-        return item
-      })
+        if (item.type === 'incoming' && !this.pending.has(item.requestId)) dropped++
+        else events.push(item)
+      }
       this.dropped = 0
       return { dropped, events }
     }
@@ -275,7 +306,19 @@ class Account {
       const names = selection(req.names)
       this.selected.clear()
       for (const name of names) this.selected.add(name)
+      for (const [id, entry] of this.pending) if (!names.has(entry.name)) this.forget(id)
       return { names: [...this.selected] }
+    }
+    if (method === 'reply') {
+      check(
+        Object.keys(req).every((k) => ['method', 'operation', 'requestId', 'params', 'account'].includes(k)),
+      )
+      const entry = this.pending.get(req.requestId)
+      check(entry && entry.name === req.operation, 'No matching pending request', 'expired')
+      const send = entry.prepare(req.params)
+      this.forget(req.requestId)
+      send()
+      return { sent: true }
     }
     if (isService(method)) {
       check(this.mode === 'qr' || anonymous.has(method), 'Approve a personal account first', 'loginRequired')
@@ -469,9 +512,21 @@ export function createProtocol(transport = provider) {
     try {
       check(!closed, 'Client closed', 'closed')
       check(
-        input && typeof input === 'object' && !Array.isArray(input) && methods.includes(input.method),
+        input && typeof input === 'object' && !Array.isArray(input) && typeof input.method === 'string',
         'Unknown method',
       )
+      if (isRestricted(input.method)) throw new Problem('restricted', describe(input.method).reason)
+      if (isManaged(input.method)) {
+        // Start and poll only this client's own approval. No raw session inputs.
+        const helper = describe(input.method).helper
+        check(
+          Object.keys(input).every(
+            (k) => k === 'method' || k === 'account' || (helper === 'connect' && k === 'notifications'),
+          ),
+        )
+        input = { ...input, method: helper, mode: 'qr' }
+      }
+      check(methods.includes(input.method), 'Unknown method')
       const { method, account = 'default', mode } = input
       check(typeof account === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(account), 'Invalid account label')
       check(
@@ -502,6 +557,7 @@ export function createProtocol(transport = provider) {
         }
       }
       check(old, 'Unknown account label', 'missing')
+      if (method === 'status' && mode === 'qr') check(old.mode === 'qr', 'Use a QR account')
       if (method === 'disconnect') {
         accounts.delete(account)
         old.end()

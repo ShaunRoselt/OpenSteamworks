@@ -18,6 +18,11 @@ Future<void> main() async {
         }),
       ),
     );
+    print(
+      jsonEncode(
+        await client.request({'method': 'catalog', 'service': 'GameServerClient'}),
+      ),
+    );
     if (Platform.environment['OPENSTEAMWORKS_PROTOCOL_LIVE'] == '1') {
       print(
         jsonEncode(

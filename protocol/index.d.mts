@@ -1,25 +1,56 @@
 import type { ServiceRequest, ServiceEvent, ServiceResults, Notifications } from './operations.mjs'
+import type { IncomingReplies, ReplyRequest } from './operations.mjs'
+import type { ManagedName, RestrictedName } from './operations.mjs'
 export type * from './operations.mjs'
 export const notifications: readonly (keyof Notifications)[]
 export type Catalog = {
   revision: string
   operations: (keyof ServiceResults)[]
   notifications: (keyof Notifications)[]
+  incomingRequests: (keyof IncomingReplies)[]
+  managed: ManagedName[]
+  restricted: RestrictedName[]
 }
-export type Description = {
-  operation: string
-  source: 'steam' | 'compatibility' | 'legacy'
-  kind: 'event' | 'request' | 'send'
-  allowAnonymous: boolean
-  confirm: boolean
-  input: string
-  output: string | null
-  types: Record<
-    string,
-    | { fields: { name: string; type: string; repeated: boolean; required: boolean }[] }
-    | { values: Record<string, number> }
-  >
-}
+export type Description =
+  | {
+      operation: string
+      source: 'steam' | 'compatibility' | 'legacy'
+      kind: 'event' | 'request' | 'send' | 'incoming'
+      ownerOnly: boolean
+      filtered: boolean
+      allowAnonymous: boolean
+      confirm: boolean
+      input: string
+      output: string | null
+      types: Record<
+        string,
+        | { fields: { name: string; type: string; repeated: boolean; required: boolean }[] }
+        | { values: Record<string, number> }
+      >
+    }
+  | {
+      operation: RestrictedName
+      source: 'steam'
+      kind: 'restricted'
+      direction: 'event' | 'incoming' | 'send' | 'request'
+      reason: string
+      allowAnonymous: false
+      confirm: false
+      input: string
+      output: string | null
+      types: Record<string, never>
+    }
+  | {
+      operation: ManagedName
+      source: 'steam'
+      kind: 'managed'
+      helper: 'connect' | 'status'
+      allowAnonymous: false
+      confirm: false
+      input: null
+      output: null
+      types: Record<string, never>
+    }
 export type SteamError = { code: string; message: string; result?: number }
 export type AccountState = {
   account: string
@@ -61,8 +92,15 @@ export type ProtocolEvent =
 export type Page = { offset?: number; limit?: number }
 export type Request = { account?: string } & (
   | ServiceRequest
+  | ReplyRequest
+  | { method: 'Authentication.BeginAuthSessionViaQR'; notifications?: (keyof Notifications)[] }
+  | { method: 'Authentication.PollAuthSessionStatus' }
   | { method: 'catalog'; service?: string }
-  | { method: 'describe'; operation: keyof ServiceResults | keyof Notifications; event?: boolean }
+  | {
+      method: 'describe'
+      operation: keyof ServiceResults | keyof Notifications | ManagedName | RestrictedName
+      event?: boolean
+    }
   | { method: 'listen'; names: (keyof Notifications)[] }
   | { method: 'players' | 'friendsPlaying' | 'appDetails'; appId: number }
   | { method: 'package'; packageId: number }
@@ -82,6 +120,9 @@ export type Request = { account?: string } & (
   | { method: 'markRead'; steamId: string; timestamp: number }
 )
 export type Results = ServiceResults & {
+  'Authentication.BeginAuthSessionViaQR': AccountState & { qrImage?: string }
+  'Authentication.PollAuthSessionStatus': AccountState
+  reply: { sent: true }
   catalog: Catalog
   describe: Description
   listen: { names: (keyof Notifications)[] }

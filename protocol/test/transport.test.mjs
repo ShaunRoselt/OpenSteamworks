@@ -75,3 +75,32 @@ test('browser adapter only uses a same-origin application endpoint', async (t) =
   })
   assert.equal((await createBrowserProtocol().request({ method: 'info' })).result.protocol, 1)
 })
+
+test('the browser can inspect incoming requests and restrictions without dispatching actions', async (t) => {
+  const server = demoServer()
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => server.close())
+  const origin = 'http://127.0.0.1:' + server.address().port
+  const post = (input) =>
+    fetch(origin + '/protocol', {
+      method: 'POST',
+      headers: { origin, 'content-type': 'application/json' },
+      body: JSON.stringify(input),
+    })
+  const operation = 'GameServerClient.QueryServerData'
+  const catalog = await (await post({ method: 'catalog', service: 'GameServerClient' })).json()
+  assert.deepEqual(catalog.result.incomingRequests, [operation])
+  const description = await (await post({ method: 'describe', operation, event: true })).json()
+  assert.equal(description.result.kind, 'incoming')
+  const denied = await (await post({ method: 'describe', operation: 'Offline.GetOfflineLogonTicket' })).json()
+  assert.equal(denied.result.kind, 'restricted')
+  for (const input of [
+    { method: 'Authentication.BeginAuthSessionViaQR' },
+    { method: 'catalog', account: 'other' },
+    { method: 'describe', operation, event: true, params: {} },
+    { method: 'reply', operation, params: {} },
+    { method: 'Store.RegisterCDKey', confirm: true },
+  ])
+    assert.equal((await post(input)).status, 403)
+})

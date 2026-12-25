@@ -36,11 +36,14 @@ function wireExample(name) {
 
 test('contract coverage, service filtering and field discovery work offline', async () => {
   using c = createProtocol()
-  assert.equal(counts.declared, counts.requests + counts.notifications + counts.excluded)
+  assert.equal(
+    counts.declared,
+    counts.requests + counts.notifications + counts.incomingRequests + counts.restricted + counts.managed,
+  )
   assert.equal(counts.declared, 669)
   assert.equal(
     serviceMethods.length + notifications.length,
-    counts.requests + counts.notifications + counts.legacy + counts.compatibility,
+    counts.requests + counts.notifications + counts.incomingRequests + counts.legacy + counts.compatibility,
   )
   assert.equal(new Set(methods).size, methods.length)
   const catalog = await c.request({ method: 'catalog', service: 'PublishedFile' })
@@ -51,7 +54,8 @@ test('contract coverage, service filtering and field discovery work offline', as
   assert.equal(describe('Cloud.Delete').confirm, true)
   assert.equal((await c.request({ method: 'describe', operation: 'unknown' })).error.code, 'invalid')
   for (const name of serviceMethods) assert.ok(describe(name).input)
-  for (const name of notifications) assert.equal(describe(name, true).kind, 'event')
+  for (const name of notifications)
+    assert.equal(describe(name, true).kind, events[name].output ? 'incoming' : 'event')
 })
 
 // Use the actual connection provider's outgoing encoder with an in-memory
@@ -87,7 +91,12 @@ test('every registered operation sends the expected message and decodes its repl
     assert.deepEqual(type.decode(bytes), type.decode(expected), name)
     if (row.output) {
       assert.equal(typeof callback, 'function', name)
-      const reply = wireExample(row.output)
+      const reply =
+        row.output === 'OpenSteamworksSessionCount'
+          ? pb.Type.fromJSON('AccountSessions', contract.sessionCountWire)
+              .encode({ client_ids: ['77'] })
+              .finish()
+          : wireExample(row.output)
       callback(reply, {
         msg: row.responseNumber ?? EMsg.ServiceMethodResponse,
         proto: { target_job_name: name + '#1', eresult: 1 },
@@ -96,13 +105,15 @@ test('every registered operation sends the expected message and decodes its repl
       const codec = root.lookupType(row.output)
       assert.deepEqual(
         response,
-        codec.toObject(codec.decode(reply), {
-          bytes: String,
-          longs: String,
-          arrays: true,
-          objects: true,
-          json: true,
-        }),
+        row.output === 'OpenSteamworksSessionCount'
+          ? { count: 1 }
+          : codec.toObject(codec.decode(reply), {
+              bytes: String,
+              longs: String,
+              arrays: true,
+              objects: true,
+              json: true,
+            }),
         name,
       )
       assert.doesNotThrow(() => JSON.stringify(response))
@@ -125,9 +136,13 @@ test('events have per-account subscriptions, preserve existing handlers and deta
   for (const [name, row] of Object.entries(events)) {
     const wire = row.number ?? name + '#1'
     assert.ok(client._handlerManager.hasHandler(wire))
-    client._handlerManager.emit(client, wire, wireExample(row.input))
+    client._handlerManager.emit(client, wire, wireExample(row.input), {
+      msg: EMsg.ServiceMethod,
+      proto: { target_job_name: wire },
+      sourceJobID: '4294967298',
+    })
     assert.equal(seen.at(-1).name, name)
-    assert.equal(seen.at(-1).type, 'notification', name)
+    assert.equal(seen.at(-1).type, row.output ? 'incoming' : 'notification', name)
   }
   assert.equal(existing, notifications.length)
   selected.clear()
@@ -176,4 +191,191 @@ test('predecoded replies, uncorrelated replies, Steam denials and malformed payl
   await assert.rejects(ask({}, {}), { code: 'response' })
   await assert.rejects(ask({}, { ...proto, eresult: 15 }), { eresult: 15 })
   await assert.rejects(ask(Buffer.from([0xff]), proto))
+})
+
+test('the pinned inventory separates managed, restricted and dispatchable declarations', async () => {
+  using client = createProtocol()
+  const { result } = await client.request({ method: 'catalog' })
+  assert.deepEqual(result.incomingRequests, [
+    'GameServerClient.QueryServerData',
+    'SiteManagerClient.IncomingClient',
+    'TestSteamClient.MessageToClient',
+  ])
+  assert.equal(result.managed.length, counts.managed)
+  assert.equal(result.restricted.length, counts.restricted)
+  const declared = [
+    ...result.operations.filter((k) => operations[k].source === 'steam'),
+    ...result.notifications.filter((k) => events[k].source === 'steam'),
+    ...result.managed,
+    ...result.restricted,
+  ]
+  assert.equal(declared.length, counts.declared)
+  assert.equal(new Set(declared).size, counts.declared)
+  for (const name of result.managed) {
+    assert.equal(describe(name).kind, 'managed')
+    assert.ok(methods.includes(name))
+  }
+  for (const name of result.restricted) {
+    const meta = describe(name)
+    assert.equal(meta.kind, 'restricted')
+    assert.ok(meta.input && meta.reason)
+    assert.deepEqual(meta.types, {})
+    assert.ok(!methods.includes(name))
+    assert.throws(() => encodeRequest(name, {}), { code: 'invalid' })
+    const denied = await client.request({ method: name, params: {}, confirm: true })
+    assert.equal(denied.error.code, 'restricted', name)
+  }
+  for (const name of [
+    'MarketingMessages.PublishPartnerMessage',
+    'Inventory.DevGenerateItem',
+    'Store.RegisterCDKey',
+    'Player.AcceptSSA',
+    'FamilyGroups.RespondToRequestedPurchase',
+    'ContentBuilder.CommitAppBuild',
+  ])
+    assert.equal(describe(name).confirm, true)
+})
+
+test('owner-only services use the connected identity and reject overrides and private fields', async () => {
+  let sent = 0
+  const client = {
+    steamID: { getSteamID64: () => name64 },
+    _send(header, buffer, cb) {
+      sent++
+      const req = root.lookupType(operations['TwoFactor.QueryStatus'].input).decode(buffer)
+      assert.equal(req.steamid.toString(), name64)
+      cb(
+        { state: 1, device_identifier: 'private', token_gid: 'private' },
+        { msg: EMsg.ServiceMethodResponse, proto: header.proto },
+      )
+    },
+  }
+  for (const [name, params] of [
+    ['Credentials.GetSteamGuardDetails', { webcookie: 'private' }],
+    ['ChatRoom.ResolveReport', { skip_lock: true }],
+    ['EconMarket.IsMarketplaceAllowed', { webcookie: 'private' }],
+    ['UserAccount.SetOptOutEmailOptions', { opt_out_token: 'private' }],
+    ['Broadcast.SetRTMPInfo', { update_token: true }],
+  ])
+    assert.throws(() => callService(client, name, params, true), { code: 'invalid' })
+  assert.throws(() => callService(client, 'TwoFactor.QueryStatus', { steamid: '76561198000000002' }), {
+    code: 'owner',
+  })
+  assert.equal(sent, 0)
+  assert.deepEqual(await callService(client, 'TwoFactor.QueryStatus', {}), { state: 1 })
+  assert.equal(sent, 1)
+})
+
+test('parental events strip private fields from wire bytes and previously decoded records', () => {
+  const name = 'ParentalClient.NotifySettingsChange'
+  const client = { _handlerManager: { hasHandler: () => false } }
+  const result = []
+  const stop = watch(client, new Set([name]), (type, e) => result.push({ type, ...e }))
+  // Encode with a separate full schema so even fields unknown to the public
+  // application codec are actually present on the wire.
+  const t = pb
+    .parse(
+      'syntax="proto2"; message Change {optional bytes serialized_settings=1;optional string password=3;optional string sessionid=4;}',
+      { keepCase: true },
+    )
+    .root.lookupType('Change')
+  const settings = root.lookupType('ParentalSettings')
+  const payload = Buffer.concat([
+    settings.encode({ is_enabled: true }).finish(),
+    pb.Writer.create().uint32(90).string('private').finish(),
+  ])
+  const raw = { serialized_settings: payload, password: 'private', sessionid: 'private' }
+  for (const body of [t.encode(raw).finish(), raw]) {
+    client._handlerManager.emit(client, name + '#1', body)
+    const event = result.at(-1)
+    assert.equal(event.type, 'notification')
+    assert.equal(event.data.settings.is_enabled, true)
+    assert.doesNotMatch(
+      JSON.stringify(event),
+      /recovery_email|password|sessionid|serialized_settings|private/,
+    )
+  }
+  stop()
+})
+
+test('each incoming RPC sends a correlated, typed response on the real transport encoder', () => {
+  const client = provider.client()
+  client.steamID = { getSteamID64: () => name64 }
+  const job = '9007199254740993'
+  let packet
+  client._connection = {
+    send: (buffer) => {
+      packet = buffer
+    },
+  }
+  const caught = []
+  const stop = watch(client, new Set(notifications), (type, data, prepare) =>
+    caught.push({ type, data, prepare }),
+  )
+  for (const [name, row] of Object.entries(events).filter(([, row]) => row.output)) {
+    const wire = name + '#1'
+    const bytes = wireExample(row.input)
+    const header = {
+      msg: EMsg.ServiceMethod,
+      proto: { target_job_name: wire },
+      sourceJobID: job,
+      targetJobID: '18446744073709551615',
+    }
+    client._handleMessage(header, bytes)
+    const event = caught.at(-1)
+    assert.equal(event.type, 'incoming', name)
+    assert.equal(event.data.name, name)
+    assert.equal(Object.hasOwn(event.data.data, 'connection_key'), false)
+    const response = root.lookupType(row.output)
+    packet = undefined
+    event.prepare(sample(response))()
+    assert.equal(packet.readUInt32LE(0) & 0x7fffffff, EMsg.ServiceMethodResponse)
+    const end = 8 + packet.readUInt32LE(4)
+    const reply = schema.CMsgProtoBufHeader.decode(packet.subarray(8, end))
+    assert.equal(reply.jobid_target.toString(), job)
+    assert.equal(reply.target_job_name, wire)
+    assert.equal(reply.eresult, 1)
+    assert.deepEqual(response.decode(packet.subarray(end)), response.decode(wireExample(row.output)))
+    client._handlerManager.emit(client, wire, bytes, { ...header, sourceJobID: '18446744073709551615' })
+    assert.equal(caught.at(-1).type, 'notificationError')
+  }
+  stop()
+})
+
+test('account activity exposes device status and counts without session or device handles', async () => {
+  const ask = (name, body) =>
+    callService(
+      {
+        _send({ proto }, _, cb) {
+          cb(body, { msg: EMsg.ServiceMethodResponse, proto })
+        },
+      },
+      name,
+      {},
+    )
+  for (const body of [
+    { client_ids: ['98765', '54321'] },
+    pb.Type.fromJSON('AccountSessions', contract.sessionCountWire)
+      .encode({ client_ids: ['98765', '54321'] })
+      .finish(),
+  ])
+    assert.deepEqual(await ask('Authentication.GetAuthSessionsForAccount', body), { count: 2 })
+  const result = await ask('Authentication.EnumerateTokens', {
+    requesting_token: '1234',
+    refresh_tokens: [{ token_id: '1234', logged_in: true, first_seen: { ip: 'private' } }],
+  })
+  assert.deepEqual(result, { refresh_tokens: [{ logged_in: true }] })
+  const name = 'RemoteClientSteamClient.NotifyRemotePacket'
+  const client = { _handlerManager: { hasHandler: () => false } }
+  let seen
+  const stop = watch(client, new Set([name]), (_, e) => {
+    seen = e
+  })
+  client._handlerManager.emit(client, name + '#1', {
+    session_id: '789',
+    steamid: name64,
+    payload: Buffer.from('private'),
+  })
+  assert.deepEqual(seen, { name, data: { steamid: name64 } })
+  stop()
 })

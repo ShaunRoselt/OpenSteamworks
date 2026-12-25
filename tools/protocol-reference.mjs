@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import contract from '../protocol/contract.json' with { type: 'json' }
 const repo = fileURLToPath(new URL('..', import.meta.url))
-const { counts, events, operations, descriptor, skipped, revision } = contract
+const { counts, events, operations, descriptor, managed, restricted, revision } = contract
 const entries = Object.entries
 const quote = JSON.stringify
 const flat = {}
@@ -49,13 +49,21 @@ const ts = [
   'export interface Notifications {',
   ...entries(events).map(([name, v]) => '  ' + quote(name) + ': Records[' + quote(v.input) + ']'),
   '}',
+  'export interface IncomingReplies {',
+  ...entries(events)
+    .filter(([, v]) => v.output)
+    .map(([name, v]) => '  ' + quote(name) + ': Records[' + quote(v.output) + ']'),
+  '}',
+  'export type ManagedName = ' + Object.keys(managed).map(quote).join(' | '),
+  'export type RestrictedName = ' + Object.keys(restricted).map(quote).join(' | '),
+  'export type ReplyRequest = { [K in keyof IncomingReplies]: {method:"reply"; operation:K; requestId:string; params:IncomingReplies[K]} }[keyof IncomingReplies]',
   'export type Confirmed = ' +
     entries(operations)
       .filter(([, v]) => v.confirmation)
       .map(([k]) => quote(k))
       .join(' | '),
   'export type ServiceRequest = { [K in keyof ServiceInputs]: {method: K; params: ServiceInputs[K]} & (K extends Confirmed ? {confirm:true} : {}) }[keyof ServiceInputs]',
-  'export type ServiceEvent = { [K in keyof Notifications]: {type:"notification"; name:K; data:Notifications[K]} }[keyof Notifications]',
+  'export type ServiceEvent = { [K in keyof Notifications]: {name:K; data:Notifications[K]} & (K extends keyof IncomingReplies ? {type:"incoming";requestId:string} : {type:"notification"}) }[keyof Notifications]',
   '',
 ]
 const md = [
@@ -63,9 +71,11 @@ const md = [
   '',
   'The [client guide](client-protocol.md) explains setup, authorization and examples. This index lists ' +
     Object.keys(operations).length +
-    ' named calls and ' +
-    Object.keys(events).length +
-    ' incoming notifications. Higher-level helpers are listed separately in the guide.',
+    ' named calls, ' +
+    (Object.keys(events).length - counts.incomingRequests) +
+    ' notifications and ' +
+    counts.incomingRequests +
+    ' requests from Steam that the app can answer. The guide covers higher-level helpers.',
   '',
   'Pass the exact operation name as `method`. Put its arguments inside `params`. With `describe` you can inspect field names, nested records, enum values and array types offline. 64-bit values use decimal strings. Bytes use standard base64. Read the [typed records](../protocol/operations.d.mts) for the full field list.',
   '',
@@ -83,23 +93,51 @@ const md = [
     counts.declared +
     ' unified methods in the Steam client service files. This build maps ' +
     counts.requests +
-    ' outgoing calls and ' +
+    ' outgoing calls, ' +
     counts.notifications +
-    ' incoming events from that snapshot. An additional ' +
+    ' one-way notifications and ' +
+    counts.incomingRequests +
+    ' incoming requests from that snapshot. The QR provider handles ' +
+    counts.managed +
+    ' methods. The other ' +
+    counts.restricted +
+    ' have indexed signatures only. The binding also supports ' +
     counts.compatibility +
-    ' declarations come from the connection provider and ' +
+    ' provider declarations and ' +
     counts.legacy +
-    ' use older numeric message IDs. Incoming events are counted separately.',
+    ' older messages with numeric IDs.',
   '',
-  'The ' +
-    counts.excluded +
-    ' remaining declarations are outside this binding. They include internal service and test operations, device and account administration, publisher services, credential and login internals, and other operations without a supported public app flow. Login uses its own QR approval flow. Other network packets and game-specific coordinator messages are outside this inventory.',
+  'These counts describe the protocol bindings. Steam checks permissions at runtime. A mapping does not guarantee that a particular account can use it. Game-specific coordinator protocols are outside this inventory.',
   '',
-  '<details><summary>Unmapped declarations by service</summary>',
+  'Use `describe` with `"event":true` to inspect incoming messages. For an **Incoming** request, use [reply](client-protocol.md#answer-a-request-from-steam) with its request ID. **Owner** means the client supplies the approved Steam ID. **Filtered** means only the application fields in the generated records are available.',
   '',
-  ...entries(skipped).map(([name, n]) => '- ' + name + ' (' + n + ')'),
+  'The client filters ' +
+    [...Object.values(operations), ...Object.values(events)].filter((row) => row.filtered).length +
+    ' declarations. See [filtered records](client-protocol.md#filtered-records) for details.',
   '',
-  '</details>',
+  '### Provider-managed sign-in',
+  '',
+  'These aliases use the same local QR approval as the regular helpers. No sign-in credentials are accepted or returned.',
+  '',
+  ...entries(managed).map(
+    ([name, helper]) =>
+      '- `' +
+      name +
+      '` uses `' +
+      helper +
+      '`' +
+      (helper === 'connect' ? ' in QR mode.' : ' for the same QR account.'),
+  ),
+  '',
+  '### Restricted declarations',
+  '',
+  'These names can be inspected with `describe`. Sending them directly returns `restricted`. They have no application dispatcher or payload codec.',
+  '',
+  '| Name | Direction | Reason |',
+  '| --- | --- | --- |',
+  ...entries(restricted).map(
+    ([name, row]) => '| `' + name + '` | ' + row.direction + ' | ' + row.reason + ' |',
+  ),
   '',
   '## Services',
   '',
@@ -120,13 +158,15 @@ for (const s of services) {
     [events, true],
   ]) {
     for (const [name, r] of entries(collection).filter(([n]) => n.startsWith(s + '.'))) {
-      const kind = incoming ? 'Event' : r.output ? 'Request' : 'Send'
+      const kind = incoming ? (r.output ? 'Incoming' : 'Event') : r.output ? 'Request' : 'Send'
       md.push(
         '| `' +
           name +
           '` | ' +
           kind +
           (r.confirmation ? ' **confirm**' : '') +
+          (r.ownerOnly ? ' **Owner**' : '') +
+          (r.filtered ? ' **Filtered**' : '') +
           ' | `' +
           r.input +
           '` | ' +
@@ -155,7 +195,6 @@ for (const [file, body] of [
   const path = join(repo, file)
   const output = body.join('\n')
   if (process.argv.includes('--check')) {
-    if (readText(path) !== output)
-      throw Error('Run node tools/protocol-reference.mjs to update ' + file)
+    if (readText(path) !== output) throw Error('Run node tools/protocol-reference.mjs to update ' + file)
   } else writeFileSync(path, output)
 }

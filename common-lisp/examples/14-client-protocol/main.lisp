@@ -7,6 +7,7 @@
        (progn
          (write-line (request client "{\"method\":\"catalog\",\"service\":\"PublishedFile\"}"))
          (write-line (request client "{\"method\":\"describe\",\"operation\":\"PublishedFile.Vote\"}"))
+         (write-line (request client "{\"method\":\"catalog\",\"service\":\"GameServerClient\"}"))
          (when (equal "1" (sb-ext:posix-getenv "OPENSTEAMWORKS_PROTOCOL_LIVE"))
            (write-line (request client "{\"method\":\"connect\",\"mode\":\"anonymous\"}"))
            (write-line (request client "{\"method\":\"app\",\"appId\":480}"))))

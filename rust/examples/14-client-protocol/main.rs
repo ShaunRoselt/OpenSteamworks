@@ -14,6 +14,10 @@ fn main() -> std::io::Result<()> {
         "{}",
         client.request(r#"{"method":"describe","operation":"PublishedFile.Vote"}"#)?
     );
+    println!(
+        "{}",
+        client.request(r#"{"method":"catalog","service":"GameServerClient"}"#)?
+    );
     if std::env::var("OPENSTEAMWORKS_PROTOCOL_LIVE").as_deref() == Ok("1") {
         println!(
             "{}",

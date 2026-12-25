@@ -8,7 +8,7 @@ The module works without a Steamworks SDK download, `steam_appid.txt`, publisher
 
 1. Install current Node.js and the tools listed in your [language tutorial](languages.md). Use Node.js 26 for the examples. Open a terminal in the repository root.
 2. Install the optional module with `npm ci --prefix protocol --ignore-scripts`.
-3. Run one example. The first command lists Steam Workshop calls and shows the fields for a vote offline. It never votes. The second signs in anonymously, looks up App ID 480 and disconnects.
+3. Run one example. The first command lists Steam Workshop calls and the fields for a vote, then identifies a game server request offline. It never votes. The second signs in anonymously, looks up App ID 480 and disconnects.
 
 ```sh
 python3 tools/protocol.py javascript
@@ -64,7 +64,7 @@ No password, Steam Guard code, browser cookie or saved token is required as inpu
 
 ## Use a named operation
 
-Each language can send the same request. The [operation index](client-operations.md) covers the client services, older messages and incoming notifications. The [coverage table](client-operations.md#coverage) tracks unmapped declarations separately.
+Each language can send the same request. The [operation index](client-operations.md) covers the client services, older messages and incoming notifications. The [coverage table](client-operations.md#coverage) distinguishes calls, incoming messages, provider-managed sign-in and restricted signatures.
 
 Try these two offline commands in any binding. The first lists Steam Workshop methods and the second describes the fields of one of them. Neither sends a vote.
 
@@ -104,15 +104,63 @@ For a connection called `home`, use the following to start receiving Workshop su
 {"method":"listen","account":"home","names":["PublishedFileClient.NotifyFileSubscribed","PublishedFileClient.NotifyFileUnsubscribed"]}
 ```
 
-Call `events` to drain the queue. A service event has `type` equal to `notification`, a `name` and decoded `data`. If Steam sends data the binding cannot decode, you receive `notificationError` with its name.
+Call `events` to drain the queue. A one-way service event has `type` equal to `notification`, a `name` and decoded `data`. If Steam sends data the binding cannot decode, you receive `notificationError` with its name.
+
+### Answer a request from Steam
+
+Some messages require an answer from your app. The third result of the example shows `GameServerClient.QueryServerData` in `incomingRequests`. Inspect it offline to see what Steam asks for and which fields can go in your reply.
+
+```json
+{"method":"describe","operation":"GameServerClient.QueryServerData","event":true}
+```
+
+An authorized server can subscribe with `listen` and read the queue with `events`. Steam decides whether to send a request. Subscribing by itself will not create a server or trigger a query.
+
+```json
+{"method":"listen","account":"server","names":["GameServerClient.QueryServerData"]}
+```
+
+An event with `type` equal to `incoming` gives you a `name`, decoded `data` and a local `requestId`. Copy its name into `operation`. Use the same account label and the actual request ID from the event. For example, a server could return its current name and player count like this.
+
+```js
+const page = await client.request({ method: 'events', account: 'server' })
+if (page.ok) {
+  for (const item of page.result.events) {
+    if (item.type !== 'incoming' || item.name !== 'GameServerClient.QueryServerData') continue
+    const reply = await client.request({
+      method: 'reply', account: 'server', operation: item.name,
+      requestId: item.requestId,
+      params: { ping_data: { server_name: server.name, num_players: server.playerCount } }
+    })
+    if (!reply.ok) console.warn(reply.error.message)
+  }
+}
+```
+
+Here `server` represents your running game server. Every binding accepts the same reply fields. Poll the queue promptly. A request can be answered once, within 20 seconds of arrival. Each account holds up to 64 pending requests. Removing the subscription, dropping the event or disconnecting invalidates its ID. A missing, expired or mismatched ID returns `expired`. An invalid reply field returns `invalid` and leaves time to correct the reply.
+
+### Filtered records
+
+Use `catalog` to discover what your installed client supports. `operations` lists direct calls. `notifications` lists everything you can subscribe to, including the subset in `incomingRequests`. `managed` lists QR sign-in helpers and `restricted` lists declarations available for inspection only. For a restricted name, `describe` returns the direction, input and result type names and a reason. No request is sent to Steam.
+
+For a supported operation, `describe` reports `ownerOnly` when the client supplies the approved account's Steam ID. A different ID returns `owner`. When `filtered` is true, use the fields in `types`. The public record leaves out private or privileged fields.
+
+- `Authentication.GetAuthSessionsForAccount` returns `count` for the approved user. `Authentication.EnumerateTokens` shows device status without token identifiers, usage addresses or location history.
+- Steam Guard, market eligibility and email preferences rely on the approved connection. There is no cookie or email link token input.
+- Family settings expose the decoded `settings` record without PIN material or recovery details. Treat these results as display data. The client does not verify the original signature. A lock or unlock event reports the change without disclosing a password.
+- Remote device packet events show who sent a packet. The paired-device transport owns its contents. Site and broadcast operations omit private connection keys and reusable streaming credentials. Build and manifest operations omit depot keys and branch passwords.
+- Moderation requests use Steam's normal locking behavior. Steam still checks whether the signed-in account can act for the app, partner or community.
+
+To start QR approval with the service name, send `{"method":"Authentication.BeginAuthSessionViaQR","account":"home"}`. Use `Authentication.PollAuthSessionStatus` with the same account to read the local approval state. The provider polls Steam. Both names follow the [personal account instructions](#build-your-own-sign-in-screen).
+
 
 ### Values, permissions and actions
 
-- Field names follow the service declarations exactly. Enums accept their declared names or numeric values. Replies use numbers for enums. Bytes are base64 strings. Use arrays for repeated fields. A field that is optional on the wire can still be required by Steam.
+- Use the field names returned by `describe`. Enums accept their declared names or numeric values. Replies use numbers for enums. Bytes are base64 strings. Use arrays for repeated fields. A field that is optional on the wire can still be required by Steam.
 - `describe` identifies one-way sends, calls that expect a reply and incoming events. `allowAnonymous` means the client permits an anonymous attempt. Steam can still require a signed-in user or additional permissions. An `error.result` of 15 means access denied.
 - For operations marked **confirm** in the index, get explicit confirmation before setting `"confirm":true` on the request. This includes purchases and permanent deletions. Do not automatically retry a payment, message or deletion after a timeout.
 - The operation index covers the message exchange. Some flows need more work in your application. For instance, a Cloud upload exchanges file information with Steam and then transfers bytes to storage. A voice or broadcast session needs its own media implementation.
-- Keep replies private. They can include chat content, account data, purchase receipts and temporary file URLs. Send only the specific information the current user needs to the UI.
+- Keep replies private. They can include chat content, account data, purchase receipts and temporary file URLs and transfer tokens. Send only the specific information the current user needs to the UI.
 
 ## Request reference
 
@@ -123,7 +171,8 @@ Object bindings take a request object. Text bindings take one compact UTF-8 JSON
 | `info` | Read protocol version and method names offline. |
 | `catalog` | List named operations and notifications. Filter with an optional `service`. |
 | `describe` | Look up an `operation` and its nested fields. Set `event` for notifications. |
-| `listen` | Replace the list of selected notification `names` on this account. |
+| `listen` | Replace the list of selected notification and incoming request `names` on this account. |
+| `reply` | Send one answer using the original `requestId`, `operation`, account and response `params`. |
 | `appDetails` | Pass `appId` for developer, publisher, release date, languages, genres and depot IDs when available. |
 | `package` | Pass `packageId` to read its app IDs and depots. |
 | `productChanges` | Read the current change number. Supply `since` for changed app and package IDs. |
@@ -160,7 +209,7 @@ Send `{"method":"events","limit":50}` regularly. Each reply includes `events` an
 
 ### Use a browser
 
-Run `npm run --prefix protocol browser` and open [the local page](http://127.0.0.1:8788). The [browser adapter](../protocol/browser/client.mjs) sends a same-origin request to a [loopback server](../protocol/browser/server.mjs). That example accepts one anonymous Spacewar lookup. It exposes no personal operations.
+Run `npm run --prefix protocol browser` and open [the local page](http://127.0.0.1:8788). The [browser adapter](../protocol/browser/client.mjs) sends a same-origin request to a [loopback server](../protocol/browser/server.mjs). That example allows offline `catalog` and `describe` lookups and an anonymous Spacewar lookup. It exposes no personal operations.
 
 For a hosted service, run the worker in a trusted backend. Authenticate each visitor, isolate their client, validate each allowed action, limit requests and close the client at logout. Never give a public endpoint unrestricted access to a shared worker. The backend needs an outbound connection to Steam. It can run without the desktop client.
 
@@ -174,4 +223,4 @@ This is an unofficial implementation of the operations above. It is separate fro
 
 ## Refresh the operation reference
 
-Run `node tools/protocol-reference.mjs` after editing the contract. Add `--check` to verify the generated files without writing to them. To rebuild the schema itself, use a clean checkout of the [pinned declarations](https://github.com/SteamTracking/Protobufs/tree/b0fca8fcaa149fefd36969c0437227f67edb00ad) and run `node tools/protocol-schema.mjs /path/to/Protobufs` after installing the runtime dependencies. The schema generator checks the revision. Review changes in operation direction, client permissions, field types and notification handling before updating that pin.
+Run `node tools/protocol-reference.mjs` after editing the contract. Add `--check` to verify the generated files without writing to them. To rebuild the schema itself, use a clean checkout of the [pinned declarations](https://github.com/SteamTracking/Protobufs/tree/b0fca8fcaa149fefd36969c0437227f67edb00ad) and run `node tools/protocol-schema.mjs /path/to/Protobufs` after installing the runtime dependencies. The schema generator checks the revision, clean source directory and declaration counts. Review changes in operation direction, client permissions, field types and notification handling before updating that pin.

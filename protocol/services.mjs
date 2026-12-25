@@ -2,7 +2,8 @@ import pb from 'protobufjs'
 import EMsg from 'steam-user/enums/EMsg.js'
 import contract from './contract.json' with { type: 'json' }
 
-const { operations, events, descriptor } = contract
+const { operations, events, descriptor, managed, restricted } = contract
+const sessionCountWire = pb.Type.fromJSON('AccountSessions', contract.sessionCountWire)
 const root = pb.Root.fromJSON(descriptor).resolveAll()
 export const serviceMethods = Object.freeze(Object.keys(operations))
 export const notifications = Object.freeze(Object.keys(events))
@@ -20,6 +21,9 @@ export const anonymous = new Set([
   'Player.GetGameAchievements',
   'Client.UGSGetGlobalStats',
 ])
+export const isManaged = (name) => Object.hasOwn(managed, name)
+export const isRestricted = (name) => Object.hasOwn(restricted, name)
+export const managedMethods = Object.freeze(Object.keys(managed))
 const wires = new Map(notifications.map((name) => [events[name].number ?? name + '#1', name]))
 export const isService = (name) => Object.hasOwn(operations, name)
 export const isNotification = (name) => Object.hasOwn(events, name)
@@ -36,12 +40,41 @@ function valid(ok, path) {
 }
 export function catalog(service) {
   const filter = (name) => service === undefined || name.split('.')[0] === service
-  return { revision, operations: serviceMethods.filter(filter), notifications: notifications.filter(filter) }
+  return {
+    revision,
+    operations: serviceMethods.filter(filter),
+    notifications: notifications.filter(filter),
+    incomingRequests: notifications.filter((name) => events[name].output && filter(name)),
+    managed: managedMethods.filter(filter),
+    restricted: Object.keys(restricted).filter(filter),
+  }
 }
 
 // Metadata is local. All languages can inspect nested records and enum values
 // without signing in or needing a separate protobuf compiler.
 export function describe(operation, notification = false) {
+  if (isRestricted(operation))
+    return {
+      operation,
+      source: 'steam',
+      kind: 'restricted',
+      ...restricted[operation],
+      types: {},
+      allowAnonymous: false,
+      confirm: false,
+    }
+  if (isManaged(operation))
+    return {
+      operation,
+      source: 'steam',
+      kind: 'managed',
+      helper: managed[operation],
+      input: null,
+      output: null,
+      types: {},
+      allowAnonymous: false,
+      confirm: false,
+    }
   const row = (notification ? events : operations)[operation]
   if (!row?.input) throw new ProtocolError('invalid', 'Unknown operation')
   const types = {}
@@ -64,7 +97,9 @@ export function describe(operation, notification = false) {
   return {
     operation,
     source: row.source,
-    kind: notification ? 'event' : output ? 'request' : 'send',
+    kind: notification ? (output ? 'incoming' : 'event') : output ? 'request' : 'send',
+    ownerOnly: !!row.ownerOnly,
+    filtered: !!row.filtered,
     allowAnonymous: anonymous.has(operation),
     confirm: !!row.confirmation,
     input,
@@ -150,18 +185,29 @@ function record(type, object, path, depth = 0) {
 export function encodeRequest(name, params) {
   if (!isService(name)) throw new ProtocolError('invalid', 'Unknown operation')
   const row = operations[name]
-  const type = root.lookupType(row.input)
+  return { row, ...encode(row.input, params) }
+}
+
+function encode(input, params) {
+  const type = root.lookupType(input)
   const message = type.fromObject(record(type, params, 'params'))
   const buffer = Buffer.from(type.encode(message).finish())
   if (buffer.length > 65536) throw new ProtocolError('size', 'Request too large')
-  return { row, message, buffer }
+  return { message, buffer }
 }
 
 function decode(name, body) {
   const type = root.lookupType(name)
   // The transport decodes a subset of known messages before calling our job.
   // A new or unregistered method arrives as a ByteBuffer instead.
-  const bytes = body?.toBuffer?.() ?? body
+  let bytes = body?.toBuffer?.() ?? body
+  if (name === 'OpenSteamworksSessionCount') {
+    const source = bytes instanceof Uint8Array ? sessionCountWire.decode(bytes) : bytes
+    return { count: source.client_ids?.length ?? 0 }
+  }
+  if (bytes?.serialized_settings && type.fields.settings?.resolvedType?.name === 'ParentalSettings') {
+    bytes = { ...bytes, settings: decode('ParentalSettings', bytes.serialized_settings) }
+  }
   const message = bytes instanceof Uint8Array ? type.decode(bytes) : type.fromObject(bytes)
   return type.toObject(message, options)
 }
@@ -169,6 +215,13 @@ function decode(name, body) {
 export function callService(client, name, params, confirm) {
   if (isService(name) && operations[name].confirmation && confirm !== true)
     throw new ProtocolError('confirmation', 'Confirm this operation explicitly')
+  if (isService(name) && operations[name].ownerOnly) {
+    const steamid = client.steamID.getSteamID64()
+    valid(params && typeof params === 'object' && !Array.isArray(params), 'params')
+    if (Object.hasOwn(params, 'steamid') && params.steamid !== steamid)
+      throw new ProtocolError('owner', 'Use the approved account')
+    params = { ...params, steamid }
+  }
   const { row, message, buffer } = encodeRequest(name, params)
   const wire = name + '#1'
   const header = row.number
@@ -213,7 +266,32 @@ export function watch(client, selected, deliver) {
     if (name && selected.has(name)) {
       try {
         const data = decode(events[name].input, args[0])
-        deliver('notification', { name, data })
+        if (!events[name].output) deliver('notification', { name, data })
+        else {
+          // Bind the reply to a real service request. The application never
+          // chooses the job ID or the wire name of a response.
+          const header = args[1]
+          const job = header?.sourceJobID
+          valid(
+            header?.msg === EMsg.ServiceMethod &&
+              header.proto?.target_job_name === key &&
+              typeof job === 'string' &&
+              /^[1-9]\d{0,19}$/.test(job) &&
+              BigInt(job) < (1n << 64n) - 1n,
+            'job',
+          )
+          deliver('incoming', { name, data }, (params) => {
+            const { buffer } = encode(events[name].output, params)
+            return () =>
+              client._send(
+                {
+                  msg: EMsg.ServiceMethodResponse,
+                  proto: { target_job_name: key, jobid_target: job, eresult: 1 },
+                },
+                buffer,
+              )
+          })
+        }
       } catch {
         deliver('notificationError', { name })
       }

@@ -15,6 +15,9 @@ export interface Records {
   "CAccountHardware_GetSteamDeckComponents_Response": { "json_components"?: string }
   "CAccountHardware_ManageSavedHardware_Request": { "hardware_id"?: string; "delete_hardware"?: boolean; "friendly_name_update"?: string }
   "CAccountHardware_ManageSavedHardware_Response": Record<string,never>
+  "CAccountHardware_QueryAccountsRegisteredToSerial_Accounts": { "accountid"?: number; "registration_complete"?: boolean }
+  "CAccountHardware_QueryAccountsRegisteredToSerial_Request": { "serial_number"?: string; "controller_code"?: string }
+  "CAccountHardware_QueryAccountsRegisteredToSerial_Response": { "accounts"?: Records["CAccountHardware_QueryAccountsRegisteredToSerial_Accounts"][] }
   "CAccountHardware_RegisterSteamController_Request": { "serial_number"?: string; "controller_code"?: string }
   "CAccountHardware_RegisterSteamController_Response": Record<string,never>
   "CAccountHardware_RegisterSteamMachine_Request": { "serial_number"?: string; "machine_code"?: string }
@@ -41,8 +44,15 @@ export interface Records {
   "CAccountHardware_VRCompatibilityCheck_Response.ComponentDisplay": { "name"?: string; "image"?: string; "value"?: string }
   "CAccountHardware_VRCompatibilityCheck_Response.Pair": { "key"?: string; "value"?: string }
   "CAppPriority": { "priority"?: number; "appid"?: number[] }
+  "CAuthentication_GetAuthSessionsForAccount_Request": Record<string,never>
+  "CAuthentication_RefreshToken_Enumerate_Request": { "include_revoked"?: boolean }
+  "CAuthentication_RefreshToken_Enumerate_Response": { "refresh_tokens"?: Records["CAuthentication_RefreshToken_Enumerate_Response.RefreshTokenDescription"][] }
+  "CAuthentication_RefreshToken_Enumerate_Response.RefreshTokenDescription": { "token_description"?: string; "time_updated"?: number; "platform_type"?: Records["EAuthTokenPlatformType"]; "logged_in"?: boolean; "os_platform"?: number; "auth_type"?: number; "gaming_device_type"?: number; "os_type"?: number; "authentication_type"?: Records["EAuthenticationType"]; "effective_token_state"?: Records["EAuthTokenState"] }
+  "CBroadcast_BeginBroadcastSession_Request": { "permission"?: number; "gameid"?: string; "client_instance_id"?: string; "title"?: string; "cellid"?: number; "thumbnail_upload"?: boolean; "sysid"?: number; "allow_webrtc"?: boolean }
+  "CBroadcast_BeginBroadcastSession_Response": { "broadcast_id"?: string; "thumbnail_upload_address"?: string; "thumbnail_upload_token"?: string; "thumbnail_interval_seconds"?: number; "heartbeat_interval_seconds"?: number }
   "CBroadcast_BroadcastChannelLive_Notification": { "broadcast_channel_id"?: string; "broadcast_channel_name"?: string; "broadcast_channel_avatar"?: string }
   "CBroadcast_BroadcastStatus_Notification": { "broadcast_id"?: string; "num_viewers"?: number }
+  "CBroadcast_BroadcastUploadStarted_Notification": { "broadcast_id"?: string; "upload_token"?: string; "upload_address"?: string; "http_address"?: string; "broadcast_upload_id"?: string; "heartbeat_interval_seconds"?: number; "is_rtmp"?: boolean }
   "CBroadcast_BroadcastViewerState_Notification": { "steamid"?: string; "state"?: Records["CBroadcast_BroadcastViewerState_Notification.EViewerState"] }
   "CBroadcast_BroadcastViewerState_Notification.EViewerState": 1 | 2 | 3
   "CBroadcast_EndBroadcastSession_Request": { "broadcast_id"?: string }
@@ -67,6 +77,8 @@ export interface Records {
   "CBroadcast_GetBuildClipStatus_Response": Record<string,never>
   "CBroadcast_GetClipDetails_Request": { "broadcast_clip_id"?: string }
   "CBroadcast_GetClipDetails_Response": { "broadcast_clip_id"?: string; "video_id"?: string; "channel_id"?: string; "app_id"?: number; "accountid_broadcaster"?: number; "accountid_clipmaker"?: number; "video_description"?: string; "start_time"?: number; "length_milliseconds"?: number; "thumbnail_path"?: string }
+  "CBroadcast_GetRTMPInfo_Request": { "ip"?: number; "steamid"?: string }
+  "CBroadcast_GetRTMPInfo_Response": { "broadcast_permission"?: number; "rtmp_host"?: string; "broadcast_delay"?: number; "app_id"?: number; "required_app_id"?: number; "broadcast_chat_permission"?: Records["EBroadcastChatPermission"]; "broadcast_buffer"?: number; "steamid"?: string; "chat_rate_limit"?: number; "enable_replay"?: boolean; "is_partner_chat_only"?: boolean; "wordban_list"?: string }
   "CBroadcast_HeartbeatBroadcast_Notification": { "steamid"?: string; "broadcast_id"?: string; "viewer_token"?: string; "representation"?: number }
   "CBroadcast_InviteToBroadcast_Request": { "steamid"?: string; "approval_response"?: boolean }
   "CBroadcast_InviteToBroadcast_Response": { "success"?: boolean }
@@ -80,9 +92,14 @@ export interface Records {
   "CBroadcast_RemoveUserChatText_Response": Record<string,never>
   "CBroadcast_SendBroadcastStateToServer_Request": { "permission"?: number; "gameid"?: string; "title"?: string; "game_data_config"?: string }
   "CBroadcast_SendBroadcastStateToServer_Response": Record<string,never>
+  "CBroadcast_SendThumbnailToRelay_Notification": { "thumbnail_upload_token"?: string; "thumbnail_broadcast_session_id"?: string; "thumbnail_data"?: string; "thumbnail_width"?: number; "thumbnail_height"?: number }
   "CBroadcast_SessionClosed_Notification": { "broadcast_id"?: string }
   "CBroadcast_SetClipDetails_Request": { "broadcast_clip_id"?: string; "start_time"?: number; "end_time"?: number; "video_description"?: string }
   "CBroadcast_SetClipDetails_Response": Record<string,never>
+  "CBroadcast_SetRTMPInfo_Request": { "broadcast_permission"?: number; "broadcast_delay"?: number; "app_id"?: number; "required_app_id"?: number; "broadcast_chat_permission"?: Records["EBroadcastChatPermission"]; "broadcast_buffer"?: number; "steamid"?: string; "chat_rate_limit"?: number; "enable_replay"?: boolean; "is_partner_chat_only"?: boolean; "wordban_list"?: string }
+  "CBroadcast_SetRTMPInfo_Response": Record<string,never>
+  "CBroadcast_StartBroadcastUpload_Request": { "broadcast_id"?: string; "cellid"?: number; "as_rtmp"?: boolean; "delay_seconds"?: number; "upload_ip_address"?: number; "is_replay"?: boolean; "sysid"?: number }
+  "CBroadcast_StartBroadcastUpload_Response": { "upload_token"?: string; "upload_address"?: string; "broadcast_upload_id"?: string; "enable_replay"?: boolean; "http_address"?: string }
   "CBroadcast_StartBuildClip_Request": { "steamid"?: string; "broadcast_session_id"?: string; "first_segment"?: number; "num_segments"?: number; "clip_description"?: string }
   "CBroadcast_StartBuildClip_Response": { "broadcast_clip_id"?: string }
   "CBroadcast_StopBroadcastUpload_Notification": { "broadcast_id"?: string; "broadcast_relay_id"?: string; "upload_result"?: number; "too_many_poor_uploads"?: boolean }
@@ -225,6 +242,8 @@ export interface Records {
   "CChatRoom_ReplaceRoleActions_Response": Record<string,never>
   "CChatRoom_ReportMessage_Request": { "chat_group_id"?: string; "chat_id"?: string; "steamid_from"?: string; "timestamp"?: number; "ordinal"?: number; "report_reason"?: Records["EContentReportReason"]; "report_text"?: string; "language"?: string; "subject_type"?: Records["EContentReportSubjectType"] }
   "CChatRoom_ReportMessage_Response": Record<string,never>
+  "CChatRoom_ResolveReport_Request": { "subject_group_id"?: string; "subject_id"?: string; "resolution"?: Records["EContentReportResolution"]; "reason"?: Records["EContentReportReason"]; "subject_type"?: Records["EContentReportSubjectType"]; "chat_group_id"?: string; "kick_expiration_time"?: number; "reported_content_id"?: string }
+  "CChatRoom_ResolveReport_Response": Record<string,never>
   "CChatRoom_RevokeInvite_Request": { "chat_group_id"?: string; "steamid"?: string }
   "CChatRoom_RevokeInvite_Response": Record<string,never>
   "CChatRoom_SaveChatRoomGroup_Request": { "chat_group_id"?: string; "name"?: string }
@@ -337,6 +356,9 @@ export interface Records {
   "CCloud_ClientFileDownload_Response.HTTPHeaders": { "name"?: string; "value"?: string }
   "CCloud_ClientGetAppQuotaUsage_Request": { "appid"?: number }
   "CCloud_ClientGetAppQuotaUsage_Response": { "existing_files"?: number; "existing_bytes"?: string; "max_num_files"?: number; "max_num_bytes"?: string }
+  "CCloud_ClientLogUploadCheck_Notification": { "client_id"?: string }
+  "CCloud_ClientLogUploadComplete_Notification": { "client_id"?: string; "request_id"?: string }
+  "CCloud_ClientLogUploadRequest_Notification": { "request_id"?: string }
   "CCloud_CommitHTTPUpload_Request": { "transfer_succeeded"?: boolean; "appid"?: number; "file_sha"?: string; "filename"?: string }
   "CCloud_CommitHTTPUpload_Response": { "file_committed"?: boolean }
   "CCloud_CommitUGCUpload_Request": { "transfer_succeeded"?: boolean; "appid"?: number; "ugcid"?: string }
@@ -362,6 +384,9 @@ export interface Records {
   "CCloud_ShareFile_Request": { "app_id"?: number; "file_name"?: string }
   "CCloud_ShareFile_Response": { "hcontent"?: string }
   "CCloud_UserFile": { "appid"?: number; "ugcid"?: string; "filename"?: string; "timestamp"?: string; "file_size"?: number; "url"?: string; "steamid_creator"?: string; "flags"?: number; "platforms_to_sync"?: string[]; "file_sha"?: string; "compressed_file_size"?: number }
+  "CCommentModeration_UpdateCommentReportState_Request": { "resolve"?: boolean; "reportid"?: string; "report_action"?: Records["ECommentReportAction"]; "gidcomment"?: string; "commentthreadtype"?: string; "steamid"?: string; "gidfeature"?: string; "gidfeature2"?: string; "classification"?: Records["CommentClassification"]; "reason"?: number; "comment_thread_id"?: string; "sanctions"?: Records["CCommentModeration_UpdateCommentReportState_Request.Sanction"][]; "note"?: string }
+  "CCommentModeration_UpdateCommentReportState_Request.Sanction": { "sanction"?: Records["EContentModerationSanction"]; "days"?: number; "escalate_to"?: Records["EContentModeratorLevel"] }
+  "CCommentModeration_UpdateCommentReportState_Response": Record<string,never>
   "CCommunity_ClanLocGroupImage": { "loc_group_id"?: string; "image_hash"?: string; "thumbnail_hash"?: string; "file_type"?: Records["EClanImageFileType"]; "group"?: Records["EClanImageGroup"]; "width"?: number; "height"?: number; "extensions"?: string }
   "CCommunity_ClearSinglePartnerEventsAppPriority_Request": { "appid"?: number }
   "CCommunity_ClearSinglePartnerEventsAppPriority_Response": Record<string,never>
@@ -386,6 +411,10 @@ export interface Records {
   "CCommunity_GetBestEventsForUser_Response": { "results"?: Records["CCommunity_PartnerEventResult"][] }
   "CCommunity_GetClanAnnouncementVoteForUser_Request": { "announcementid"?: string }
   "CCommunity_GetClanAnnouncementVoteForUser_Response": { "voted_up"?: boolean; "voted_down"?: boolean }
+  "CCommunity_GetClanCrowdInMetadata_Request": { "steamid"?: string }
+  "CCommunity_GetClanCrowdInMetadata_Response": { "crowdin_project_id"?: string; "crowdin_directory_id"?: string; "push_by_default"?: boolean }
+  "CCommunity_GetClanEventCrowdInMetadata_Request": { "steamid"?: string; "itemid"?: string }
+  "CCommunity_GetClanEventCrowdInMetadata_Response": { "crowdin_project_id"?: string; "crowdin_file_id"?: string }
   "CCommunity_GetClanLocGroupImages_Request": { "steamid"?: string; "group"?: Records["EClanImageGroup"]; "language"?: number; "loc_group_ids"?: string[] }
   "CCommunity_GetClanLocGroupImages_Response": { "images"?: Records["CCommunity_ClanLocGroupImage"][] }
   "CCommunity_GetClanMetadata_Request": { "steamid"?: string }
@@ -426,16 +455,48 @@ export interface Records {
   "CCommunity_RateClanAnnouncement_Response": Record<string,never>
   "CCommunity_RateCommentThread_Request": { "commentthreadtype"?: string; "steamid"?: string; "gidfeature"?: string; "gidfeature2"?: string; "gidcomment"?: string; "rate_up"?: boolean; "suppress_notifications"?: boolean }
   "CCommunity_RateCommentThread_Response": { "gidcomment"?: string; "commentthreadid"?: string; "count"?: number; "upvotes"?: number; "has_upvoted"?: boolean }
+  "CCommunity_SanctionComment_Request": { "steamid"?: string; "comment_thread_id"?: string; "gidcomment"?: string; "reason"?: Records["EContentReportReason"]; "note"?: string; "sanctions"?: Records["CCommunity_SanctionComment_Request.Sanction"][] }
+  "CCommunity_SanctionComment_Request.Sanction": { "sanction"?: Records["EContentModerationSanction"]; "days"?: number; "escalate_to"?: Records["EContentModeratorLevel"] }
+  "CCommunity_SanctionComment_Response": Record<string,never>
+  "CCommunity_SetRecommendationBotReviewStatus_Request": { "review_labels"?: Records["CCommunity_SetRecommendationBotReviewStatus_Request.ReviewLabel"][] }
+  "CCommunity_SetRecommendationBotReviewStatus_Request.ReviewLabel": { "appid"?: number; "recommendationid"?: string; "is_bot_review"?: boolean }
+  "CCommunity_SetRecommendationBotReviewStatus_Response": Record<string,never>
   "CCommunity_VerifyClanMembership_Request": { "steamid"?: string; "steamids_verifymembership"?: string[] }
   "CCommunity_VerifyClanMembership_Response": { "steamids_nonmembers"?: string[] }
+  "CContentBuilder_CommitAppBuild_Request": { "appid"?: number; "depot_manifests"?: Records["CContentBuilder_CommitAppBuild_Request.Depots"][]; "build_notes"?: string; "live_branch"?: string; "for_local_cs"?: boolean; "web_upload"?: boolean }
+  "CContentBuilder_CommitAppBuild_Request.Depots": { "depotid"?: number; "manifestid"?: string }
+  "CContentBuilder_CommitAppBuild_Response": { "buildid"?: number }
+  "CContentBuilder_FinishDepotUpload_Request": { "appid"?: number; "depot_build_handle"?: string }
+  "CContentBuilder_FinishDepotUpload_Response": { "manifestid"?: string; "prev_reused"?: boolean; "manifest_request_code"?: string }
+  "CContentBuilder_GetMissingDepotChunks_Request": { "appid"?: number; "depot_build_handle"?: string }
+  "CContentBuilder_GetMissingDepotChunks_Response": { "missing_chunks"?: Records["CContentBuilder_GetMissingDepotChunks_Response.Chunks"][]; "total_missing_chunks"?: number; "total_missing_bytes"?: string }
+  "CContentBuilder_GetMissingDepotChunks_Response.Chunks": { "sha"?: string }
+  "CContentBuilder_InitDepotBuild_Request": { "appid"?: number; "depotid"?: number; "workshop_itemid"?: string; "for_local_cs"?: boolean; "target_branch"?: string; "shader_depot"?: boolean; "baseline_manifest_id"?: string }
+  "CContentBuilder_InitDepotBuild_Response": { "baseline_manifestid"?: string; "chunk_size"?: number; "deprecated_url_host"?: string; "offset_detection_enabled"?: boolean; "offset_detection_min_clean_chunk"?: number; "offset_detection_blast_radius_pre"?: number; "offset_detection_blast_radius_post"?: number; "offset_detection_max_distance_pre"?: number; "offset_detection_max_distance_post"?: number; "compression_method"?: number; "download_host"?: string; "manifest_request_code"?: string; "chunk_upload_host"?: string; "manifest_upload_host"?: string }
+  "CContentBuilder_SignInstallScript_Request": { "appid"?: number; "depotid"?: number; "install_script"?: string }
+  "CContentBuilder_SignInstallScript_Response": { "signed_install_script"?: string }
+  "CContentBuilder_StartDepotUpload_Request": { "appid"?: number; "depotid"?: number; "workshop_itemid"?: string; "for_local_cs"?: boolean; "baseline_manifestid"?: string; "manifest_size"?: number }
+  "CContentBuilder_StartDepotUpload_Response": { "depot_build_handle"?: string }
   "CContentServerDirectory_ConnectedSteamPipeServerInfo": { "type"?: string; "source_id"?: number; "hostname"?: string }
+  "CContentServerDirectory_GetCDNAuthToken_Request": { "depot_id"?: number; "host_name"?: string; "app_id"?: number }
+  "CContentServerDirectory_GetCDNAuthToken_Response": { "token"?: string; "expiration_time"?: number }
   "CContentServerDirectory_GetClientUpdateHosts_Request": { "cached_signature"?: string }
   "CContentServerDirectory_GetClientUpdateHosts_Response": { "hosts_kv"?: string; "valid_until_time"?: string; "ip_country"?: string }
   "CContentServerDirectory_GetDepotPatchInfo_Request": { "appid"?: number; "depotid"?: number; "source_manifestid"?: string; "target_manifestid"?: string }
   "CContentServerDirectory_GetDepotPatchInfo_Response": { "is_available"?: boolean; "patch_size"?: string; "patched_chunks_size"?: string }
+  "CContentServerDirectory_GetManifestRequestCode_Request": { "app_id"?: number; "depot_id"?: number; "manifest_id"?: string; "app_branch"?: string }
+  "CContentServerDirectory_GetManifestRequestCode_Response": { "manifest_request_code"?: string }
+  "CContentServerDirectory_GetPeerContentInfo_Request": { "remote_client_id"?: string; "steamid"?: string; "server_remote_client_id"?: string }
+  "CContentServerDirectory_GetPeerContentInfo_Response": { "appids"?: number[]; "ip_public"?: string }
   "CContentServerDirectory_GetServersForSteamPipe_Request": { "cell_id"?: number; "max_servers"?: number; "ip_override"?: string; "launcher_type"?: number; "ipv6_public"?: string; "current_connections"?: Records["CContentServerDirectory_ConnectedSteamPipeServerInfo"][] }
   "CContentServerDirectory_GetServersForSteamPipe_Response": { "servers"?: Records["CContentServerDirectory_ServerInfo"][]; "no_change"?: boolean }
+  "CContentServerDirectory_RequestPeerContentServer_Request": { "remote_client_id"?: string; "steamid"?: string; "server_remote_client_id"?: string; "app_id"?: number; "current_build_id"?: number }
+  "CContentServerDirectory_RequestPeerContentServer_Response": { "server_port"?: number; "installed_depots"?: number[]; "access_token"?: string }
   "CContentServerDirectory_ServerInfo": { "type"?: string; "source_id"?: number; "cell_id"?: number; "load"?: number; "weighted_load"?: number; "num_entries_in_client_list"?: number; "steam_china_only"?: boolean; "host"?: string; "vhost"?: string; "use_as_proxy"?: boolean; "proxy_request_path_template"?: string; "https_support"?: string; "allowed_app_ids"?: number[]; "priority_class"?: number; "bypass_proxies_of_type"?: string[]; "group"?: string }
+  "CCredentials_GetSteamGuardDetails_Request": { "timestamp_minimum_wanted"?: number; "deprecated_ipaddress"?: number; "ip_address"?: Records["CMsgIPAddress"] }
+  "CCredentials_GetSteamGuardDetails_Response": { "is_steamguard_enabled"?: boolean; "timestamp_steamguard_enabled"?: number; "deprecated_machine_name_userchosen"?: string; "deprecated_timestamp_machine_steamguard_enabled"?: number; "deprecated_authentication_exists_from_geoloc_before_mintime"?: boolean; "deprecated_machine_id"?: string; "is_twofactor_enabled"?: boolean; "timestamp_twofactor_enabled"?: number; "is_phone_verified"?: boolean }
+  "CCredentials_LastCredentialChangeTime_Request": { "user_changes_only"?: boolean }
+  "CCredentials_LastCredentialChangeTime_Response": { "timestamp_last_password_change"?: number; "timestamp_last_email_change"?: number; "timestamp_last_password_reset"?: number }
   "CDataPublisher_AddVRDeviceInfo_Request": { "manufacturer"?: string; "model"?: string; "driver"?: string; "controller_type"?: string; "device_class"?: number }
   "CDataPublisher_AddVRDeviceInfo_Response": { "result"?: number; "ref"?: number }
   "CDataPublisher_ClientContentCorruptionReport_Notification": { "appid"?: number; "depotid"?: number; "download_source"?: string; "objectid"?: string; "cellid"?: number; "is_manifest"?: boolean; "object_size"?: string; "corruption_type"?: number; "used_https"?: boolean; "oc_proxy_detected"?: boolean }
@@ -445,6 +506,8 @@ export interface Records {
   "CDataPublisher_GetVRDeviceInfo_Response.Device": { "name"?: string; "ref"?: number; "aggregation_ref"?: number; "total"?: number; "driver"?: string; "device_class"?: number }
   "CDataPublisher_SetVRDeviceInfoAggregationReference_Request": { "ref"?: number; "aggregation_ref"?: number }
   "CDataPublisher_SetVRDeviceInfoAggregationReference_Response": { "result"?: number }
+  "CDepotContentDetection_GetAllDetectedAppContent_Request": { "detection_type"?: Records["EAppContentDetectionType"] }
+  "CDepotContentDetection_GetAllDetectedAppContent_Response": { "detected_app_content"?: Records["DetectedAppContent"][] }
   "CDisplayMarketingMessage": { "gid"?: string; "title"?: string; "type"?: Records["EMarketingMessageType"]; "associated_item_id"?: Records["StoreItemID"]; "associated_item"?: Records["StoreItem"]; "associated_name"?: string; "template_type"?: string; "template_vars_json"?: string; "recommended_items"?: Records["StoreItemID"][]; "sale_item_count"?: number; "recommended_items_include_dlc"?: boolean }
   "CEconItem_Action": { "link"?: string; "name"?: string }
   "CEconItem_AssetAccessory": { "classid"?: string; "instanceid"?: string; "standalone_properties"?: Records["CEconItem_AssetProperty"][]; "parent_relationship_properties"?: Records["CEconItem_AssetProperty"][]; "nested_accessories"?: Records["CEconItem_AssetAccessory"][] }
@@ -456,6 +519,8 @@ export interface Records {
   "CEconItem_Description": { "appid"?: number; "classid"?: string; "instanceid"?: string; "currency"?: boolean; "background_color"?: string; "icon_url"?: string; "icon_url_large"?: string; "descriptions"?: Records["CEconItem_DescriptionLine"][]; "tradable"?: boolean; "actions"?: Records["CEconItem_Action"][]; "owner_descriptions"?: Records["CEconItem_DescriptionLine"][]; "owner_actions"?: Records["CEconItem_Action"][]; "fraudwarnings"?: string[]; "name"?: string; "name_color"?: string; "type"?: string; "market_name"?: string; "market_hash_name"?: string; "market_fee"?: string; "market_fee_app"?: number; "contained_item"?: Records["CEconItem_Description"]; "market_actions"?: Records["CEconItem_Action"][]; "commodity"?: boolean; "market_tradable_restriction"?: number; "market_marketable_restriction"?: number; "marketable"?: boolean; "tags"?: Records["CEconItem_Tag"][]; "item_expiration"?: string; "market_buy_country_restriction"?: string; "market_sell_country_restriction"?: string; "sealed"?: boolean; "container_properties"?: Records["CEconItem_ContainerProperties"]; "market_bucket_group_name"?: string; "market_bucket_group_id"?: string; "sealed_type"?: number; "market_name_inside_group"?: string; "market_bucket_id"?: string }
   "CEconItem_DescriptionLine": { "type"?: string; "value"?: string; "color"?: string; "label"?: string; "name"?: string }
   "CEconItem_Tag": { "appid"?: number; "category"?: string; "internal_name"?: string; "localized_category_name"?: string; "localized_tag_name"?: string; "color"?: string }
+  "CEconMarket_IsMarketplaceAllowed_Request": Record<string,never>
+  "CEconMarket_IsMarketplaceAllowed_Response": { "allowed"?: boolean; "reason"?: number; "allowed_at_time"?: number; "steamguard_required_days"?: number; "forms_requested"?: boolean; "forms_require_verification"?: boolean; "new_device_cooldown_days"?: number }
   "CEcon_Asset": { "appid"?: number; "contextid"?: string; "assetid"?: string; "classid"?: string; "instanceid"?: string; "currencyid"?: number; "amount"?: string; "missing"?: boolean; "est_usd"?: string }
   "CEcon_GetAssetClassInfo_Request": { "language"?: string; "appid"?: number; "classes"?: Records["CEconItem_ClassIdentifiers"][]; "high_pri"?: boolean }
   "CEcon_GetAssetClassInfo_Response": { "descriptions"?: Records["CEconItem_Description"][] }
@@ -464,6 +529,8 @@ export interface Records {
   "CEcon_GetInventoryItemsWithDescriptions_Request": { "steamid"?: string; "appid"?: number; "contextid"?: string; "get_descriptions"?: boolean; "get_asset_properties"?: boolean; "for_trade_offer_verification"?: boolean; "language"?: string; "filters"?: Records["CEcon_GetInventoryItemsWithDescriptions_Request.FilterOptions"]; "start_assetid"?: string; "count"?: number }
   "CEcon_GetInventoryItemsWithDescriptions_Request.FilterOptions": { "assetids"?: string[]; "currencyids"?: number[]; "tradable_only"?: boolean; "marketable_only"?: boolean }
   "CEcon_GetInventoryItemsWithDescriptions_Response": { "assets"?: Records["CEcon_Asset"][]; "descriptions"?: Records["CEconItem_Description"][]; "missing_assets"?: Records["CEcon_Asset"][]; "asset_properties"?: Records["CEconItem_AssetProperties"][]; "more_items"?: boolean; "last_assetid"?: string; "total_inventory_count"?: number }
+  "CEcon_GetTradeOfferAccessToken_Request": { "generate_new_token"?: boolean }
+  "CEcon_GetTradeOfferAccessToken_Response": { "trade_offer_access_token"?: string }
   "CFamilyGroupsClient_GroupChanged_Notification": { "family_groupid"?: string }
   "CFamilyGroupsClient_InviteStatus_Notification": Record<string,never>
   "CFamilyGroupsClient_NotifyRunningApps_Notification": { "family_groupid"?: string; "running_apps"?: Records["CFamilyGroupsClient_NotifyRunningApps_Notification.RunningApp"][] }
@@ -471,6 +538,10 @@ export interface Records {
   "CFamilyGroupsClient_NotifyRunningApps_Notification.RunningApp": { "appid"?: number; "playing_members"?: Records["CFamilyGroupsClient_NotifyRunningApps_Notification.PlayingMember"][] }
   "CFamilyGroups_CancelFamilyGroupInvite_Request": { "family_groupid"?: string; "steamid_to_cancel"?: string }
   "CFamilyGroups_CancelFamilyGroupInvite_Response": Record<string,never>
+  "CFamilyGroups_ConfirmInviteToFamilyGroup_Request": { "family_groupid"?: string; "invite_id"?: string; "nonce"?: string }
+  "CFamilyGroups_ConfirmInviteToFamilyGroup_Response": Record<string,never>
+  "CFamilyGroups_ConfirmJoinFamilyGroup_Request": { "family_groupid"?: string; "invite_id"?: string; "nonce"?: string }
+  "CFamilyGroups_ConfirmJoinFamilyGroup_Response": Record<string,never>
   "CFamilyGroups_CreateFamilyGroup_Request": { "name"?: string; "steamid"?: string }
   "CFamilyGroups_CreateFamilyGroup_Response": { "family_groupid"?: string; "cooldown_skip_granted"?: boolean }
   "CFamilyGroups_DeleteFamilyGroup_Request": { "family_groupid"?: string }
@@ -494,6 +565,8 @@ export interface Records {
   "CFamilyGroups_GetSharedLibraryApps_Request": { "family_groupid"?: string; "include_own"?: boolean; "include_excluded"?: boolean; "language"?: string; "max_apps"?: number; "include_non_games"?: boolean; "steamid"?: string }
   "CFamilyGroups_GetSharedLibraryApps_Response": { "apps"?: Records["CFamilyGroups_GetSharedLibraryApps_Response.SharedApp"][]; "owner_steamid"?: string }
   "CFamilyGroups_GetSharedLibraryApps_Response.SharedApp": { "appid"?: number; "owner_steamids"?: string[]; "name"?: string; "sort_as"?: string; "capsule_filename"?: string; "img_icon_hash"?: string; "exclude_reason"?: Records["ESharedLibraryExcludeReason"]; "rt_time_acquired"?: number; "rt_last_played"?: number; "rt_playtime"?: number; "app_type"?: Records["EProtoAppType"]; "content_descriptors"?: number[] }
+  "CFamilyGroups_GetUsersSharingDevice_Request": { "family_groupid"?: string; "client_instance_id"?: string }
+  "CFamilyGroups_GetUsersSharingDevice_Response": { "users"?: string[] }
   "CFamilyGroups_InviteToFamilyGroup_Request": { "family_groupid"?: string; "receiver_steamid"?: string; "receiver_role"?: Records["EFamilyGroupRole"] }
   "CFamilyGroups_InviteToFamilyGroup_Response": { "invite_id"?: string; "two_factor_method"?: Records["EFamilyGroupsTwoFactorMethod"] }
   "CFamilyGroups_JoinFamilyGroup_Request": { "family_groupid"?: string; "nonce"?: string }
@@ -507,10 +580,16 @@ export interface Records {
   "CFamilyGroups_RequestPurchase_Response": { "gidshoppingcart"?: string; "request_id"?: string }
   "CFamilyGroups_ResendInvitationToFamilyGroup_Request": { "family_groupid"?: string; "steamid"?: string }
   "CFamilyGroups_ResendInvitationToFamilyGroup_Response": Record<string,never>
+  "CFamilyGroups_RespondToRequestedPurchase_Request": { "family_groupid"?: string; "action"?: Records["EPurchaseRequestAction"]; "request_id"?: string }
+  "CFamilyGroups_RespondToRequestedPurchase_Response": Record<string,never>
   "CFamilyGroups_SetPreferredLender_Request": { "family_groupid"?: string; "appid"?: number; "lender_steamid"?: string }
   "CFamilyGroups_SetPreferredLender_Response": Record<string,never>
   "CFamilyGroups_UndeleteFamilyGroup_Request": { "family_groupid"?: string }
   "CFamilyGroups_UndeleteFamilyGroup_Response": Record<string,never>
+  "CFileVerification_SignatureCheck_Request": { "steamid"?: string; "appid"?: number; "file_size"?: string; "file_timestamp"?: number; "file_timestamp2"?: number; "signature_result"?: number; "filename"?: string; "client_package_version"?: number; "sha1hash"?: string }
+  "CFileVerification_SignatureCheck_Response": { "deny_operation"?: boolean }
+  "CFileVerification_SteamServiceCheck_Request": { "service_status"?: number; "client_package_version"?: number; "launcher_type"?: number; "os_type"?: number; "service_repair"?: number }
+  "CFileVerification_SteamServiceCheck_Response": { "attempt_repair"?: boolean }
   "CFovasVideo_ClientGetOPFSettings_Request": { "app_id"?: number; "client_cellid"?: number }
   "CFovasVideo_ClientGetOPFSettings_Response": { "app_id"?: number; "opf_settings"?: string }
   "CFriendMessages_AckMessage_Notification": { "steamid_partner"?: string; "timestamp"?: number }
@@ -527,6 +606,8 @@ export interface Records {
   "CFriendMessages_MessageReaction_Notification": { "steamid_friend"?: string; "server_timestamp"?: number; "ordinal"?: number; "reactor"?: string; "reaction_type"?: Records["EMessageReactionType"]; "reaction"?: string; "is_add"?: boolean }
   "CFriendMessages_ReportMessage_Request": { "steamid_from"?: string; "steamid_to"?: string; "timestamp"?: number; "ordinal"?: number; "report_reason"?: Records["EContentReportReason"]; "report_text"?: string; "language"?: string }
   "CFriendMessages_ReportMessage_Response": Record<string,never>
+  "CFriendMessages_ResolveReport_Request": { "steamid_from"?: string; "steamid_to"?: string; "subject_group_id"?: string; "subject_id"?: string; "resolution"?: Records["EContentReportResolution"]; "reason"?: Records["EContentReportReason"]; "reported_content_id"?: string }
+  "CFriendMessages_ResolveReport_Response": Record<string,never>
   "CFriendMessages_SendMessage_Request": { "steamid"?: string; "chat_entry_type"?: number; "message"?: string; "contains_bbcode"?: boolean; "echo_to_sender"?: boolean; "low_priority"?: boolean; "client_message_id"?: string }
   "CFriendMessages_SendMessage_Response": { "modified_message"?: string; "server_timestamp"?: number; "ordinal"?: number; "message_without_bb_code"?: string }
   "CFriendMessages_SessionNotice_Notification": { "steamid_friend"?: string; "notice_type"?: Records["EChatSessionNotice"]; "active"?: boolean }
@@ -594,11 +675,15 @@ export interface Records {
   "CGameServers_QueryByFakeIP_Request.EQueryType": 0 | 1 | 2 | 3
   "CGameServers_QueryListedServer_Request": { "appid"?: number; "steamid_gs"?: string; "query_type"?: Records["CGameServers_QueryByFakeIP_Request.EQueryType"] }
   "CGameServers_ReportServerPingReply_Notification": { "server_data"?: Records["CMsgGameServerPingQueryData"]; "ping_ms"?: number; "client_sdr_location_string"?: string }
+  "CGameServers_RestrictPlayersToSteamClan_Request": { "steamid"?: string; "steamidclan"?: string }
+  "CGameServers_RestrictPlayersToSteamClan_Response": Record<string,never>
   "CHardwarePackageDetails": { "packageid"?: number; "inventory_available"?: boolean; "high_pending_orders"?: boolean; "account_restricted_from_purchasing"?: boolean; "requires_reservation"?: boolean; "rtime_estimated_notification"?: number; "notificaton_token"?: string; "reservation_state"?: number; "expired"?: boolean; "time_expires"?: number; "time_reserved"?: number; "allow_quantity_purchase"?: boolean; "max_quantity_per_purchase"?: number; "allow_purchase_in_country"?: boolean; "estimated_delivery_soonest_business_days"?: number; "estimated_delivery_latest_business_days"?: number; "not_allowed_to_reserved_because_already_owned"?: boolean; "appid_ownership_not_allowed_to_reserve"?: number; "account_first_date_purchase_requirement"?: number; "position_is_waitlist"?: boolean; "user_waitlist_token"?: string; "queue_in_waitlist"?: boolean; "queue_waitlist_token"?: string; "collection_time_active"?: number; "reservation_not_allowed"?: boolean; "requires_signature"?: boolean; "new_reservations_disabled"?: boolean }
   "CInventoryClient_NewItems_Notification": { "appid"?: number; "inventory_response"?: Records["CInventory_Response"] }
   "CInventory_AddItem_Request": { "appid"?: number; "itemdefid"?: string[]; "itempropsjson"?: string[]; "itemquantity"?: number[]; "steamid"?: string; "notify"?: boolean; "requestid"?: string; "trade_restriction"?: boolean; "is_purchase"?: boolean }
   "CInventory_CombineItemStacks_Request": { "appid"?: number; "fromitemid"?: string; "destitemid"?: string; "quantity"?: number; "steamid"?: string }
   "CInventory_ConsumeItem_Request": { "appid"?: number; "itemid"?: string; "quantity"?: number; "timestamp"?: string; "steamid"?: string; "requestid"?: string }
+  "CInventory_ConsumePlaytime_Request": { "appid"?: number; "itemdefid"?: string }
+  "CInventory_DevSetNextDrop_Request": { "appid"?: number; "itemdefid"?: string; "droptime"?: string }
   "CInventory_ExchangeItem_Request": { "appid"?: number; "steamid"?: string; "materialsitemid"?: string[]; "materialsquantity"?: number[]; "outputitemdefid"?: string }
   "CInventory_GetEligiblePromoItemDefIDs_Request": { "appid"?: number; "steamid"?: string }
   "CInventory_GetEligiblePromoItemDefIDs_Response": { "itemdefids"?: string[] }
@@ -617,24 +702,48 @@ export interface Records {
   "CInventory_Response": { "etag"?: string; "removeditemids"?: string[]; "item_json"?: string; "itemdef_json"?: string; "ticket"?: string; "replayed"?: boolean }
   "CInventory_SplitItemStack_Request": { "appid"?: number; "itemid"?: string; "quantity"?: number; "steamid"?: string }
   "CLocalizationToken": { "language"?: number; "localized_string"?: string }
+  "CMarketingMessageClickedHourlyStats": { "rt_time_hour"?: number; "clicked_count"?: number; "display_index"?: number; "template_type"?: Records["EMarketingMessageTemplateType"]; "click_location"?: Records["EMarketingMessageClickLocation"] }
+  "CMarketingMessageHourlyStats": { "rt_time_hour"?: number; "seen_count"?: number; "template_type"?: Records["EMarketingMessageTemplateType"]; "display_index"?: number }
   "CMarketingMessageProto": { "gid"?: string; "title"?: string; "type"?: Records["EMarketingMessageType"]; "visibility"?: Records["EMarketingMessageVisibility"]; "priority"?: number; "association_type"?: Records["EMarketingMessageAssociationType"]; "associated_id"?: number; "associated_name"?: string; "start_date"?: number; "end_date"?: number; "country_allow"?: string; "country_deny"?: string; "ownership_restrictions_overridden"?: boolean; "must_own_appid"?: number; "must_not_own_appid"?: number; "must_own_packageid"?: number; "must_not_own_packageid"?: number; "must_have_launched_appid"?: number; "additional_restrictions"?: string; "template_type"?: string; "template_vars"?: string; "flags"?: number; "creator_name"?: string; "template_vars_json"?: string; "additional_restrictions_json"?: string }
   "CMarketingMessage_GetMarketingMessagesForApps_Request": { "appids"?: number[] }
   "CMarketingMessage_GetMarketingMessagesForApps_Response": { "messages"?: Records["CMarketingMessageProto"][] }
+  "CMarketingMessage_GetMarketingMessagesForPartner_Request": { "partnerid"?: number }
+  "CMarketingMessage_GetMarketingMessagesForPartner_Response": { "messages"?: Records["CMarketingMessageProto"][] }
+  "CMarketingMessages_CreateMarketingMessage_Request": { "message"?: Records["CMarketingMessageProto"]; "from_json"?: boolean }
+  "CMarketingMessages_CreateMarketingMessage_Response": { "gid"?: string }
+  "CMarketingMessages_DeleteMarketingMessage_Request": { "gid"?: string }
+  "CMarketingMessages_DeleteMarketingMessage_Response": Record<string,never>
   "CMarketingMessages_DoesUserHavePendingMarketingMessages_Request": { "country_code"?: string; "elanguage"?: number; "operating_system"?: number; "client_package_version"?: number }
   "CMarketingMessages_DoesUserHavePendingMarketingMessages_Response": { "has_pending_messages"?: boolean; "pending_message_count"?: number }
+  "CMarketingMessages_FindMarketingMessages_Request": { "lookup_type"?: Records["EMarketingMessageLookupType"]; "gid"?: string; "message_type"?: Records["EMarketingMessageType"]; "gidlist"?: string[]; "title"?: string; "associated_id"?: number }
+  "CMarketingMessages_FindMarketingMessages_Response": { "messages"?: Records["CMarketingMessageProto"][] }
   "CMarketingMessages_GetActiveMarketingMessages_Request": { "country"?: string; "anonymous_user"?: boolean }
   "CMarketingMessages_GetActiveMarketingMessages_Response": { "messages"?: Records["CMarketingMessageProto"][]; "time_next_message_age"?: number }
   "CMarketingMessages_GetDisplayMarketingMessage_Request": { "gid"?: string; "context"?: Records["StoreBrowseContext"]; "data_request"?: Records["StoreBrowseItemDataRequest"] }
   "CMarketingMessages_GetDisplayMarketingMessage_Response": { "message"?: Records["CDisplayMarketingMessage"] }
+  "CMarketingMessages_GetMarketingMessageClickedStats_Request": { "gid"?: string }
+  "CMarketingMessages_GetMarketingMessageClickedStats_Response": { "stats"?: Records["CMarketingMessageClickedHourlyStats"][] }
+  "CMarketingMessages_GetMarketingMessageViewerStats_Request": { "gid"?: string }
+  "CMarketingMessages_GetMarketingMessageViewerStats_Response": { "stats"?: Records["CMarketingMessageHourlyStats"][] }
   "CMarketingMessages_GetMarketingMessage_Request": { "gid"?: string }
   "CMarketingMessages_GetMarketingMessage_Response": { "message"?: Records["CMarketingMessageProto"] }
   "CMarketingMessages_GetMarketingMessagesForUser_Request": { "include_seen_messages"?: boolean; "country_code"?: string; "elanguage"?: number; "operating_system"?: number; "client_package_version"?: number; "context"?: Records["StoreBrowseContext"]; "data_request"?: Records["StoreBrowseItemDataRequest"] }
   "CMarketingMessages_GetMarketingMessagesForUser_Response": { "messages"?: Records["CMarketingMessages_GetMarketingMessagesForUser_Response.MarketingMessageForUser"][] }
   "CMarketingMessages_GetMarketingMessagesForUser_Response.MarketingMessageForUser": { "already_seen"?: boolean; "message"?: Records["CDisplayMarketingMessage"] }
+  "CMarketingMessages_GetMarketingMessagesViewerRangeStats_Request": { "rt_start_time"?: number; "rt_end_time"?: number }
+  "CMarketingMessages_GetMarketingMessagesViewerRangeStats_Response": { "stats"?: Records["CMarketingMessageHourlyStats"][]; "clicked_stats"?: Records["CMarketingMessageClickedHourlyStats"][] }
+  "CMarketingMessages_GetPartnerMessagePreview_Request": { "gid"?: string; "partnerid"?: number }
+  "CMarketingMessages_GetPartnerMessagePreview_Response": { "message"?: Records["CMarketingMessageProto"] }
+  "CMarketingMessages_GetPartnerReadyToPublishMessages_Request": { "partnerid"?: number }
+  "CMarketingMessages_GetPartnerReadyToPublishMessages_Response": { "messages"?: Records["CDisplayMarketingMessage"][] }
   "CMarketingMessages_GetPastMarketingMessages_Request": { "start_past_days"?: number; "upto_past_days"?: number }
   "CMarketingMessages_GetPastMarketingMessages_Response": { "messages"?: Records["CMarketingMessageProto"][] }
   "CMarketingMessages_MarkMessageClicked_Notification": { "gid"?: string; "display_index"?: number; "template_type"?: Records["EMarketingMessageTemplateType"]; "click_location"?: Records["EMarketingMessageClickLocation"] }
   "CMarketingMessages_MarkMessageSeen_Notification": { "gid"?: string; "display_index"?: number; "template_type"?: Records["EMarketingMessageTemplateType"] }
+  "CMarketingMessages_PartnerPublishMessage_Request": { "gid"?: string; "partnerid"?: number }
+  "CMarketingMessages_PartnerPublishMessage_Response": Record<string,never>
+  "CMarketingMessages_UpdateMarketingMessage_Request": { "gid"?: string; "message"?: Records["CMarketingMessageProto"]; "from_json"?: boolean }
+  "CMarketingMessages_UpdateMarketingMessage_Response": Record<string,never>
   "CMsgClientAMGetClanOfficers": { "steamid_clan"?: string }
   "CMsgClientAMGetClanOfficersResponse": { "eresult"?: number; "steamid_clan"?: string; "officer_count"?: number }
   "CMsgClientAMGetPersonaNameHistory": { "id_count"?: number; "Ids"?: Records["CMsgClientAMGetPersonaNameHistory.IdInstance"][] }
@@ -760,12 +869,34 @@ export interface Records {
   "CMsgGameServerRulesQueryData": { "rules"?: Records["CMsgGameServerRulesQueryData.Rule"][] }
   "CMsgGameServerRulesQueryData.Rule": { "rule"?: string; "value"?: string }
   "CMsgIPAddress": { "v4"?: number; "v6"?: string }
+  "CMsgTest_MessageToClient_Request": { "some_text"?: string }
+  "CMsgTest_MessageToClient_Response": { "some_text"?: string }
+  "CMsgTest_MessageToServer_Request": { "some_text"?: string }
+  "CMsgTest_MessageToServer_Response": { "some_text"?: string }
+  "CMsgTest_NotifyClient_Notification": { "some_text"?: string }
+  "CMsgTest_NotifyServer_Notification": { "some_text"?: string }
   "CMsgVideoGameRecordingComponent": { "component_name"?: string; "contents"?: number; "segment_size"?: number; "file_type"?: string; "representations"?: Records["CMsgVideoGameRecordingRepresentation"][] }
   "CMsgVideoGameRecordingDef": { "steamid"?: string; "app_id"?: number; "num_segments"?: number; "length_milliseconds"?: number; "segment_duration_timescale"?: number; "segment_duration"?: number; "components"?: Records["CMsgVideoGameRecordingComponent"][]; "start_time_ms"?: number; "start_offset_in_timeline_ms"?: number }
   "CMsgVideoGameRecordingRepresentation": { "representation_name"?: string; "horizontal_resolution"?: number; "vertical_resolution"?: number; "frame_rate"?: number; "bandwidth"?: number; "audio_sample_rate"?: number; "frame_rate_string"?: string; "codec"?: string; "audio_channel_config"?: number; "segment_info"?: Records["CVideo_GameRecordingSegmentInfo"][] }
+  "CPackageReservationStatus": { "packageid"?: number; "reservation_state"?: number; "queue_position"?: number; "total_queue_size"?: number; "reservation_country_code"?: string; "expired"?: boolean; "time_expires"?: number; "time_reserved"?: number; "rtime_estimated_notification"?: number; "notificaton_token"?: string; "queue_head_position_at_reservation"?: number; "queue_head_position_now"?: number; "position_is_waitlist"?: boolean; "user_waitlist_token"?: string; "queue_in_waitlist"?: boolean; "queue_waitlist_token"?: string; "collection_time_active"?: number }
+  "CParental_ApproveFeatureAccess_Request": { "approve"?: boolean; "requestid"?: string; "features"?: number; "duration"?: number; "steamid"?: string }
+  "CParental_ApproveFeatureAccess_Response": Record<string,never>
+  "CParental_ApprovePlaytime_Request": { "approve"?: boolean; "requestid"?: string; "restrictions_approved"?: Records["ParentalTemporaryPlaytimeRestrictions"]; "steamid"?: string }
+  "CParental_ApprovePlaytime_Response": Record<string,never>
+  "CParental_GetParentalSettings_Request": { "steamid"?: string }
+  "CParental_GetParentalSettings_Response": { "settings"?: Records["ParentalSettings"] }
   "CParental_GetRequests_Request": { "rt_include_completed_since"?: number; "family_groupid"?: string }
   "CParental_GetRequests_Response": { "feature_requests"?: Records["ParentalFeatureRequest"][]; "playtime_requests"?: Records["ParentalPlaytimeRequest"][] }
+  "CParental_GetSignedParentalSettings_Request": { "priority"?: number }
+  "CParental_GetSignedParentalSettings_Response": { "settings"?: Records["ParentalSettings"]; "signature"?: string }
+  "CParental_LockClient_Request": Record<string,never>
+  "CParental_LockClient_Response": Record<string,never>
+  "CParental_ParentalLock_Notification": Record<string,never>
+  "CParental_ParentalSettingsChange_Notification": { "settings"?: Records["ParentalSettings"]; "signature"?: string }
+  "CParental_ParentalUnlock_Notification": Record<string,never>
   "CParental_PlaytimeUsed_Notification": { "day_of_week"?: number; "minutes_used"?: number }
+  "CParental_ReportPlaytimeAndNotify_Request": { "day_of_week"?: number; "minutes_used"?: number; "steamid"?: string }
+  "CParental_ReportPlaytimeAndNotify_Response": Record<string,never>
   "CParental_RequestFeatureAccess_Request": { "features"?: number; "steamid"?: string }
   "CParental_RequestFeatureAccess_Response": { "requestid"?: string }
   "CParental_RequestPlaytime_Request": { "time_expires"?: number; "current_playtime_restrictions"?: Records["ParentalPlaytimeDay"]; "steamid"?: string }
@@ -783,6 +914,26 @@ export interface Records {
   "CParties_JoinParty_Response": { "beacon_id"?: string; "connect_string"?: string }
   "CParties_OnReservationCompleted_Request": { "beacon_id"?: string; "user_steamid"?: string }
   "CParties_OnReservationCompleted_Response": { "beacon_id"?: string }
+  "CPartnerApps_Download_Request": { "file_id"?: string; "app_id"?: number }
+  "CPartnerApps_Download_Response": { "download_url"?: string; "app_id"?: number }
+  "CPartnerApps_ExistingDRMUpload": { "file_id"?: string; "app_id"?: number; "actor_id"?: number; "supplied_name"?: string; "flags"?: number; "mod_type"?: string; "timestamp"?: number; "orig_file_id"?: string }
+  "CPartnerApps_FindDRMUploads_Request": { "app_id"?: number }
+  "CPartnerApps_FindDRMUploads_Response": { "uploads"?: Records["CPartnerApps_ExistingDRMUpload"][] }
+  "CPartnerApps_FinishUploadDepot_Request": { "upload_token"?: string; "routing_id"?: string; "app_id"?: number; "depot_id"?: number; "build_flags"?: number }
+  "CPartnerApps_FinishUploadDepot_Response": { "build_routing_id"?: string }
+  "CPartnerApps_FinishUploadKVSign_Response": { "signed_installscript"?: string }
+  "CPartnerApps_FinishUploadLegacyDRM_Request": { "upload_token"?: string; "routing_id"?: string; "app_id"?: number; "flags"?: number; "tool_name"?: string; "use_cloud"?: boolean }
+  "CPartnerApps_FinishUploadLegacyDRM_Response": { "file_id"?: string }
+  "CPartnerApps_FinishUpload_Request": { "upload_token"?: string; "routing_id"?: string; "app_id"?: number }
+  "CPartnerApps_FinishUpload_Response": Record<string,never>
+  "CPartnerApps_GetDepotBuildResult_Request": { "upload_token"?: string; "routing_id"?: string }
+  "CPartnerApps_GetDepotBuildResult_Response": { "manifest_id"?: string; "error_msg"?: string }
+  "CPartnerApps_RequestUploadToken_Request": { "filename"?: string; "appid"?: number }
+  "CPartnerApps_RequestUploadToken_Response": { "upload_token"?: string; "location"?: string; "routing_id"?: string }
+  "CPerAppEmailOptions": { "appid"?: number; "opt_out_in_library_events"?: boolean }
+  "CPerClanEmailOptions": { "clanid"?: number; "opt_out_in_library_events"?: boolean }
+  "CPlayer_AcceptSSA_Request": { "agreement_type"?: Records["EAgreementType"]; "time_signed_utc"?: number }
+  "CPlayer_AcceptSSA_Response": Record<string,never>
   "CPlayer_AddFriend_Request": { "steamid"?: string }
   "CPlayer_AddFriend_Response": { "invite_sent"?: boolean; "friend_relationship"?: number; "result"?: number }
   "CPlayer_CommunityPreferences": { "parenthesize_nicknames"?: boolean; "text_filter_setting"?: Records["ETextFilterSetting"]; "text_filter_ignore_friends"?: boolean; "text_filter_words_revision"?: number; "timestamp_updated"?: number }
@@ -907,6 +1058,9 @@ export interface Records {
   "CPlayer_PostStatusToFriends_Request": { "appid"?: number; "status_text"?: string }
   "CPlayer_PostStatusToFriends_Response": Record<string,never>
   "CPlayer_PrivacySettingsChanged_Notification": { "privacy_settings"?: Records["CPrivacySettings"] }
+  "CPlayer_RecordDisconnectedPlaytime_Request": { "play_sessions"?: Records["CPlayer_RecordDisconnectedPlaytime_Request.PlayHistory"][] }
+  "CPlayer_RecordDisconnectedPlaytime_Request.PlayHistory": { "appid"?: number; "session_time_start"?: number; "seconds"?: number; "offline"?: boolean; "owner"?: number }
+  "CPlayer_RecordDisconnectedPlaytime_Response": Record<string,never>
   "CPlayer_RemoveFriend_Request": { "steamid"?: string }
   "CPlayer_RemoveFriend_Response": { "friend_relationship"?: number }
   "CPlayer_SetAnimatedAvatar_Request": { "communityitemid"?: string }
@@ -936,6 +1090,8 @@ export interface Records {
   "CPlayer_UpdateSteamAnnouncementLastRead_Request": { "announcement_gid"?: string; "time_posted"?: number }
   "CPlayer_UpdateSteamAnnouncementLastRead_Response": Record<string,never>
   "CPrivacySettings": { "privacy_state"?: number; "privacy_state_inventory"?: number; "privacy_state_gifts"?: number; "privacy_state_ownedgames"?: number; "privacy_state_playtime"?: number; "privacy_state_friendslist"?: number }
+  "CPublishedFile_AcquitPublishedFile_Request": { "publishedfileid"?: string; "resolved_by_automation"?: Records["EResolutionAutomation"] }
+  "CPublishedFile_AcquitPublishedFile_Response": Record<string,never>
   "CPublishedFile_AddAppRelationship_Request": { "publishedfileid"?: string; "appid"?: number; "relationship"?: number }
   "CPublishedFile_AddAppRelationship_Response": Record<string,never>
   "CPublishedFile_AddChild_Request": { "publishedfileid"?: string; "child_publishedfileid"?: string }
@@ -999,8 +1155,14 @@ export interface Records {
   "CPublishedFile_RemoveAppRelationship_Response": Record<string,never>
   "CPublishedFile_RemoveChild_Request": { "publishedfileid"?: string; "child_publishedfileid"?: string }
   "CPublishedFile_RemoveChild_Response": Record<string,never>
+  "CPublishedFile_SanctionPublishedFile_Request": { "publishedfileid"?: string; "reason"?: Records["EContentReportReason"]; "note"?: string; "resolved_by_automation"?: Records["EResolutionAutomation"]; "sanctions"?: Records["CPublishedFile_SanctionPublishedFile_Request.Sanction"][] }
+  "CPublishedFile_SanctionPublishedFile_Request.Sanction": { "sanction"?: Records["EContentModerationSanction"]; "days"?: number; "escalate_to"?: Records["EContentModeratorLevel"] }
+  "CPublishedFile_SanctionPublishedFile_Response": { "force_unbanned"?: boolean }
   "CPublishedFile_SetCollectionChildren_Request": { "appid"?: number; "publishedfileid"?: string; "children"?: string[] }
   "CPublishedFile_SetCollectionChildren_Response": Record<string,never>
+  "CPublishedFile_SetPlaytimeForControllerConfigs_Request": { "appid"?: number; "controller_config_usage"?: Records["CPublishedFile_SetPlaytimeForControllerConfigs_Request.ControllerConfigUsage"][] }
+  "CPublishedFile_SetPlaytimeForControllerConfigs_Request.ControllerConfigUsage": { "publishedfileid"?: string; "seconds_active"?: number }
+  "CPublishedFile_SetPlaytimeForControllerConfigs_Response": Record<string,never>
   "CPublishedFile_SetSubscriptionListFromCollection_Request": { "appid"?: number; "list_type"?: number; "publishedfileid"?: string; "add_only"?: boolean }
   "CPublishedFile_SetSubscriptionListFromCollection_Response": Record<string,never>
   "CPublishedFile_StartPlaytimeTracking_Request": { "appid"?: number; "publishedfileids"?: string[] }
@@ -1027,10 +1189,37 @@ export interface Records {
   "CQueuedMatchmakingGameHost_SubmitPlayerResult_Response": Record<string,never>
   "CQueuedMatchmaking_SearchForGame_Request": { "appid"?: number; "action"?: Records["EGameSearchAction"]; "params"?: Records["GameSearchParam"][]; "player_min"?: number; "player_max"?: number; "steamidlobby"?: string; "searchid"?: string }
   "CQueuedMatchmaking_SearchForGame_Response": { "gamesearchresult"?: Records["EGameSearchResult"]; "searchid"?: string; "seconds_time_estimate"?: number; "poll_frequency"?: number; "count_searching"?: number; "players_in_match"?: number; "players_accepted"?: number; "connect_string"?: string; "steamidhost"?: string; "rtime_match_made"?: number; "rtime_now"?: number; "steamid_canceled_search"?: string }
+  "CRemoteClient_AllocateSDR_Request": { "appid"?: number }
+  "CRemoteClient_AllocateSDR_Response": Record<string,never>
   "CRemoteClient_ClientDetails": { "remote_client_id"?: string; "device_details"?: Records["CRemoteClient_DeviceDetails"]; "last_seen"?: string; "city"?: string; "state"?: string; "country"?: string; "is_online"?: boolean }
+  "CRemoteClient_CreateRemotePlayTogetherInvitation_Request": { "appid"?: number; "launch_parameters"?: string }
+  "CRemoteClient_CreateRemotePlayTogetherInvitation_Response": { "invitation_code"?: string }
+  "CRemoteClient_DeleteRemotePlayTogetherInvitation_Request": { "invitation_code"?: string }
+  "CRemoteClient_DeleteRemotePlayTogetherInvitation_Response": Record<string,never>
   "CRemoteClient_DeviceDetails": { "device_friendly_name"?: string; "os_type"?: number; "gaming_device_type"?: number }
+  "CRemoteClient_DisableSteamBroadcast_Notification": Record<string,never>
+  "CRemoteClient_EnableSteamBroadcast_Notification": Record<string,never>
   "CRemoteClient_GetRecentClients_Request": Record<string,never>
   "CRemoteClient_GetRecentClients_Response": { "clients"?: Records["CRemoteClient_ClientDetails"][] }
+  "CRemoteClient_MarkTaskComplete_Request": { "remote_client_id"?: string; "task_id"?: string; "content_id"?: string }
+  "CRemoteClient_MarkTaskComplete_Response": Record<string,never>
+  "CRemoteClient_Online_Notification": { "steamid"?: string; "remote_client_id"?: string; "device_details"?: Records["CRemoteClient_DeviceDetails"] }
+  "CRemoteClient_RegisterStatusUpdate_Notification": { "steamid"?: string; "device_id"?: string; "disable_polling"?: boolean }
+  "CRemoteClient_RemotePacket_Notification": { "steamid"?: string }
+  "CRemoteClient_SteamBroadcast_Notification": { "steamid"?: string; "clientid"?: string }
+  "CRemoteClient_SteamToSteam_Notification": { "steamid"?: string; "src_clientid"?: string; "dst_clientid"?: string }
+  "CRemoteClient_Task": { "type"?: Records["ECLientTaskListType"]; "task_id"?: string; "url"?: string; "file_id"?: string }
+  "CRemoteClient_TaskList_Notification": { "remote_client_id"?: string; "tasklist"?: Records["CRemoteClient_Task"][] }
+  "CRemoteClient_UnregisterStatusUpdate_Notification": { "steamid"?: string }
+  "CRemotePlayTogether_Notification": { "steamid"?: string; "group_updated"?: Records["CRemotePlayTogether_Notification.GroupUpdated"] }
+  "CRemotePlayTogether_Notification.ControllerSlot": { "slotid"?: number; "player"?: Records["CRemotePlayTogether_Notification.Player"]; "controller_type"?: number }
+  "CRemotePlayTogether_Notification.ControllerSlot_obsolete": { "slotid"?: number; "steamid"?: string }
+  "CRemotePlayTogether_Notification.GroupUpdated": { "host_steamid"?: string; "host_clientid"?: string; "players_obsolete"?: string[]; "host_gameid"?: string; "controller_slots_obsolete"?: Records["CRemotePlayTogether_Notification.ControllerSlot_obsolete"][]; "has_new_players"?: boolean; "player_slots"?: Records["CRemotePlayTogether_Notification.Player"][]; "controller_slots"?: Records["CRemotePlayTogether_Notification.ControllerSlot"][] }
+  "CRemotePlayTogether_Notification.Player": { "steamid"?: string; "guestid"?: number; "avatar_hash"?: string; "keyboard_enabled"?: boolean; "mouse_enabled"?: boolean; "controller_enabled"?: boolean }
+  "CRemotePlay_SessionStarted_Request": { "host_account_id"?: number; "client_account_id"?: number; "appid"?: number; "device_form_factor"?: number; "remote_play_together"?: boolean; "guest_session"?: boolean }
+  "CRemotePlay_SessionStarted_Response": { "record_id"?: string }
+  "CRemotePlay_SessionStopped_Notification": { "record_id"?: string; "used_x264"?: boolean; "used_h264"?: boolean; "used_hevc"?: boolean }
+  "CReservationPositionMessage": { "edistributor"?: number; "product_identifier"?: string; "start_queue_position"?: number; "rtime_estimated_notification"?: number; "localization_token"?: string; "accountid"?: number; "rtime_created"?: number }
   "CSeasonPass": { "appid"?: number; "milestones"?: Records["CSeasonPassMilestone"][] }
   "CSeasonPassDateAndDisplay": { "rtime"?: number; "coming_soon_display_type"?: string }
   "CSeasonPassMilestone": { "milestone_id"?: number; "title"?: Records["CLocalizationToken"][]; "appid"?: number; "event_gid"?: string; "dates"?: Records["CSeasonPassDateAndDisplay"][]; "shipped"?: boolean; "rtime_complete"?: number; "milestone_desc"?: Records["CLocalizationToken"][]; "image"?: Records["CLocalizationToken"][]; "backfilled_release"?: boolean; "coming_soon_appid"?: number }
@@ -1040,6 +1229,29 @@ export interface Records {
   "CShader_GetShaderReportingCadence_Response": { "rereport_time_threshold"?: string; "percent_to_rereport"?: number }
   "CShader_GetStaleBucket_Request": { "gpu_desc"?: string; "driver_desc"?: string }
   "CShader_GetStaleBucket_Response": { "bucketid"?: string; "appid"?: number; "manifestid"?: string; "gpu_desc"?: string; "driver_desc"?: string; "depot_encryption_key"?: string }
+  "CShader_RegisterShader_Request": { "appid"?: number; "gpu_desc"?: string; "driver_desc"?: string; "shaders"?: Records["CShader_RegisterShader_Request.Shader"][] }
+  "CShader_RegisterShader_Request.Shader": { "cache_key_sha"?: string; "shader_code_sha"?: string }
+  "CShader_RegisterShader_Response": { "requested_codeids"?: number[] }
+  "CShader_ReportBucketProcessingComplete_Request": { "appid"?: number; "gpu_desc"?: string; "driver_desc"?: string }
+  "CShader_ReportBucketProcessingComplete_Response": Record<string,never>
+  "CShader_ReportExternalBuild_Request": { "appid"?: number; "gpu_desc"?: string; "driver_desc"?: string; "manifestid"?: string; "source_gpu_desc"?: string; "source_driver_desc"?: string; "depotsize"?: string }
+  "CShader_ReportExternalBuild_Response": Record<string,never>
+  "CShader_SendShader_Request": { "appid"?: number; "shaders"?: Records["CShader_SendShader_Request.ShaderCode"][] }
+  "CShader_SendShader_Request.ShaderCode": { "shader_code_sha"?: string; "shader_code"?: string }
+  "CShader_SendShader_Response": Record<string,never>
+  "CSiteLicense_ClientGetAvailableSeats_Request": { "steamid"?: string; "instanceid"?: string; "appid"?: number }
+  "CSiteLicense_ClientGetAvailableSeats_Response": { "available_seats"?: number }
+  "CSiteLicense_ClientSeatCheckout_Notification": { "appid"?: number; "eresult"?: number }
+  "CSiteLicense_ClientSeatCheckout_Request": { "steamid"?: string; "instanceid"?: string; "appid"?: number }
+  "CSiteLicense_ClientSeatCheckout_Response": Record<string,never>
+  "CSiteLicense_InitiateAssociation_Request": { "site_steamid"?: string; "site_instanceid"?: string; "client_local_ip"?: number }
+  "CSiteLicense_InitiateAssociation_Response": { "site_name"?: string; "has_parental_restrictions"?: boolean }
+  "CSiteLicense_LCSAssociateUser_Request": { "steamid"?: string; "local_ip"?: number; "instanceid"?: string; "machine_name"?: string }
+  "CSiteLicense_LCSAssociateUser_Response": Record<string,never>
+  "CSiteLicense_LCSAuthenticate_Request": { "instanceid"?: string }
+  "CSiteLicense_LCSAuthenticate_Response": { "site_id"?: string; "site_name"?: string; "new_session"?: boolean; "no_site_licenses"?: boolean }
+  "CSiteManagerClient_IncomingClient_Request": { "site_instanceid"?: string; "client_steamid"?: string; "client_local_ip"?: number }
+  "CSiteManagerClient_IncomingClient_Response": Record<string,never>
   "CSteamDeckCompatibility_SetFeedback_Request": { "appid"?: number; "feedback"?: Records["ESteamDeckCompatibilityFeedback"]; "feedback_details"?: number }
   "CSteamDeckCompatibility_SetFeedback_Response": Record<string,never>
   "CSteamDeckCompatibility_ShouldPrompt_Request": { "appid"?: number }
@@ -1157,6 +1369,10 @@ export interface Records {
   "CStorePageFilter.ContentHubFilter.OptInInfo": { "name"?: string; "optin_tagid"?: number; "prune_tagid"?: number; "optin_only"?: boolean }
   "CStorePageFilter.SalePageFilter": { "sale_tagid"?: number; "creator_clan_account_id"?: number }
   "CStorePageFilter.StoreFilter": { "filter_json"?: string; "cache_key"?: string }
+  "CStore_DeleteReservationPositionMessage_Request": { "edistributor"?: number; "product_identifier"?: string; "start_queue_position"?: number }
+  "CStore_DeleteReservationPositionMessage_Response": Record<string,never>
+  "CStore_GetAllReservationPositionMessages_Request": Record<string,never>
+  "CStore_GetAllReservationPositionMessages_Response": { "settings"?: Records["CReservationPositionMessage"][] }
   "CStore_GetDiscoveryQueueSettings_Request": { "queue_type"?: Records["EStoreDiscoveryQueueType"]; "store_page_filter"?: Records["CStorePageFilter"] }
   "CStore_GetDiscoveryQueueSettings_Response": { "country_code"?: string; "settings"?: Records["CStoreDiscoveryQueueSettings"] }
   "CStore_GetDiscoveryQueueSkippedApps_Request": { "steamid"?: string; "queue_type"?: Records["EStoreDiscoveryQueueType"]; "store_page_filter"?: Records["CStorePageFilter"] }
@@ -1189,29 +1405,61 @@ export interface Records {
   "CStore_GetUserGameInterestState_Response.InQueue": { "type"?: Records["EStoreDiscoveryQueueType"]; "skipped"?: boolean; "items_remaining"?: number; "next_appid"?: number; "experimental_cohort"?: number }
   "CStore_GetWishlistDemoEmailStatus_Request": { "appid"?: number; "demo_appid"?: number; "allow_late_firing"?: boolean }
   "CStore_GetWishlistDemoEmailStatus_Response": { "can_fire"?: boolean; "time_staged"?: number; "demo_release_date"?: number }
+  "CStore_MigratePartnerLinkTracking_Notification": { "accountid"?: number; "browserid"?: string; "backfill_source"?: Records["EPartnerLinkTrackingBackfillSource"] }
+  "CStore_PurchaseReceiptInfo": { "transactionid"?: string; "packageid"?: number; "purchase_status"?: number; "result_detail"?: number; "transaction_time"?: number; "payment_method"?: number; "base_price"?: string; "total_discount"?: string; "tax"?: string; "shipping"?: string; "currency_code"?: number; "country_code"?: string; "error_headline"?: string; "error_string"?: string; "error_link_text"?: string; "error_link_url"?: string; "error_appid"?: number; "line_items"?: Records["CStore_PurchaseReceiptInfo.LineItem"][] }
+  "CStore_PurchaseReceiptInfo.LineItem": { "packageid"?: number; "appid"?: number; "line_item_description"?: string }
+  "CStore_QueueWishlistDemoEmailToFire_Request": { "appid"?: number; "demo_appid"?: number; "allow_late_firing"?: boolean }
+  "CStore_QueueWishlistDemoEmailToFire_Response": Record<string,never>
+  "CStore_RegisterCDKey_Request": { "activation_code"?: string; "purchase_platform"?: number; "is_request_from_client"?: boolean }
+  "CStore_RegisterCDKey_Response": { "purchase_result_details"?: number; "purchase_receipt_info"?: Records["CStore_PurchaseReceiptInfo"] }
+  "CStore_ReloadAllReservationPositionMessages_Notification": Record<string,never>
   "CStore_ReportApp_Request": { "appid"?: number; "report_type"?: Records["EAppReportType"]; "report"?: string }
   "CStore_ReportApp_Response": Record<string,never>
+  "CStore_SetReservationPositionMessage_Request": { "settings"?: Records["CReservationPositionMessage"][] }
+  "CStore_SetReservationPositionMessage_Response": Record<string,never>
   "CStore_SkipDiscoveryQueueItem_Request": { "queue_type"?: Records["EStoreDiscoveryQueueType"]; "appid"?: number; "store_page_filter"?: Records["CStorePageFilter"] }
   "CStore_SkipDiscoveryQueueItem_Response": Record<string,never>
   "CStore_StorePreferencesChanged_Notification": { "preferences"?: Records["CStore_UserPreferences"]; "tag_preferences"?: Records["CStore_UserTagPreferences"]; "content_descriptor_preferences"?: Records["UserContentDescriptorPreferences"] }
+  "CStore_UpdatePackageReservations_Request": { "packages_to_reserve"?: number[]; "packages_to_unreserve"?: number[]; "country_code"?: string }
+  "CStore_UpdatePackageReservations_Response": { "reservation_status"?: Records["CPackageReservationStatus"][] }
   "CStore_UserPreferences": { "primary_language"?: number; "secondary_languages"?: string; "platform_windows"?: boolean; "platform_mac"?: boolean; "platform_linux"?: boolean; "timestamp_updated"?: number; "hide_store_broadcast"?: boolean; "review_score_preference"?: Records["EUserReviewScorePreference"]; "timestamp_content_descriptor_preferences_updated"?: number; "provide_deck_feedback"?: Records["EProvideDeckFeedbackPreference"]; "additional_languages"?: string; "game_frame_rate_reporting"?: Records["EGameFrameRateReportingPreference"]; "disable_microtrailers"?: boolean; "disable_animated_marketing"?: boolean }
   "CStore_UserTagPreferences": { "tags_to_exclude"?: Records["CStore_UserTagPreferences.Tag"][] }
   "CStore_UserTagPreferences.Tag": { "tagid"?: number; "name"?: string; "timestamp_added"?: number }
   "CTimedTrial_GetTimeRemaining_Request": { "appid"?: number }
   "CTimedTrial_GetTimeRemaining_Response": { "seconds_played"?: number; "seconds_allowed"?: number; "packageid"?: number; "mastersub_appid"?: number }
+  "CTimedTrial_RecordPlaytime_Request": { "appid"?: number; "seconds_played"?: number }
+  "CTimedTrial_RecordPlaytime_Response": { "seconds_played"?: number; "seconds_allowed"?: number }
+  "CTwoFactor_Status_Request": { "steamid"?: string; "include"?: Records["ETwoFactorStatusFieldFlag"] }
+  "CTwoFactor_Status_Response": { "state"?: number; "inactivation_reason"?: number; "authenticator_type"?: number; "authenticator_allowed"?: boolean; "steamguard_scheme"?: number; "email_validated"?: boolean; "time_created"?: number; "revocation_attempts_remaining"?: number; "classified_agent"?: string; "allow_external_authenticator"?: boolean; "time_transferred"?: number; "version"?: number }
+  "CTwoFactor_Time_Request": { "sender_time"?: string }
+  "CTwoFactor_Time_Response": { "server_time"?: string; "skew_tolerance_seconds"?: string; "large_time_jink"?: string; "probe_frequency_seconds"?: number; "adjusted_time_probe_frequency_seconds"?: number; "hint_probe_frequency_seconds"?: number; "sync_timeout"?: number; "try_again_seconds"?: number; "max_attempts"?: number }
   "CUserAccount_CancelLicenseForApp_Request": { "appid"?: number }
   "CUserAccount_CancelLicenseForApp_Response": Record<string,never>
+  "CUserAccount_CreateFriendInviteToken_Request": { "invite_limit"?: number; "invite_duration"?: number; "invite_note"?: string }
+  "CUserAccount_CreateFriendInviteToken_Response": { "invite_token"?: string; "invite_limit"?: string; "invite_duration"?: string; "time_created"?: number; "valid"?: boolean }
   "CUserAccount_GetAccountLinkStatus_Request": Record<string,never>
   "CUserAccount_GetAccountLinkStatus_Response": { "pwid"?: number; "identity_verification"?: number; "performed_age_verification"?: boolean }
   "CUserAccount_GetAvailableValveDiscountPromotions_Request": { "country_code"?: string }
   "CUserAccount_GetAvailableValveDiscountPromotions_Response": { "promotions"?: Records["CUserAccount_GetAvailableValveDiscountPromotions_Response.ValveDiscountPromotionDetails"][] }
   "CUserAccount_GetAvailableValveDiscountPromotions_Response.ValveDiscountPromotionDetails": { "promotionid"?: number; "promotion_description"?: string; "minimum_cart_amount"?: string; "minimum_cart_amount_for_display"?: string; "discount_amount"?: string; "currency_code"?: number; "available_use_count"?: number; "promotional_discount_type"?: number; "loyalty_reward_id"?: number; "localized_name_token"?: string; "max_use_count"?: number }
   "CUserAccount_GetClientWalletDetails_Request": { "include_balance_in_usd"?: boolean; "wallet_region"?: number; "include_formatted_balance"?: boolean }
+  "CUserAccount_GetFriendInviteTokens_Request": Record<string,never>
+  "CUserAccount_GetFriendInviteTokens_Response": { "tokens"?: Records["CUserAccount_CreateFriendInviteToken_Response"][] }
+  "CUserAccount_GetOptOutEmailOptions_Request": Record<string,never>
+  "CUserAccount_GetOptOutEmailOptions_Response": { "email"?: string; "opt_out_all"?: boolean; "opt_out_wishlist_sales"?: boolean; "opt_out_seasonal_promo"?: boolean; "opt_out_wishlist_releases"?: boolean; "opt_out_greenlight_releases"?: boolean; "opt_out_curator_connect"?: boolean; "opt_out_creator_home_releases"?: boolean; "opt_out_in_library_events"?: boolean; "per_app_opt_outs"?: Records["CPerAppEmailOptions"][]; "per_clan_opt_outs"?: Records["CPerClanEmailOptions"][]; "opt_out_loyalty_awards_received"?: boolean; "opt_out_partner_messages"?: boolean; "opt_out_year_in_review"?: boolean; "opt_out_wishlist_demo_releases"?: boolean; "opt_out_creator_home_demo_releases"?: boolean; "opt_out_next_fest_starts"?: boolean; "opt_out_theme_sale_starts"?: boolean; "opt_out_season_pass_ship"?: boolean; "opt_out_roadmap_ship"?: boolean; "is_self"?: boolean }
   "CUserAccount_GetUserCountry_Request": { "steamid"?: string }
   "CUserAccount_GetUserCountry_Response": { "country"?: string }
   "CUserAccount_GetWalletDetails_Response": { "has_wallet"?: boolean; "user_country_code"?: string; "wallet_country_code"?: string; "wallet_state"?: string; "balance"?: string; "delayed_balance"?: string; "currency_code"?: number; "time_most_recent_txn"?: number; "most_recent_txnid"?: string; "balance_in_usd"?: string; "delayed_balance_in_usd"?: string; "has_wallet_in_other_regions"?: boolean; "other_regions"?: number[]; "formatted_balance"?: string; "formatted_delayed_balance"?: string; "delayed_balance_available_min_time"?: number; "delayed_balance_available_max_time"?: number; "delayed_balance_newest_source"?: number }
+  "CUserAccount_RedeemFriendInviteToken_Request": { "steamid"?: string; "invite_token"?: string }
+  "CUserAccount_RedeemFriendInviteToken_Response": Record<string,never>
   "CUserAccount_RegisterCompatTool_Request": { "compat_tool"?: number }
   "CUserAccount_RegisterCompatTool_Response": Record<string,never>
+  "CUserAccount_RevokeFriendInviteToken_Request": { "invite_token"?: string }
+  "CUserAccount_RevokeFriendInviteToken_Response": Record<string,never>
+  "CUserAccount_SetOptOutEmailOptions_Request": { "opt_out_all"?: boolean; "opt_out_wishlist_sales"?: boolean; "opt_out_seasonal_promo"?: boolean; "opt_out_wishlist_releases"?: boolean; "opt_out_greenlight_releases"?: boolean; "opt_out_curator_connect"?: boolean; "opt_out_creator_home_releases"?: boolean; "opt_out_in_library_events"?: boolean; "per_app_opt_outs"?: Records["CPerAppEmailOptions"][]; "per_clan_opt_outs"?: Records["CPerClanEmailOptions"][]; "opt_out_loyalty_awards_received"?: boolean; "opt_out_partner_messages"?: boolean; "opt_out_year_in_review"?: boolean; "opt_out_wishlist_demo_releases"?: boolean; "opt_out_creator_home_demo_releases"?: boolean; "opt_out_next_fest_starts"?: boolean; "opt_out_theme_sale_starts"?: boolean; "opt_out_season_pass_ship"?: boolean; "opt_out_roadmap_ship"?: boolean }
+  "CUserAccount_SetOptOutEmailOptions_Response": Record<string,never>
+  "CUserAccount_ViewFriendInviteToken_Request": { "steamid"?: string; "invite_token"?: string }
+  "CUserAccount_ViewFriendInviteToken_Response": { "valid"?: boolean; "steamid"?: string; "invite_duration"?: string }
   "CUserChatRoomGroupState": { "chat_group_id"?: string; "time_joined"?: number; "user_chat_room_state"?: Records["CUserChatRoomState"][]; "desktop_notification_level"?: Records["EChatRoomNotificationLevel"]; "mobile_notification_level"?: Records["EChatRoomNotificationLevel"]; "time_last_group_ack"?: number; "unread_indicator_muted"?: boolean; "direct_messages_allowed"?: boolean }
   "CUserChatRoomState": { "chat_id"?: string; "time_joined"?: number; "time_last_ack"?: number; "desktop_notification_level"?: Records["EChatRoomNotificationLevel"]; "mobile_notification_level"?: Records["EChatRoomNotificationLevel"]; "time_last_mention"?: number; "unread_indicator_muted"?: boolean; "time_first_unread"?: number }
   "CValveHWSurvey_GetSurveySchedule_Request": { "surveydatetoken"?: string; "surveydatetokenversion"?: string }
@@ -1240,13 +1488,22 @@ export interface Records {
   "ChatRoomClient_NotifyChatRoomDisconnect_Notification": { "chat_group_ids"?: string[] }
   "ClientCloudFileUploadBlockDetails": { "url_host"?: string; "url_path"?: string; "use_https"?: boolean; "http_method"?: number; "request_headers"?: Records["ClientCloudFileUploadBlockDetails.HTTPHeaders"][]; "block_offset"?: string; "block_length"?: number; "explicit_body_data"?: string; "may_parallelize"?: boolean }
   "ClientCloudFileUploadBlockDetails.HTTPHeaders": { "name"?: string; "value"?: string }
+  "CommentClassification": { "explicit"?: boolean; "adult"?: boolean; "toxic"?: boolean; "spam"?: boolean; "malicious"?: boolean; "commercial"?: boolean }
+  "DetectedAppContent": { "app_id"?: number; "depot_id"?: number; "detected_content"?: number }
   "EAchievementProgressType": 0 | 1 | 2
   "EAgencyRating": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 60 | 61 | 62 | 63 | 64 | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 100 | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | 109 | 120 | 121 | 122 | 123 | 124 | 125 | 126 | 127 | 140 | 141 | 142 | 143 | 144 | 160 | 161 | 162 | 163 | 164 | 165 | 166 | 180 | 181 | 182 | 183 | 184 | 185 | 186 | 200 | 201 | 220 | 221 | 222 | 223 | 224 | 225 | 226 | 240 | 241 | 242 | 243 | 244 | 260 | 261 | 262 | 263 | 264 | 280 | 281 | 282 | 283 | 284 | 285 | 300 | 301 | 302 | 303 | 304 | 320 | 321 | 322 | 323 | 324 | 325 | 326 | 327 | 328 | 329 | 340 | 341 | 342 | 343 | 344 | 360 | 361 | 362
+  "EAgreementType": -1 | 0 | 1
+  "EAppContentDetectionType": 0 | 1 | 2
   "EAppReportType": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14
   "EAssetPropertyType": 0 | 1 | 2 | 3 | 4
+  "EAuthTokenPlatformType": 0 | 1 | 2 | 3 | 4
+  "EAuthTokenState": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 99
+  "EAuthenticationType": 0 | 1 | 2 | 3 | 4
   "EBanContentCheckResult": 0 | 1 | 2 | 5 | 30 | 50 | 75 | 100
+  "EBroadcastChatPermission": 0 | 1
   "EBroadcastImageType": 0 | 1 | 2 | 3 | 4 | 5 | 6
   "EBroadcastWatchLocation": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15
+  "ECLientTaskListType": 1
   "EChatRoomGroupRank": 0 | 10 | 15 | 20 | 30 | 40 | 50 | 99
   "EChatRoomJoinState": 0 | 1 | 2 | 99
   "EChatRoomMemberStateChange": 0 | 1 | 2 | 3 | 4 | 7 | 8 | 9 | 10 | 12
@@ -1262,11 +1519,15 @@ export interface Records {
   "ECloudPendingRemoteOperation": 0 | 1 | 2 | 3 | 4
   "ECloudStoragePersistState": 0 | 1 | 2
   "ECommentDeleteReason": 0 | 1 | 2 | 3 | 4 | 5 | 6
+  "ECommentReportAction": 0 | 1 | 2 | 3 | 4 | 5
   "ECommentThreadType": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21
   "ECommunityItemClass": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17
   "EContentDescriptorID": 1 | 2 | 3 | 4 | 5 | 6
   "EContentHubDiscountFilterType": 0 | 1 | 2
+  "EContentModerationSanction": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14
+  "EContentModeratorLevel": 0 | 1 | 10 | 11
   "EContentReportReason": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71
+  "EContentReportResolution": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17
   "EContentReportSubjectType": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
   "EDLCHighlightReason": 0 | 1 | 2 | 3 | 4 | 5
   "EFamilyGroupChangeLogType": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25
@@ -1284,6 +1545,7 @@ export interface Records {
   "EMMSLobbyStatus": 0 | 1 | 2 | 3
   "EMarketingMessageAssociationType": 0 | 1 | 2 | 3 | 4 | 5
   "EMarketingMessageClickLocation": 0 | 1 | 2 | 3 | 4 | 5 | 6
+  "EMarketingMessageLookupType": 0 | 1 | 2 | 3 | 4 | 5
   "EMarketingMessageTemplateType": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
   "EMarketingMessageType": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17
   "EMarketingMessageVisibility": 1 | 2 | 3
@@ -1291,6 +1553,7 @@ export interface Records {
   "ENewSteamAnnouncementState": 0 | 1 | 2 | 3
   "ENotificationSetting": 0 | 1 | 2
   "EPartnerEventDisplayLocation": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
+  "EPartnerLinkTrackingBackfillSource": 0 | 1 | 2 | 3
   "EPlaytestStatus": 0 | 1 | 2 | 3 | 4
   "EProfileCustomizationStyle": 0 | 1 | 2 | 3 | 4 | 5
   "EProfileCustomizationType": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24
@@ -1305,6 +1568,7 @@ export interface Records {
   "EQueryFilesSpecialFilter": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
   "ERatingAgency": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19
   "ERatingDescriptorImage": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+  "EResolutionAutomation": 0 | 1 | 2 | 3
   "EScreenshotCategory": 0 | 1 | 2 | 3 | 4
   "ESharedLibraryExcludeReason": 0 | 1 | 2 | 3 | 4 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30
   "ESteamDeckCompatibilityCategory": 0 | 1 | 2 | 3
@@ -1325,6 +1589,7 @@ export interface Records {
   "EStoreLinkType": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25
   "ETextFilterSetting": 0 | 1 | 2 | 3
   "ETrailerCategory": 0 | 1 | 2 | 3 | 4 | 5 | 6
+  "ETwoFactorStatusFieldFlag": 0 | 1
   "EUserReviewScore": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
   "EUserReviewScorePreference": 0 | 1 | 2
   "EValveIndexComponent": 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
@@ -1338,13 +1603,19 @@ export interface Records {
   "GamePerformanceSettings": { "setting"?: Records["GamePerformanceSettings.EGamePerformanceSetting"]; "game_resolution_width"?: number; "game_resolution_height"?: number }
   "GamePerformanceSettings.EGamePerformanceSetting": 0 | 1 | 2 | 3 | 4 | 5
   "GameSearchParam": { "key_name"?: string; "value"?: string[] }
+  "GameServerClient_QueryServerData_Request": Record<string,never>
+  "GameServerClient_QueryServerData_Response": { "ping_data"?: Records["CMsgGameServerPingQueryData"]; "players_data"?: Records["CMsgGameServerPlayersQueryData"]; "rules_data"?: Records["CMsgGameServerRulesQueryData"] }
   "GetBroadcastChannelEntry": { "broadcast_channel_id"?: string; "unique_name"?: string; "name"?: string; "appid"?: number; "viewers"?: string; "views"?: string; "thumbnail_url"?: string; "followers"?: string; "headline"?: string; "avatar_url"?: string; "broadcaster_steamid"?: string; "subscribers"?: string; "background_url"?: string; "is_featured"?: boolean; "is_disabled"?: boolean; "is_live"?: boolean; "language"?: string; "reports"?: number; "is_partnered"?: boolean }
   "LobbyMatchmakingLegacy_GetLobbyStatus_Request": { "app_id"?: number; "steamid_lobby"?: string; "claim_ownership"?: boolean; "claim_membership"?: boolean; "version_num"?: number }
   "LobbyMatchmakingLegacy_GetLobbyStatus_Response": { "app_id"?: number; "steamid_lobby"?: string; "lobby_status"?: Records["ELobbyStatus"] }
   "MMSKeyValuePair": { "name"?: string; "value"?: string }
+  "OpenSteamworksSessionCount": { "count": number }
+  "ParentalApp": { "appid"?: number; "is_allowed"?: boolean }
   "ParentalFeatureRequest": { "requestid"?: string; "family_groupid"?: string; "steamid"?: string; "features"?: number; "time_requested"?: number; "approved"?: boolean; "steamid_responder"?: string; "time_responded"?: number }
   "ParentalPlaytimeDay": { "allowed_time_windows"?: string; "allowed_daily_minutes"?: number }
   "ParentalPlaytimeRequest": { "requestid"?: string; "family_groupid"?: string; "steamid"?: string; "current_playtime_restrictions"?: Records["ParentalPlaytimeDay"]; "time_expires"?: number; "time_requested"?: number; "approved"?: boolean; "steamid_responder"?: string; "time_responded"?: number; "restrictions_approved"?: Records["ParentalTemporaryPlaytimeRestrictions"] }
+  "ParentalPlaytimeRestrictions": { "apply_playtime_restrictions"?: boolean; "playtime_days"?: Records["ParentalPlaytimeDay"][] }
+  "ParentalSettings": { "steamid"?: string; "applist_base_id"?: number; "applist_base_description"?: string; "applist_base"?: Records["ParentalApp"][]; "applist_custom"?: Records["ParentalApp"][]; "is_enabled"?: boolean; "enabled_features"?: number; "is_site_license_lock"?: boolean; "temporary_enabled_features"?: number; "rtime_temporary_feature_expiration"?: number; "playtime_restrictions"?: Records["ParentalPlaytimeRestrictions"]; "temporary_playtime_restrictions"?: Records["ParentalTemporaryPlaytimeRestrictions"]; "excluded_store_content_descriptors"?: number[]; "excluded_community_content_descriptors"?: number[]; "utility_appids"?: number[] }
   "ParentalTemporaryPlaytimeRestrictions": { "restrictions"?: Records["ParentalPlaytimeDay"]; "rtime_expires"?: number }
   "PerFriendPreferences": { "accountid"?: number; "nickname"?: string; "notifications_showingame"?: Records["ENotificationSetting"]; "notifications_showonline"?: Records["ENotificationSetting"]; "notifications_showmessages"?: Records["ENotificationSetting"]; "sounds_showingame"?: Records["ENotificationSetting"]; "sounds_showonline"?: Records["ENotificationSetting"]; "sounds_showmessages"?: Records["ENotificationSetting"]; "notifications_sendmobile"?: Records["ENotificationSetting"] }
   "PlayerFound": { "steamid"?: string; "action"?: Records["EGameSearchAction"]; "params"?: Records["GameSearchParam"][]; "team_number"?: number }
@@ -1454,6 +1725,7 @@ export interface ServiceInputs {
   "AccountHardware.GetSavedHardwareList": Records["CAccountHardware_GetSavedHardwareList_Request"]
   "AccountHardware.GetSteamDeckComponents": Records["CAccountHardware_GetSteamDeckComponents_Request"]
   "AccountHardware.ManageSavedHardware": Records["CAccountHardware_ManageSavedHardware_Request"]
+  "AccountHardware.QueryAccountsRegisteredToController": Records["CAccountHardware_QueryAccountsRegisteredToSerial_Request"]
   "AccountHardware.RegisterSteamController": Records["CAccountHardware_RegisterSteamController_Request"]
   "AccountHardware.RegisterSteamMachine": Records["CAccountHardware_RegisterSteamMachine_Request"]
   "AccountHardware.RegisterValveIndexComponent": Records["CAccountHardware_RegisterValveIndexComponent_Request"]
@@ -1463,6 +1735,9 @@ export interface ServiceInputs {
   "AccountHardware.UpdateControllerUsageReport": Records["CAccountHardware_UpdateControllerUsageReport_Request"]
   "AccountHardware.VRCompatibilityCheck": Records["CAccountHardware_VRCompatibilityCheck_Request"]
   "AccountHardwarePromotions.RedeemFramePromoPackage": Records["CAccountHardwarePromotions_RedeemFramePromoPackage_Request"]
+  "Authentication.EnumerateTokens": Records["CAuthentication_RefreshToken_Enumerate_Request"]
+  "Authentication.GetAuthSessionsForAccount": Records["CAuthentication_GetAuthSessionsForAccount_Request"]
+  "Broadcast.BeginBroadcastSession": Records["CBroadcast_BeginBroadcastSession_Request"]
   "Broadcast.EndBroadcastSession": Records["CBroadcast_EndBroadcastSession_Request"]
   "Broadcast.GetBroadcastChatInfo": Records["CBroadcast_GetBroadcastChatInfo_Request"]
   "Broadcast.GetBroadcastChatUserNames": Records["CBroadcast_GetBroadcastChatUserNames_Request"]
@@ -1472,6 +1747,7 @@ export interface ServiceInputs {
   "Broadcast.GetBroadcastViewerStats": Records["CBroadcast_GetBroadcastViewerStats_Request"]
   "Broadcast.GetBuildClipStatus": Records["CBroadcast_GetBuildClipStatus_Request"]
   "Broadcast.GetClipDetails": Records["CBroadcast_GetClipDetails_Request"]
+  "Broadcast.GetRTMPInfo": Records["CBroadcast_GetRTMPInfo_Request"]
   "Broadcast.HeartbeatBroadcast": Records["CBroadcast_HeartbeatBroadcast_Notification"]
   "Broadcast.InviteToBroadcast": Records["CBroadcast_InviteToBroadcast_Request"]
   "Broadcast.MuteBroadcastChatUser": Records["CBroadcast_MuteBroadcastChatUser_Request"]
@@ -1482,6 +1758,8 @@ export interface ServiceInputs {
   "Broadcast.RemoveUserChatText": Records["CBroadcast_RemoveUserChatText_Request"]
   "Broadcast.SendBroadcastStateToServer": Records["CBroadcast_SendBroadcastStateToServer_Request"]
   "Broadcast.SetClipDetails": Records["CBroadcast_SetClipDetails_Request"]
+  "Broadcast.SetRTMPInfo": Records["CBroadcast_SetRTMPInfo_Request"]
+  "Broadcast.StartBroadcastUpload": Records["CBroadcast_StartBroadcastUpload_Request"]
   "Broadcast.StartBuildClip": Records["CBroadcast_StartBuildClip_Request"]
   "Broadcast.StopWatchingBroadcast": Records["CBroadcast_StopWatchingBroadcast_Notification"]
   "Broadcast.UpdateChatMessageFlair": Records["CBroadcast_UpdateChatMessageFlair_Request"]
@@ -1535,6 +1813,7 @@ export interface ServiceInputs {
   "ChatRoom.ReorderRole": Records["CChatRoom_ReorderRole_Request"]
   "ChatRoom.ReplaceRoleActions": Records["CChatRoom_ReplaceRoleActions_Request"]
   "ChatRoom.ReportMessage": Records["CChatRoom_ReportMessage_Request"]
+  "ChatRoom.ResolveReport": Records["CChatRoom_ResolveReport_Request"]
   "ChatRoom.RevokeInviteToGroup": Records["CChatRoom_RevokeInvite_Request"]
   "ChatRoom.SaveChatRoomGroup": Records["CChatRoom_SaveChatRoomGroup_Request"]
   "ChatRoom.SearchMembers": Records["CChatRoom_SearchMembers_Request"]
@@ -1622,6 +1901,8 @@ export interface ServiceInputs {
   "Cloud.ClientDeleteFile": Records["CCloud_ClientDeleteFile_Request"]
   "Cloud.ClientFileDownload": Records["CCloud_ClientFileDownload_Request"]
   "Cloud.ClientGetAppQuotaUsage": Records["CCloud_ClientGetAppQuotaUsage_Request"]
+  "Cloud.ClientLogUploadCheck": Records["CCloud_ClientLogUploadCheck_Notification"]
+  "Cloud.ClientLogUploadComplete": Records["CCloud_ClientLogUploadComplete_Notification"]
   "Cloud.CommitHTTPUpload": Records["CCloud_CommitHTTPUpload_Request"]
   "Cloud.CommitUGCUpload": Records["CCloud_CommitUGCUpload_Request"]
   "Cloud.CompleteAppUploadBatch": Records["CCloud_CompleteAppUploadBatch_Notification"]
@@ -1639,6 +1920,7 @@ export interface ServiceInputs {
   "Cloud.SignalAppLaunchIntent": Records["CCloud_AppLaunchIntent_Request"]
   "Cloud.SuspendAppSession": Records["CCloud_AppSessionSuspend_Request"]
   "CloudGaming.GetTimeRemaining": Records["CCloudGaming_GetTimeRemaining_Request"]
+  "CommentModeration.UpdateCommentReportState": Records["CCommentModeration_UpdateCommentReportState_Request"]
   "Community.ClearSinglePartnerEventsAppPriority": Records["CCommunity_ClearSinglePartnerEventsAppPriority_Request"]
   "Community.ClearUserPartnerEventsAppPriorities": Records["CCommunity_ClearUserPartnerEventsAppPriorities_Request"]
   "Community.DeleteCommentFromThread": Records["CCommunity_DeleteCommentFromThread_Request"]
@@ -1648,6 +1930,8 @@ export interface ServiceInputs {
   "Community.GetAvatarHistory": Records["CCommunity_GetAvatarHistory_Request"]
   "Community.GetBestEventsForUser": Records["CCommunity_GetBestEventsForUser_Request"]
   "Community.GetClanAnnouncementVoteForUser": Records["CCommunity_GetClanAnnouncementVoteForUser_Request"]
+  "Community.GetClanCrowdInMetadata": Records["CCommunity_GetClanCrowdInMetadata_Request"]
+  "Community.GetClanEventCrowdInMetadata": Records["CCommunity_GetClanEventCrowdInMetadata_Request"]
   "Community.GetClanLocGroupImages": Records["CCommunity_GetClanLocGroupImages_Request"]
   "Community.GetClanMetadata": Records["CCommunity_GetClanMetadata_Request"]
   "Community.GetComment": Records["CCommunity_GetComment_Request"]
@@ -1663,22 +1947,41 @@ export interface ServiceInputs {
   "Community.PostCommentToThread": Records["CCommunity_PostCommentToThread_Request"]
   "Community.RateClanAnnouncement": Records["CCommunity_RateClanAnnouncement_Request"]
   "Community.RateCommentThread": Records["CCommunity_RateCommentThread_Request"]
+  "Community.SanctionComment": Records["CCommunity_SanctionComment_Request"]
+  "Community.SetRecommendationBotReviewStatus": Records["CCommunity_SetRecommendationBotReviewStatus_Request"]
   "Community.VerifyClanMembership": Records["CCommunity_VerifyClanMembership_Request"]
   "CommunityLinkFilter.GetLinkFilterHashPrefixes": Records["CCommunity_GetLinkFilterHashPrefixes_Request"]
   "CommunityLinkFilter.GetLinkFilterHashes": Records["CCommunity_GetLinkFilterHashes_Request"]
   "CommunityLinkFilter.GetLinkFilterListVersion": Records["CCommunity_GetLinkFilterListVersion_Request"]
+  "ContentBuilder.CommitAppBuild": Records["CContentBuilder_CommitAppBuild_Request"]
+  "ContentBuilder.FinishDepotUpload": Records["CContentBuilder_FinishDepotUpload_Request"]
+  "ContentBuilder.GetMissingDepotChunks": Records["CContentBuilder_GetMissingDepotChunks_Request"]
+  "ContentBuilder.InitDepotBuild": Records["CContentBuilder_InitDepotBuild_Request"]
+  "ContentBuilder.SignInstallScript": Records["CContentBuilder_SignInstallScript_Request"]
+  "ContentBuilder.StartDepotUpload": Records["CContentBuilder_StartDepotUpload_Request"]
+  "ContentServerDirectory.GetCDNAuthToken": Records["CContentServerDirectory_GetCDNAuthToken_Request"]
   "ContentServerDirectory.GetClientUpdateHosts": Records["CContentServerDirectory_GetClientUpdateHosts_Request"]
   "ContentServerDirectory.GetDepotPatchInfo": Records["CContentServerDirectory_GetDepotPatchInfo_Request"]
+  "ContentServerDirectory.GetManifestRequestCode": Records["CContentServerDirectory_GetManifestRequestCode_Request"]
+  "ContentServerDirectory.GetPeerContentInfo": Records["CContentServerDirectory_GetPeerContentInfo_Request"]
   "ContentServerDirectory.GetServersForSteamPipe": Records["CContentServerDirectory_GetServersForSteamPipe_Request"]
+  "ContentServerDirectory.RequestPeerContentServer": Records["CContentServerDirectory_RequestPeerContentServer_Request"]
+  "Credentials.GetCredentialChangeTimeDetails": Records["CCredentials_LastCredentialChangeTime_Request"]
+  "Credentials.GetSteamGuardDetails": Records["CCredentials_GetSteamGuardDetails_Request"]
   "DataPublisher.AddVRDeviceInfo": Records["CDataPublisher_AddVRDeviceInfo_Request"]
   "DataPublisher.ClientContentCorruptionReport": Records["CDataPublisher_ClientContentCorruptionReport_Notification"]
   "DataPublisher.ClientUpdateAppJobReport": Records["CDataPublisher_ClientUpdateAppJob_Notification"]
   "DataPublisher.GetVRDeviceInfo": Records["CDataPublisher_GetVRDeviceInfo_Request"]
   "DataPublisher.SetVRDeviceInfoAggregationReference": Records["CDataPublisher_SetVRDeviceInfoAggregationReference_Request"]
+  "DepotContentDetection.GetAllDetectedAppContent": Records["CDepotContentDetection_GetAllDetectedAppContent_Request"]
   "Econ.GetAssetClassInfo": Records["CEcon_GetAssetClassInfo_Request"]
   "Econ.GetAssetPropertySchema": Records["CEcon_GetAssetPropertySchema_Request"]
   "Econ.GetInventoryItemsWithDescriptions": Records["CEcon_GetInventoryItemsWithDescriptions_Request"]
+  "Econ.GetTradeOfferAccessToken": Records["CEcon_GetTradeOfferAccessToken_Request"]
+  "EconMarket.IsMarketplaceAllowed": Records["CEconMarket_IsMarketplaceAllowed_Request"]
   "FamilyGroups.CancelFamilyGroupInvite": Records["CFamilyGroups_CancelFamilyGroupInvite_Request"]
+  "FamilyGroups.ConfirmInviteToFamilyGroup": Records["CFamilyGroups_ConfirmInviteToFamilyGroup_Request"]
+  "FamilyGroups.ConfirmJoinFamilyGroup": Records["CFamilyGroups_ConfirmJoinFamilyGroup_Request"]
   "FamilyGroups.CreateFamilyGroup": Records["CFamilyGroups_CreateFamilyGroup_Request"]
   "FamilyGroups.DeleteFamilyGroup": Records["CFamilyGroups_DeleteFamilyGroup_Request"]
   "FamilyGroups.GetChangeLog": Records["CFamilyGroups_GetChangeLog_Request"]
@@ -1689,14 +1992,18 @@ export interface ServiceInputs {
   "FamilyGroups.GetPreferredLenders": Records["CFamilyGroups_GetPreferredLenders_Request"]
   "FamilyGroups.GetPurchaseRequests": Records["CFamilyGroups_GetPurchaseRequests_Request"]
   "FamilyGroups.GetSharedLibraryApps": Records["CFamilyGroups_GetSharedLibraryApps_Request"]
+  "FamilyGroups.GetUsersSharingDevice": Records["CFamilyGroups_GetUsersSharingDevice_Request"]
   "FamilyGroups.InviteToFamilyGroup": Records["CFamilyGroups_InviteToFamilyGroup_Request"]
   "FamilyGroups.JoinFamilyGroup": Records["CFamilyGroups_JoinFamilyGroup_Request"]
   "FamilyGroups.ModifyFamilyGroupDetails": Records["CFamilyGroups_ModifyFamilyGroupDetails_Request"]
   "FamilyGroups.RemoveFromFamilyGroup": Records["CFamilyGroups_RemoveFromFamilyGroup_Request"]
   "FamilyGroups.RequestPurchase": Records["CFamilyGroups_RequestPurchase_Request"]
   "FamilyGroups.ResendInvitationToFamilyGroup": Records["CFamilyGroups_ResendInvitationToFamilyGroup_Request"]
+  "FamilyGroups.RespondToRequestedPurchase": Records["CFamilyGroups_RespondToRequestedPurchase_Request"]
   "FamilyGroups.SetPreferredLender": Records["CFamilyGroups_SetPreferredLender_Request"]
   "FamilyGroups.UndeleteFamilyGroup": Records["CFamilyGroups_UndeleteFamilyGroup_Request"]
+  "FileVerification.SignatureCheck": Records["CFileVerification_SignatureCheck_Request"]
+  "FileVerification.SteamServiceCheck": Records["CFileVerification_SteamServiceCheck_Request"]
   "FovasVideo.ClientGetOPFSettings": Records["CFovasVideo_ClientGetOPFSettings_Request"]
   "FriendMessages.AckMessage": Records["CFriendMessages_AckMessage_Notification"]
   "FriendMessages.DismissSessionNotice": Records["CFriendMessages_DismissSessionNotice_Notification"]
@@ -1705,6 +2012,7 @@ export interface ServiceInputs {
   "FriendMessages.GetRecentMessages": Records["CFriendMessages_GetRecentMessages_Request"]
   "FriendMessages.IsInFriendsUIBeta": Records["CFriendMessages_IsInFriendsUIBeta_Request"]
   "FriendMessages.ReportMessage": Records["CFriendMessages_ReportMessage_Request"]
+  "FriendMessages.ResolveReport": Records["CFriendMessages_ResolveReport_Request"]
   "FriendMessages.SendMessage": Records["CFriendMessages_SendMessage_Request"]
   "FriendMessages.UpdateMessageReaction": Records["CFriendMessages_UpdateMessageReaction_Request"]
   "FriendsList.GetCategories": Records["CFriendsList_GetCategories_Request"]
@@ -1731,9 +2039,13 @@ export interface ServiceInputs {
   "GameServers.QueryByFakeIP": Records["CGameServers_QueryByFakeIP_Request"]
   "GameServers.QueryListedServer": Records["CGameServers_QueryListedServer_Request"]
   "GameServers.ReportServerPingReply": Records["CGameServers_ReportServerPingReply_Notification"]
+  "GameServers.RestrictPlayersToSteamClan": Records["CGameServers_RestrictPlayersToSteamClan_Request"]
   "Inventory.AddPromoItem": Records["CInventory_AddItem_Request"]
   "Inventory.CombineItemStacks": Records["CInventory_CombineItemStacks_Request"]
   "Inventory.ConsumeItem": Records["CInventory_ConsumeItem_Request"]
+  "Inventory.ConsumePlaytime": Records["CInventory_ConsumePlaytime_Request"]
+  "Inventory.DevGenerateItem": Records["CInventory_AddItem_Request"]
+  "Inventory.DevSetNextDrop": Records["CInventory_DevSetNextDrop_Request"]
   "Inventory.ExchangeItem": Records["CInventory_ExchangeItem_Request"]
   "Inventory.GetEligiblePromoItemDefIDs": Records["CInventory_GetEligiblePromoItemDefIDs_Request"]
   "Inventory.GetInventory": Records["CInventory_GetInventory_Request"]
@@ -1745,17 +2057,35 @@ export interface ServiceInputs {
   "Inventory.SafeModifyItems": Records["CInventory_ModifyItems_Request"]
   "Inventory.SplitItemStack": Records["CInventory_SplitItemStack_Request"]
   "LobbyMatchmakingLegacy.GetLobbyStatus": Records["LobbyMatchmakingLegacy_GetLobbyStatus_Request"]
+  "MarketingMessages.CreateMarketingMessage": Records["CMarketingMessages_CreateMarketingMessage_Request"]
+  "MarketingMessages.DeleteMarketingMessage": Records["CMarketingMessages_DeleteMarketingMessage_Request"]
   "MarketingMessages.DoesUserHavePendingMarketingMessages": Records["CMarketingMessages_DoesUserHavePendingMarketingMessages_Request"]
+  "MarketingMessages.FindMarketingMessages": Records["CMarketingMessages_FindMarketingMessages_Request"]
   "MarketingMessages.GetActiveMarketingMessages": Records["CMarketingMessages_GetActiveMarketingMessages_Request"]
   "MarketingMessages.GetDisplayMarketingMessage": Records["CMarketingMessages_GetDisplayMarketingMessage_Request"]
+  "MarketingMessages.GetDisplayMarketingMessageAdmin": Records["CMarketingMessages_GetDisplayMarketingMessage_Request"]
   "MarketingMessages.GetDisplayMarketingMessageForUser": Records["CMarketingMessages_GetDisplayMarketingMessage_Request"]
   "MarketingMessages.GetMarketingMessage": Records["CMarketingMessages_GetMarketingMessage_Request"]
+  "MarketingMessages.GetMarketingMessageClickedStats": Records["CMarketingMessages_GetMarketingMessageClickedStats_Request"]
+  "MarketingMessages.GetMarketingMessageViewerStats": Records["CMarketingMessages_GetMarketingMessageViewerStats_Request"]
   "MarketingMessages.GetMarketingMessagesForApps": Records["CMarketingMessage_GetMarketingMessagesForApps_Request"]
+  "MarketingMessages.GetMarketingMessagesForPartner": Records["CMarketingMessage_GetMarketingMessagesForPartner_Request"]
   "MarketingMessages.GetMarketingMessagesForUser": Records["CMarketingMessages_GetMarketingMessagesForUser_Request"]
+  "MarketingMessages.GetMarketingMessagesViewerRangeStats": Records["CMarketingMessages_GetMarketingMessagesViewerRangeStats_Request"]
+  "MarketingMessages.GetPartnerMessagePreview": Records["CMarketingMessages_GetPartnerMessagePreview_Request"]
+  "MarketingMessages.GetPartnerReadyToPublishMessages": Records["CMarketingMessages_GetPartnerReadyToPublishMessages_Request"]
   "MarketingMessages.GetPastMarketingMessages": Records["CMarketingMessages_GetPastMarketingMessages_Request"]
   "MarketingMessages.MarkMessageClicked": Records["CMarketingMessages_MarkMessageClicked_Notification"]
   "MarketingMessages.MarkMessageSeen": Records["CMarketingMessages_MarkMessageSeen_Notification"]
+  "MarketingMessages.PublishPartnerMessage": Records["CMarketingMessages_PartnerPublishMessage_Request"]
+  "MarketingMessages.UpdateMarketingMessage": Records["CMarketingMessages_UpdateMarketingMessage_Request"]
+  "Parental.ApproveFeatureAccess": Records["CParental_ApproveFeatureAccess_Request"]
+  "Parental.ApprovePlaytime": Records["CParental_ApprovePlaytime_Request"]
+  "Parental.GetParentalSettings": Records["CParental_GetParentalSettings_Request"]
   "Parental.GetRequests": Records["CParental_GetRequests_Request"]
+  "Parental.GetSignedParentalSettings": Records["CParental_GetSignedParentalSettings_Request"]
+  "Parental.LockClient": Records["CParental_LockClient_Request"]
+  "Parental.ReportPlaytimeAndNotify": Records["CParental_ReportPlaytimeAndNotify_Request"]
   "Parental.RequestFeatureAccess": Records["CParental_RequestFeatureAccess_Request"]
   "Parental.RequestPlaytime": Records["CParental_RequestPlaytime_Request"]
   "Parties.CancelReservation": Records["CParties_CancelReservation_Request"]
@@ -1764,6 +2094,18 @@ export interface ServiceInputs {
   "Parties.DestroyBeacon": Records["CParties_DestroyBeacon_Request"]
   "Parties.JoinParty": Records["CParties_JoinParty_Request"]
   "Parties.OnReservationCompleted": Records["CParties_OnReservationCompleted_Request"]
+  "PartnerApps.Download": Records["CPartnerApps_Download_Request"]
+  "PartnerApps.FindDRMUploads": Records["CPartnerApps_FindDRMUploads_Request"]
+  "PartnerApps.FinishUploadCEGUpload": Records["CPartnerApps_FinishUpload_Request"]
+  "PartnerApps.FinishUploadDRMUpload": Records["CPartnerApps_FinishUploadLegacyDRM_Request"]
+  "PartnerApps.FinishUploadDepotUpload": Records["CPartnerApps_FinishUploadDepot_Request"]
+  "PartnerApps.FinishUploadKVSign": Records["CPartnerApps_FinishUpload_Request"]
+  "PartnerApps.GetDepotBuildResult": Records["CPartnerApps_GetDepotBuildResult_Request"]
+  "PartnerApps.RequestCEGUploadToken": Records["CPartnerApps_RequestUploadToken_Request"]
+  "PartnerApps.RequestDRMUploadToken": Records["CPartnerApps_RequestUploadToken_Request"]
+  "PartnerApps.RequestDepotUploadToken": Records["CPartnerApps_RequestUploadToken_Request"]
+  "PartnerApps.RequestKVSignUploadToken": Records["CPartnerApps_RequestUploadToken_Request"]
+  "Player.AcceptSSA": Records["CPlayer_AcceptSSA_Request"]
   "Player.AddFriend": Records["CPlayer_AddFriend_Request"]
   "Player.ClientGetLastPlayedTimes": Records["CPlayer_GetLastPlayedTimes_Request"]
   "Player.DeletePostedStatus": Records["CPlayer_DeletePostedStatus_Request"]
@@ -1806,6 +2148,7 @@ export interface ServiceInputs {
   "Player.GetUserStats": Records["CPlayer_GetUserStats_Request"]
   "Player.IgnoreFriend": Records["CPlayer_IgnoreFriend_Request"]
   "Player.PostStatusToFriends": Records["CPlayer_PostStatusToFriends_Request"]
+  "Player.RecordDisconnectedPlaytime": Records["CPlayer_RecordDisconnectedPlaytime_Request"]
   "Player.RemoveFriend": Records["CPlayer_RemoveFriend_Request"]
   "Player.SetAnimatedAvatar": Records["CPlayer_SetAnimatedAvatar_Request"]
   "Player.SetAvatarFrame": Records["CPlayer_SetAvatarFrame_Request"]
@@ -1819,6 +2162,7 @@ export interface ServiceInputs {
   "Player.SetProfileTheme": Records["CPlayer_SetProfileTheme_Request"]
   "Player.SetSteamDeckKeyboardSkin": Records["CPlayer_SetSteamDeckKeyboardSkin_Request"]
   "Player.UpdateSteamAnnouncementLastRead": Records["CPlayer_UpdateSteamAnnouncementLastRead_Request"]
+  "PublishedFile.AcquitPublishedFile": Records["CPublishedFile_AcquitPublishedFile_Request"]
   "PublishedFile.AddAppRelationship": Records["CPublishedFile_AddAppRelationship_Request"]
   "PublishedFile.AddChild": Records["CPublishedFile_AddChild_Request"]
   "PublishedFile.AreFilesInSubscriptionList": Records["CPublishedFile_AreFilesInSubscriptionList_Request"]
@@ -1841,7 +2185,9 @@ export interface ServiceInputs {
   "PublishedFile.RefreshVotingQueue": Records["CPublishedFile_RefreshVotingQueue_Request"]
   "PublishedFile.RemoveAppRelationship": Records["CPublishedFile_RemoveAppRelationship_Request"]
   "PublishedFile.RemoveChild": Records["CPublishedFile_RemoveChild_Request"]
+  "PublishedFile.SanctionPublishedFile": Records["CPublishedFile_SanctionPublishedFile_Request"]
   "PublishedFile.SetCollectionChildren": Records["CPublishedFile_SetCollectionChildren_Request"]
+  "PublishedFile.SetPlaytimeForControllerConfigs": Records["CPublishedFile_SetPlaytimeForControllerConfigs_Request"]
   "PublishedFile.SetSubscriptionListFromCollection": Records["CPublishedFile_SetSubscriptionListFromCollection_Request"]
   "PublishedFile.StartPlaytimeTracking": Records["CPublishedFile_StartPlaytimeTracking_Request"]
   "PublishedFile.StopPlaytimeTracking": Records["CPublishedFile_StopPlaytimeTracking_Request"]
@@ -1855,10 +2201,27 @@ export interface ServiceInputs {
   "QueuedMatchmakingGameHost.EndGame": Records["CQueuedMatchmakingGameHost_EndGame_Request"]
   "QueuedMatchmakingGameHost.SearchForPlayers": Records["CQueuedMatchmakingGameHost_SearchForPlayers_Request"]
   "QueuedMatchmakingGameHost.SubmitPlayerResult": Records["CQueuedMatchmakingGameHost_SubmitPlayerResult_Request"]
+  "RemoteClient.AllocateSDR": Records["CRemoteClient_AllocateSDR_Request"]
+  "RemoteClient.CreateRemotePlayTogetherInvitation": Records["CRemoteClient_CreateRemotePlayTogetherInvitation_Request"]
+  "RemoteClient.DeleteRemotePlayTogetherInvitation": Records["CRemoteClient_DeleteRemotePlayTogetherInvitation_Request"]
   "RemoteClient.GetRecentClients": Records["CRemoteClient_GetRecentClients_Request"]
+  "RemoteClient.MarkTaskComplete": Records["CRemoteClient_MarkTaskComplete_Request"]
+  "RemoteClient.NotifyOnline": Records["CRemoteClient_Online_Notification"]
+  "RemoteClient.SendRemotePlaySessionStarted": Records["CRemotePlay_SessionStarted_Request"]
+  "RemoteClient.SendRemotePlaySessionStopped": Records["CRemotePlay_SessionStopped_Notification"]
+  "RemoteClient.SendRemotePlayTogetherPacket": Records["CRemotePlayTogether_Notification"]
   "Shader.GetBucketManifest": Records["CShader_GetBucketManifest_Request"]
   "Shader.GetShaderReportingCadence": Records["CShader_GetShaderReportingCadence_Request"]
   "Shader.GetStaleBucket": Records["CShader_GetStaleBucket_Request"]
+  "Shader.RegisterShader": Records["CShader_RegisterShader_Request"]
+  "Shader.ReportBucketProcessingComplete": Records["CShader_ReportBucketProcessingComplete_Request"]
+  "Shader.ReportExternalBuild": Records["CShader_ReportExternalBuild_Request"]
+  "Shader.SendShader": Records["CShader_SendShader_Request"]
+  "SiteLicense.ClientGetAvailableSeats": Records["CSiteLicense_ClientGetAvailableSeats_Request"]
+  "SiteLicense.ClientSeatCheckout": Records["CSiteLicense_ClientSeatCheckout_Request"]
+  "SiteLicense.InitiateAssociation": Records["CSiteLicense_InitiateAssociation_Request"]
+  "SiteLicense.LCSAssociateUser": Records["CSiteLicense_LCSAssociateUser_Request"]
+  "SiteLicense.LCSAuthenticate": Records["CSiteLicense_LCSAuthenticate_Request"]
   "SteamNotification.HideNotification": Records["CSteamNotification_HideNotification_Notification"]
   "SteamNotification.MarkNotificationsRead": Records["CSteamNotification_MarkNotificationsRead_Notification"]
   "SteamNotification.MarkNotificationsViewed": Records["CSteamNotification_MarkNotificationsViewed_Notification"]
@@ -1894,6 +2257,8 @@ export interface ServiceInputs {
   "SteamTV.SetBroadcastChannelProfile": Records["CSteamTV_SetBroadcastChannelProfile_Request"]
   "SteamTV.SetSteamTVUserSettings": Records["CSteamTV_SetSteamTVUserSettings_Request"]
   "SteamTV.SubscribeBroadcastChannel": Records["CSteamTV_SubscribeBroadcastChannel_Request"]
+  "Store.DeleteReservationPositionMessage": Records["CStore_DeleteReservationPositionMessage_Request"]
+  "Store.GetAllReservationPositionMessages": Records["CStore_GetAllReservationPositionMessages_Request"]
   "Store.GetDiscoveryQueue": Records["CStore_GetDiscoveryQueue_Request"]
   "Store.GetDiscoveryQueueSettings": Records["CStore_GetDiscoveryQueueSettings_Request"]
   "Store.GetDiscoveryQueueSkippedApps": Records["CStore_GetDiscoveryQueueSkippedApps_Request"]
@@ -1907,10 +2272,16 @@ export interface ServiceInputs {
   "Store.GetTrendingAppsAmongFriends": Records["CStore_GetTrendingAppsAmongFriends_Request"]
   "Store.GetUserGameInterestState": Records["CStore_GetUserGameInterestState_Request"]
   "Store.GetWishlistDemoEmailStatus": Records["CStore_GetWishlistDemoEmailStatus_Request"]
+  "Store.MigratePartnerLinkTracking": Records["CStore_MigratePartnerLinkTracking_Notification"]
+  "Store.QueueWishlistDemoEmailToFire": Records["CStore_QueueWishlistDemoEmailToFire_Request"]
+  "Store.RegisterCDKey": Records["CStore_RegisterCDKey_Request"]
+  "Store.ReloadAllReservationPositionMessages": Records["CStore_ReloadAllReservationPositionMessages_Notification"]
   "Store.ReportApp": Records["CStore_ReportApp_Request"]
   "Store.SetCompatibilityFeedback": Records["CSteamDeckCompatibility_SetFeedback_Request"]
+  "Store.SetReservationPositionMessage": Records["CStore_SetReservationPositionMessage_Request"]
   "Store.ShouldPromptForCompatibilityFeedback": Records["CSteamDeckCompatibility_ShouldPrompt_Request"]
   "Store.SkipDiscoveryQueueItem": Records["CStore_SkipDiscoveryQueueItem_Request"]
+  "Store.UpdatePackageReservations": Records["CStore_UpdatePackageReservations_Request"]
   "StoreBrowse.GetContentHubConfig": Records["CStoreBrowse_GetContentHubConfig_Request"]
   "StoreBrowse.GetDLCForApps": Records["CStoreBrowse_GetDLCForApps_Request"]
   "StoreBrowse.GetDLCForAppsSolr": Records["CStoreBrowse_GetDLCForAppsSolr_Request"]
@@ -1918,13 +2289,25 @@ export interface ServiceInputs {
   "StoreBrowse.GetItems": Records["CStoreBrowse_GetItems_Request"]
   "StoreBrowse.GetPriceStops": Records["CStoreBrowse_GetPriceStops_Request"]
   "StoreBrowse.GetStoreCategories": Records["CStoreBrowse_GetStoreCategories_Request"]
+  "TestServerFromClient.MessageToServer": Records["CMsgTest_MessageToServer_Request"]
+  "TestServerFromClient.NotifyServer": Records["CMsgTest_NotifyServer_Notification"]
   "TimedTrial.GetTimeRemaining": Records["CTimedTrial_GetTimeRemaining_Request"]
+  "TimedTrial.RecordPlaytime": Records["CTimedTrial_RecordPlaytime_Request"]
+  "TwoFactor.QueryStatus": Records["CTwoFactor_Status_Request"]
+  "TwoFactor.QueryTime": Records["CTwoFactor_Time_Request"]
   "UserAccount.CancelLicenseForApp": Records["CUserAccount_CancelLicenseForApp_Request"]
+  "UserAccount.CreateFriendInviteToken": Records["CUserAccount_CreateFriendInviteToken_Request"]
   "UserAccount.GetAccountLinkStatus": Records["CUserAccount_GetAccountLinkStatus_Request"]
   "UserAccount.GetAvailableValveDiscountPromotions": Records["CUserAccount_GetAvailableValveDiscountPromotions_Request"]
   "UserAccount.GetClientWalletDetails": Records["CUserAccount_GetClientWalletDetails_Request"]
+  "UserAccount.GetFriendInviteTokens": Records["CUserAccount_GetFriendInviteTokens_Request"]
+  "UserAccount.GetOptOutEmailOptions": Records["CUserAccount_GetOptOutEmailOptions_Request"]
   "UserAccount.GetUserCountry": Records["CUserAccount_GetUserCountry_Request"]
+  "UserAccount.RedeemFriendInviteToken": Records["CUserAccount_RedeemFriendInviteToken_Request"]
   "UserAccount.RegisterCompatTool": Records["CUserAccount_RegisterCompatTool_Request"]
+  "UserAccount.RevokeFriendInviteToken": Records["CUserAccount_RevokeFriendInviteToken_Request"]
+  "UserAccount.SetOptOutEmailOptions": Records["CUserAccount_SetOptOutEmailOptions_Request"]
+  "UserAccount.ViewFriendInviteToken": Records["CUserAccount_ViewFriendInviteToken_Request"]
   "ValveHWSurvey.GetSurveySchedule": Records["CValveHWSurvey_GetSurveySchedule_Request"]
   "Video.ClientGetVideoURL": Records["CVideo_ClientGetVideoURL_Request"]
   "Video.GetVideoBookmarks": Records["CVideo_GetVideoBookmarks_Request"]
@@ -1943,6 +2326,7 @@ export interface ServiceResults {
   "AccountHardware.GetSavedHardwareList": Records["CAccountHardware_GetSavedHardwareList_Response"]
   "AccountHardware.GetSteamDeckComponents": Records["CAccountHardware_GetSteamDeckComponents_Response"]
   "AccountHardware.ManageSavedHardware": Records["CAccountHardware_ManageSavedHardware_Response"]
+  "AccountHardware.QueryAccountsRegisteredToController": Records["CAccountHardware_QueryAccountsRegisteredToSerial_Response"]
   "AccountHardware.RegisterSteamController": Records["CAccountHardware_RegisterSteamController_Response"]
   "AccountHardware.RegisterSteamMachine": Records["CAccountHardware_RegisterSteamMachine_Response"]
   "AccountHardware.RegisterValveIndexComponent": Records["CAccountHardware_RegisterValveIndexComponent_Response"]
@@ -1952,6 +2336,9 @@ export interface ServiceResults {
   "AccountHardware.UpdateControllerUsageReport": Records["CAccountHardware_UpdateControllerUsageReport_Response"]
   "AccountHardware.VRCompatibilityCheck": Records["CAccountHardware_VRCompatibilityCheck_Response"]
   "AccountHardwarePromotions.RedeemFramePromoPackage": Records["CAccountHardwarePromotions_RedeemFramePromoPackage_Response"]
+  "Authentication.EnumerateTokens": Records["CAuthentication_RefreshToken_Enumerate_Response"]
+  "Authentication.GetAuthSessionsForAccount": Records["OpenSteamworksSessionCount"]
+  "Broadcast.BeginBroadcastSession": Records["CBroadcast_BeginBroadcastSession_Response"]
   "Broadcast.EndBroadcastSession": Records["CBroadcast_EndBroadcastSession_Response"]
   "Broadcast.GetBroadcastChatInfo": Records["CBroadcast_GetBroadcastChatInfo_Response"]
   "Broadcast.GetBroadcastChatUserNames": Records["CBroadcast_GetBroadcastChatUserNames_Response"]
@@ -1961,6 +2348,7 @@ export interface ServiceResults {
   "Broadcast.GetBroadcastViewerStats": Records["CBroadcast_GetBroadcastViewerStats_Response"]
   "Broadcast.GetBuildClipStatus": Records["CBroadcast_GetBuildClipStatus_Response"]
   "Broadcast.GetClipDetails": Records["CBroadcast_GetClipDetails_Response"]
+  "Broadcast.GetRTMPInfo": Records["CBroadcast_GetRTMPInfo_Response"]
   "Broadcast.HeartbeatBroadcast": {sent:true}
   "Broadcast.InviteToBroadcast": Records["CBroadcast_InviteToBroadcast_Response"]
   "Broadcast.MuteBroadcastChatUser": Records["CBroadcast_MuteBroadcastChatUser_Response"]
@@ -1971,6 +2359,8 @@ export interface ServiceResults {
   "Broadcast.RemoveUserChatText": Records["CBroadcast_RemoveUserChatText_Response"]
   "Broadcast.SendBroadcastStateToServer": Records["CBroadcast_SendBroadcastStateToServer_Response"]
   "Broadcast.SetClipDetails": Records["CBroadcast_SetClipDetails_Response"]
+  "Broadcast.SetRTMPInfo": Records["CBroadcast_SetRTMPInfo_Response"]
+  "Broadcast.StartBroadcastUpload": Records["CBroadcast_StartBroadcastUpload_Response"]
   "Broadcast.StartBuildClip": Records["CBroadcast_StartBuildClip_Response"]
   "Broadcast.StopWatchingBroadcast": {sent:true}
   "Broadcast.UpdateChatMessageFlair": Records["CBroadcast_UpdateChatMessageFlair_Response"]
@@ -2024,6 +2414,7 @@ export interface ServiceResults {
   "ChatRoom.ReorderRole": Records["CChatRoom_ReorderRole_Response"]
   "ChatRoom.ReplaceRoleActions": Records["CChatRoom_ReplaceRoleActions_Response"]
   "ChatRoom.ReportMessage": Records["CChatRoom_ReportMessage_Response"]
+  "ChatRoom.ResolveReport": Records["CChatRoom_ResolveReport_Response"]
   "ChatRoom.RevokeInviteToGroup": Records["CChatRoom_RevokeInvite_Response"]
   "ChatRoom.SaveChatRoomGroup": Records["CChatRoom_SaveChatRoomGroup_Response"]
   "ChatRoom.SearchMembers": Records["CChatRoom_SearchMembers_Response"]
@@ -2111,6 +2502,8 @@ export interface ServiceResults {
   "Cloud.ClientDeleteFile": Records["CCloud_ClientDeleteFile_Response"]
   "Cloud.ClientFileDownload": Records["CCloud_ClientFileDownload_Response"]
   "Cloud.ClientGetAppQuotaUsage": Records["CCloud_ClientGetAppQuotaUsage_Response"]
+  "Cloud.ClientLogUploadCheck": {sent:true}
+  "Cloud.ClientLogUploadComplete": {sent:true}
   "Cloud.CommitHTTPUpload": Records["CCloud_CommitHTTPUpload_Response"]
   "Cloud.CommitUGCUpload": Records["CCloud_CommitUGCUpload_Response"]
   "Cloud.CompleteAppUploadBatch": {sent:true}
@@ -2128,6 +2521,7 @@ export interface ServiceResults {
   "Cloud.SignalAppLaunchIntent": Records["CCloud_AppLaunchIntent_Response"]
   "Cloud.SuspendAppSession": Records["CCloud_AppSessionSuspend_Response"]
   "CloudGaming.GetTimeRemaining": Records["CCloudGaming_GetTimeRemaining_Response"]
+  "CommentModeration.UpdateCommentReportState": Records["CCommentModeration_UpdateCommentReportState_Response"]
   "Community.ClearSinglePartnerEventsAppPriority": Records["CCommunity_ClearSinglePartnerEventsAppPriority_Response"]
   "Community.ClearUserPartnerEventsAppPriorities": Records["CCommunity_ClearUserPartnerEventsAppPriorities_Response"]
   "Community.DeleteCommentFromThread": Records["CCommunity_DeleteCommentFromThread_Response"]
@@ -2137,6 +2531,8 @@ export interface ServiceResults {
   "Community.GetAvatarHistory": Records["CCommunity_GetAvatarHistory_Response"]
   "Community.GetBestEventsForUser": Records["CCommunity_GetBestEventsForUser_Response"]
   "Community.GetClanAnnouncementVoteForUser": Records["CCommunity_GetClanAnnouncementVoteForUser_Response"]
+  "Community.GetClanCrowdInMetadata": Records["CCommunity_GetClanCrowdInMetadata_Response"]
+  "Community.GetClanEventCrowdInMetadata": Records["CCommunity_GetClanEventCrowdInMetadata_Response"]
   "Community.GetClanLocGroupImages": Records["CCommunity_GetClanLocGroupImages_Response"]
   "Community.GetClanMetadata": Records["CCommunity_GetClanMetadata_Response"]
   "Community.GetComment": Records["CCommunity_GetComment_Response"]
@@ -2152,22 +2548,41 @@ export interface ServiceResults {
   "Community.PostCommentToThread": Records["CCommunity_PostCommentToThread_Response"]
   "Community.RateClanAnnouncement": Records["CCommunity_RateClanAnnouncement_Response"]
   "Community.RateCommentThread": Records["CCommunity_RateCommentThread_Response"]
+  "Community.SanctionComment": Records["CCommunity_SanctionComment_Response"]
+  "Community.SetRecommendationBotReviewStatus": Records["CCommunity_SetRecommendationBotReviewStatus_Response"]
   "Community.VerifyClanMembership": Records["CCommunity_VerifyClanMembership_Response"]
   "CommunityLinkFilter.GetLinkFilterHashPrefixes": Records["CCommunity_GetLinkFilterHashPrefixes_Response"]
   "CommunityLinkFilter.GetLinkFilterHashes": Records["CCommunity_GetLinkFilterHashes_Response"]
   "CommunityLinkFilter.GetLinkFilterListVersion": Records["CCommunity_GetLinkFilterListVersion_Response"]
+  "ContentBuilder.CommitAppBuild": Records["CContentBuilder_CommitAppBuild_Response"]
+  "ContentBuilder.FinishDepotUpload": Records["CContentBuilder_FinishDepotUpload_Response"]
+  "ContentBuilder.GetMissingDepotChunks": Records["CContentBuilder_GetMissingDepotChunks_Response"]
+  "ContentBuilder.InitDepotBuild": Records["CContentBuilder_InitDepotBuild_Response"]
+  "ContentBuilder.SignInstallScript": Records["CContentBuilder_SignInstallScript_Response"]
+  "ContentBuilder.StartDepotUpload": Records["CContentBuilder_StartDepotUpload_Response"]
+  "ContentServerDirectory.GetCDNAuthToken": Records["CContentServerDirectory_GetCDNAuthToken_Response"]
   "ContentServerDirectory.GetClientUpdateHosts": Records["CContentServerDirectory_GetClientUpdateHosts_Response"]
   "ContentServerDirectory.GetDepotPatchInfo": Records["CContentServerDirectory_GetDepotPatchInfo_Response"]
+  "ContentServerDirectory.GetManifestRequestCode": Records["CContentServerDirectory_GetManifestRequestCode_Response"]
+  "ContentServerDirectory.GetPeerContentInfo": Records["CContentServerDirectory_GetPeerContentInfo_Response"]
   "ContentServerDirectory.GetServersForSteamPipe": Records["CContentServerDirectory_GetServersForSteamPipe_Response"]
+  "ContentServerDirectory.RequestPeerContentServer": Records["CContentServerDirectory_RequestPeerContentServer_Response"]
+  "Credentials.GetCredentialChangeTimeDetails": Records["CCredentials_LastCredentialChangeTime_Response"]
+  "Credentials.GetSteamGuardDetails": Records["CCredentials_GetSteamGuardDetails_Response"]
   "DataPublisher.AddVRDeviceInfo": Records["CDataPublisher_AddVRDeviceInfo_Response"]
   "DataPublisher.ClientContentCorruptionReport": {sent:true}
   "DataPublisher.ClientUpdateAppJobReport": {sent:true}
   "DataPublisher.GetVRDeviceInfo": Records["CDataPublisher_GetVRDeviceInfo_Response"]
   "DataPublisher.SetVRDeviceInfoAggregationReference": Records["CDataPublisher_SetVRDeviceInfoAggregationReference_Response"]
+  "DepotContentDetection.GetAllDetectedAppContent": Records["CDepotContentDetection_GetAllDetectedAppContent_Response"]
   "Econ.GetAssetClassInfo": Records["CEcon_GetAssetClassInfo_Response"]
   "Econ.GetAssetPropertySchema": Records["CEcon_GetAssetPropertySchema_Response"]
   "Econ.GetInventoryItemsWithDescriptions": Records["CEcon_GetInventoryItemsWithDescriptions_Response"]
+  "Econ.GetTradeOfferAccessToken": Records["CEcon_GetTradeOfferAccessToken_Response"]
+  "EconMarket.IsMarketplaceAllowed": Records["CEconMarket_IsMarketplaceAllowed_Response"]
   "FamilyGroups.CancelFamilyGroupInvite": Records["CFamilyGroups_CancelFamilyGroupInvite_Response"]
+  "FamilyGroups.ConfirmInviteToFamilyGroup": Records["CFamilyGroups_ConfirmInviteToFamilyGroup_Response"]
+  "FamilyGroups.ConfirmJoinFamilyGroup": Records["CFamilyGroups_ConfirmJoinFamilyGroup_Response"]
   "FamilyGroups.CreateFamilyGroup": Records["CFamilyGroups_CreateFamilyGroup_Response"]
   "FamilyGroups.DeleteFamilyGroup": Records["CFamilyGroups_DeleteFamilyGroup_Response"]
   "FamilyGroups.GetChangeLog": Records["CFamilyGroups_GetChangeLog_Response"]
@@ -2178,14 +2593,18 @@ export interface ServiceResults {
   "FamilyGroups.GetPreferredLenders": Records["CFamilyGroups_GetPreferredLenders_Response"]
   "FamilyGroups.GetPurchaseRequests": Records["CFamilyGroups_GetPurchaseRequests_Response"]
   "FamilyGroups.GetSharedLibraryApps": Records["CFamilyGroups_GetSharedLibraryApps_Response"]
+  "FamilyGroups.GetUsersSharingDevice": Records["CFamilyGroups_GetUsersSharingDevice_Response"]
   "FamilyGroups.InviteToFamilyGroup": Records["CFamilyGroups_InviteToFamilyGroup_Response"]
   "FamilyGroups.JoinFamilyGroup": Records["CFamilyGroups_JoinFamilyGroup_Response"]
   "FamilyGroups.ModifyFamilyGroupDetails": Records["CFamilyGroups_ModifyFamilyGroupDetails_Response"]
   "FamilyGroups.RemoveFromFamilyGroup": Records["CFamilyGroups_RemoveFromFamilyGroup_Response"]
   "FamilyGroups.RequestPurchase": Records["CFamilyGroups_RequestPurchase_Response"]
   "FamilyGroups.ResendInvitationToFamilyGroup": Records["CFamilyGroups_ResendInvitationToFamilyGroup_Response"]
+  "FamilyGroups.RespondToRequestedPurchase": Records["CFamilyGroups_RespondToRequestedPurchase_Response"]
   "FamilyGroups.SetPreferredLender": Records["CFamilyGroups_SetPreferredLender_Response"]
   "FamilyGroups.UndeleteFamilyGroup": Records["CFamilyGroups_UndeleteFamilyGroup_Response"]
+  "FileVerification.SignatureCheck": Records["CFileVerification_SignatureCheck_Response"]
+  "FileVerification.SteamServiceCheck": Records["CFileVerification_SteamServiceCheck_Response"]
   "FovasVideo.ClientGetOPFSettings": Records["CFovasVideo_ClientGetOPFSettings_Response"]
   "FriendMessages.AckMessage": {sent:true}
   "FriendMessages.DismissSessionNotice": {sent:true}
@@ -2194,6 +2613,7 @@ export interface ServiceResults {
   "FriendMessages.GetRecentMessages": Records["CFriendMessages_GetRecentMessages_Response"]
   "FriendMessages.IsInFriendsUIBeta": Records["CFriendMessages_IsInFriendsUIBeta_Response"]
   "FriendMessages.ReportMessage": Records["CFriendMessages_ReportMessage_Response"]
+  "FriendMessages.ResolveReport": Records["CFriendMessages_ResolveReport_Response"]
   "FriendMessages.SendMessage": Records["CFriendMessages_SendMessage_Response"]
   "FriendMessages.UpdateMessageReaction": Records["CFriendMessages_UpdateMessageReaction_Response"]
   "FriendsList.GetCategories": Records["CFriendsList_GetCategories_Response"]
@@ -2220,9 +2640,13 @@ export interface ServiceResults {
   "GameServers.QueryByFakeIP": Records["CGameServers_GameServerQuery_Response"]
   "GameServers.QueryListedServer": Records["CGameServers_GameServerQuery_Response"]
   "GameServers.ReportServerPingReply": {sent:true}
+  "GameServers.RestrictPlayersToSteamClan": Records["CGameServers_RestrictPlayersToSteamClan_Response"]
   "Inventory.AddPromoItem": Records["CInventory_Response"]
   "Inventory.CombineItemStacks": Records["CInventory_Response"]
   "Inventory.ConsumeItem": Records["CInventory_Response"]
+  "Inventory.ConsumePlaytime": Records["CInventory_Response"]
+  "Inventory.DevGenerateItem": Records["CInventory_Response"]
+  "Inventory.DevSetNextDrop": Records["CInventory_Response"]
   "Inventory.ExchangeItem": Records["CInventory_Response"]
   "Inventory.GetEligiblePromoItemDefIDs": Records["CInventory_GetEligiblePromoItemDefIDs_Response"]
   "Inventory.GetInventory": Records["CInventory_Response"]
@@ -2234,17 +2658,35 @@ export interface ServiceResults {
   "Inventory.SafeModifyItems": Records["CInventory_Response"]
   "Inventory.SplitItemStack": Records["CInventory_Response"]
   "LobbyMatchmakingLegacy.GetLobbyStatus": Records["LobbyMatchmakingLegacy_GetLobbyStatus_Response"]
+  "MarketingMessages.CreateMarketingMessage": Records["CMarketingMessages_CreateMarketingMessage_Response"]
+  "MarketingMessages.DeleteMarketingMessage": Records["CMarketingMessages_DeleteMarketingMessage_Response"]
   "MarketingMessages.DoesUserHavePendingMarketingMessages": Records["CMarketingMessages_DoesUserHavePendingMarketingMessages_Response"]
+  "MarketingMessages.FindMarketingMessages": Records["CMarketingMessages_FindMarketingMessages_Response"]
   "MarketingMessages.GetActiveMarketingMessages": Records["CMarketingMessages_GetActiveMarketingMessages_Response"]
   "MarketingMessages.GetDisplayMarketingMessage": Records["CMarketingMessages_GetDisplayMarketingMessage_Response"]
+  "MarketingMessages.GetDisplayMarketingMessageAdmin": Records["CMarketingMessages_GetDisplayMarketingMessage_Response"]
   "MarketingMessages.GetDisplayMarketingMessageForUser": Records["CMarketingMessages_GetDisplayMarketingMessage_Response"]
   "MarketingMessages.GetMarketingMessage": Records["CMarketingMessages_GetMarketingMessage_Response"]
+  "MarketingMessages.GetMarketingMessageClickedStats": Records["CMarketingMessages_GetMarketingMessageClickedStats_Response"]
+  "MarketingMessages.GetMarketingMessageViewerStats": Records["CMarketingMessages_GetMarketingMessageViewerStats_Response"]
   "MarketingMessages.GetMarketingMessagesForApps": Records["CMarketingMessage_GetMarketingMessagesForApps_Response"]
+  "MarketingMessages.GetMarketingMessagesForPartner": Records["CMarketingMessage_GetMarketingMessagesForPartner_Response"]
   "MarketingMessages.GetMarketingMessagesForUser": Records["CMarketingMessages_GetMarketingMessagesForUser_Response"]
+  "MarketingMessages.GetMarketingMessagesViewerRangeStats": Records["CMarketingMessages_GetMarketingMessagesViewerRangeStats_Response"]
+  "MarketingMessages.GetPartnerMessagePreview": Records["CMarketingMessages_GetPartnerMessagePreview_Response"]
+  "MarketingMessages.GetPartnerReadyToPublishMessages": Records["CMarketingMessages_GetPartnerReadyToPublishMessages_Response"]
   "MarketingMessages.GetPastMarketingMessages": Records["CMarketingMessages_GetPastMarketingMessages_Response"]
   "MarketingMessages.MarkMessageClicked": {sent:true}
   "MarketingMessages.MarkMessageSeen": {sent:true}
+  "MarketingMessages.PublishPartnerMessage": Records["CMarketingMessages_PartnerPublishMessage_Response"]
+  "MarketingMessages.UpdateMarketingMessage": Records["CMarketingMessages_UpdateMarketingMessage_Response"]
+  "Parental.ApproveFeatureAccess": Records["CParental_ApproveFeatureAccess_Response"]
+  "Parental.ApprovePlaytime": Records["CParental_ApprovePlaytime_Response"]
+  "Parental.GetParentalSettings": Records["CParental_GetParentalSettings_Response"]
   "Parental.GetRequests": Records["CParental_GetRequests_Response"]
+  "Parental.GetSignedParentalSettings": Records["CParental_GetSignedParentalSettings_Response"]
+  "Parental.LockClient": Records["CParental_LockClient_Response"]
+  "Parental.ReportPlaytimeAndNotify": Records["CParental_ReportPlaytimeAndNotify_Response"]
   "Parental.RequestFeatureAccess": Records["CParental_RequestFeatureAccess_Response"]
   "Parental.RequestPlaytime": Records["CParental_RequestPlaytime_Response"]
   "Parties.CancelReservation": Records["CParties_CancelReservation_Response"]
@@ -2253,6 +2695,18 @@ export interface ServiceResults {
   "Parties.DestroyBeacon": Records["CParties_DestroyBeacon_Response"]
   "Parties.JoinParty": Records["CParties_JoinParty_Response"]
   "Parties.OnReservationCompleted": Records["CParties_OnReservationCompleted_Response"]
+  "PartnerApps.Download": Records["CPartnerApps_Download_Response"]
+  "PartnerApps.FindDRMUploads": Records["CPartnerApps_FindDRMUploads_Response"]
+  "PartnerApps.FinishUploadCEGUpload": Records["CPartnerApps_FinishUpload_Response"]
+  "PartnerApps.FinishUploadDRMUpload": Records["CPartnerApps_FinishUploadLegacyDRM_Response"]
+  "PartnerApps.FinishUploadDepotUpload": Records["CPartnerApps_FinishUploadDepot_Response"]
+  "PartnerApps.FinishUploadKVSign": Records["CPartnerApps_FinishUploadKVSign_Response"]
+  "PartnerApps.GetDepotBuildResult": Records["CPartnerApps_GetDepotBuildResult_Response"]
+  "PartnerApps.RequestCEGUploadToken": Records["CPartnerApps_RequestUploadToken_Response"]
+  "PartnerApps.RequestDRMUploadToken": Records["CPartnerApps_RequestUploadToken_Response"]
+  "PartnerApps.RequestDepotUploadToken": Records["CPartnerApps_RequestUploadToken_Response"]
+  "PartnerApps.RequestKVSignUploadToken": Records["CPartnerApps_RequestUploadToken_Response"]
+  "Player.AcceptSSA": Records["CPlayer_AcceptSSA_Response"]
   "Player.AddFriend": Records["CPlayer_AddFriend_Response"]
   "Player.ClientGetLastPlayedTimes": Records["CPlayer_GetLastPlayedTimes_Response"]
   "Player.DeletePostedStatus": Records["CPlayer_DeletePostedStatus_Response"]
@@ -2295,6 +2749,7 @@ export interface ServiceResults {
   "Player.GetUserStats": Records["CPlayer_GetUserStats_Response"]
   "Player.IgnoreFriend": Records["CPlayer_IgnoreFriend_Response"]
   "Player.PostStatusToFriends": Records["CPlayer_PostStatusToFriends_Response"]
+  "Player.RecordDisconnectedPlaytime": Records["CPlayer_RecordDisconnectedPlaytime_Response"]
   "Player.RemoveFriend": Records["CPlayer_RemoveFriend_Response"]
   "Player.SetAnimatedAvatar": Records["CPlayer_SetAnimatedAvatar_Response"]
   "Player.SetAvatarFrame": Records["CPlayer_SetAvatarFrame_Response"]
@@ -2308,6 +2763,7 @@ export interface ServiceResults {
   "Player.SetProfileTheme": Records["CPlayer_SetProfileTheme_Response"]
   "Player.SetSteamDeckKeyboardSkin": Records["CPlayer_SetSteamDeckKeyboardSkin_Response"]
   "Player.UpdateSteamAnnouncementLastRead": Records["CPlayer_UpdateSteamAnnouncementLastRead_Response"]
+  "PublishedFile.AcquitPublishedFile": Records["CPublishedFile_AcquitPublishedFile_Response"]
   "PublishedFile.AddAppRelationship": Records["CPublishedFile_AddAppRelationship_Response"]
   "PublishedFile.AddChild": Records["CPublishedFile_AddChild_Response"]
   "PublishedFile.AreFilesInSubscriptionList": Records["CPublishedFile_AreFilesInSubscriptionList_Response"]
@@ -2330,7 +2786,9 @@ export interface ServiceResults {
   "PublishedFile.RefreshVotingQueue": Records["CPublishedFile_RefreshVotingQueue_Response"]
   "PublishedFile.RemoveAppRelationship": Records["CPublishedFile_RemoveAppRelationship_Response"]
   "PublishedFile.RemoveChild": Records["CPublishedFile_RemoveChild_Response"]
+  "PublishedFile.SanctionPublishedFile": Records["CPublishedFile_SanctionPublishedFile_Response"]
   "PublishedFile.SetCollectionChildren": Records["CPublishedFile_SetCollectionChildren_Response"]
+  "PublishedFile.SetPlaytimeForControllerConfigs": Records["CPublishedFile_SetPlaytimeForControllerConfigs_Response"]
   "PublishedFile.SetSubscriptionListFromCollection": Records["CPublishedFile_SetSubscriptionListFromCollection_Response"]
   "PublishedFile.StartPlaytimeTracking": Records["CPublishedFile_StartPlaytimeTracking_Response"]
   "PublishedFile.StopPlaytimeTracking": Records["CPublishedFile_StopPlaytimeTracking_Response"]
@@ -2344,10 +2802,27 @@ export interface ServiceResults {
   "QueuedMatchmakingGameHost.EndGame": Records["CQueuedMatchmakingGameHost_EndGame_Response"]
   "QueuedMatchmakingGameHost.SearchForPlayers": Records["CQueuedMatchmakingGameHost_SearchForPlayers_Response"]
   "QueuedMatchmakingGameHost.SubmitPlayerResult": Records["CQueuedMatchmakingGameHost_SubmitPlayerResult_Response"]
+  "RemoteClient.AllocateSDR": Records["CRemoteClient_AllocateSDR_Response"]
+  "RemoteClient.CreateRemotePlayTogetherInvitation": Records["CRemoteClient_CreateRemotePlayTogetherInvitation_Response"]
+  "RemoteClient.DeleteRemotePlayTogetherInvitation": Records["CRemoteClient_DeleteRemotePlayTogetherInvitation_Response"]
   "RemoteClient.GetRecentClients": Records["CRemoteClient_GetRecentClients_Response"]
+  "RemoteClient.MarkTaskComplete": Records["CRemoteClient_MarkTaskComplete_Response"]
+  "RemoteClient.NotifyOnline": {sent:true}
+  "RemoteClient.SendRemotePlaySessionStarted": Records["CRemotePlay_SessionStarted_Response"]
+  "RemoteClient.SendRemotePlaySessionStopped": {sent:true}
+  "RemoteClient.SendRemotePlayTogetherPacket": {sent:true}
   "Shader.GetBucketManifest": Records["CShader_GetBucketManifest_Response"]
   "Shader.GetShaderReportingCadence": Records["CShader_GetShaderReportingCadence_Response"]
   "Shader.GetStaleBucket": Records["CShader_GetStaleBucket_Response"]
+  "Shader.RegisterShader": Records["CShader_RegisterShader_Response"]
+  "Shader.ReportBucketProcessingComplete": Records["CShader_ReportBucketProcessingComplete_Response"]
+  "Shader.ReportExternalBuild": Records["CShader_ReportExternalBuild_Response"]
+  "Shader.SendShader": Records["CShader_SendShader_Response"]
+  "SiteLicense.ClientGetAvailableSeats": Records["CSiteLicense_ClientGetAvailableSeats_Response"]
+  "SiteLicense.ClientSeatCheckout": Records["CSiteLicense_ClientSeatCheckout_Response"]
+  "SiteLicense.InitiateAssociation": Records["CSiteLicense_InitiateAssociation_Response"]
+  "SiteLicense.LCSAssociateUser": Records["CSiteLicense_LCSAssociateUser_Response"]
+  "SiteLicense.LCSAuthenticate": Records["CSiteLicense_LCSAuthenticate_Response"]
   "SteamNotification.HideNotification": {sent:true}
   "SteamNotification.MarkNotificationsRead": {sent:true}
   "SteamNotification.MarkNotificationsViewed": {sent:true}
@@ -2383,6 +2858,8 @@ export interface ServiceResults {
   "SteamTV.SetBroadcastChannelProfile": Records["CSteamTV_SetBroadcastChannelProfile_Response"]
   "SteamTV.SetSteamTVUserSettings": Records["CSteamTV_SetSteamTVUserSettings_Response"]
   "SteamTV.SubscribeBroadcastChannel": Records["CSteamTV_SubscribeBroadcastChannel_Response"]
+  "Store.DeleteReservationPositionMessage": Records["CStore_DeleteReservationPositionMessage_Response"]
+  "Store.GetAllReservationPositionMessages": Records["CStore_GetAllReservationPositionMessages_Response"]
   "Store.GetDiscoveryQueue": Records["CStore_GetDiscoveryQueue_Response"]
   "Store.GetDiscoveryQueueSettings": Records["CStore_GetDiscoveryQueueSettings_Response"]
   "Store.GetDiscoveryQueueSkippedApps": Records["CStore_GetDiscoveryQueueSkippedApps_Response"]
@@ -2396,10 +2873,16 @@ export interface ServiceResults {
   "Store.GetTrendingAppsAmongFriends": Records["CStore_GetTrendingAppsAmongFriends_Response"]
   "Store.GetUserGameInterestState": Records["CStore_GetUserGameInterestState_Response"]
   "Store.GetWishlistDemoEmailStatus": Records["CStore_GetWishlistDemoEmailStatus_Response"]
+  "Store.MigratePartnerLinkTracking": {sent:true}
+  "Store.QueueWishlistDemoEmailToFire": Records["CStore_QueueWishlistDemoEmailToFire_Response"]
+  "Store.RegisterCDKey": Records["CStore_RegisterCDKey_Response"]
+  "Store.ReloadAllReservationPositionMessages": {sent:true}
   "Store.ReportApp": Records["CStore_ReportApp_Response"]
   "Store.SetCompatibilityFeedback": Records["CSteamDeckCompatibility_SetFeedback_Response"]
+  "Store.SetReservationPositionMessage": Records["CStore_SetReservationPositionMessage_Response"]
   "Store.ShouldPromptForCompatibilityFeedback": Records["CSteamDeckCompatibility_ShouldPrompt_Response"]
   "Store.SkipDiscoveryQueueItem": Records["CStore_SkipDiscoveryQueueItem_Response"]
+  "Store.UpdatePackageReservations": Records["CStore_UpdatePackageReservations_Response"]
   "StoreBrowse.GetContentHubConfig": Records["CStoreBrowse_GetContentHubConfig_Response"]
   "StoreBrowse.GetDLCForApps": Records["CStoreBrowse_GetDLCForApps_Response"]
   "StoreBrowse.GetDLCForAppsSolr": Records["CStoreBrowse_GetDLCForAppsSolr_Response"]
@@ -2407,13 +2890,25 @@ export interface ServiceResults {
   "StoreBrowse.GetItems": Records["CStoreBrowse_GetItems_Response"]
   "StoreBrowse.GetPriceStops": Records["CStoreBrowse_GetPriceStops_Response"]
   "StoreBrowse.GetStoreCategories": Records["CStoreBrowse_GetStoreCategories_Response"]
+  "TestServerFromClient.MessageToServer": Records["CMsgTest_MessageToServer_Response"]
+  "TestServerFromClient.NotifyServer": {sent:true}
   "TimedTrial.GetTimeRemaining": Records["CTimedTrial_GetTimeRemaining_Response"]
+  "TimedTrial.RecordPlaytime": Records["CTimedTrial_RecordPlaytime_Response"]
+  "TwoFactor.QueryStatus": Records["CTwoFactor_Status_Response"]
+  "TwoFactor.QueryTime": Records["CTwoFactor_Time_Response"]
   "UserAccount.CancelLicenseForApp": Records["CUserAccount_CancelLicenseForApp_Response"]
+  "UserAccount.CreateFriendInviteToken": Records["CUserAccount_CreateFriendInviteToken_Response"]
   "UserAccount.GetAccountLinkStatus": Records["CUserAccount_GetAccountLinkStatus_Response"]
   "UserAccount.GetAvailableValveDiscountPromotions": Records["CUserAccount_GetAvailableValveDiscountPromotions_Response"]
   "UserAccount.GetClientWalletDetails": Records["CUserAccount_GetWalletDetails_Response"]
+  "UserAccount.GetFriendInviteTokens": Records["CUserAccount_GetFriendInviteTokens_Response"]
+  "UserAccount.GetOptOutEmailOptions": Records["CUserAccount_GetOptOutEmailOptions_Response"]
   "UserAccount.GetUserCountry": Records["CUserAccount_GetUserCountry_Response"]
+  "UserAccount.RedeemFriendInviteToken": Records["CUserAccount_RedeemFriendInviteToken_Response"]
   "UserAccount.RegisterCompatTool": Records["CUserAccount_RegisterCompatTool_Response"]
+  "UserAccount.RevokeFriendInviteToken": Records["CUserAccount_RevokeFriendInviteToken_Response"]
+  "UserAccount.SetOptOutEmailOptions": Records["CUserAccount_SetOptOutEmailOptions_Response"]
+  "UserAccount.ViewFriendInviteToken": Records["CUserAccount_ViewFriendInviteToken_Response"]
   "ValveHWSurvey.GetSurveySchedule": Records["CValveHWSurvey_GetSurveySchedule_Response"]
   "Video.ClientGetVideoURL": Records["CVideo_ClientGetVideoURL_Response"]
   "Video.GetVideoBookmarks": Records["CVideo_GetVideoBookmarks_Response"]
@@ -2427,6 +2922,7 @@ export interface ServiceResults {
 export interface Notifications {
   "BroadcastClient.NotifyBroadcastChannelLive": Records["CBroadcast_BroadcastChannelLive_Notification"]
   "BroadcastClient.NotifyBroadcastStatus": Records["CBroadcast_BroadcastStatus_Notification"]
+  "BroadcastClient.NotifyBroadcastUploadStarted": Records["CBroadcast_BroadcastUploadStarted_Notification"]
   "BroadcastClient.NotifyBroadcastViewerState": Records["CBroadcast_BroadcastViewerState_Notification"]
   "BroadcastClient.NotifySessionClosed": Records["CBroadcast_SessionClosed_Notification"]
   "BroadcastClient.NotifyStopBroadcastUpload": Records["CBroadcast_StopBroadcastUpload_Notification"]
@@ -2436,6 +2932,7 @@ export interface Notifications {
   "BroadcastClient.NotifyWebRTCNeedTURNServer": Records["CBroadcast_WebRTCNeedTURNServer_Notification"]
   "BroadcastClient.NotifyWebRTCSetAnswer": Records["CBroadcast_WebRTCSetAnswer_Notification"]
   "BroadcastClient.NotifyWebRTCStart": Records["CBroadcast_WebRTCStart_Notification"]
+  "BroadcastClient.SendThumbnailToRelay": Records["CBroadcast_SendThumbnailToRelay_Notification"]
   "ChatRoomClient.NotifyAckChatMessageEcho": Records["CChatRoom_AckChatMessage_Notification"]
   "ChatRoomClient.NotifyChatGroupUserStateChanged": Records["ChatRoomClient_NotifyChatGroupUserStateChanged_Notification"]
   "ChatRoomClient.NotifyChatMessageModified": Records["CChatRoom_ChatMessageModified_Notification"]
@@ -2462,6 +2959,7 @@ export interface Notifications {
   "Client.StatsUpdated": Records["CMsgClientStatsUpdated"]
   "Client.UCMPublishedFileUpdated": Records["CMsgClientUCMPublishedFileUpdated"]
   "Client.UserNotifications": Records["CMsgClientUserNotifications"]
+  "CloudClient.ClientLogUploadRequest": Records["CCloud_ClientLogUploadRequest_Notification"]
   "CloudClient.NotifyAppStateChange": Records["CCloud_AppCloudStateChange_Notification"]
   "FamilyGroupsClient.NotifyGroupChanged": Records["CFamilyGroupsClient_GroupChanged_Notification"]
   "FamilyGroupsClient.NotifyInviteStatus": Records["CFamilyGroupsClient_InviteStatus_Notification"]
@@ -2472,8 +2970,12 @@ export interface Notifications {
   "FriendMessagesClient.SessionNotice": Records["CFriendMessages_SessionNotice_Notification"]
   "GameNotificationsClient.OnNotificationsRequested": Records["CGameNotifications_OnNotificationsRequested_Notification"]
   "GameNotificationsClient.OnUserStatusChanged": Records["CGameNotifications_OnUserStatusChanged_Notification"]
+  "GameServerClient.QueryServerData": Records["GameServerClient_QueryServerData_Request"]
   "InventoryClient.NotifyNewItems": Records["CInventoryClient_NewItems_Notification"]
+  "ParentalClient.NotifyLock": Records["CParental_ParentalLock_Notification"]
   "ParentalClient.NotifyPlaytimeUsed": Records["CParental_PlaytimeUsed_Notification"]
+  "ParentalClient.NotifySettingsChange": Records["CParental_ParentalSettingsChange_Notification"]
+  "ParentalClient.NotifyUnlock": Records["CParental_ParentalUnlock_Notification"]
   "PlayerClient.NotifyCommunityPreferencesChanged": Records["CPlayer_CommunityPreferencesChanged_Notification"]
   "PlayerClient.NotifyFriendEquippedProfileItemsChanged": Records["CPlayer_FriendEquippedProfileItemsChanged_Notification"]
   "PlayerClient.NotifyFriendNicknameChanged": Records["CPlayer_FriendNicknameChanged_Notification"]
@@ -2485,35 +2987,85 @@ export interface Notifications {
   "PublishedFileClient.NotifyFileDeleted": Records["CPublishedFile_FileDeleted_Client_Notification"]
   "PublishedFileClient.NotifyFileSubscribed": Records["CPublishedFile_FileSubscribed_Notification"]
   "PublishedFileClient.NotifyFileUnsubscribed": Records["CPublishedFile_FileUnsubscribed_Notification"]
+  "RemoteClientSteamClient.NotifyDisableSteamBroadcast": Records["CRemoteClient_DisableSteamBroadcast_Notification"]
+  "RemoteClientSteamClient.NotifyEnableSteamBroadcast": Records["CRemoteClient_EnableSteamBroadcast_Notification"]
+  "RemoteClientSteamClient.NotifyRegisterStatusUpdate": Records["CRemoteClient_RegisterStatusUpdate_Notification"]
+  "RemoteClientSteamClient.NotifyRemotePacket": Records["CRemoteClient_RemotePacket_Notification"]
+  "RemoteClientSteamClient.NotifyRemotePlayTogetherPacket": Records["CRemotePlayTogether_Notification"]
+  "RemoteClientSteamClient.NotifySteamBroadcastPacket": Records["CRemoteClient_SteamBroadcast_Notification"]
+  "RemoteClientSteamClient.NotifySteamToSteamPacket": Records["CRemoteClient_SteamToSteam_Notification"]
+  "RemoteClientSteamClient.NotifyTaskList": Records["CRemoteClient_TaskList_Notification"]
+  "RemoteClientSteamClient.NotifyUnregisterStatusUpdate": Records["CRemoteClient_UnregisterStatusUpdate_Notification"]
+  "SiteManagerClient.ClientSeatCheckoutNotification": Records["CSiteLicense_ClientSeatCheckout_Notification"]
+  "SiteManagerClient.IncomingClient": Records["CSiteManagerClient_IncomingClient_Request"]
   "SteamNotificationClient.NotificationsReceived": Records["CSteamNotification_NotificationsReceived_Notification"]
   "SteamNotificationClient.PreferencesUpdated": Records["CSteamNotification_PreferencesUpdated_Notification"]
   "StoreClient.NotifyStorePreferencesChanged": Records["CStore_StorePreferencesChanged_Notification"]
+  "TestSteamClient.MessageToClient": Records["CMsgTest_MessageToClient_Request"]
+  "TestSteamClient.NotifyClient": Records["CMsgTest_NotifyClient_Notification"]
   "VideoClient.NotifyUnlockedH264": Records["CVideo_UnlockedH264_Notification"]
 }
-export type Confirmed = "ChatRoom.DeleteChatMessages" | "ChatRoom.DeleteChatRoom" | "Client.UCMDeletePublishedFile" | "Client.UCMDeleteScreenshot" | "Cloud.ClientDeleteFile" | "Cloud.Delete" | "FamilyGroups.DeleteFamilyGroup" | "GameRecordingClip.DeleteSharedClip" | "Inventory.ConsumeItem" | "Inventory.ExchangeItem" | "Inventory.PurchaseFinalize" | "Inventory.PurchaseInit" | "PublishedFile.Delete" | "UserAccount.CancelLicenseForApp"
+export interface IncomingReplies {
+  "GameServerClient.QueryServerData": Records["GameServerClient_QueryServerData_Response"]
+  "SiteManagerClient.IncomingClient": Records["CSiteManagerClient_IncomingClient_Response"]
+  "TestSteamClient.MessageToClient": Records["CMsgTest_MessageToClient_Response"]
+}
+export type ManagedName = "Authentication.BeginAuthSessionViaQR" | "Authentication.PollAuthSessionStatus"
+export type RestrictedName = "Authentication.BeginAuthSessionViaCredentials" | "Authentication.GenerateAccessTokenForApp" | "Authentication.GetAuthSessionInfo" | "Authentication.GetAuthSessionRiskInfo" | "Authentication.GetPasswordRSAPublicKey" | "Authentication.NotifyRiskQuizResults" | "Authentication.RevokeRefreshToken" | "Authentication.RevokeToken" | "Authentication.UpdateAuthSessionWithMobileConfirmation" | "Authentication.UpdateAuthSessionWithSteamGuardCode" | "AuthenticationSupport.GetTokenHistory" | "AuthenticationSupport.MarkTokenCompromised" | "AuthenticationSupport.QueryRefreshTokenByID" | "AuthenticationSupport.QueryRefreshTokensByAccount" | "AuthenticationSupport.RevokeToken" | "Cloud.GetClientEncryptionKey" | "Credentials.GetAccountAuthSecret" | "Credentials.SteamGuardPhishingReport" | "Credentials.ValidateEmailAddress" | "Econ.ClientGetItemShopOverlayAuthURL" | "EmbeddedClient.AuthorizeCurrentDevice" | "FamilyGroups.ClearCooldownSkip" | "FamilyGroups.ForceAcceptInvite" | "FamilyGroups.RollbackFamilyGroup" | "FamilyGroups.SetFamilyCooldownOverrides" | "Offline.GetOfflineLogonTicket" | "Offline.GetUnsignedOfflineLogonTicket" | "Parental.DisableParentalSettings" | "Parental.EnableParentalSettings" | "Parental.RequestRecoveryCode" | "Parental.SetParentalSettings" | "Parental.ValidatePassword" | "Parental.ValidateToken" | "RemoteClient.AllocateRelayServer" | "RemoteClient.GetPairingInfo" | "RemoteClient.NotifyReplyPacket" | "RemoteClient.SendSteamBroadcastPacket" | "RemoteClient.SendSteamToSteamPacket" | "Secrets.KeyEscrow" | "TestExternalPrivilege.CallClient" | "TestServerFromClient.ClientCallAuthed1" | "TestServerFromClient.ClientCallAuthed2" | "TestServerFromClient.ClientCallAuthed3" | "TestServerFromClient.ClientCallAuthed4" | "TimedTrial.ResetPlaytime" | "TwoFactor.AddAuthenticator" | "TwoFactor.FinalizeAddAuthenticator" | "TwoFactor.RemoveAuthenticator" | "TwoFactor.RemoveAuthenticatorViaChallengeContinue" | "TwoFactor.RemoveAuthenticatorViaChallengeStart" | "TwoFactor.UpdateTokenVersion"
+export type ReplyRequest = { [K in keyof IncomingReplies]: {method:"reply"; operation:K; requestId:string; params:IncomingReplies[K]} }[keyof IncomingReplies]
+export type Confirmed = "Broadcast.BeginBroadcastSession" | "Broadcast.SetRTMPInfo" | "Broadcast.StartBroadcastUpload" | "ChatRoom.DeleteChatMessages" | "ChatRoom.DeleteChatRoom" | "ChatRoom.ResolveReport" | "Client.UCMDeletePublishedFile" | "Client.UCMDeleteScreenshot" | "Cloud.ClientDeleteFile" | "Cloud.ClientLogUploadComplete" | "Cloud.Delete" | "CommentModeration.UpdateCommentReportState" | "Community.SanctionComment" | "Community.SetRecommendationBotReviewStatus" | "ContentBuilder.CommitAppBuild" | "ContentBuilder.FinishDepotUpload" | "ContentBuilder.InitDepotBuild" | "ContentBuilder.SignInstallScript" | "ContentBuilder.StartDepotUpload" | "Econ.GetTradeOfferAccessToken" | "FamilyGroups.ConfirmInviteToFamilyGroup" | "FamilyGroups.ConfirmJoinFamilyGroup" | "FamilyGroups.DeleteFamilyGroup" | "FamilyGroups.RespondToRequestedPurchase" | "FriendMessages.ResolveReport" | "GameRecordingClip.DeleteSharedClip" | "GameServers.RestrictPlayersToSteamClan" | "Inventory.ConsumeItem" | "Inventory.ConsumePlaytime" | "Inventory.DevGenerateItem" | "Inventory.DevSetNextDrop" | "Inventory.ExchangeItem" | "Inventory.PurchaseFinalize" | "Inventory.PurchaseInit" | "MarketingMessages.CreateMarketingMessage" | "MarketingMessages.DeleteMarketingMessage" | "MarketingMessages.PublishPartnerMessage" | "MarketingMessages.UpdateMarketingMessage" | "Parental.ApproveFeatureAccess" | "Parental.ApprovePlaytime" | "Parental.LockClient" | "Parental.ReportPlaytimeAndNotify" | "PartnerApps.FinishUploadCEGUpload" | "PartnerApps.FinishUploadDRMUpload" | "PartnerApps.FinishUploadDepotUpload" | "PartnerApps.FinishUploadKVSign" | "PartnerApps.RequestCEGUploadToken" | "PartnerApps.RequestDRMUploadToken" | "PartnerApps.RequestDepotUploadToken" | "PartnerApps.RequestKVSignUploadToken" | "Player.AcceptSSA" | "Player.RecordDisconnectedPlaytime" | "PublishedFile.AcquitPublishedFile" | "PublishedFile.Delete" | "PublishedFile.SanctionPublishedFile" | "PublishedFile.SetPlaytimeForControllerConfigs" | "RemoteClient.CreateRemotePlayTogetherInvitation" | "RemoteClient.DeleteRemotePlayTogetherInvitation" | "RemoteClient.MarkTaskComplete" | "RemoteClient.NotifyOnline" | "RemoteClient.SendRemotePlaySessionStarted" | "RemoteClient.SendRemotePlaySessionStopped" | "RemoteClient.SendRemotePlayTogetherPacket" | "Shader.RegisterShader" | "Shader.ReportBucketProcessingComplete" | "Shader.ReportExternalBuild" | "Shader.SendShader" | "SiteLicense.ClientSeatCheckout" | "SiteLicense.InitiateAssociation" | "SiteLicense.LCSAssociateUser" | "Store.DeleteReservationPositionMessage" | "Store.MigratePartnerLinkTracking" | "Store.QueueWishlistDemoEmailToFire" | "Store.RegisterCDKey" | "Store.ReloadAllReservationPositionMessages" | "Store.SetReservationPositionMessage" | "Store.UpdatePackageReservations" | "TimedTrial.RecordPlaytime" | "UserAccount.CancelLicenseForApp" | "UserAccount.CreateFriendInviteToken" | "UserAccount.RedeemFriendInviteToken" | "UserAccount.RevokeFriendInviteToken" | "UserAccount.SetOptOutEmailOptions"
 export type ServiceRequest = { [K in keyof ServiceInputs]: {method: K; params: ServiceInputs[K]} & (K extends Confirmed ? {confirm:true} : {}) }[keyof ServiceInputs]
-export type ServiceEvent = { [K in keyof Notifications]: {type:"notification"; name:K; data:Notifications[K]} }[keyof Notifications]
+export type ServiceEvent = { [K in keyof Notifications]: {name:K; data:Notifications[K]} & (K extends keyof IncomingReplies ? {type:"incoming";requestId:string} : {type:"notification"}) }[keyof Notifications]
 
 export const notifications: readonly (keyof Notifications)[]
 export type Catalog = {
   revision: string
   operations: (keyof ServiceResults)[]
   notifications: (keyof Notifications)[]
+  incomingRequests: (keyof IncomingReplies)[]
+  managed: ManagedName[]
+  restricted: RestrictedName[]
 }
-export type Description = {
-  operation: string
-  source: 'steam' | 'compatibility' | 'legacy'
-  kind: 'event' | 'request' | 'send'
-  allowAnonymous: boolean
-  confirm: boolean
-  input: string
-  output: string | null
-  types: Record<
-    string,
-    | { fields: { name: string; type: string; repeated: boolean; required: boolean }[] }
-    | { values: Record<string, number> }
-  >
-}
+export type Description =
+  | {
+      operation: string
+      source: 'steam' | 'compatibility' | 'legacy'
+      kind: 'event' | 'request' | 'send' | 'incoming'
+      ownerOnly: boolean
+      filtered: boolean
+      allowAnonymous: boolean
+      confirm: boolean
+      input: string
+      output: string | null
+      types: Record<
+        string,
+        | { fields: { name: string; type: string; repeated: boolean; required: boolean }[] }
+        | { values: Record<string, number> }
+      >
+    }
+  | {
+      operation: RestrictedName
+      source: 'steam'
+      kind: 'restricted'
+      direction: 'event' | 'incoming' | 'send' | 'request'
+      reason: string
+      allowAnonymous: false
+      confirm: false
+      input: string
+      output: string | null
+      types: Record<string, never>
+    }
+  | {
+      operation: ManagedName
+      source: 'steam'
+      kind: 'managed'
+      helper: 'connect' | 'status'
+      allowAnonymous: false
+      confirm: false
+      input: null
+      output: null
+      types: Record<string, never>
+    }
 export type SteamError = { code: string; message: string; result?: number }
 export type AccountState = {
   account: string
@@ -2555,8 +3107,15 @@ export type ProtocolEvent =
 export type Page = { offset?: number; limit?: number }
 export type Request = { account?: string } & (
   | ServiceRequest
+  | ReplyRequest
+  | { method: 'Authentication.BeginAuthSessionViaQR'; notifications?: (keyof Notifications)[] }
+  | { method: 'Authentication.PollAuthSessionStatus' }
   | { method: 'catalog'; service?: string }
-  | { method: 'describe'; operation: keyof ServiceResults | keyof Notifications; event?: boolean }
+  | {
+      method: 'describe'
+      operation: keyof ServiceResults | keyof Notifications | ManagedName | RestrictedName
+      event?: boolean
+    }
   | { method: 'listen'; names: (keyof Notifications)[] }
   | { method: 'players' | 'friendsPlaying' | 'appDetails'; appId: number }
   | { method: 'package'; packageId: number }
@@ -2576,6 +3135,9 @@ export type Request = { account?: string } & (
   | { method: 'markRead'; steamId: string; timestamp: number }
 )
 export type Results = ServiceResults & {
+  'Authentication.BeginAuthSessionViaQR': AccountState & { qrImage?: string }
+  'Authentication.PollAuthSessionStatus': AccountState
+  reply: { sent: true }
   catalog: Catalog
   describe: Description
   listen: { names: (keyof Notifications)[] }

@@ -15,6 +15,12 @@ if (!process.argv[2]) throw Error('Pass the path to SteamTracking/Protobufs at '
 const source = resolve(process.argv[2])
 if (execFileSync('git', ['-C', source, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim() !== revision)
   throw Error('Review service roles before changing the pinned revision')
+const changes = execFileSync(
+  'git',
+  ['-C', source, 'status', '--porcelain', '--untracked-files=all', '--ignored', '--', 'steam'],
+  { encoding: 'utf8' },
+)
+if (changes.trim()) throw Error('Use a clean pinned Steam schema directory')
 const dir = join(source, 'steam')
 const files = readdirSync(dir)
   .filter((f) => f.endsWith('.steamclient.proto') || /^steammessages_clientserver.*\.proto$/.test(f))
@@ -28,89 +34,138 @@ const root = new pb.Root()
 const operations = {},
   events = {},
   types = {}
-const counts = { declared: 0, requests: 0, notifications: 0, excluded: 0, compatibility: 0, legacy: 0 }
-const skipped = {}
+const counts = {
+  declared: 0,
+  requests: 0,
+  notifications: 0,
+  incomingRequests: 0,
+  managed: 0,
+  restricted: 0,
+  compatibility: 0,
+  legacy: 0,
+}
+const managed = {
+  'Authentication.BeginAuthSessionViaQR': 'connect',
+  'Authentication.PollAuthSessionStatus': 'status',
+}
 
-// This table is tied to the pinned release. Only user-facing interfaces belong
-// in the dispatcher. The login provider owns authentication and connection state.
-const groups = {
-  AccountHardware:
-    'RegisterSteamController CompleteSteamControllerRegistration DeRegisterSteamController UpdateControllerUsageReport RegisterValveIndexComponent RegisterSteamMachine GetDesiredControllerConfigForApp SetDesiredControllerConfigForApp GetControllerPersonalizationFile SetControllerPersonalizationFile VRCompatibilityCheck GetSteamDeckComponents GetSavedHardwareList SaveHardware ManageSavedHardware',
-  AccountHardwarePromotions: 'RedeemFramePromoPackage',
-  ChatUsability: '*',
-  ChatUsabilityClient: '*',
-  ClientMetrics: '*',
-  DataPublisher: '*',
-  GameNetworking: '*',
-  QueuedMatchmakingGameHost: '*',
-  Shader: 'GetShaderReportingCadence GetBucketManifest GetStaleBucket',
-  ValveHWSurvey: 'GetSurveySchedule',
-  RemoteClient: 'GetRecentClients',
-  CloudGaming: 'GetTimeRemaining',
-  Broadcast:
-    'EndBroadcastSession NotifyBroadcastUploadStop SendBroadcastStateToServer NotifyBroadcastSessionHeartbeat NotifyWebRTCHaveTURNServer WebRTCStartResult WebRTCStopped WebRTCSetAnswer WebRTCLookupTURNServer WebRTCAddHostCandidate WebRTCAddViewerCandidate WebRTCGetHostCandidates GetBroadcastStatus GetBroadcastThumbnail WatchBroadcast StopWatchingBroadcast HeartbeatBroadcast InviteToBroadcast GetBroadcastChatInfo PostChatMessage UpdateChatMessageFlair MuteBroadcastChatUser RemoveUserChatText GetBroadcastChatUserNames StartBuildClip GetBuildClipStatus SetClipDetails GetClipDetails GetBroadcastUploadStats GetBroadcastViewerStats',
-  BroadcastClient:
-    'NotifyStopBroadcastUpload NotifyWebRTCNeedTURNServer NotifyWebRTCStart NotifyWebRTCSetAnswer NotifyWebRTCAddViewerCandidate NotifyBroadcastViewerState NotifyWaitingBroadcastViewer NotifySessionClosed NotifyViewerBroadcastInvite NotifyBroadcastStatus NotifyBroadcastChannelLive',
-  Chat: '*',
-  ChatRoom: '*',
-  ChatRoomClient: '*',
-  ClanChatRooms: '*',
-  Cloud: '*',
-  CloudClient: 'NotifyAppStateChange',
-  Community: '*',
-  ContentServerDirectory: 'GetServersForSteamPipe GetDepotPatchInfo GetClientUpdateHosts',
-  Econ: 'GetInventoryItemsWithDescriptions GetAssetClassInfo GetAssetPropertySchema',
-  FamilyGroups: '*',
-  FamilyGroupsClient: '*',
-  FriendMessages: '*',
-  FriendMessagesClient: '*',
-  GameNotifications: '*',
-  GameNotificationsClient: '*',
-  GameRecordingClip: '*',
-  VideoClip: '*',
-  GameServers:
-    'ReportServerPingReply GetServerSteamIDsByIP GetServerIPsBySteamID QueryByFakeIP FriendsQuery QueryListedServer MasterServerQuery',
-  Inventory:
-    'GetInventory ExchangeItem GetEligiblePromoItemDefIDs AddPromoItem SafeModifyItems ConsumeItem SplitItemStack CombineItemStacks GetItemDefMeta GetUserPurchaseInfo InspectItem PurchaseInit PurchaseFinalize',
-  InventoryClient: '*',
-  CommunityLinkFilter: '*',
-  LobbyMatchmakingLegacy: '*',
-  MarketingMessages:
-    'GetActiveMarketingMessages GetPastMarketingMessages GetMarketingMessagesForUser DoesUserHavePendingMarketingMessages GetDisplayMarketingMessage GetDisplayMarketingMessageForUser GetMarketingMessage GetMarketingMessagesForApps MarkMessageSeen MarkMessageClicked',
-  StoreBrowse: '*',
-  SteamNotificationClient: '*',
-  Parental: 'RequestFeatureAccess RequestPlaytime GetRequests',
-  ParentalClient: 'NotifyPlaytimeUsed',
-  Parties: '*',
-  Player: '*',
-  PlayerClient: '*',
-  PublishedFile: '*',
-  PublishedFileClient: '*',
-  QueuedMatchmaking: '*',
-  SteamTV: '*',
-  Store: '*',
-  StoreClient: '*',
-  TimedTrial: 'GetTimeRemaining',
-  UserAccount:
-    'GetAvailableValveDiscountPromotions GetClientWalletDetails GetAccountLinkStatus GetUserCountry RegisterCompatTool CancelLicenseForApp',
-  Video: '*',
-  VideoClient: '*',
-  FovasVideo: '*',
-  Workshop: '*',
+// The pinned revision is the allowlist. Methods that belong to a different
+// trust boundary have searchable signatures but no dispatchable wire codec.
+const restricted = {}
+const boundaries = new Map()
+function reserve(service, methods, reason) {
+  for (const name of methods.split(' ')) {
+    const key = service + '.' + name
+    if (boundaries.has(key)) throw Error('Duplicate reservation ' + key)
+    boundaries.set(key, reason)
+  }
 }
-const except = {
-  ChatRoom: 'ResolveReport',
-  FriendMessages: 'ResolveReport',
-  Cloud: 'ClientLogUploadCheck ClientLogUploadComplete GetClientEncryptionKey',
-  Community:
-    'SanctionComment GetClanEventCrowdInMetadata GetClanCrowdInMetadata SetRecommendationBotReviewStatus',
-  FamilyGroups:
-    'ForceAcceptInvite SetFamilyCooldownOverrides ClearCooldownSkip RollbackFamilyGroup GetUsersSharingDevice ConfirmInviteToFamilyGroup ConfirmJoinFamilyGroup RespondToRequestedPurchase',
-  Player: 'AcceptSSA RecordDisconnectedPlaytime',
-  PublishedFile: 'SanctionPublishedFile AcquitPublishedFile SetPlaytimeForControllerConfigs',
-  Store:
-    'RegisterCDKey MigratePartnerLinkTracking UpdatePackageReservations QueueWishlistDemoEmailToFire SetReservationPositionMessage DeleteReservationPositionMessage GetAllReservationPositionMessages ReloadAllReservationPositionMessages',
+reserve(
+  'Authentication',
+  'GetPasswordRSAPublicKey BeginAuthSessionViaCredentials GetAuthSessionInfo GetAuthSessionRiskInfo NotifyRiskQuizResults UpdateAuthSessionWithMobileConfirmation UpdateAuthSessionWithSteamGuardCode GenerateAccessTokenForApp RevokeToken RevokeRefreshToken',
+  'Sign-in and session management stay with Steam and the QR provider.',
+)
+reserve(
+  'AuthenticationSupport',
+  'QueryRefreshTokensByAccount QueryRefreshTokenByID RevokeToken GetTokenHistory MarkTokenCompromised',
+  'Requires Steam account support access.',
+)
+reserve(
+  'Credentials',
+  'ValidateEmailAddress SteamGuardPhishingReport GetAccountAuthSecret',
+  'Email validation, Guard codes and account secrets stay in Steam.',
+)
+reserve(
+  'TwoFactor',
+  'AddAuthenticator FinalizeAddAuthenticator UpdateTokenVersion RemoveAuthenticator RemoveAuthenticatorViaChallengeStart RemoveAuthenticatorViaChallengeContinue',
+  'Authenticator setup and recovery require Steam Guard.',
+)
+reserve(
+  'Offline',
+  'GetOfflineLogonTicket GetUnsignedOfflineLogonTicket',
+  'The online client does not export offline login tickets.',
+)
+reserve('EmbeddedClient', 'AuthorizeCurrentDevice', 'Device authorization belongs to Steam.')
+reserve('Secrets', 'KeyEscrow', 'The client does not handle key escrow.')
+reserve('Cloud', 'GetClientEncryptionKey', 'The client does not export encryption keys.')
+reserve('Econ', 'ClientGetItemShopOverlayAuthURL', 'Requires the Steam overlay sign-in flow.')
+reserve(
+  'Parental',
+  'EnableParentalSettings DisableParentalSettings SetParentalSettings ValidateToken ValidatePassword RequestRecoveryCode',
+  'PIN verification, changes and recovery stay in Steam Families.',
+)
+reserve(
+  'FamilyGroups',
+  'SetFamilyCooldownOverrides ForceAcceptInvite ClearCooldownSkip RollbackFamilyGroup',
+  'Family overrides and rollbacks require Steam administration.',
+)
+reserve('TimedTrial', 'ResetPlaytime', 'Trial resets require Steam administration.')
+reserve(
+  'RemoteClient',
+  'GetPairingInfo NotifyReplyPacket AllocateRelayServer SendSteamBroadcastPacket SendSteamToSteamPacket',
+  'Requires a paired device transport with its own handshake.',
+)
+reserve('TestExternalPrivilege', 'CallClient', 'Internal privilege test.')
+reserve(
+  'TestServerFromClient',
+  'ClientCallAuthed1 ClientCallAuthed2 ClientCallAuthed3 ClientCallAuthed4',
+  'Internal authorization test.',
+)
+
+// Never accept login material or export private device secrets in application
+// parameters, events or results. Removing fields in the descriptor handles
+// both raw protobuf bytes and objects already decoded by the provider.
+const omit = {
+  CAuthentication_RefreshToken_Enumerate_Response: 'requesting_token',
+  'CAuthentication_RefreshToken_Enumerate_Response.RefreshTokenDescription': 'token_id first_seen last_seen',
+  CRemoteClient_RemotePacket_Notification: 'session_id payload',
+  CRemoteClient_SteamBroadcast_Notification: 'payload',
+  CRemoteClient_SteamToSteam_Notification: 'secretid encrypted_payload',
+  CCredentials_GetSteamGuardDetails_Request: 'webcookie',
+  CCredentials_GetSteamGuardDetails_Response: 'session_data',
+  CEconMarket_IsMarketplaceAllowed_Request: 'webcookie',
+  CUserAccount_GetOptOutEmailOptions_Request: 'opt_out_token',
+  CUserAccount_SetOptOutEmailOptions_Request: 'opt_out_token',
+  CTwoFactor_Status_Response: 'device_identifier token_gid last_seen_auth_token_id usages',
+  ParentalSettings: 'passwordhashtype salt passwordhash recovery_email',
+  CParental_ParentalSettingsChange_Notification: 'password sessionid',
+  CParental_ParentalUnlock_Notification: 'password sessionid',
+  CParental_ParentalLock_Notification: 'sessionid',
+  CParental_LockClient_Request: 'session',
+  CChatRoom_ResolveReport_Request: 'skip_lock',
+  CFriendMessages_ResolveReport_Request: 'skip_lock',
+  CCommunity_SanctionComment_Request: 'skip_lock',
+  CCommentModeration_UpdateCommentReportState_Request: 'skip_lock',
+  CContentServerDirectory_GetManifestRequestCode_Request: 'branch_password_hash',
+  CContentBuilder_InitDepotBuild_Response: 'aes_key rsa_key',
+  CBroadcast_BeginBroadcastSession_Request: 'rtmp_token',
+  CBroadcast_StartBroadcastUpload_Request: 'rtmp_token',
+  CBroadcast_GetRTMPInfo_Response: 'rtmp_token',
+  CBroadcast_SetRTMPInfo_Request: 'update_token',
+  CSiteManagerClient_IncomingClient_Request: 'connection_key',
+  CSiteLicense_InitiateAssociation_Response: 'connection_key',
+  CRemoteClient_RegisterStatusUpdate_Notification: 'session_id',
+  CRemoteClient_UnregisterStatusUpdate_Notification: 'session_id',
 }
+for (const [name, list] of Object.entries(omit))
+  for (const key of list.split(' '))
+    if (!root.lookupType(name).fields[key]) throw Error('Check private field ' + name + '.' + key)
+
+// Both messages embed a copy of ParentalSettings as opaque bytes. The public
+// record exposes only the decoded, filtered settings, never the original blob.
+const embedded = new Set([
+  'CParental_GetSignedParentalSettings_Response',
+  'CParental_ParentalSettingsChange_Notification',
+])
+const ownerOnly = new Set([
+  'TwoFactor.QueryStatus',
+  'Broadcast.GetRTMPInfo',
+  'Broadcast.SetRTMPInfo',
+  'RemoteClient.NotifyOnline',
+  'ContentServerDirectory.GetPeerContentInfo',
+  'ContentServerDirectory.RequestPeerContentServer',
+])
+
 function take(type) {
   if (!type) throw Error('Missing type')
   const name = type.fullName.slice(1)
@@ -119,6 +174,11 @@ function take(type) {
   else {
     const fields = (types[name] = { fields: {} })
     for (const f of type.fieldsArray) {
+      if (omit[name]?.split(' ').includes(f.name)) continue
+      if (embedded.has(name) && f.name === 'serialized_settings') {
+        fields.fields.settings = { id: f.id, type: '.' + take(root.lookupType('ParentalSettings')) }
+        continue
+      }
       f.resolve()
       const field = (fields.fields[f.name] = {
         id: f.id,
@@ -139,32 +199,63 @@ function register(service, m, sourceName) {
   const notify = m.responseType.replace(/^\./, '') === 'NoResponse'
   const req = m.resolvedRequestType || pinned[m.requestType.replace(/^\./, '')]
   const res = m.resolvedResponseType || pinned[m.responseType.replace(/^\./, '')]
-  const row = { input: take(req), source: sourceName }
-  if (incoming) {
-    if (!notify) throw Error('Bidirectional method needs a handler ' + key)
-    events[key] = row
-  } else {
-    if (!notify) row.output = take(res)
-    operations[key] = row
+  if (Object.hasOwn(managed, key)) {
+    counts.managed++
+    return
   }
+  if (boundaries.has(key)) {
+    restricted[key] = {
+      reason: boundaries.get(key),
+      direction: incoming ? (notify ? 'event' : 'incoming') : notify ? 'send' : 'request',
+      input: req.fullName.slice(1),
+      output: notify ? null : res.fullName.slice(1),
+    }
+    counts.restricted++
+    return
+  }
+  const row = { input: take(req), source: sourceName }
+  if (key === 'Authentication.GetAuthSessionsForAccount') {
+    // This read is scoped to the approved account. Expose a count, never
+    // the underlying client handles. Keep the wire descriptor private.
+    row.output = 'OpenSteamworksSessionCount'
+    row.filtered = true
+    types[row.output] = { fields: { count: { type: 'uint32', rule: 'required', id: 1 } } }
+    if (res.fields.client_ids.type !== 'uint64' || !res.fields.client_ids.repeated)
+      throw Error('Review session count response')
+  } else if (!notify) row.output = take(res)
+  if (ownerOnly.has(key)) {
+    if (!req.fields.steamid) throw Error('No owner field for ' + key)
+    row.ownerOnly = true
+  }
+  if (
+    omit[row.input] ||
+    omit[row.output] ||
+    embedded.has(row.input) ||
+    embedded.has(row.output) ||
+    key === 'Parental.GetParentalSettings'
+  )
+    row.filtered = true
+  if (incoming) events[key] = row
+  else operations[key] = row
 }
 for (const service of Object.values(root.nested).filter((s) => s.methods)) {
   for (const method of service.methodsArray) {
     counts.declared++
-    const group = groups[service.name]
-    if (
-      (group !== '*' && !group?.split(' ').includes(method.name)) ||
-      except[service.name]?.split(' ').includes(method.name)
-    ) {
-      counts.excluded++
-      skipped[service.name] = (skipped[service.name] ?? 0) + 1
-      continue
-    }
     register(service, method, 'steam')
   }
 }
 counts.requests = Object.keys(operations).length
-counts.notifications = Object.keys(events).length
+counts.incomingRequests = Object.values(events).filter((row) => row.output).length
+counts.notifications = Object.keys(events).length - counts.incomingRequests
+if (
+  counts.declared !== 669 ||
+  counts.managed !== Object.keys(managed).length ||
+  counts.restricted !== boundaries.size ||
+  counts.requests + counts.incomingRequests + counts.notifications + counts.managed + counts.restricted !==
+    counts.declared
+)
+  throw Error('Review the Steam client declaration inventory')
+
 // Some services bundled with the connection provider have no current .steamclient declaration.
 for (const [name, list] of Object.entries({
   FriendsList: 'GetCategories GetFriendsList GetFavorites SetFavorites',
@@ -277,6 +368,75 @@ for (const name of [
 
 // Charging and permanent account changes must be explicit through every binding.
 for (const name of [
+  'Broadcast.BeginBroadcastSession',
+  'Broadcast.StartBroadcastUpload',
+  'Broadcast.SetRTMPInfo',
+  'ChatRoom.ResolveReport',
+  'Cloud.ClientLogUploadComplete',
+  'Community.SanctionComment',
+  'Community.SetRecommendationBotReviewStatus',
+  'CommentModeration.UpdateCommentReportState',
+  'ContentBuilder.InitDepotBuild',
+  'ContentBuilder.StartDepotUpload',
+  'ContentBuilder.FinishDepotUpload',
+  'ContentBuilder.CommitAppBuild',
+  'ContentBuilder.SignInstallScript',
+  'Econ.GetTradeOfferAccessToken',
+  'FamilyGroups.ConfirmInviteToFamilyGroup',
+  'FamilyGroups.ConfirmJoinFamilyGroup',
+  'FamilyGroups.RespondToRequestedPurchase',
+  'FriendMessages.ResolveReport',
+  'GameServers.RestrictPlayersToSteamClan',
+  'Inventory.ConsumePlaytime',
+  'Inventory.DevGenerateItem',
+  'Inventory.DevSetNextDrop',
+  'MarketingMessages.CreateMarketingMessage',
+  'MarketingMessages.UpdateMarketingMessage',
+  'MarketingMessages.DeleteMarketingMessage',
+  'MarketingMessages.PublishPartnerMessage',
+  'Parental.LockClient',
+  'Parental.ApproveFeatureAccess',
+  'Parental.ApprovePlaytime',
+  'Parental.ReportPlaytimeAndNotify',
+  'PartnerApps.RequestKVSignUploadToken',
+  'PartnerApps.RequestDRMUploadToken',
+  'PartnerApps.RequestCEGUploadToken',
+  'PartnerApps.RequestDepotUploadToken',
+  'PartnerApps.FinishUploadKVSign',
+  'PartnerApps.FinishUploadDRMUpload',
+  'PartnerApps.FinishUploadCEGUpload',
+  'PartnerApps.FinishUploadDepotUpload',
+  'Player.AcceptSSA',
+  'Player.RecordDisconnectedPlaytime',
+  'PublishedFile.SetPlaytimeForControllerConfigs',
+  'PublishedFile.SanctionPublishedFile',
+  'PublishedFile.AcquitPublishedFile',
+  'RemoteClient.NotifyOnline',
+  'RemoteClient.MarkTaskComplete',
+  'RemoteClient.SendRemotePlaySessionStarted',
+  'RemoteClient.SendRemotePlaySessionStopped',
+  'RemoteClient.SendRemotePlayTogetherPacket',
+  'RemoteClient.CreateRemotePlayTogetherInvitation',
+  'RemoteClient.DeleteRemotePlayTogetherInvitation',
+  'Shader.RegisterShader',
+  'Shader.SendShader',
+  'Shader.ReportExternalBuild',
+  'Shader.ReportBucketProcessingComplete',
+  'SiteLicense.InitiateAssociation',
+  'SiteLicense.LCSAssociateUser',
+  'SiteLicense.ClientSeatCheckout',
+  'Store.RegisterCDKey',
+  'Store.MigratePartnerLinkTracking',
+  'Store.UpdatePackageReservations',
+  'Store.QueueWishlistDemoEmailToFire',
+  'Store.SetReservationPositionMessage',
+  'Store.DeleteReservationPositionMessage',
+  'Store.ReloadAllReservationPositionMessages',
+  'TimedTrial.RecordPlaytime',
+  'UserAccount.SetOptOutEmailOptions',
+  'UserAccount.CreateFriendInviteToken',
+  'UserAccount.RedeemFriendInviteToken',
+  'UserAccount.RevokeFriendInviteToken',
   'Inventory.PurchaseInit',
   'Inventory.PurchaseFinalize',
   'UserAccount.CancelLicenseForApp',
@@ -306,10 +466,12 @@ pb.Root.fromJSON(descriptor).resolveAll()
 const data = {
   revision,
   counts,
-  skipped: sorted(skipped),
+  managed: sorted(managed),
+  restricted: sorted(restricted),
   operations: sorted(operations),
   events: sorted(events),
   descriptor,
+  sessionCountWire: root.lookupType('CAuthentication_GetAuthSessionsForAccount_Response').toJSON(),
 }
 writeFileSync(join(folder, 'contract.json'), JSON.stringify(data) + '\n')
 console.log(

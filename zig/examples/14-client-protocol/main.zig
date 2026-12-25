@@ -7,6 +7,7 @@ pub fn main() !void {
     defer client.close();
     std.debug.print("{s}\n", .{client.request("{\"method\":\"catalog\",\"service\":\"PublishedFile\"}")});
     std.debug.print("{s}\n", .{client.request("{\"method\":\"describe\",\"operation\":\"PublishedFile.Vote\"}")});
+    std.debug.print("{s}\n", .{client.request("{\"method\":\"catalog\",\"service\":\"GameServerClient\"}")});
     if (std.mem.eql(u8, std.mem.span(getenv("OPENSTEAMWORKS_PROTOCOL_LIVE") orelse ""), "1")) {
         std.debug.print("{s}\n", .{client.request("{\"method\":\"connect\",\"mode\":\"anonymous\"}")});
         std.debug.print("{s}\n", .{client.request("{\"method\":\"app\",\"appId\":480}")});

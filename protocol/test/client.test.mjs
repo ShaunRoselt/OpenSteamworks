@@ -19,6 +19,7 @@ function fixture(t) {
   const driver = {
     client() {
       const c = Object.assign(new EventEmitter(), {
+        _handlerManager: { hasHandler: () => false },
         steamID: { getSteamID64: () => self, toString: () => self },
         myFriends: { [friend]: 3, [incoming]: 2 },
         users: { [friend]: { player_name: 'Zoë', persona_state: 1, avatar_url_full: 'portrait' } },
@@ -332,4 +333,106 @@ test('the same account interface dispatches named calls, notifications and local
   assert.equal((await ok('appDetails', { appId: 480 })).name, 'Spacewar')
   c.getProductInfo = async () => ({ packages: { 6: { packageinfo: { appids: [480], depotids: [8] } } } })
   assert.deepEqual(await ok('package', { packageId: 6 }), { packageId: 6, apps: [480], depots: [8] })
+})
+
+test('the QR service names use only this client’s provider-managed approval', async (t) => {
+  const { call, ok, approvals, clients } = fixture(t)
+  const start = 'Authentication.BeginAuthSessionViaQR'
+  const poll = 'Authentication.PollAuthSessionStatus'
+  assert.equal((await call(start, { params: {} })).error.code, 'invalid')
+  assert.equal((await call(poll, { params: {} })).error.code, 'invalid')
+  assert.equal(approvals.length, 0)
+  const requested = await ok(start, { account: 'a' })
+  assert.equal(requested.qrImage, 'image')
+  assert.equal((await ok(poll, { account: 'a' })).state, 'approval')
+  assert.equal((await call(poll, { account: 'b' })).error.code, 'missing')
+  approvals[0].refreshToken = 'simulated-private-value'
+  approvals[0].emit('authenticated')
+  await Promise.resolve()
+  const online = await ok(poll, { account: 'a' })
+  assert.equal(online.state, 'online')
+  assert.doesNotMatch(JSON.stringify(online), /simulated-private-value|refreshToken|qrImage/)
+  assert.equal(clients.length, 1)
+})
+
+test('replies are one-shot and bound to the original account, operation and subscription', async (t) => {
+  const { approve, ok, call } = fixture(t)
+  const a = await approve('a')
+  await approve('b')
+  const operation = 'GameServerClient.QueryServerData'
+  await ok('listen', { account: 'a', names: [operation] })
+  const wire = operation + '#1'
+  const emit = () =>
+    a._handlerManager.emit(
+      a,
+      wire,
+      {},
+      {
+        msg: EMsg.ServiceMethod,
+        proto: { target_job_name: wire },
+        sourceJobID: '789654123456789123',
+      },
+    )
+  const sent = []
+  a._send = (h, b) => sent.push({ h, b })
+  emit()
+  const item = (await ok('events', { account: 'a' })).events.at(-1)
+  assert.equal(item.type, 'incoming')
+  assert.equal(item.name, operation)
+  assert.doesNotMatch(JSON.stringify(item), /789654123456789123/)
+  const args = {
+    account: 'a',
+    operation,
+    requestId: item.requestId,
+    params: { ping_data: { server_name: 'A', app_id: 480 } },
+  }
+  for (const change of [
+    { account: 'b' },
+    { operation: 'SiteManagerClient.IncomingClient' },
+    { requestId: '123' },
+  ])
+    assert.equal((await call('reply', { ...args, ...change })).error.code, 'expired')
+  for (const change of [{ params: { ping_data: { app_id: -1 } } }, { sourceJobID: '1234' }])
+    assert.equal((await call('reply', { ...args, ...change })).error.code, 'invalid')
+  assert.equal(sent.length, 0)
+  assert.deepEqual(await ok('reply', args), { sent: true })
+  assert.equal(sent[0].h.proto.jobid_target, '789654123456789123')
+  assert.equal((await call('reply', args)).error.code, 'expired')
+  emit()
+  const next = (await ok('events', { account: 'a' })).events.at(-1)
+  await ok('listen', { account: 'a', names: [] })
+  assert.equal((await call('reply', { ...args, requestId: next.requestId })).error.code, 'expired')
+  assert.equal(sent.length, 1)
+})
+
+test('incoming requests are bounded, expire and cannot survive reconnect', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const { approve, ok, call } = fixture(t)
+  const client = await approve()
+  const operation = 'TestSteamClient.MessageToClient'
+  await ok('listen', { names: [operation] })
+  const emit = () =>
+    client._handlerManager.emit(
+      client,
+      operation + '#1',
+      { some_text: 'hello' },
+      {
+        msg: EMsg.ServiceMethod,
+        proto: { target_job_name: operation + '#1' },
+        sourceJobID: '7',
+      },
+    )
+  for (let i = 0; i < 65; i++) emit()
+  const page = await ok('events', { limit: 100 })
+  assert.equal(page.dropped, 1)
+  assert.equal(page.events.filter((e) => e.type === 'incoming').length, 64)
+  const reply = (requestId) => call('reply', { requestId, operation, params: { some_text: 'ok' } })
+  t.mock.timers.tick(20001)
+  assert.equal((await reply(page.events.at(-1).requestId)).error.code, 'expired')
+  emit()
+  const next = (await ok('events')).events.at(-1)
+  assert.equal(next.type, 'incoming')
+  await ok('disconnect')
+  await approve()
+  assert.equal((await reply(next.requestId)).error.code, 'expired')
 })

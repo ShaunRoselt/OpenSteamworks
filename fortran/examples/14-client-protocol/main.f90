@@ -8,6 +8,7 @@ program demo
   if (.not. c_associated(client)) error stop "Cannot start worker"
   print '(a)', request(client, '{"method":"catalog","service":"PublishedFile"}')
   print '(a)', request(client, '{"method":"describe","operation":"PublishedFile.Vote"}')
+  print '(a)', request(client, '{"method":"catalog","service":"GameServerClient"}')
   call get_environment_variable('OPENSTEAMWORKS_PROTOCOL_LIVE', live)
   if (live == '1') then
     print '(a)', request(client, '{"method":"connect","mode":"anonymous"}')

@@ -2,7 +2,7 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { createProtocol } from '../index.mjs'
 
-// This example only serves a fixed, anonymous lookup. Never forward arbitrary
+// Allow local descriptions and a fixed anonymous lookup. Never forward arbitrary
 // commands to a shared client or share personal accounts between visitors.
 const files = new Map([
   ['/', 'index.html'],
@@ -63,10 +63,23 @@ export function demoServer(client = createProtocol()) {
       } catch {
         return reject(400)
       }
-      if (input?.method !== 'app' || input.appId !== 480 || Object.keys(input).length !== 2)
-        return reject(403)
+      let result
+      if (input?.method === 'catalog' && Object.keys(input).every((k) => k === 'method' || k === 'service'))
+        result = await client.request({ method: 'catalog', service: input.service })
+      else if (
+        input?.method === 'describe' &&
+        Object.keys(input).every((k) => ['method', 'operation', 'event'].includes(k))
+      )
+        result = await client.request({
+          method: 'describe',
+          operation: input.operation,
+          event: input.event === true,
+        })
+      else if (input?.method === 'app' && input.appId === 480 && Object.keys(input).length === 2)
+        result = await spacewar()
+      else return reject(403)
       res.setHeader('Content-Type', 'application/json')
-      res.end(JSON.stringify(await spacewar()))
+      res.end(JSON.stringify(result))
     } catch {
       reject(500)
     }

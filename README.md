@@ -13,7 +13,7 @@ npm ci --prefix protocol --ignore-scripts
 npm run --prefix protocol live
 ```
 
-This checks Spacewar’s details without launching it. See the [language setup](docs/client-protocol.md#choose-your-setup) and [operation index](docs/client-operations.md).
+This checks Spacewar’s details without launching it. See the [language setup](docs/client-protocol.md#choose-your-setup) and [operation index](docs/client-operations.md). The [coverage table](docs/client-operations.md#coverage) separates direct calls, incoming requests, QR sign-in and restricted declarations. Use [reply](docs/client-protocol.md#answer-a-request-from-steam) when Steam asks your app for data.
 
 ## Try it in a browser
 

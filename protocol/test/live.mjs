@@ -16,9 +16,11 @@ console.log('Product change number', changes.result.current)
 assert.equal((await client.request({ method: 'disconnect' })).ok, true)
 
 if (process.argv.includes('--qr')) {
-  const approval = await client.request({ method: 'connect', mode: 'qr' })
+  const approval = await client.request({ method: 'Authentication.BeginAuthSessionViaQR' })
   assert.equal(approval.ok, true, approval.error?.message)
   assert.equal(approval.result.state, 'approval')
+  const pending = await client.request({ method: 'Authentication.PollAuthSessionStatus' })
+  assert.equal(pending.result?.state, 'approval')
   assert.ok(approval.result.qrImage?.startsWith('data:image/png;base64,'))
   assert.equal((await client.request({ method: 'disconnect' })).ok, true)
   assert.deepEqual((await client.request({ method: 'accounts' })).result, [])

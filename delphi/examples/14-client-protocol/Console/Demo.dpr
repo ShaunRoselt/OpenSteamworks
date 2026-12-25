@@ -12,6 +12,7 @@ begin
   try
     WriteLn(Request(Client, '{"method":"catalog","service":"PublishedFile"}'));
     WriteLn(Request(Client, '{"method":"describe","operation":"PublishedFile.Vote"}'));
+    WriteLn(Request(Client, '{"method":"catalog","service":"GameServerClient"}'));
     if GetEnvironmentVariable('OPENSTEAMWORKS_PROTOCOL_LIVE') = '1' then
     begin
       WriteLn(Request(Client, '{"method":"connect","mode":"anonymous"}'));
